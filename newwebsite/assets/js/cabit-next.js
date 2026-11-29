@@ -81,12 +81,16 @@
     var article = doc.querySelector("body.cabit-page-article main > article");
     if (!article) return;
 
-    if (!doc.querySelector("[data-cabit-article-style]")) {
-      var stylesheet = doc.createElement("link");
+    var stylesheet = doc.querySelector("[data-cabit-article-style]");
+    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261129-hero-2", siteRootUrl).href;
+    if (!stylesheet) {
+      stylesheet = doc.createElement("link");
       stylesheet.rel = "stylesheet";
-      stylesheet.href = new URL("assets/css/cabit-article.css", siteRootUrl).href;
       stylesheet.setAttribute("data-cabit-article-style", "");
+      stylesheet.href = articleStyleUrl;
       doc.head.appendChild(stylesheet);
+    } else if (stylesheet.href !== articleStyleUrl) {
+      stylesheet.href = articleStyleUrl;
     }
 
     if (!article.querySelector(".cabit-article-contact")) {

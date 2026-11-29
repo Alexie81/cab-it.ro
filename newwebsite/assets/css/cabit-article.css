@@ -27,30 +27,47 @@ body.cabit-page-article .cabit-article-breadcrumb a {
 }
 
 body.cabit-page-article.cabit-inner-page main > article > .cabit-editorial-hero {
-  width: 100%;
+  position: relative;
+  width: var(--article-shell);
   min-height: 0;
-  margin: 0;
-  padding: clamp(25px, 4vw, 59px) 0 clamp(28px, 4.1vw, 58px);
-  border: 0;
-  border-radius: 0;
-  background: #fff;
-  box-shadow: none;
+  margin: 0 auto clamp(26px, 5vw, 56px);
+  padding: clamp(27px, 5vw, 68px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #1e514d;
+  border-radius: clamp(18px, 3.5vw, 42px);
+  background: radial-gradient(ellipse at 92% 10%, #18786c 0%, transparent 59%), linear-gradient(135deg, #092b32 0%, #103e39 100%);
+  box-shadow: 0 16px 44px rgba(20, 63, 62, .13);
+}
+
+body.cabit-page-article.cabit-inner-page .cabit-editorial-hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -15%;
+  bottom: -57%;
+  width: 55%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(195, 255, 243, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(255, 255, 255, .065), 0 0 0 64px rgba(255, 255, 255, .04);
+  content: "";
+  pointer-events: none;
 }
 
 body.cabit-page-article .cabit-editorial-hero > .container {
-  width: var(--article-shell);
+  width: 100%;
   max-width: none;
   display: grid;
   padding: 0;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: clamp(24px, 4.8vw, 78px);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(24px, 4.6vw, 68px);
   align-items: center;
 }
 
 body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 {
   max-width: 20ch;
   margin: 13px 0 16px;
-  color: var(--article-ink);
+  color: #fff;
   font-size: clamp(35px, 3.7vw, 59px);
   font-weight: 800;
   line-height: 1.03;
@@ -60,21 +77,33 @@ body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 {
 }
 
 body.cabit-page-article .cabit-editorial-hero .cabit-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  color: var(--article-accent) !important;
-  background: transparent !important;
-  font-size: 12px;
+  padding: 7px 11px;
+  border: 1px solid rgba(204, 255, 246, .36);
+  border-radius: 999px;
+  color: #dcfff7 !important;
+  background: rgba(255, 255, 255, .08) !important;
+  font-size: 11px;
   line-height: 1.4;
-  letter-spacing: .075em;
+  letter-spacing: .045em;
+}
+
+body.cabit-page-article .cabit-editorial-hero .cabit-eyebrow::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #7fe4cf;
+  content: "";
 }
 
 body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 + p {
   max-width: 54ch;
   margin: 0;
-  color: var(--article-muted);
+  color: #dbe9e7;
   font-size: clamp(16px, 1.4vw, 19px);
   line-height: 1.55;
 }
@@ -82,13 +111,15 @@ body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 + p {
 body.cabit-page-article .cabit-editorial-hero .cabit-article-date {
   max-width: 64ch;
   margin-top: 20px !important;
-  color: var(--article-muted) !important;
+  padding-top: 13px;
+  border-top: 1px solid rgba(208, 255, 247, .25);
+  color: #cddfdd !important;
   font-weight: 600;
   line-height: 1.65;
 }
 
 body.cabit-page-article .cabit-editorial-hero .cabit-article-date a {
-  color: var(--article-accent);
+  color: #bdfff1;
   text-underline-offset: 3px;
 }
 
@@ -97,17 +128,21 @@ body.cabit-page-article .cabit-editorial-hero figure {
   height: auto;
   min-height: 0;
   margin: 0;
+  padding: clamp(5px, .8vw, 10px);
   overflow: hidden;
-  border: 1px solid var(--article-line);
-  border-radius: clamp(16px, 2.1vw, 26px);
-  background: #f6f8f9;
-  box-shadow: 0 15px 40px rgba(21, 33, 44, .08);
+  border: 1px solid #fff;
+  border-radius: clamp(17px, 2.3vw, 30px);
+  background: rgba(255, 255, 255, .7);
+  box-shadow: 0 22px 55px rgba(21, 59, 56, .13);
 }
 
 body.cabit-page-article .cabit-editorial-hero figure .cabit-article-visual--hero {
   min-height: 0;
   height: auto;
   aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.65vw, 22px);
+  background-color: #f1f7f6;
 }
 
 body.cabit-page-article .cabit-editorial-hero figure img {
@@ -133,8 +168,7 @@ body.cabit-page-article article .cabit-editorial-hero + .cabit-content-section:f
   width: var(--article-shell);
   max-width: none;
   margin-inline: auto;
-  padding: clamp(28px, 4vw, 52px) 0 0;
-  border-top: 1px solid var(--article-line);
+  padding: 0;
 }
 
 body.cabit-page-article .cabit-case-layout.cabit-reading-layout {
@@ -159,8 +193,7 @@ body.cabit-page-article .cabit-case-layout .cabit-content-card.cabit-article-con
 
 body.cabit-page-article .cabit-content-card.cabit-article-content :is(p, li) {
   color: #303d49;
-  font-size: clamp(16px, 1.4vw, 18px);
-  line-height: 1.75;
+  font: 400 clamp(17px, 1.52vw, 20px)/1.7 Georgia, "Times New Roman", serif;
 }
 
 body.cabit-page-article .cabit-content-card.cabit-article-content p {
@@ -186,6 +219,23 @@ body.cabit-page-article .cabit-content-card.cabit-article-content h3 {
 
 body.cabit-page-article .cabit-content-card.cabit-article-content > :first-child {
   margin-top: 0;
+}
+
+body.cabit-page-article .cabit-article-content .cabit-answer-box {
+  margin-block: 0 27px;
+  padding: clamp(18px, 2.5vw, 29px);
+  border: 1px solid #cfe6e2;
+  border-inline-start: 4px solid #0b897f;
+  border-radius: 15px;
+  background: #f2f9f7;
+}
+
+body.cabit-page-article .cabit-article-content .cabit-answer-box > :first-child {
+  margin-top: 0;
+}
+
+body.cabit-page-article .cabit-article-content .cabit-answer-box > :last-child {
+  margin-bottom: 0;
 }
 
 body.cabit-page-article .cabit-article-content :is(ul, ol) {
@@ -370,7 +420,32 @@ body.cabit-page-article .cabit-article-contact {
 
   body.cabit-page-article .cabit-article-breadcrumb {
     margin-top: 14px;
-    padding-bottom: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  body.cabit-page-article.cabit-inner-page main > article > .cabit-editorial-hero {
+    padding: 0 !important;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  body.cabit-page-article.cabit-inner-page .cabit-editorial-hero::after {
+    display: none;
+  }
+
+  body.cabit-page-article .cabit-editorial-hero > .container {
+    gap: 15px;
+  }
+
+  body.cabit-page-article .cabit-editorial-hero > .container > div:first-child {
+    padding: 23px clamp(19px, 5vw, 28px) 20px;
+    border-radius: 19px;
+    background: radial-gradient(ellipse at top right, #17675e 0%, transparent 64%), linear-gradient(145deg, #0c3941, #0c342f);
   }
 
   body.cabit-page-article .cabit-editorial-hero > .container,
@@ -380,12 +455,19 @@ body.cabit-page-article .cabit-article-contact {
 
   body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 {
     max-width: none;
-    font-size: clamp(28px, 8.7vw, 44px);
+    font-size: clamp(27px, 7.55vw, 40px);
+    line-height: 1.09;
     text-wrap: pretty;
   }
 
+  body.cabit-page-article .cabit-editorial-hero figure {
+    border-color: var(--article-line);
+    background: #f5f8f8;
+    box-shadow: none;
+  }
+
   body.cabit-page-article .cabit-editorial-hero figure img {
-    max-height: 290px;
+    max-height: clamp(206px, 64vw, 275px);
   }
 
   body.cabit-page-article .cabit-article-contact__actions {
