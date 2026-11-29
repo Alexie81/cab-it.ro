@@ -33,14 +33,14 @@ body.cabit-library-page.cabit-inner-page main {
   padding: clamp(28px, 3.7vw, 51px) clamp(24px, 5vw, 66px) !important;
   border: 1px solid var(--library-line);
   border-radius: clamp(18px, 3.2vw, 38px);
-  background: radial-gradient(ellipse at right top, #d8eeeb 0%, transparent 63%), #f4f8f8;
+  background: radial-gradient(ellipse at right top, #e7f1ee 0%, transparent 63%), #f7f9f9;
 }
 
 .cabit-blog-intro h1 {
-  max-width: 18ch;
+  max-width: 23ch;
   margin: 0 0 14px;
   color: var(--library-ink);
-  font-size: clamp(37px, 5.1vw, 70px);
+  font-size: clamp(31px, 3.65vw, 52px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -.05em;
@@ -96,8 +96,9 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
 
 .cabit-library-page .cabit-blog-tools {
   width: 100%;
+  max-width: 1100px;
   gap: 14px;
-  margin: 30px 0 0;
+  margin: 28px auto 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -134,7 +135,8 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
 }
 
 .cabit-library-page .cabit-blog-result-bar {
-  margin: 20px 0 18px;
+  max-width: 1100px;
+  margin: 20px auto 0;
   padding: 13px 0 0;
   border: 0;
   border-top: 1px solid var(--library-line);
@@ -155,33 +157,52 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
 }
 
 .cabit-library-page .cabit-blog-grid {
-  gap: clamp(15px, 2.2vw, 24px);
+  display: block;
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 .cabit-library-page .cabit-blog-grid > .cabit-blog-card {
+  min-height: 0;
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--library-line);
-  border-radius: clamp(16px, 2vw, 24px);
-  background: #fff;
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid var(--library-line);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .cabit-library-page .cabit-blog-grid > .cabit-blog-card {
-    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
-  }
+.cabit-library-page .cabit-blog-grid > .cabit-blog-card:hover {
+  transform: none;
+  box-shadow: none;
+}
 
-  .cabit-library-page .cabit-blog-grid > .cabit-blog-card:hover {
-    transform: translateY(-3px);
-    border-color: #b6cfcb;
-    box-shadow: 0 16px 32px rgba(21, 33, 44, .075);
-  }
+.cabit-library-page .cabit-blog-grid .cabit-blog-card__link {
+  display: grid;
+  min-height: 0;
+  grid-template-areas: "copy image";
+  grid-template-columns: minmax(0, 1fr) clamp(142px, 20vw, 230px);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+  padding: clamp(22px, 3vw, 34px) 0;
+}
+
+.cabit-library-page .cabit-blog-grid .cabit-blog-card__link:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--library-accent);
+  outline-offset: 4px;
+}
+
+.cabit-library-page .cabit-blog-grid .cabit-blog-card__link:is(:hover, :focus-visible) h3 {
+  color: var(--library-accent);
 }
 
 .cabit-library-page .cabit-blog-card .cabit-article-visual {
-  aspect-ratio: 40 / 22;
-  border-bottom: 1px solid var(--library-line);
+  grid-area: image;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--library-line);
+  border-radius: 13px;
 }
 
 .cabit-library-page .cabit-blog-card .cabit-article-visual.has-image {
@@ -194,15 +215,17 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
 }
 
 .cabit-library-page .cabit-blog-card__body {
-  gap: 10px;
-  padding: clamp(17px, 2.1vw, 27px);
+  grid-area: copy;
+  min-width: 0;
+  gap: 8px;
+  padding: 0;
 }
 
 .cabit-library-page .cabit-blog-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 5px 10px;
   margin: 0;
   color: var(--library-accent);
@@ -220,9 +243,10 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
 .cabit-library-page .cabit-blog-card__body h3 {
   margin: 0;
   color: var(--library-ink);
-  font-size: clamp(19px, 1.75vw, 26px);
-  line-height: 1.15;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.2;
   letter-spacing: -.025em;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
@@ -231,7 +255,8 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
   margin: 0;
   overflow: hidden;
   color: var(--library-muted);
-  font-size: 15px;
+  max-width: 73ch;
+  font-size: clamp(14px, 1.24vw, 16px);
   line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -350,7 +375,7 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
   }
 
   .cabit-blog-intro h1 {
-    font-size: clamp(33px, 9.3vw, 44px);
+    font-size: clamp(27px, 7.4vw, 38px);
     text-wrap: pretty;
   }
 
@@ -383,8 +408,36 @@ body.cabit-library-page.cabit-inner-page [data-blog-explorer] {
     gap: 5px;
   }
 
-  .cabit-library-page .cabit-blog-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .cabit-library-page .cabit-blog-grid .cabit-blog-card__link {
+    grid-template-columns: minmax(0, 1fr) clamp(74px, 22vw, 106px);
+    gap: 13px;
+    padding: 20px 0;
+  }
+
+  .cabit-library-page .cabit-blog-card .cabit-article-visual {
+    aspect-ratio: 1;
+    border-radius: 9px;
+  }
+
+  .cabit-library-page .cabit-blog-card .cabit-article-visual.is-fallback {
+    padding: 11px;
+  }
+
+  .cabit-library-page .cabit-blog-card .cabit-article-visual.is-fallback > svg {
+    width: 85%;
+    margin: 0;
+  }
+
+  .cabit-library-page .cabit-blog-card .cabit-article-visual.is-fallback > :is(span, strong) {
+    display: none;
+  }
+
+  .cabit-library-page .cabit-blog-card__body p {
+    -webkit-line-clamp: 2;
+  }
+
+  .cabit-library-page .cabit-blog-card .cabit-text-link {
+    display: none;
   }
 
   .cabit-blog-contact {

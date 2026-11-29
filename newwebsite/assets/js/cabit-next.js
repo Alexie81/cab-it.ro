@@ -22,7 +22,9 @@
   }
 
   function headerMarkup() {
-    var call = '<a class="button cabit-header-action cabit-header-action--call" href="tel:+40771532949" data-placement="header">' + phoneIcon + ' Sună acum</a>';
+    var callStart = '<a class="button cabit-header-action cabit-header-action--call" href="tel:+40771532949" data-placement="header" aria-label="Sună acum">' + phoneIcon;
+    var call = callStart + ' Sună acum</a>';
+    var mobileCall = callStart + '</a>';
     var audit = '<a class="button cabit-header-action cabit-header-action--audit" href="/#audit">Cere un audit gratuit ' + chevronIcon + '</a>';
     return '<header class="next-header" data-site-header>' +
       '<div class="next-nav-wrap">' +
@@ -40,7 +42,7 @@
             '<a href="/blog/"><span class="nav-menu-icon is-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Blog</strong><small>Ghiduri aplicate</small></a><a href="/glosar-seo/"><span class="nav-menu-icon is-guide" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v18H7.5A3.5 3.5 0 0 0 4 23Z"/><path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H12v18h4.5A3.5 3.5 0 0 1 20 23Z"/></svg></span><strong>Glosar SEO</strong><small>Termeni explicați simplu</small></a><a href="/preturi/"><span class="nav-menu-icon is-price" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 12 9-9h7l2 2v7l-9 9Z"/><circle cx="16.5" cy="7.5" r="1.5"/></svg></span><strong>Prețuri</strong><small>Pachete și puncte de pornire</small></a>' +
           '</div></div><a href="/contact/">Contact</a>' +
         '</nav>' +
-        '<div class="next-nav-actions">' + call + audit + '</div><div class="cabit-mobile-call">' + call + '</div>' +
+        '<div class="next-nav-actions">' + call + audit + '</div><div class="cabit-mobile-call">' + mobileCall + '</div>' +
         '<button class="next-menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>' +
       '</div>' +
       '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + call + audit + '</div></div>' +
@@ -62,12 +64,16 @@
 
   function ensureShell() {
     if (body.classList.contains("cabit-home")) return;
-    if (!doc.querySelector("[data-cabit-editorial-contact-style]")) {
-      var contactStyle = doc.createElement("link");
+    var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-2", siteRootUrl).href;
+    if (!contactStyle) {
+      contactStyle = doc.createElement("link");
       contactStyle.rel = "stylesheet";
-      contactStyle.href = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-1", siteRootUrl).href;
+      contactStyle.href = contactStyleUrl;
       contactStyle.setAttribute("data-cabit-editorial-contact-style", "");
       doc.head.appendChild(contactStyle);
+    } else if (contactStyle.href !== contactStyleUrl) {
+      contactStyle.href = contactStyleUrl;
     }
     body.classList.add("cabit-next-shell");
     if (!doc.querySelector(".next-header")) body.insertAdjacentHTML("afterbegin", headerMarkup());
@@ -82,7 +88,7 @@
     if (!article) return;
 
     var stylesheet = doc.querySelector("[data-cabit-article-style]");
-    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261129-hero-2", siteRootUrl).href;
+    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261129-hero-3", siteRootUrl).href;
     if (!stylesheet) {
       stylesheet = doc.createElement("link");
       stylesheet.rel = "stylesheet";

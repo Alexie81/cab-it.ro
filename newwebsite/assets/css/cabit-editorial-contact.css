@@ -303,7 +303,21 @@
     margin-right: 10px;
   }
 
-  .next-header .cabit-mobile-call + .next-menu-toggle {
+  .next-header .cabit-mobile-call .cabit-header-action--call.button {
+    width: 44px;
+    min-height: 44px;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .next-header .cabit-mobile-call .cabit-header-action--call svg {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+  }
+
+  .next-header .cabit-mobile-call ~ :is(.cabi-smart-button--mobile, .next-menu-toggle) {
     margin-left: 0;
   }
 }
