@@ -226,7 +226,7 @@
   line-height: 1.25;
 }
 
-.next-header .cabit-header-action.button {
+:is(.next-header, .next-mobile-menu) .cabit-header-action.button {
   display: inline-flex;
   min-height: 46px;
   align-items: center;
@@ -243,32 +243,32 @@
   transition: color .18s ease, background-color .18s ease, border-color .18s ease;
 }
 
-.next-header .cabit-header-action--call.button {
+:is(.next-header, .next-mobile-menu) .cabit-header-action--call.button {
   border-color: #d5e4e3;
   color: #12534d;
   background: #f7faf9;
 }
 
-.next-header .cabit-header-action--call.button:hover {
+:is(.next-header, .next-mobile-menu) .cabit-header-action--call.button:hover {
   border-color: #9ccbc3;
   background: #eaf6f3;
 }
 
-.next-header .cabit-header-action--audit.button {
+:is(.next-header, .next-mobile-menu) .cabit-header-action--audit.button {
   color: #fff;
   background: #006b61;
 }
 
-.next-header .cabit-header-action--audit.button:hover {
+:is(.next-header, .next-mobile-menu) .cabit-header-action--audit.button:hover {
   background: #00554d;
 }
 
-.next-header .cabit-header-action:focus-visible {
+:is(.next-header, .next-mobile-menu) .cabit-header-action:focus-visible {
   outline: 2px solid #00554d;
   outline-offset: 3px;
 }
 
-.next-header .cabit-header-action svg {
+:is(.next-header, .next-mobile-menu) .cabit-header-action svg {
   width: 16px;
   height: 16px;
   flex: 0 0 16px;
@@ -279,7 +279,7 @@
   stroke-linejoin: round;
 }
 
-.next-header .cabit-header-action--audit svg {
+:is(.next-header, .next-mobile-menu) .cabit-header-action--audit svg {
   width: 13px;
   height: 13px;
   flex-basis: 13px;
@@ -291,6 +291,8 @@
 
 .cabit-mobile-actions {
   display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
   gap: 8px;
   margin-top: auto;
   padding-top: 8px;
@@ -303,7 +305,7 @@
     margin-right: 10px;
   }
 
-  .next-header .cabit-mobile-call .cabit-header-action--call.button {
+  :is(.next-header, .next-mobile-menu) :is(.cabit-mobile-call, .cabit-mobile-actions) .cabit-header-action--call.button {
     width: 44px;
     min-height: 44px;
     aspect-ratio: 1;
@@ -311,7 +313,7 @@
     border-radius: 50%;
   }
 
-  .next-header .cabit-mobile-call .cabit-header-action--call svg {
+  :is(.next-header, .next-mobile-menu) :is(.cabit-mobile-call, .cabit-mobile-actions) .cabit-header-action--call svg {
     width: 19px;
     height: 19px;
     flex-basis: 19px;
@@ -319,6 +321,111 @@
 
   .next-header .cabit-mobile-call ~ :is(.cabi-smart-button--mobile, .next-menu-toggle) {
     margin-left: 0;
+  }
+
+  body > .next-mobile-menu {
+    inset: auto 0 0;
+    width: min(100%, 480px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - max(16px, env(safe-area-inset-top)));
+    margin-inline: auto;
+    padding: 13px 16px max(16px, env(safe-area-inset-bottom));
+    gap: 3px;
+    border: 1px solid #e0e8e6;
+    border-bottom: 0;
+    border-radius: 25px 25px 0 0;
+    background: #fbfdfc;
+    box-shadow: 0 -12px 38px rgba(21, 33, 44, .14);
+    opacity: 1;
+    transform: translateY(calc(100% + 24px));
+    transition: transform .28s cubic-bezier(.24, .7, .22, 1), visibility 0s linear .28s;
+  }
+
+  body > .next-mobile-menu.is-open {
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+
+  body > .mobile-menu-backdrop {
+    background: rgba(25, 39, 43, .27);
+    backdrop-filter: blur(4px);
+    transition: opacity .23s ease, visibility 0s linear .23s;
+  }
+
+  body > .mobile-menu-backdrop.is-open {
+    transition-delay: 0s;
+  }
+
+  .next-mobile-menu .next-mobile-menu__head {
+    margin: 0 0 5px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid #e8eeec;
+  }
+
+  .next-mobile-menu .next-mobile-menu__brand img {
+    width: 38px;
+    height: 35px;
+  }
+
+  .next-mobile-menu .next-mobile-menu__close {
+    width: 44px;
+    height: 44px;
+    border-color: #e3eae8;
+    border-radius: 50%;
+    background: #f0f5f3;
+    box-shadow: none;
+  }
+
+  .next-mobile-menu .next-mobile-menu__close span {
+    top: 20px;
+    left: 13px;
+    width: 16px;
+    background: #36554f;
+  }
+
+  body > .next-mobile-menu > a:not(.button) {
+    min-height: 44px;
+    padding: 8px 12px;
+    gap: 10px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  body > .next-mobile-menu > a:not(.button)::after {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    margin-inline: auto 4px;
+    border: solid #71847e;
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  body > .next-mobile-menu > a:not(.button):is(:hover, .is-active) {
+    color: #135f55;
+    background: #eaf3ef;
+    transform: none;
+  }
+
+  body > .next-mobile-menu > a:focus-visible,
+  .next-mobile-menu .next-mobile-menu__close:focus-visible {
+    outline: 2px solid #006b61;
+    outline-offset: -2px;
+  }
+
+  .next-mobile-menu .cabit-mobile-actions {
+    margin-top: 6px;
+    padding-top: 11px;
+    border-top: 1px solid #e8eeec;
+  }
+}
+
+@media (max-width: 1020px) and (prefers-reduced-motion: reduce) {
+  body > .next-mobile-menu,
+  body > .mobile-menu-backdrop {
+    transition: none;
   }
 }
 

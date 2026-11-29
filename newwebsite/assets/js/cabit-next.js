@@ -45,7 +45,7 @@
         '<div class="next-nav-actions">' + call + audit + '</div><div class="cabit-mobile-call">' + mobileCall + '</div>' +
         '<button class="next-menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>' +
       '</div>' +
-      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + call + audit + '</div></div>' +
+      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + mobileCall + audit + '</div></div>' +
     '</header>';
   }
 
@@ -65,7 +65,7 @@
   function ensureShell() {
     if (body.classList.contains("cabit-home")) return;
     var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
-    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-2", siteRootUrl).href;
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-3", siteRootUrl).href;
     if (!contactStyle) {
       contactStyle = doc.createElement("link");
       contactStyle.rel = "stylesheet";
@@ -88,7 +88,7 @@
     if (!article) return;
 
     var stylesheet = doc.querySelector("[data-cabit-article-style]");
-    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261129-hero-3", siteRootUrl).href;
+    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261129-author-1", siteRootUrl).href;
     if (!stylesheet) {
       stylesheet = doc.createElement("link");
       stylesheet.rel = "stylesheet";
@@ -1902,12 +1902,17 @@
     mobileMenu.setAttribute("aria-modal", "true");
     mobileMenu.setAttribute("aria-label", "Meniu de navigare");
     body.appendChild(mobileMenu);
-    body.insertAdjacentHTML("beforeend", '<button class="mobile-menu-backdrop" type="button" aria-label="Închide meniul" hidden></button>');
+    body.insertAdjacentHTML("beforeend", '<button class="mobile-menu-backdrop" type="button" aria-label="Închide meniul" tabindex="-1" hidden></button>');
     mobileMenuBackdrop = doc.querySelector(".mobile-menu-backdrop");
 
+    var menuCloseButton = mobileMenu.querySelector(".next-mobile-menu__close");
+    var menuFocusTargets = mobileMenu.querySelectorAll("a[href], button:not([disabled])");
+    var menuReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var closeTimer = null;
+    var openFrame = null;
     function setMobileMenu(open, restoreFocus) {
       window.clearTimeout(closeTimer);
+      window.cancelAnimationFrame(openFrame);
       menuToggle.setAttribute("aria-expanded", String(open));
       menuToggle.setAttribute("aria-label", open ? "Închide meniul" : "Deschide meniul");
       body.classList.toggle("menu-open", open);
@@ -1915,36 +1920,48 @@
       if (open) {
         mobileMenu.hidden = false;
         mobileMenuBackdrop.hidden = false;
-        window.requestAnimationFrame(function () {
+        mobileMenu.getBoundingClientRect();
+        openFrame = window.requestAnimationFrame(function () {
           mobileMenu.classList.add("is-open");
           mobileMenuBackdrop.classList.add("is-open");
-          var closeButton = mobileMenu.querySelector(".next-mobile-menu__close");
-          if (closeButton) closeButton.focus({ preventScroll: true });
+          menuCloseButton.focus({ preventScroll: true });
         });
         return;
       }
 
       mobileMenu.classList.remove("is-open");
       mobileMenuBackdrop.classList.remove("is-open");
-      closeTimer = window.setTimeout(function () {
-        if (menuToggle.getAttribute("aria-expanded") === "true") return;
+      function finishClose() {
         mobileMenu.hidden = true;
         mobileMenuBackdrop.hidden = true;
         if (restoreFocus) menuToggle.focus({ preventScroll: true });
-      }, 300);
+      }
+      if (menuReducedMotion.matches) finishClose();
+      else closeTimer = window.setTimeout(finishClose, 300);
     }
 
     menuToggle.addEventListener("click", function () {
       setMobileMenu(menuToggle.getAttribute("aria-expanded") !== "true", false);
     });
     mobileMenuBackdrop.addEventListener("click", function () { setMobileMenu(false, true); });
-    mobileMenu.querySelector(".next-mobile-menu__close").addEventListener("click", function () { setMobileMenu(false, true); });
+    menuCloseButton.addEventListener("click", function () { setMobileMenu(false, true); });
     mobileMenu.addEventListener("click", function (event) {
       if (!event.target.closest("a")) return;
       setMobileMenu(false, false);
     });
     doc.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") setMobileMenu(false, true);
+      if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+      if (event.key === "Escape") setMobileMenu(false, true);
+      if (event.key !== "Tab") return;
+      var first = menuFocusTargets[0];
+      var last = menuFocusTargets[menuFocusTargets.length - 1];
+      if (event.shiftKey && doc.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && doc.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
     window.addEventListener("resize", function () {
       if (window.innerWidth > 1020 && menuToggle.getAttribute("aria-expanded") === "true") setMobileMenu(false, false);
