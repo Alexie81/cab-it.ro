@@ -1,0 +1,331 @@
+.home-editorial {
+  padding: clamp(26px, 4.5vw, 64px);
+  border: 1px solid #dcebe9;
+  border-radius: clamp(22px, 3vw, 40px);
+  background: radial-gradient(ellipse at top left, #e7f6f4, transparent 65%), #f6fafb;
+}
+
+.home-editorial .home-editorial__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin: 0 0 28px;
+}
+
+.home-editorial__heading h2 {
+  margin: 8px 0 0;
+  font-size: clamp(29px, 4vw, 54px);
+  text-wrap: balance;
+}
+
+.home-editorial__heading p {
+  max-width: 54ch;
+  margin-top: 10px;
+  color: #475569;
+  font-size: 15px;
+}
+
+.home-editorial__heading .button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.home-editorial .home-blog-grid {
+  --editorial-gap: clamp(14px, 2vw, 24px);
+  gap: var(--editorial-gap);
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+}
+
+.home-editorial .home-blog-grid > .cabit-blog-card {
+  flex-basis: calc((100% - 2 * var(--editorial-gap)) / 3);
+  scroll-snap-align: start;
+  border-color: #d9e5e7;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(15 42 51 / 5%);
+}
+
+.home-editorial .home-blog-grid > .is-home-priority {
+  border-color: #74bfb8;
+}
+
+.home-editorial .cabit-blog-card__link {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  flex-direction: column;
+  color: inherit;
+}
+
+.home-editorial .cabit-blog-card__link:focus-visible,
+.cabit-footer-contact a:focus-visible {
+  outline: 2px solid #00776f;
+  outline-offset: -3px;
+}
+
+.home-editorial .cabit-article-visual--card.has-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid #e3ecec;
+  background: linear-gradient(120deg, #e9f5f4, #f7f9ff);
+}
+
+.home-editorial .cabit-article-visual--card.has-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.home-editorial .is-home-priority .cabit-article-visual--card.has-image img {
+  object-fit: cover;
+}
+
+.home-editorial .is-home-priority .cabit-article-visual::after {
+  content: none;
+}
+
+.home-editorial .cabit-blog-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: clamp(17px, 2vw, 26px);
+}
+
+.home-editorial .cabit-blog-card__priority {
+  align-self: start;
+  padding: 5px 9px;
+  border-radius: 100px;
+  color: #07564f;
+  background: #dcf2ee;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.home-editorial .cabit-blog-card__meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+  font-size: 11px;
+}
+
+.home-editorial .cabit-blog-card__meta time {
+  white-space: nowrap;
+}
+
+.home-editorial .cabit-blog-card h3,
+.home-editorial .cabit-blog-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 0;
+}
+
+.home-editorial .cabit-blog-card h3 {
+  color: #122033;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.25;
+}
+
+.home-editorial .cabit-blog-card p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.home-editorial .cabit-blog-card__body > .cabit-text-link {
+  display: block;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #e3ecec;
+  color: #006b63;
+  font-weight: 800;
+}
+
+.cabit-footer-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #cfe6e2;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #e8f8f5, #f5fafb);
+  color: #173239;
+}
+
+.next-footer > .cabit-footer-contact {
+  width: min(calc(100% - 32px), 1500px);
+  margin-bottom: 24px;
+}
+
+.cabit-global-footer__inner > .cabit-footer-contact {
+  margin-bottom: 26px;
+}
+
+.cabit-footer-contact__copy {
+  padding: 4px 8px;
+}
+
+.cabit-footer-contact .cabit-footer-contact__copy h2 {
+  margin: 0 0 4px;
+  color: #12373b;
+  font-size: clamp(19px, 2vw, 25px);
+}
+
+.cabit-footer-contact__copy p {
+  margin: 0;
+  color: #405a62;
+  font-size: 14px;
+}
+
+.cabit-footer-contact .cabit-footer-contact__link {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding: 13px 15px;
+  border: 1px solid #cae3df;
+  border-radius: 13px;
+  color: #064d48;
+  background: #fff;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cabit-footer-contact .cabit-footer-contact__link:hover {
+  border-color: #76bdb7;
+  background: #edf9f7;
+}
+
+.cabit-footer-contact__link span {
+  color: #435965;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.cabit-footer-contact__link strong {
+  font-size: clamp(15px, 1.45vw, 21px);
+  line-height: 1.25;
+}
+
+.next-header .cabit-header-action.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px clamp(13px, 1.4vw, 21px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+
+.next-header .cabit-header-action--call.button {
+  border-color: #d5e4e3;
+  color: #12534d;
+  background: #f7faf9;
+}
+
+.next-header .cabit-header-action--call.button:hover {
+  border-color: #9ccbc3;
+  background: #eaf6f3;
+}
+
+.next-header .cabit-header-action--audit.button {
+  color: #fff;
+  background: #006b61;
+}
+
+.next-header .cabit-header-action--audit.button:hover {
+  background: #00554d;
+}
+
+.next-header .cabit-header-action:focus-visible {
+  outline: 2px solid #00554d;
+  outline-offset: 3px;
+}
+
+.next-header .cabit-header-action svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.next-header .cabit-header-action--audit svg {
+  width: 13px;
+  height: 13px;
+  flex-basis: 13px;
+}
+
+.cabit-mobile-call {
+  display: none;
+}
+
+.cabit-mobile-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (max-width: 1020px) {
+  .next-header .cabit-mobile-call {
+    display: block;
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .next-header .cabit-mobile-call + .next-menu-toggle {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 920px) {
+  .home-editorial .home-blog-grid > .cabit-blog-card {
+    flex-basis: calc((100% - var(--editorial-gap)) / 2);
+  }
+}
+
+@media (max-width: 620px) {
+  .home-editorial .home-editorial__heading {
+    align-items: start;
+    flex-direction: column;
+    margin-bottom: 19px;
+  }
+
+  .home-editorial .home-blog-grid > .cabit-blog-card {
+    flex-basis: 100%;
+  }
+
+  .cabit-footer-contact {
+    grid-template-columns: 1fr;
+  }
+}

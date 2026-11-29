@@ -1,0 +1,394 @@
+body.cabit-page-article {
+  --article-ink: #15212c;
+  --article-muted: #53616f;
+  --article-line: #e0e7ea;
+  --article-accent: #00665c;
+  --article-shell: min(1180px, calc(100% - 72px));
+  background: #fff;
+}
+
+body.cabit-page-article.cabit-inner-page main {
+  overflow: clip;
+  background: #fff;
+}
+
+body.cabit-page-article .cabit-article-breadcrumb {
+  width: var(--article-shell);
+  margin: 26px auto 0;
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--article-line);
+  color: var(--article-muted);
+  font-size: 13px;
+}
+
+body.cabit-page-article .cabit-article-breadcrumb a {
+  color: var(--article-accent);
+  text-underline-offset: 3px;
+}
+
+body.cabit-page-article.cabit-inner-page main > article > .cabit-editorial-hero {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(25px, 4vw, 59px) 0 clamp(28px, 4.1vw, 58px);
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+body.cabit-page-article .cabit-editorial-hero > .container {
+  width: var(--article-shell);
+  max-width: none;
+  display: grid;
+  padding: 0;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(24px, 4.8vw, 78px);
+  align-items: center;
+}
+
+body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 {
+  max-width: 20ch;
+  margin: 13px 0 16px;
+  color: var(--article-ink);
+  font-size: clamp(35px, 3.7vw, 59px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+body.cabit-page-article .cabit-editorial-hero .cabit-eyebrow {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--article-accent) !important;
+  background: transparent !important;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .075em;
+}
+
+body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 + p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--article-muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.55;
+}
+
+body.cabit-page-article .cabit-editorial-hero .cabit-article-date {
+  max-width: 64ch;
+  margin-top: 20px !important;
+  color: var(--article-muted) !important;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+body.cabit-page-article .cabit-editorial-hero .cabit-article-date a {
+  color: var(--article-accent);
+  text-underline-offset: 3px;
+}
+
+body.cabit-page-article .cabit-editorial-hero figure {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--article-line);
+  border-radius: clamp(16px, 2.1vw, 26px);
+  background: #f6f8f9;
+  box-shadow: 0 15px 40px rgba(21, 33, 44, .08);
+}
+
+body.cabit-page-article .cabit-editorial-hero figure .cabit-article-visual--hero {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+body.cabit-page-article .cabit-editorial-hero figure img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 400px;
+  margin: 0;
+  object-fit: contain;
+}
+
+body.cabit-page-article .cabit-editorial-hero figure .is-fallback {
+  aspect-ratio: 4 / 3;
+}
+
+body.cabit-page-article.cabit-inner-page article .cabit-editorial-hero + .cabit-content-section {
+  padding: 0 0 clamp(34px, 6vw, 76px);
+}
+
+body.cabit-page-article article .cabit-editorial-hero + .cabit-content-section:first-of-type > .cabit-case-layout {
+  width: var(--article-shell);
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 52px) 0 0;
+  border-top: 1px solid var(--article-line);
+}
+
+body.cabit-page-article .cabit-case-layout.cabit-reading-layout {
+  grid-template-columns: minmax(0, 740px) minmax(0, 245px);
+  justify-content: space-between;
+  gap: clamp(30px, 5vw, 90px);
+}
+
+body.cabit-page-article .cabit-case-layout:not(.cabit-reading-layout) > div {
+  width: min(100%, 740px);
+  margin-inline: auto;
+}
+
+body.cabit-page-article .cabit-case-layout .cabit-content-card.cabit-article-content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow-wrap: break-word;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content :is(p, li) {
+  color: #303d49;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.75;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content p {
+  margin-block: 0 1.15em;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content h2 {
+  margin: 1.55em 0 .5em;
+  color: var(--article-ink);
+  font-size: clamp(25px, 2.35vw, 37px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content h3 {
+  margin: 1.25em 0 .5em;
+  color: var(--article-ink);
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content > :first-child {
+  margin-top: 0;
+}
+
+body.cabit-page-article .cabit-article-content :is(ul, ol) {
+  padding-inline-start: 1.45em;
+}
+
+body.cabit-page-article .cabit-article-content :is(ul, ol) > li + li {
+  margin-top: .45em;
+}
+
+body.cabit-page-article .cabit-article-content li::marker {
+  color: var(--article-accent);
+}
+
+body.cabit-page-article .cabit-article-content .cabit-article-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+body.cabit-page-article .cabit-reading-layout .cabit-article-toc {
+  position: sticky;
+  top: 106px;
+  display: block;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  align-self: start;
+  margin: 0;
+  padding: 17px 0 17px 20px;
+  border: 0;
+  border-radius: 0;
+  border-inline-start: 1px solid var(--article-line);
+  background: transparent;
+}
+
+.cabit-article-toc summary {
+  min-height: 32px;
+  color: var(--article-ink);
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cabit-reading-layout .cabit-article-toc :is(ul, ol) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cabit-article-toc a {
+  display: block;
+  color: var(--article-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.cabit-article-toc a:hover,
+.cabit-article-toc a:focus-visible {
+  color: var(--article-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.cabit-page-article .cabit-article-contact {
+  width: var(--article-shell);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px clamp(28px, 6vw, 86px);
+  margin: 0 auto clamp(32px, 5vw, 72px);
+  padding: clamp(25px, 4.4vw, 58px);
+  border-radius: clamp(16px, 2vw, 28px);
+  color: #fff;
+  background: #092c2a;
+  scroll-margin-top: 105px;
+}
+
+.cabit-article-contact h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(26px, 3.3vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.036em;
+}
+
+.cabit-article-contact p {
+  max-width: 54ch;
+  margin: 0;
+  color: #d8e8e4;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cabit-article-contact__actions {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.cabit-article-contact__phone,
+.cabit-article-contact__more {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.cabit-article-contact .cabit-article-contact__phone {
+  min-height: 52px;
+  padding: 12px 23px;
+  color: #092c2a;
+  background: #e5fbf5;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  gap: 9px;
+}
+
+.cabit-article-contact__phone svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cabit-article-contact .cabit-article-contact__phone:hover {
+  background: #fff;
+}
+
+.cabit-article-contact .cabit-article-contact__more {
+  color: #d8e8e4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cabit-article-contact a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 880px) {
+  body.cabit-page-article .cabit-case-layout.cabit-reading-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.cabit-page-article .cabit-reading-layout .cabit-article-toc {
+    position: static;
+    grid-row: 1;
+    width: 100%;
+    max-height: none;
+    padding: 0 15px;
+    border: 1px solid var(--article-line);
+    border-radius: 12px;
+    background: #f8fafb;
+  }
+
+  .cabit-article-toc summary {
+    min-height: 46px;
+    padding-block: 12px;
+  }
+
+  .cabit-reading-layout .cabit-article-toc :is(ul, ol) {
+    padding-bottom: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  body.cabit-page-article {
+    --article-shell: calc(100% - 36px);
+  }
+
+  body.cabit-page-article .cabit-article-breadcrumb {
+    margin-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  body.cabit-page-article .cabit-editorial-hero > .container,
+  body.cabit-page-article .cabit-article-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.cabit-page-article.cabit-inner-page .cabit-editorial-hero h1 {
+    max-width: none;
+    font-size: clamp(28px, 8.7vw, 44px);
+    text-wrap: pretty;
+  }
+
+  body.cabit-page-article .cabit-editorial-hero figure img {
+    max-height: 290px;
+  }
+
+  body.cabit-page-article .cabit-article-contact__actions {
+    justify-items: stretch;
+  }
+}

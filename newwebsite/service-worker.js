@@ -1,10 +1,12 @@
-const CACHE_VERSION = "cabit-pwa-20260821-27";
+const CACHE_VERSION = "cabit-pwa-20261129-article-1";
 const BASE_URL = new URL("./", self.registration.scope);
 const OFFLINE_URL = new URL("offline.html", BASE_URL).href;
 const HOME_URL = BASE_URL.href;
 const PRECACHE_URLS = [
   HOME_URL,
   OFFLINE_URL,
+  new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-1", BASE_URL).href,
+  new URL("assets/css/cabit-article.css", BASE_URL).href,
   new URL("assets/css/cabit-home.min.css?v=20260819-5", BASE_URL).href,
   new URL("assets/js/cabit-next.min.js?v=20260821-26", BASE_URL).href,
   new URL("assets/js/cabit-assistant-engine.min.js?v=20260821-26", BASE_URL).href,
@@ -13,7 +15,8 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting()));
+  const requests = PRECACHE_URLS.map((url) => new Request(url, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -30,16 +33,24 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request, { ignoreSearch: true }).then((cached) => {
-        const refreshed = fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy)));
+      (async () => {
+        const cache = await caches.open(CACHE_VERSION);
+
+        try {
+          const response = await fetch(request, { cache: "no-cache" });
+          if (response.ok && response.type === "basic") {
+            event.waitUntil(cache.put(request, response.clone()));
           }
           return response;
-        }).catch(async () => cached || (await caches.match(HOME_URL)) || caches.match(OFFLINE_URL));
-        return cached || refreshed;
-      })
+        } catch {
+          // Query parameters can select different documents, including blog pages.
+          return (await cache.match(request))
+            || (await cache.match(OFFLINE_URL))
+            || new Response("Sunteți offline. Pagina solicitată nu este disponibilă în cache.", {
+              status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
+            });
+        }
+      })()
     );
     return;
   }
@@ -54,7 +65,7 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_VERSION).then(async (cache) => {
         const cached = await cache.match(latestUrl);
         if (cached) return cached;
-        const response = await fetch(latestUrl);
+        const response = await fetch(latestUrl, { cache: "no-cache" });
         if (response.ok && response.type === "basic") await cache.put(latestUrl, response.clone());
         return response;
       })

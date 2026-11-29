@@ -7,6 +7,9 @@
   var siteRootUrl = runtimeScript ? new URL("../../", runtimeScript.src) : new URL("/", window.location.href);
   var siteRootPath = siteRootUrl.pathname.endsWith("/") ? siteRootUrl.pathname : siteRootUrl.pathname + "/";
 
+  var phoneIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.6v3a2 2 0 0 1-2.2 2 17.6 17.6 0 0 1-7.7-2.7 17 17 0 0 1-5.2-5.2 17.6 17.6 0 0 1-2.7-7.8 2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.1 11.7a14 14 0 0 0 4.1 4.1l1.3-1.2a2 2 0 0 1 2.1-.5l2.8.6a2 2 0 0 1 1.6 1.9Z"/></svg>';
+  var chevronIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>';
+
   function localizeRootPaths(scope) {
     if (siteRootPath === "/") return;
     scope.querySelectorAll('[href^="/"],[src^="/"],[action^="/"]').forEach(function (element) {
@@ -19,6 +22,8 @@
   }
 
   function headerMarkup() {
+    var call = '<a class="button cabit-header-action cabit-header-action--call" href="tel:+40771532949" data-placement="header">' + phoneIcon + ' Sună acum</a>';
+    var audit = '<a class="button cabit-header-action cabit-header-action--audit" href="/#audit">Cere un audit gratuit ' + chevronIcon + '</a>';
     return '<header class="next-header" data-site-header>' +
       '<div class="next-nav-wrap">' +
         '<a class="next-logo" href="/" aria-label="CAB-IT Expert — Acasă"><img src="/assets/img/brand/cab-it-header-symbol-clean.webp" alt="Simbol CAB-IT Expert" width="96" height="89"></a>' +
@@ -35,10 +40,10 @@
             '<a href="/blog/"><span class="nav-menu-icon is-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Blog</strong><small>Ghiduri aplicate</small></a><a href="/glosar-seo/"><span class="nav-menu-icon is-guide" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v18H7.5A3.5 3.5 0 0 0 4 23Z"/><path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H12v18h4.5A3.5 3.5 0 0 1 20 23Z"/></svg></span><strong>Glosar SEO</strong><small>Termeni explicați simplu</small></a><a href="/preturi/"><span class="nav-menu-icon is-price" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 12 9-9h7l2 2v7l-9 9Z"/><circle cx="16.5" cy="7.5" r="1.5"/></svg></span><strong>Prețuri</strong><small>Pachete și puncte de pornire</small></a>' +
           '</div></div><a href="/contact/">Contact</a>' +
         '</nav>' +
-        '<div class="next-nav-actions"><a class="button button-ghost" href="/portofoliu/">Vezi proiectele</a><a class="button button-primary" href="/#audit">Cere un audit gratuit <span aria-hidden="true">→</span></a></div>' +
+        '<div class="next-nav-actions">' + call + audit + '</div><div class="cabit-mobile-call">' + call + '</div>' +
         '<button class="next-menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>' +
       '</div>' +
-      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><a class="button button-primary" href="/#audit">Cere un audit gratuit <span aria-hidden="true">→</span></a></div>' +
+      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + call + audit + '</div></div>' +
     '</header>';
   }
 
@@ -57,6 +62,13 @@
 
   function ensureShell() {
     if (body.classList.contains("cabit-home")) return;
+    if (!doc.querySelector("[data-cabit-editorial-contact-style]")) {
+      var contactStyle = doc.createElement("link");
+      contactStyle.rel = "stylesheet";
+      contactStyle.href = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-1", siteRootUrl).href;
+      contactStyle.setAttribute("data-cabit-editorial-contact-style", "");
+      doc.head.appendChild(contactStyle);
+    }
     body.classList.add("cabit-next-shell");
     if (!doc.querySelector(".next-header")) body.insertAdjacentHTML("afterbegin", headerMarkup());
     if (!doc.querySelector(".next-footer")) body.insertAdjacentHTML("beforeend", footerMarkup());
@@ -64,6 +76,85 @@
   }
 
   ensureShell();
+
+  function enhanceArticle() {
+    var article = doc.querySelector("body.cabit-page-article main > article");
+    if (!article) return;
+
+    if (!doc.querySelector("[data-cabit-article-style]")) {
+      var stylesheet = doc.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = new URL("assets/css/cabit-article.css", siteRootUrl).href;
+      stylesheet.setAttribute("data-cabit-article-style", "");
+      doc.head.appendChild(stylesheet);
+    }
+
+    if (!article.querySelector(".cabit-article-contact")) {
+      var oldContact = article.querySelector(".cabit-article-final-cta");
+      var recommendations = article.querySelector(".cabit-smart-related-section");
+      var contact = '<section class="cabit-article-contact" id="contact-articol" aria-labelledby="contact-articol-title">' +
+        '<div><h2 id="contact-articol-title">Discutăm despre proiectul tău?</h2><p>Dacă dorești mai multe informații sau ești interesat de serviciile noastre, nu ezita să ne contactezi.</p></div>' +
+        '<div class="cabit-article-contact__actions"><a class="cabit-article-contact__phone" href="tel:+40771532949" data-placement="final">' + phoneIcon + ' Sună la 0771 532 949</a><a class="cabit-article-contact__more" href="/contact/">Pagina de contact</a></div></section>';
+      if (recommendations) recommendations.insertAdjacentHTML("beforebegin", contact);
+      else article.insertAdjacentHTML("beforeend", contact);
+      if (oldContact) oldContact.remove();
+      localizeRootPaths(article.querySelector(".cabit-article-contact"));
+    }
+
+    var layout = article.querySelector(".cabit-case-layout");
+    var content = layout && layout.querySelector(".cabit-article-content");
+    if (!content) return;
+
+    content.querySelectorAll("table").forEach(function (table) {
+      if (table.closest(".cabit-article-table-scroll")) return;
+      var scrollPane = doc.createElement("div");
+      scrollPane.className = "cabit-article-table-scroll";
+      scrollPane.tabIndex = 0;
+      scrollPane.setAttribute("role", "region");
+      scrollPane.setAttribute("aria-label", table.caption ? table.caption.textContent : "Tabel din articol");
+      table.before(scrollPane);
+      scrollPane.appendChild(table);
+    });
+
+    var aside = layout.querySelector(".cabit-sticky-aside");
+    var originalToc = content.querySelector("nav.cabit-article-toc");
+    var originalList = originalToc && originalToc.querySelector("ol, ul");
+    var headings = Array.from(content.querySelectorAll("h2")).filter(function (heading) {
+      return heading.textContent.trim();
+    });
+    if (!aside || (!originalList && headings.length < 2)) return;
+
+    var toc = doc.createElement("details");
+    toc.className = "cabit-article-toc__details";
+    toc.open = window.matchMedia("(min-width: 881px)").matches;
+    var label = doc.createElement("summary");
+    label.textContent = "Cuprins";
+    var list = originalList || doc.createElement("ul");
+    if (!originalList) {
+      headings.forEach(function (heading, index) {
+        if (!heading.id) {
+          var id = "sectiune-articol-" + (index + 1);
+          while (doc.getElementById(id)) id += "-titlu";
+          heading.id = id;
+        }
+        var item = doc.createElement("li");
+        var link = doc.createElement("a");
+        link.href = "#" + encodeURIComponent(heading.id);
+        link.textContent = heading.textContent.trim();
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+    }
+    toc.append(label, list);
+    if (originalList) originalToc.remove();
+    aside.replaceChildren(toc);
+    aside.classList.add("cabit-article-toc");
+    layout.classList.add("cabit-reading-layout");
+  }
+
+  enhanceArticle();
+  localizeRootPaths(doc);
+
   localizeRootPaths(doc);
 
   function mountCabiButton() {
