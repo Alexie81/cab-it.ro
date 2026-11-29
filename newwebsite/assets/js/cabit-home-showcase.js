@@ -9,12 +9,11 @@ if (showcase) {
   const rotationButton = controls.querySelector('[data-hero-rotation]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const queries = [
-    ['creare website București', 'site-ul-tau.example'],
-    ['servicii web design București', 'brandul-tau.example'],
-    ['creare magazin online', 'magazinul-tau.example'],
+    'creare website București',
+    'servicii web design București',
+    'creare magazin online',
   ];
   const searchQuery = track.querySelector('[data-search-query]');
-  const searchDomain = track.querySelector('[data-search-domain]');
   const rotationDelay = 6000;
   let currentSlide = 0;
   let currentSearch = 0;
@@ -51,7 +50,7 @@ if (showcase) {
         currentSlide = slideIndex;
         if (currentSlide === 0) {
           currentSearch = (currentSearch + 1) % queries.length;
-          [searchQuery.textContent, searchDomain.textContent] = queries[currentSearch];
+          searchQuery.textContent = queries[currentSearch];
         }
         slides[currentSlide].classList.add('is-current');
         dots[currentSlide].classList.add('is-current');
