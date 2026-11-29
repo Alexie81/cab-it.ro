@@ -467,6 +467,51 @@
   }
 }
 
+.cabit-home .hero + .proof-row {
+  margin-top: clamp(12px, 1.6vw, 22px);
+}
+
+.cabit-home .proof-row + .service-rail {
+  margin-top: clamp(12px, 1.6vw, 22px);
+  border-top: 1px solid var(--line);
+  border-radius: clamp(20px, 2.8vw, 30px);
+}
+
+.cabit-home .local-intro {
+  padding: clamp(20px, 3.25vw, 47px);
+}
+
+.cabit-home .local-intro .section-heading {
+  gap: 10px clamp(20px, 4vw, 60px);
+  margin-bottom: clamp(16px, 2vw, 25px);
+}
+
+.cabit-home .local-intro .section-heading .eyebrow {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #236a60;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: .055em;
+}
+
+.cabit-home .local-intro .section-heading h2 {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 3.1vw, 43px);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+
+.cabit-home .local-intro .section-heading p {
+  max-width: 39ch;
+  margin: 0;
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.5;
+}
+
 .cabit-home .local-pillars {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 21px);
@@ -586,8 +631,55 @@
 }
 
 @media (max-width: 780px) {
+  .cabit-home .local-intro .section-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding-inline: 0;
+  }
+
+  .cabit-home .local-intro .section-heading h2 {
+    font-size: clamp(24px, 6.4vw, 30px);
+  }
+
   .cabit-home .local-pillars {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .cabit-home .hero + .proof-row > div {
+    min-height: 76px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-content: center;
+    column-gap: 8px;
+    padding: 9px;
+  }
+
+  .cabit-home .hero + .proof-row .proof-icon {
+    width: 32px;
+    height: 32px;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    border-radius: 10px;
+  }
+
+  .cabit-home .hero + .proof-row .proof-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cabit-home .hero + .proof-row strong {
+    font-size: 23px;
+  }
+
+  .cabit-home .hero + .proof-row .proof-cta {
+    min-height: 0;
+    padding: 13px 15px;
+  }
+
+  .cabit-home .hero + .proof-row .proof-cta span {
+    font-size: 15px;
   }
 }
 
