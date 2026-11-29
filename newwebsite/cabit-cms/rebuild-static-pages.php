@@ -269,12 +269,64 @@ HTML;
 $contactDescription = 'Contactează CAB-IT Expert pentru website, SEO și promovare online. Întâlnirile au loc online, cu programare.';
 writePage('contact', shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription)));
 
-$pricingMain = breadcrumbNav('Prețuri') . '
-<section class="cabit-page-header cabit-split-hero"><div class="container"><div><span class="cabit-eyebrow">Puncte de pornire transparente</span><h1>Planuri flexibile pentru creșterea afacerii tale.</h1><p>Prețurile afișate nu includ TVA. Oferta finală se stabilește după obiective, funcționalități și complexitate.</p><div class="cabit-service-hero-actions"><a class="cabit-service-primary" href="/contact/">Cere ofertă personalizată</a><a class="cabit-service-secondary" href="/servicii/">Compară serviciile</a></div></div><div class="cabit-price-orbit"><strong>999 lei</strong><span>website</span><i>+</i><strong>649 lei</strong><span>promovare</span></div></div></section>
-<section class="cabit-content-section"><div class="container"><div class="pricing-grid cabit-pricing-page"><article class="price-card"><span>Creare website · livrare rapidă</span><h2>Website de prezentare</h2><strong>de la 999 lei</strong><ul><li>Lansare chiar în 24 de ore*</li><li>Design responsive modern</li><li>Până la 5 pagini</li><li>Structură SEO de bază</li><li>Formular și administrare</li></ul><a class="button button-ghost" href="/contact/?serviciu=website">Cere ofertă</a></article><article class="price-card is-featured"><span>E-commerce · 3–7 zile</span><h2>Magazin online</h2><strong>de la 1.799 lei</strong><ul><li>Lansare în maximum 3–7 zile*</li><li>Până la 100 de produse</li><li>Plată, livrare și administrare</li><li>Experiență de cumpărare clară</li><li>Bază SEO și analytics</li></ul><a class="button button-primary" href="/contact/?serviciu=magazin-online">Cere ofertă</a></article><article class="price-card"><span>Promovare online</span><h2>Google / Meta / TikTok Ads</h2><strong>de la 649 lei / lună</strong><ul><li>Strategie și configurare</li><li>Tracking și obiective</li><li>Optimizare continuă</li><li>Rapoarte clare</li><li>Recomandări pentru landing page</li></ul><a class="button button-ghost" href="/contact/?serviciu=promovare">Cere ofertă</a></article></div><p class="cabit-pricing-note">*Termenele depind de complexitate și de disponibilitatea materialelor. Bugetele media și serviciile terțe nu sunt incluse.</p></div></section>
-<section class="cabit-inner-cta section-shell"><span>Nu știi ce să alegi?</span><h2>Începem cu un audit gratuit.</h2><p>Primești o evaluare clară a website-ului și a oportunităților de creștere.</p><a class="button button-primary" href="/#audit">Cere auditul gratuit →</a></section>';
-$pricingDescription = 'Prețuri pentru creare website, magazin online și promovare Google, Meta sau TikTok Ads. Pachete clare și ofertă adaptată obiectivului tău.';
-writePage('preturi', shell('Prețuri Website și Promovare Online | CAB-IT Expert', $pricingDescription, 'preturi/', 'cabit-page-pricing', $pricingMain, hubSchema('CollectionPage', 'preturi', 'Prețuri CAB-IT Expert', $pricingDescription)));
+$pricingMain = breadcrumbNav('Prețuri') . "\n" . <<<'HTML'
+  <div class="pricing-layout">
+    <section class="pricing-hero" aria-labelledby="pricing-page-title">
+      <div>
+        <h1 id="pricing-page-title">Prețuri pentru website, magazin online și promovare</h1>
+        <p>Compară ce include fiecare pachet. Stabilim oferta finală în funcție de pagini, produse și funcționalități.</p>
+        <a class="pricing-button pricing-button--primary" href="/contact/">Cere o ofertă personalizată <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+      </div>
+      <nav class="pricing-jump" aria-label="Alege un pachet">
+        <a href="#website"><span>Site de prezentare</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a href="#magazin-online"><span>Magazin online</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a href="#promovare"><span>Campanii publicitare</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+      </nav>
+    </section>
+
+    <section id="pachete" aria-labelledby="pricing-plans-title">
+      <div class="pricing-plans-heading"><h2 id="pricing-plans-title">Pachete și tarife de pornire</h2><p>Toate tarifele sunt afișate fără TVA.</p></div>
+      <div class="pricing-plans">
+        <article class="pricing-plan" id="website">
+          <header><span class="pricing-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><h3>Site de prezentare</h3></header>
+          <p class="pricing-amount"><small>de la</small> <strong>999 lei</strong></p>
+          <p class="pricing-plan-note">Structură standard</p>
+          <ul class="pricing-features" role="list"><li>Până la 5 pagini</li><li>Design pentru mobil și desktop</li><li>Structură SEO de bază</li><li>Formular de contact și administrare</li><li>Lansare posibilă în 24 de ore*</li></ul>
+          <div class="pricing-plan-actions"><a class="pricing-button" href="/contact/?serviciu=website">Cere ofertă website <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a><a class="pricing-text-link" href="/servicii/creare-site-web/">Detalii despre serviciu</a></div>
+        </article>
+        <article class="pricing-plan pricing-plan--shop" id="magazin-online">
+          <header><span class="pricing-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 2V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Magazin online</h3></header>
+          <p class="pricing-amount"><small>de la</small> <strong>1.799 lei</strong></p>
+          <p class="pricing-plan-note">Structură standard</p>
+          <ul class="pricing-features" role="list"><li>Până la 100 de produse</li><li>Catalog, coș și checkout responsive</li><li>Plată și livrare convenite în ofertă</li><li>Administrare, bază SEO și analytics</li><li>Termen orientativ de 3–7 zile*</li></ul>
+          <div class="pricing-plan-actions"><a class="pricing-button pricing-button--primary" href="/contact/?serviciu=magazin-online">Cere ofertă magazin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a><a class="pricing-text-link" href="/servicii/creare-magazin-online/">Detalii despre serviciu</a></div>
+        </article>
+        <article class="pricing-plan pricing-plan--ads" id="promovare">
+          <header><span class="pricing-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13V9l12-5v14L4 13Zm3 1 1.5 6h3L10 15m9-7c1 .5 2 1.7 2 3s-1 2.5-2 3"/></svg></span><h3>Google, Meta și TikTok Ads</h3></header>
+          <p class="pricing-amount"><small>de la</small> <strong>649 lei</strong> <small>/ lună</small></p>
+          <p class="pricing-plan-note">Buget media separat</p>
+          <ul class="pricing-features" role="list"><li>Strategie și configurare</li><li>Tracking și obiective</li><li>Optimizare continuă</li><li>Rapoarte clare</li><li>Recomandări pentru landing page</li></ul>
+          <div class="pricing-plan-actions"><a class="pricing-button" href="/contact/?serviciu=promovare">Cere ofertă promovare <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a><a class="pricing-text-link" href="/servicii/reclame-platite/">Detalii despre serviciu</a></div>
+        </article>
+      </div>
+      <p class="pricing-terms">* Termenele sunt orientative pentru proiecte standard, cu materialele și accesurile pregătite. Durata se confirmă după evaluare. Bugetele media și serviciile terțe se calculează separat.</p>
+    </section>
+
+    <section class="pricing-estimate" aria-labelledby="pricing-estimate-title">
+      <div><h2 id="pricing-estimate-title">Ce stabilim în ofertă</h2><p>Clarificăm ce livrăm, ce materiale sunt necesare, cât durează și ce primești la predare.</p><p>Pentru un <a href="/servicii/creare-site-web/#oferta">website personalizat</a> sau un <a href="/servicii/creare-magazin-online/#oferta">magazin cu integrări</a>, estimăm costul pornind de la fluxul de lucru și datele necesare.</p></div>
+      <ul class="pricing-features" role="list"><li>Domeniu, hosting, licențe și costuri recurente</li><li>Cine pregătește textele, imaginile și datele produselor</li><li>Importuri, migrare, ERP, facturare și integrări</li><li>Modificări incluse și condiții de acceptare</li><li>Instruire, mentenanță și suport după lansare</li></ul>
+    </section>
+
+    <section class="pricing-contact" aria-labelledby="pricing-contact-title">
+      <div><h2 id="pricing-contact-title">Discutăm despre proiectul tău?</h2><p>Spune-ne ce vrei să lansezi și ce funcționalități sunt importante. Îți propunem o estimare pentru proiect.</p></div>
+      <div class="pricing-contact-actions"><a class="pricing-button pricing-button--primary" href="/contact/">Cere o ofertă <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a><a class="pricing-text-link" href="tel:+40771532949">Sună la +40 771 532 949</a></div>
+    </section>
+  </div>
+HTML;
+$pricingDescription = 'Preț creare site web de la 999 lei și magazin online de la 1.799 lei, fără TVA. Compară paginile, produsele, livrabilele și costurile separate.';
+$pricingPage = shell('Preț creare site web și magazin online | CAB-IT', $pricingDescription, 'preturi/', 'cabit-page-pricing', $pricingMain, hubSchema('CollectionPage', 'preturi', 'Prețuri CAB-IT Expert', $pricingDescription));
+$pricingStylesheet = '  <link rel="stylesheet" href="../assets/css/cabit-pricing.css?v=20261129-2">';
+writePage('preturi', str_replace('</head>', $pricingStylesheet . "\n</head>", $pricingPage));
 
 $portfolioFilters = marker(PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_FILTERS_START -->', '<!-- CMS_PORTFOLIO_FILTERS_END -->', '<button class="active" data-filter="*"><span>Toate</span></button>');
 $portfolioCards = marker(PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_CARDS_START -->', '<!-- CMS_PORTFOLIO_CARDS_END -->');

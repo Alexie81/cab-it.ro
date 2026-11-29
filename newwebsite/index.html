@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="CAB-IT Expert oferă creare site web, SEO și promovare online pentru afaceri din București și Ilfov. Consultație gratuită, fără obligații.">
   <link rel="stylesheet" href="assets/css/cabit-home.min.css?v=20260819-5">
   <link rel="stylesheet" href="assets/css/cabit-editorial-contact.css?v=20261129-home-glass-1" data-cabit-editorial-contact-style>
-  <link rel="stylesheet" href="assets/css/cabit-home-showcase.css?v=20261129-2">
+  <link rel="stylesheet" href="assets/css/cabit-home-showcase.css?v=20261129-4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -199,22 +199,33 @@
       <div class="hero-showcase" data-hero-showcase role="region" aria-label="Exemple de servicii CAB-IT">
         <div class="hero-showcase__track" id="hero-showcase-track" tabindex="0" aria-label="Glisează pentru a vedea cele trei exemple">
           <figure class="hero-showcase__slide hero-search-demo is-current" aria-label="1 din 3, Promovare pe Google">
-            <figcaption><strong>Căutare Google</strong><span>Simulare</span></figcaption>
+            <figcaption><span class="hero-search-demo__mark" aria-hidden="true">G</span><strong>Căutare Google</strong></figcaption>
             <div class="hero-search-demo__query">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
-              <span>creare website București</span>
+              <span data-search-query>creare website București</span>
             </div>
             <div class="hero-search-demo__result">
               <img src="assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="96" height="89">
-              <div><strong>Afacerea ta</strong><small>Website optimizat pentru căutări</small></div>
+              <div><small data-search-domain>site-ul-tau.example</small><strong>Afacerea ta</strong><span>Servicii, portofoliu și contact</span></div>
             </div>
+            <ul class="hero-search-demo__alternatives" aria-label="Alte rezultate ilustrative">
+              <li><span><b aria-hidden="true">S</b>Studio Web</span><small>studio-web.example</small></li>
+              <li><span><b aria-hidden="true">A</b>Agenție Digitală</span><small>agentie-digitala.example</small></li>
+            </ul>
             <div class="hero-search-demo__trend">
               <span>Vizibilitate în căutări</span>
-              <svg viewBox="0 0 144 34" aria-hidden="true"><path pathLength="1" d="M2 29c16 0 19-7 34-7s21 3 33-5 23-4 35-6 19-8 36-8"/><circle cx="140" cy="3" r="2.5"/></svg>
+              <svg viewBox="0 0 160 42" aria-hidden="true">
+                <defs><linearGradient id="hero-trend-fill" x2="0" y2="1"><stop stop-color="#1a73e8" stop-opacity=".2"/><stop offset="1" stop-color="#1a73e8" stop-opacity="0"/></linearGradient></defs>
+                <path class="hero-trend-grid" d="M2 13h152M2 25h152M2 37h152"/>
+                <path class="hero-trend-area" fill="url(#hero-trend-fill)" d="M2 35c11 0 14-7 24-7s14 4 23 2 15-10 26-10 12 3 21 1 12-9 22-9 14 3 20-1 9-5 15-5v34H2Z"/>
+                <path class="hero-trend-line" pathLength="1" d="M2 35c11 0 14-7 24-7s14 4 23 2 15-10 26-10 12 3 21 1 12-9 22-9 14 3 20-1 9-5 15-5"/>
+                <circle class="hero-trend-pulse" cx="153" cy="6" r="4"/>
+                <circle class="hero-trend-point" cx="153" cy="6" r="2.7"/>
+              </svg>
             </div>
           </figure>
           <figure class="hero-showcase__slide hero-web-demo" aria-label="2 din 3, Creare website">
-            <figcaption><strong>Creare website</strong><span>Simulare</span></figcaption>
+            <figcaption><strong>Creare website</strong></figcaption>
             <div class="hero-web-demo__devices" aria-hidden="true">
               <div class="hero-web-demo__desktop"><span>site-ul-tău.ro</span><div><b>Website-ul tău</b><i></i><i></i><i></i></div></div>
               <div class="hero-web-demo__phone"><i></i><i></i><i></i></div>
@@ -222,7 +233,7 @@
             <p>Un site rapid și adaptat mobilului</p>
           </figure>
           <figure class="hero-showcase__slide hero-social-demo" aria-label="3 din 3, Promovare social media">
-            <figcaption><strong>Promovare social media</strong><span>Simulare</span></figcaption>
+            <figcaption><strong>Promovare social media</strong></figcaption>
             <div class="hero-social-demo__posts">
               <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-1 .5-1.5 1.5-1.5H18V3h-2.5C12.5 3 11 5 11 8v2H8v3h3v8"/></svg><b>Facebook</b></div>
               <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><b>Instagram</b></div>
@@ -233,7 +244,10 @@
         </div>
         <div class="hero-showcase__controls" aria-label="Navigare exemple" role="group" hidden>
           <button type="button" data-hero-previous aria-controls="hero-showcase-track" aria-label="Exemplul anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <span class="hero-showcase__dots" aria-hidden="true"><i class="is-current"></i><i></i><i></i></span>
+          <div class="hero-showcase__progress">
+            <button type="button" data-hero-rotation aria-controls="hero-showcase-track" aria-label="Pune pe pauză rotația automată"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hero-rotation-pause" d="M9 5v14m6-14v14"/><path class="hero-rotation-play" d="m8 5 11 7-11 7Z"/></svg></button>
+            <span class="hero-showcase__dots" aria-hidden="true"><i class="is-current"></i><i></i><i></i></span>
+          </div>
           <span class="sr-only" data-hero-slide-status aria-live="polite"></span>
           <button type="button" data-hero-next aria-controls="hero-showcase-track" aria-label="Exemplul următor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
@@ -562,6 +576,6 @@
     <span class="mobile-contact__tooltip" role="tooltip"><span class="mobile-contact__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Hai să discutăm</span></span>
   </a>
   <script defer src="assets/js/cabit-next.min.js?v=20260821-26"></script>
-  <script defer src="assets/js/cabit-home-showcase.js?v=20261129-1"></script>
+  <script defer src="assets/js/cabit-home-showcase.js?v=20261129-2"></script>
 </body>
 </html>
