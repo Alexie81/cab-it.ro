@@ -6,7 +6,6 @@ if (showcase) {
   const controls = showcase.querySelector('.hero-showcase__controls');
   const dots = controls.querySelectorAll('.hero-showcase__dots i');
   const status = controls.querySelector('[data-hero-slide-status]');
-  const rotationButton = controls.querySelector('[data-hero-rotation]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const queries = [
     'creare website București',
@@ -18,7 +17,6 @@ if (showcase) {
   let currentSlide = 0;
   let currentSearch = 0;
   let requestedSlide = null;
-  let rotationEnabled = !motion.matches;
   let inView = !('IntersectionObserver' in window);
   let hovered = false;
   let touched = false;
@@ -28,15 +26,9 @@ if (showcase) {
 
   function scheduleRotation() {
     window.clearTimeout(rotationTimer);
-    if (!rotationEnabled || !inView || document.hidden || hovered || touched || keyboardFocus || scrollTimer) return;
+    if (motion.matches || !inView || document.hidden || hovered || touched || keyboardFocus || scrollTimer) return;
 
     rotationTimer = window.setTimeout(() => moveSlide(1, false), rotationDelay);
-  }
-
-  function updateRotationButton() {
-    rotationButton.dataset.rotation = rotationEnabled ? 'playing' : 'paused';
-    rotationButton.setAttribute('aria-label', rotationEnabled ? 'Pune pe pauză rotația automată' : 'Pornește rotația automată');
-    scheduleRotation();
   }
 
   function updateSlide() {
@@ -75,11 +67,6 @@ if (showcase) {
 
   controls.querySelector('[data-hero-previous]').addEventListener('click', () => moveSlide(-1));
   controls.querySelector('[data-hero-next]').addEventListener('click', () => moveSlide(1));
-  rotationButton.addEventListener('click', () => {
-    rotationEnabled = !rotationEnabled;
-    keyboardFocus = false;
-    updateRotationButton();
-  });
   showcase.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'mouse') return;
     hovered = true;
@@ -122,11 +109,7 @@ if (showcase) {
     }, { threshold: .25 }).observe(showcase);
   }
   document.addEventListener('visibilitychange', scheduleRotation);
-  motion.addEventListener('change', event => {
-    if (!event.matches) return;
-    rotationEnabled = false;
-    updateRotationButton();
-  });
+  motion.addEventListener('change', scheduleRotation);
   controls.hidden = false;
-  updateRotationButton();
+  scheduleRotation();
 }

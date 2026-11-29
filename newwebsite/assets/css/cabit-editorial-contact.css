@@ -261,10 +261,17 @@
   line-height: 1.25;
 }
 
+body.cabit-theme-2026.cabit-next-shell {
+  padding-top: 0;
+}
+
 .next-header[data-site-header],
 .next-header[data-site-header].is-scrolled {
+  top: 0;
+  margin-top: 0;
   border: 1px solid rgba(255, 255, 255, .92);
-  border-radius: 27px;
+  border-top: 0;
+  border-radius: 0 0 27px 27px;
   background: linear-gradient(150deg, #ffffffed, #f5fbf8b9 64%, #ecf5f9b8);
   -webkit-backdrop-filter: blur(22px) saturate(155%);
   backdrop-filter: blur(22px) saturate(155%);
@@ -278,6 +285,64 @@
 .next-header[data-site-header] .next-nav-wrap {
   min-height: 72px;
   padding-block: 6px;
+}
+
+.next-header .next-nav-menu {
+  top: calc(100% + 10px);
+  width: min(436px, calc(100vw - 32px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-color: #fff;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #fffffffa, #eef8f5eb);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 12px 30px #183a3920, inset 0 1px 0 #fff;
+}
+
+.next-header .next-nav-menu::before {
+  position: absolute;
+  inset: -11px 0 auto;
+  height: 11px;
+  content: "";
+}
+
+.next-header .next-nav-menu.is-compact {
+  width: min(300px, calc(100vw - 32px));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.next-header .next-nav-menu a {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 4px 9px;
+  padding: 9px;
+  border-radius: 15px;
+  text-decoration: none;
+}
+
+.next-header .next-nav-menu a:is(:hover, :focus-visible, .is-active) { background: #dcefeac2; }
+
+.next-header .next-nav-menu strong {
+  color: #19313b;
+  font-size: 14px;
+  font-weight: 740;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+
+.next-header .next-nav-menu small {
+  justify-self: start;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid #d9e8e4;
+  border-radius: 9px;
+  color: #345861;
+  background: #ffffffa6;
+  box-shadow: inset 0 1px 0 #fff;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.28;
 }
 
 .next-header .next-menu-toggle {
