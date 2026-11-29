@@ -65,7 +65,7 @@
   function ensureShell() {
     if (body.classList.contains("cabit-home")) return;
     var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
-    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-glass-2", siteRootUrl).href;
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261130-mobile-nav-1", siteRootUrl).href;
     if (!contactStyle) {
       contactStyle = doc.createElement("link");
       contactStyle.rel = "stylesheet";
@@ -1899,6 +1899,33 @@
     mobileMenu.insertAdjacentHTML("afterbegin", '<div class="next-mobile-menu__grab" aria-hidden="true"></div><div class="next-mobile-menu__head"><a class="next-mobile-menu__brand" href="/" aria-label="CAB-IT Expert — Acasă"><img src="/assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="192" height="192"><span><strong>Meniu</strong><small>CAB-IT Expert</small></span></a><button class="next-mobile-menu__close" type="button" aria-label="Închide meniul"><span></span><span></span></button></div>');
     var menuGrabber = mobileMenu.querySelector(".next-mobile-menu__grab");
     localizeRootPaths(mobileMenu);
+    var mobileMenuDetails = {
+      "/": ["", "Prima pagină", '<path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/>'],
+      "/servicii/": ["is-blue", "Website, SEO și promovare", '<rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/>'],
+      "/portofoliu/": ["is-violet", "Studii de caz", '<rect x="3" y="7.5" width="18" height="13" rx="2.5"/><path d="M8 7.5v-2A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5v2M3 13h18m-10 0h2v2h-2z"/>'],
+      "/despre-noi/": ["", "Echipa CAB-IT", '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m1 2a4.5 4.5 0 0 1 4 4.5V20"/>'],
+      "/blog/": ["is-amber", "Articole și ghiduri", '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/>'],
+      "/glosar-seo/": ["is-blue", "Termeni explicați", '<path d="M12 5.5C9.5 3.7 6.5 3.4 3.5 4.5v14c3-1.1 6-.8 8.5 1 2.5-1.8 5.5-2.1 8.5-1v-14c-3-1.1-6-.8-8.5 1Zm0 0v14"/>'],
+      "/preturi/": ["is-rose", "Pachete și tarife", '<path d="m3 12 9-9h7l2 2v7l-9 9Z"/><circle cx="16.5" cy="7.5" r="1.5"/>'],
+      "/contact/": ["", "Telefon și email", '<path d="M7 3h3l1.5 4-2 1.7a15 15 0 0 0 5.8 5.8l1.7-2 4 1.5v3c0 2-1.6 3.6-3.6 3.4A16.5 16.5 0 0 1 3.6 6.6C3.4 4.6 5 3 7 3Z"/>']
+    };
+    mobileMenu.querySelectorAll(":scope > a:not(.button)").forEach(function (link) {
+      var details = mobileMenuDetails[normalizedPath(link.href)];
+      if (!details) return;
+      var icon = doc.createElement("span");
+      var label = doc.createElement("span");
+      var title = doc.createElement("strong");
+      var subtitle = doc.createElement("small");
+      icon.className = "nav-menu-icon next-mobile-menu__icon " + details[0];
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = '<svg viewBox="0 0 24 24">' + details[2] + '</svg>';
+      label.className = "next-mobile-menu__label";
+      title.textContent = link.textContent.trim();
+      subtitle.textContent = details[1];
+      label.append(title, subtitle);
+      link.replaceChildren(icon, label);
+      link.classList.add("next-mobile-menu__item");
+    });
     mobileMenu.setAttribute("role", "dialog");
     mobileMenu.setAttribute("aria-modal", "true");
     mobileMenu.setAttribute("aria-label", "Meniu de navigare");

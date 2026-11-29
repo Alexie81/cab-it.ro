@@ -1128,10 +1128,23 @@
   .hero-showcase__controls:not([hidden]) { grid-template-columns: 44px auto 44px; justify-content: center; gap: 4px; padding-right: 12px; }
   .hero-search-demo .hero-search-demo__query { min-height: 31px; padding: 4px 8px; }
   .hero-search-demo .hero-search-demo__result { padding: 6px 8px; }
-  .cabit-home .hero-copy .launch-speed article { align-items: center; column-gap: 5px; }
-  .cabit-home .launch-speed .launch-speed__icon { width: 26px; height: 26px; grid-row: 1; border-radius: 8px; }
+  .cabit-home .hero-copy .launch-speed { gap: 7px; }
+  .cabit-home .hero-copy .launch-speed article {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 5px 3px;
+    padding: 9px 10px;
+    border-radius: 15px;
+    background: linear-gradient(155deg, #fff, #f3f9f6);
+    box-shadow: inset 0 1px 0 #fff, 0 3px 9px #20363c08;
+  }
+  .cabit-home .hero-copy .launch-speed article:last-child { background: linear-gradient(155deg, #fff, #f1f6fd); }
+  .cabit-home .hero-copy .launch-speed b { grid-area: 1 / 1; align-self: center; font-size: clamp(19px, 5.35vw, 25px); }
+  .cabit-home .launch-speed .launch-speed__icon { width: 25px; height: 25px; grid-area: 1 / 2; border-radius: 8px; }
   .launch-speed__icon svg { width: 15px; height: 15px; }
-  .cabit-home .launch-speed article > span:last-child { grid-column: 1 / -1; }
+  .cabit-home .launch-speed article > span:last-child { grid-area: 2 / 1 / 3 / -1; }
+  .cabit-home .hero-copy .launch-speed strong { font-size: 12px; }
   .cabit-home .featured-project-wide .featured-project-body { grid-template-columns: 1fr; gap: 13px; }
   .cabit-home :is(.portfolio-section, .testimonial-section, .pricing-section) .split-heading { grid-template-columns: minmax(0, 1fr); }
   .cabit-home .portfolio-section { padding-inline: 16px; }
@@ -1140,7 +1153,57 @@
   .home-project-carousel [data-project-prev] { left: -9px; }
   .home-project-carousel [data-project-next] { right: -9px; }
   .cabit-home .testimonial-track { grid-auto-columns: 88%; }
-  .cabit-home .contact-section { width: calc(100% - 22px); grid-template-columns: minmax(0, 1fr); padding: clamp(12px, 4vw, 22px); }
+  .cabit-home .contact-section {
+    width: calc(100% - 22px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: clamp(12px, 4vw, 22px);
+    background: radial-gradient(ellipse at 100% 65%, #e7f1f9, transparent 70%), linear-gradient(155deg, #f9fcfb, #edf6f2);
+  }
+  .cabit-home .contact-copy h2 { font-size: clamp(23px, 5.8vw, 30px); letter-spacing: -.035em; }
+  .cabit-home .contact-copy > p { margin-top: 5px; font-size: 13px; }
+  .cabit-home .contact-direct { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
+  .cabit-home .contact-direct > a {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 5px;
+    padding: 7px;
+    border-radius: 11px;
+  }
+  .cabit-home .contact-direct i { width: 24px; height: 24px; border-radius: 7px; }
+  .cabit-home .contact-direct svg { width: 14px; height: 14px; }
+  .cabit-home .contact-direct > a > span { display: contents; }
+  .cabit-home .contact-direct small { font-size: 10px; letter-spacing: 0; text-transform: none; }
+  .cabit-home .contact-direct b { grid-column: 1 / -1; margin-top: 0; font-size: clamp(11px, 3.4vw, 14px); line-height: 1.25; }
+  .cabit-home .contact-direct .contact-location {
+    grid-column: 1 / -1;
+    grid-template-columns: 24px auto minmax(0, 1fr);
+    gap: 6px;
+    min-height: 44px;
+  }
+  .cabit-home .contact-direct .contact-location b { grid-column: auto; justify-self: end; text-align: right; }
+  .cabit-home .conversation-form { padding: 12px; border-radius: 15px; }
+  .cabit-home .conversation-form legend { margin-bottom: 7px; font-size: 15px; }
+  .cabit-home .choice-grid label {
+    min-height: 44px;
+    border-color: #dce8e5;
+    background: #ffffffac;
+    font-size: 12px;
+  }
+  .cabit-home .choice-grid label:last-child { grid-column: 1 / -1; }
+  .cabit-home .choice-grid label:has(input:checked) { border-color: #48968a; background: #e1f3ed; }
+  .cabit-home .conversation-form .conversation-lock-note {
+    margin-bottom: 0;
+    border-color: #dce9e7;
+    border-radius: 10px;
+    color: #375960;
+    background: #e8f3f1;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .cabit-home .conversation-lock-note > span { width: 21px; height: 21px; border-radius: 7px; background: #537972; }
   .cabit-home .conversation-fields :is(input, textarea) { font-size: 16px; }
 }
 
