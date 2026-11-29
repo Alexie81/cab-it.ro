@@ -65,7 +65,7 @@
   function ensureShell() {
     if (body.classList.contains("cabit-home")) return;
     var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
-    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-3", siteRootUrl).href;
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261129-header-4", siteRootUrl).href;
     if (!contactStyle) {
       contactStyle = doc.createElement("link");
       contactStyle.rel = "stylesheet";
@@ -1896,7 +1896,8 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   if (menuToggle && mobileMenu) {
-    mobileMenu.insertAdjacentHTML("afterbegin", '<div class="next-mobile-menu__head"><a class="next-mobile-menu__brand" href="/" aria-label="CAB-IT Expert — Acasă"><img src="/assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="192" height="192"><span><strong>Meniu</strong><small>CAB-IT Expert</small></span></a><button class="next-mobile-menu__close" type="button" aria-label="Închide meniul"><span></span><span></span></button></div>');
+    mobileMenu.insertAdjacentHTML("afterbegin", '<div class="next-mobile-menu__grab" aria-hidden="true"></div><div class="next-mobile-menu__head"><a class="next-mobile-menu__brand" href="/" aria-label="CAB-IT Expert — Acasă"><img src="/assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="192" height="192"><span><strong>Meniu</strong><small>CAB-IT Expert</small></span></a><button class="next-mobile-menu__close" type="button" aria-label="Închide meniul"><span></span><span></span></button></div>');
+    var menuGrabber = mobileMenu.querySelector(".next-mobile-menu__grab");
     localizeRootPaths(mobileMenu);
     mobileMenu.setAttribute("role", "dialog");
     mobileMenu.setAttribute("aria-modal", "true");
@@ -1910,9 +1911,21 @@
     var menuReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var closeTimer = null;
     var openFrame = null;
+    var menuDrag = null;
+
+    function clearMenuDrag() {
+      if (!menuDrag) return;
+      var pointerId = menuDrag.pointerId;
+      menuDrag = null;
+      mobileMenu.classList.remove("is-dragging");
+      mobileMenu.style.removeProperty("--cabit-menu-drag");
+      if (menuGrabber.hasPointerCapture(pointerId)) menuGrabber.releasePointerCapture(pointerId);
+    }
+
     function setMobileMenu(open, restoreFocus) {
       window.clearTimeout(closeTimer);
       window.cancelAnimationFrame(openFrame);
+      clearMenuDrag();
       menuToggle.setAttribute("aria-expanded", String(open));
       menuToggle.setAttribute("aria-label", open ? "Închide meniul" : "Deschide meniul");
       body.classList.toggle("menu-open", open);
@@ -1940,6 +1953,35 @@
       else closeTimer = window.setTimeout(finishClose, 300);
     }
 
+    menuGrabber.addEventListener("pointerdown", function (event) {
+      if (!event.isPrimary || event.button !== 0 || !mobileMenu.classList.contains("is-open")) return;
+      menuDrag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp, distance: 0 };
+      menuGrabber.setPointerCapture(event.pointerId);
+    });
+    menuGrabber.addEventListener("pointermove", function (event) {
+      if (!menuDrag || event.pointerId !== menuDrag.pointerId) return;
+      var down = Math.max(0, event.clientY - menuDrag.y);
+      var sideways = Math.abs(event.clientX - menuDrag.x);
+      if (!menuDrag.distance && (down < 6 || down < sideways)) return;
+      menuDrag.distance = down;
+      mobileMenu.classList.add("is-dragging");
+      mobileMenu.style.setProperty("--cabit-menu-drag", down + "px");
+    });
+
+    function finishMenuDrag(event) {
+      if (!menuDrag || event.pointerId !== menuDrag.pointerId) return;
+      var distance = menuDrag.distance;
+      var speed = distance / Math.max(1, event.timeStamp - menuDrag.start);
+      var dismiss = event.type === "pointerup" && (distance >= 90 || (distance >= 45 && speed > .55));
+      // Resolve the dragged position before starting the close or return transition.
+      mobileMenu.getBoundingClientRect();
+      clearMenuDrag();
+      if (dismiss) setMobileMenu(false, true);
+    }
+
+    menuGrabber.addEventListener("pointerup", finishMenuDrag);
+    menuGrabber.addEventListener("pointercancel", finishMenuDrag);
+    menuGrabber.addEventListener("lostpointercapture", finishMenuDrag);
     menuToggle.addEventListener("click", function () {
       setMobileMenu(menuToggle.getAttribute("aria-expanded") !== "true", false);
     });

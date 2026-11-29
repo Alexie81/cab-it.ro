@@ -329,26 +329,31 @@
     max-height: calc(100vh - 16px);
     max-height: calc(100dvh - max(16px, env(safe-area-inset-top)));
     margin-inline: auto;
-    padding: 13px 16px max(16px, env(safe-area-inset-bottom));
-    gap: 3px;
+    padding: 0 14px max(11px, env(safe-area-inset-bottom));
+    gap: 0;
     border: 1px solid #e0e8e6;
     border-bottom: 0;
     border-radius: 25px 25px 0 0;
-    background: #fbfdfc;
-    box-shadow: 0 -12px 38px rgba(21, 33, 44, .14);
+    background: #f7fbf9;
+    box-shadow: 0 -12px 38px rgba(21, 33, 44, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
     opacity: 1;
     transform: translateY(calc(100% + 24px));
     transition: transform .28s cubic-bezier(.24, .7, .22, 1), visibility 0s linear .28s;
   }
 
   body > .next-mobile-menu.is-open {
-    transform: translateY(0);
+    transform: translateY(var(--cabit-menu-drag, 0px));
     transition-delay: 0s;
   }
 
+  body > .next-mobile-menu.is-dragging {
+    transition: none;
+  }
+
   body > .mobile-menu-backdrop {
-    background: rgba(25, 39, 43, .27);
-    backdrop-filter: blur(4px);
+    background: rgba(25, 39, 43, .22);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
     transition: opacity .23s ease, visibility 0s linear .23s;
   }
 
@@ -357,9 +362,31 @@
   }
 
   .next-mobile-menu .next-mobile-menu__head {
-    margin: 0 0 5px;
-    padding: 0 0 10px;
+    margin: 0 0 3px;
+    padding: 0 0 6px;
     border-bottom: 1px solid #e8eeec;
+  }
+
+  .next-mobile-menu__grab {
+    display: grid;
+    min-height: 24px;
+    flex: 0 0 24px;
+    place-items: center;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .next-mobile-menu__grab::before {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: #8a9f98;
+    content: "";
+  }
+
+  .next-mobile-menu.is-dragging .next-mobile-menu__grab {
+    cursor: grabbing;
   }
 
   .next-mobile-menu .next-mobile-menu__brand img {
@@ -385,7 +412,7 @@
 
   body > .next-mobile-menu > a:not(.button) {
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 6px 11px;
     gap: 10px;
     border-radius: 11px;
     font-size: 15px;
@@ -416,9 +443,20 @@
   }
 
   .next-mobile-menu .cabit-mobile-actions {
-    margin-top: 6px;
-    padding-top: 11px;
+    margin-top: 4px;
+    padding-top: 7px;
     border-top: 1px solid #e8eeec;
+  }
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (max-width: 1020px) {
+    body > .next-mobile-menu {
+      border-color: rgba(255, 255, 255, .8);
+      background: radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .72), transparent 65%), linear-gradient(150deg, rgba(255, 255, 255, .86), rgba(231, 244, 239, .76));
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      backdrop-filter: blur(24px) saturate(135%);
+    }
   }
 }
 
@@ -426,6 +464,130 @@
   body > .next-mobile-menu,
   body > .mobile-menu-backdrop {
     transition: none;
+  }
+}
+
+.cabit-home .local-pillars {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 21px);
+}
+
+.cabit-home .local-pillars .local-pillar {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(16px, 2.25vw, 30px);
+  border: 1px solid #dfe8e6;
+  border-radius: clamp(15px, 2.2vw, 25px);
+  background: linear-gradient(145deg, var(--pillar-wash), #fff 68%);
+  box-shadow: none;
+}
+
+.cabit-home .local-pillars .local-pillar:hover {
+  transform: none;
+  border-color: #becfc9;
+  box-shadow: 0 8px 25px rgba(21, 44, 40, .055);
+}
+
+.local-pillar--web {
+  --pillar-wash: #f3f8f6;
+  --pillar-icon-bg: #e1efe9;
+  --pillar-accent: #21695d;
+}
+
+.local-pillar--ads {
+  --pillar-wash: #f5f6fa;
+  --pillar-icon-bg: #e9edf8;
+  --pillar-accent: #4a6295;
+}
+
+.local-pillar--seo {
+  --pillar-wash: #f7f8f3;
+  --pillar-icon-bg: #ebefdf;
+  --pillar-accent: #537044;
+}
+
+.cabit-home .local-pillar__heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(11px, 1.5vw, 16px);
+}
+
+.cabit-home .local-pillar__icon {
+  display: grid;
+  width: clamp(39px, 4vw, 53px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 29%;
+  color: var(--pillar-accent);
+  background: var(--pillar-icon-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+.cabit-home .local-pillar__icon svg,
+.cabit-home .local-pillars .local-pillar > a svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cabit-home .local-pillar__icon svg {
+  width: 57%;
+  height: 57%;
+}
+
+.cabit-home .local-pillars .local-pillar h3 {
+  margin: 0;
+  color: #18232d;
+  font-size: clamp(17px, 1.66vw, 24px);
+  line-height: 1.18;
+  letter-spacing: -.026em;
+  text-wrap: pretty;
+}
+
+.cabit-home .local-pillars .local-pillar p {
+  margin: 11px 0 5px;
+  color: #4f5e69;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cabit-home .local-pillars .local-pillar > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  margin-top: auto;
+  color: var(--pillar-accent);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.cabit-home .local-pillars .local-pillar > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cabit-home .local-pillars .local-pillar > a:focus-visible {
+  outline: 2px solid var(--pillar-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.cabit-home .local-pillars .local-pillar > a svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+@media (max-width: 780px) {
+  .cabit-home .local-pillars {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
