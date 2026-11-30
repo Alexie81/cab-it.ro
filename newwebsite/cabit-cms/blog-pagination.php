@@ -147,8 +147,11 @@ function cabit_blog_render_page(string $template, array $articles, int $page = 1
     $navigation = '<nav class="cabit-blog-pagination" aria-label="Paginarea articolelor" data-blog-pagination>' . cabit_blog_pager($page, $totalPages, $perPage) . '</nav>';
     $html = preg_replace_callback('~<nav class="cabit-blog-pagination"[^>]*>.*?</nav>(?:\s*<p\b[^>]*data-blog-archive-link[^>]*>.*?</p>)?~s', static fn(): string => $navigation . $archiveLink, $html, 1) ?? $html;
     $html = preg_replace('~<noscript>.*?</noscript>~s', '<noscript><p>Poți parcurge toate articolele folosind paginarea. Activează JavaScript pentru căutarea în bibliotecă.</p></noscript>', $html, 1) ?? $html;
-    if (!str_contains($html, '/assets/css/cabit-blog-archive.css')) {
-        $html = str_replace('</head>', '<link rel="stylesheet" href="/assets/css/cabit-blog-archive.css?v=1"></head>', $html);
+    $archiveStyle = '/assets/css/cabit-blog-archive.css?v=2';
+    if (str_contains($html, '/assets/css/cabit-blog-archive.css')) {
+        $html = preg_replace('~/assets/css/cabit-blog-archive\.css(?:\?v=[^"]*)?(?=")~', $archiveStyle, $html, 1) ?? $html;
+    } else {
+        $html = str_replace('</head>', '<link rel="stylesheet" href="' . $archiveStyle . '"></head>', $html);
     }
     $html = preg_replace('~<span data-blog-result-count>.*?</span>~s', '<span data-blog-result-count><strong>' . count($articles) . '</strong> articole în bibliotecă</span>', $html, 1) ?? $html;
     $context = 'Pagina ' . $page . ' din ' . $totalPages . ' · articolele ' . (($page - 1) * $perPage + 1) . '–' . min($page * $perPage, count($articles));

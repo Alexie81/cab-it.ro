@@ -55,6 +55,13 @@ function cabit_archive_body(array $articles): string
         <a class="archive-more" href="/blog/">Continuă căutarea în blog <i class="archive-chevron" aria-hidden="true"></i></a>
       </section>
       <section class="archive-directory" aria-labelledby="archive-pages-title">
+        <svg class="archive-icon-library" width="0" height="0" aria-hidden="true" focusable="false">
+          <symbol id="archive-document" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M5 3.75A2.75 2.75 0 0 1 7.75 1h6.55L20 6.7v13.55A2.75 2.75 0 0 1 17.25 23h-9.5A2.75 2.75 0 0 1 5 20.25Z"/>
+            <path fill="#bddcff" d="M14 1v4.3A1.7 1.7 0 0 0 15.7 7H20Z"/>
+            <path fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="round" d="M8.8 11h7.4m-7.4 3.25h7.4m-7.4 3.25h4.4"/>
+          </symbol>
+        </svg>
         <div class="archive-toolbar">
           <div><h2 id="archive-pages-title">Răsfoiește pe pagini</h2><p>De la cele mai noi articole la cele mai vechi.</p></div>
           <?php if ($total > 1): ?>
@@ -76,16 +83,20 @@ function cabit_archive_body(array $articles): string
             <span class="archive-period"><?= cabit_blog_escape($period) ?></span>
             <i class="archive-chevron" aria-hidden="true"></i>
           </summary>
+          <div class="archive-group-body">
           <ol class="archive-page-grid" start="<?= $first ?>">
             <?php for ($page = $first; $page <= $last; $page++):
                 $start = ($page - 1) * CABIT_BLOG_PAGE_SIZE + 1;
                 $end = min($page * CABIT_BLOG_PAGE_SIZE, $count); ?>
             <li><a href="<?= cabit_blog_escape(cabit_blog_page_href($page)) ?>">
-              <strong>Pagina <?= $page ?></strong><small><?= $start === $end ? 'Articolul ' . $start : 'Articolele ' . $start . '–' . $end ?></small>
+              <span class="archive-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#archive-document"/></svg></span>
+              <strong>Pagina <?= $page ?></strong>
+              <small><?= $start === $end ? 'Articolul' : 'Articolele' ?> <span class="archive-page-numbers"><?= $start === $end ? $start : $start . '–' . $end ?></span></small>
               <i class="archive-chevron" aria-hidden="true"></i>
             </a></li>
             <?php endfor; ?>
           </ol>
+          </div>
         </details>
         <?php endfor; ?>
         <?php if (!$count): ?><p>Arhiva nu conține încă articole publicate.</p><?php endif; ?>
