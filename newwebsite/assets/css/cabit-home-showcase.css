@@ -2252,3 +2252,74 @@
 .testimonial-modal__close svg { display: block; width: 16px; height: 16px; }
 .testimonial-modal .testimonial-modal__google { display: inline-flex; align-items: center; gap: 7px; }
 .testimonial-modal__google img { display: block; width: 15px; height: 15px; }
+
+.cabit-home .hero-copy .hero-google-wordmark {
+  display: inline-block;
+  width: 3.05em;
+  height: auto;
+  vertical-align: -.22em;
+}
+
+/* Arrange the five service shortcuts by the space inside their section. */
+.cabit-home .service-rail {
+  container: shortcuts / inline-size;
+}
+.cabit-home .service-rail-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.15vw, 20px);
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+.cabit-home .service-rail .mini-service {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "icon next" "copy copy";
+  align-content: start;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(18px, 1.5vw, 26px);
+}
+.cabit-home .mini-service .icon-box {
+  grid-area: icon;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+.cabit-home .mini-service .icon-box svg { width: 26px; height: 26px; }
+.cabit-home .service-rail .mini-service > div { grid-area: copy; gap: 5px; }
+.cabit-home .service-rail .mini-service > i {
+  grid-area: next;
+  position: static;
+  margin: 0;
+  justify-self: end;
+  width: 30px;
+  height: 30px;
+}
+.cabit-home .service-rail .mini-service strong { line-height: 1.25; }
+@container shortcuts (max-width: 75rem) {
+  .cabit-home .service-rail-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cabit-home .service-rail .mini-service { grid-column: span 2; }
+  .cabit-home .service-rail .mini-service:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@container shortcuts (max-width: 52rem) {
+  .cabit-home .service-rail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cabit-home .service-rail .mini-service,
+  .cabit-home .service-rail .mini-service:nth-last-child(-n+2) { grid-column: auto; }
+  .cabit-home .service-rail .mini-service:last-child { grid-column: 1 / -1; }
+  .cabit-home .service-rail .mini-service {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon copy next";
+    align-content: center;
+    gap: 12px;
+  }
+}
+@container shortcuts (max-width: 35rem) {
+  .cabit-home .service-rail-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .cabit-home .service-rail .mini-service { padding: 13px 14px; border-radius: 17px; }
+  .cabit-home .service-rail .mini-service .icon-box { width: 39px; height: 39px; border-radius: 12px; }
+  .cabit-home .service-rail .mini-service .icon-box svg { width: 22px; height: 22px; }
+}

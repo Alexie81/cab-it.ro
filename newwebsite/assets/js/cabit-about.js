@@ -14,58 +14,73 @@
     section.querySelectorAll('[data-about-enter], .about-story, .about-tech-group img').forEach(element => observer.observe(element));
   }
 
-  const track = section.querySelector('#about-gallery');
+  const viewport = section.querySelector('#about-gallery');
   const nav = section.querySelector('.about-gallery-nav');
-  if (!track || !nav) return;
+  const pagination = section.querySelector('.about-gallery-pagination');
+  if (!viewport || !nav || !pagination) return;
 
+  const track = viewport.querySelector('.about-projects');
   const cards = Array.from(track.querySelectorAll('.about-project'));
   if (!cards.length) return;
   const [previous, next] = nav.querySelectorAll('button');
-  const status = section.querySelector('.about-gallery-status');
+  const status = pagination.querySelector('.about-gallery-status');
+  const dots = pagination.querySelector('.about-gallery-dots');
   const compact = window.matchMedia('(max-width: 680px)');
-  const frame = track.closest('.about-gallery-frame');
+  const frame = viewport.closest('.about-gallery-frame');
   let first = 0;
+  const buttons = cards.map((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', viewport.id);
+    button.setAttribute('aria-label', 'Începe cu ' + card.querySelector('h3').textContent);
+    button.addEventListener('click', () => render(index));
+    dots.append(button);
+    return button;
+  });
 
   function render(requested) {
     const count = Math.min(cards.length, compact.matches ? 1 : 2);
-    const start = Math.max(0, Math.min(requested, cards.length - count));
-    const direction = Math.sign(start - first);
-    first = start;
+    const last = cards.length - count;
+    first = Math.max(0, Math.min(requested, last));
+    frame.classList.toggle('is-paged', last > 0);
+    nav.hidden = pagination.hidden = last === 0;
+    track.style.setProperty('--visible-cards', count);
+    track.style.setProperty('--first-project', first);
+    dots.style.setProperty('--first-project', first);
     cards.forEach((card, index) => {
-      const visible = index >= start && index < start + count;
-      const entering = visible && card.hidden;
-      if (!visible && card.contains(document.activeElement)) track.focus({ preventScroll: true });
-      card.hidden = !visible;
-      if (entering && direction && motion.matches && card.animate) {
-        card.animate([{ opacity: .65, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], {
-          duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)'
-        });
-      }
+      const offscreen = index < first || index >= first + count;
+      if (offscreen && card.contains(document.activeElement)) viewport.focus({ preventScroll: true });
+      card.inert = offscreen;
     });
-    const multiplePages = cards.length > count;
-    nav.hidden = !multiplePages;
-    frame.classList.toggle('is-paged', multiplePages);
-    previous.setAttribute('aria-disabled', String(start === 0));
-    next.setAttribute('aria-disabled', String(start + count === cards.length));
-    const range = count === 1 ? String(start + 1) : (start + 1) + '–' + (start + count);
-    const label = multiplePages ? range + ' din ' + cards.length : '';
+    buttons.forEach((button, index) => {
+      if (index > last && button === document.activeElement) buttons[first].focus({ preventScroll: true });
+      button.hidden = index > last;
+      button.setAttribute('aria-current', index === first ? 'page' : 'false');
+    });
+    previous.setAttribute('aria-disabled', String(first === 0));
+    next.setAttribute('aria-disabled', String(first === last));
+    const range = count === 1 ? String(first + 1) : (first + 1) + '–' + (first + count);
+    const label = range + ' din ' + cards.length;
     if (status.textContent !== label) status.textContent = label;
   }
 
   previous.addEventListener('click', () => render(first - 1));
   next.addEventListener('click', () => render(first + 1));
-  frame.addEventListener('keydown', event => {
+  function onArrowKey(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     render(first + (event.key === 'ArrowLeft' ? -1 : 1));
-  });
+    if (dots.contains(event.target)) buttons[first].focus({ preventScroll: true });
+  }
+  frame.addEventListener('keydown', onArrowKey);
+  dots.addEventListener('keydown', onArrowKey);
 
   let origin;
-  track.addEventListener('touchstart', event => {
+  viewport.addEventListener('touchstart', event => {
     origin = event.touches.length === 1 ? event.touches[0] : null;
   }, { passive: true });
-  track.addEventListener('touchcancel', () => { origin = null; });
-  track.addEventListener('touchend', event => {
+  viewport.addEventListener('touchcancel', () => { origin = null; });
+  viewport.addEventListener('touchend', event => {
     if (!origin) return;
     const last = event.changedTouches[0];
     const dx = last.clientX - origin.clientX;

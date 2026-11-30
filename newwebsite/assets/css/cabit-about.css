@@ -143,7 +143,6 @@ body.cabit-page-about main {
 .about-identity dd { font-size: 14px; font-weight: 610; color: var(--about-ink); }
 .about-profiles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-top: auto; padding-top: 16px; }
 .about-studio .about-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--about-green); font-size: 15px; font-weight: 650; }
-.about-project[hidden] { display: none; }
 .about-project { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: white; border: 1px solid var(--about-line); }
 .about-project-image { aspect-ratio: 2 / 1; overflow: hidden; background: #eaf0ef; }
 .about-project-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -293,8 +292,15 @@ body.cabit-page-about main {
 .about-gallery-frame { position: relative; margin-top: 19px; }
 .about-gallery-frame.is-paged { padding-inline: 50px; }
 .about-gallery-frame .about-projects { margin: 0; }
-.about-gallery-frame.is-paged .about-projects { touch-action: pan-y pinch-zoom; }
-.about-projects:focus-visible { outline: 2px solid var(--about-green); outline-offset: 3px; border-radius: 22px; }
+.is-paged .about-gallery-viewport { overflow: clip; touch-action: pan-y pinch-zoom; }
+.about-gallery-frame.is-paged .about-projects {
+  --card-gap: clamp(14px,1.8vw,24px);
+  --step: calc((100% + var(--card-gap)) / var(--visible-cards));
+  grid-template-columns: none; grid-auto-flow: column;
+  grid-auto-columns: calc(var(--step) - var(--card-gap)); gap: var(--card-gap);
+  transform: translateX(calc(-1 * var(--first-project,0) * var(--step)));
+}
+.about-gallery-viewport:focus-visible { outline: 2px solid var(--about-green); outline-offset: 3px; border-radius: 22px; }
 .about-studio .about-projects > a:focus-visible { outline-offset: -4px; }
 .about-gallery-nav:not([hidden]) {
   position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center;
@@ -309,8 +315,27 @@ body.cabit-page-about main {
 .about-gallery-nav button:focus-visible { outline: 3px solid var(--about-green); outline-offset: 2px; }
 .about-gallery-nav button:first-child svg { transform: rotate(180deg); }
 .about-gallery-nav svg { width: 18px; height: 18px; }
-.about-section .about-gallery-status { margin-top: 10px; font-size: 13px; text-align: center; color: #45635c; font-variant-numeric: tabular-nums; }
-.about-gallery-status:empty { display: none; }
+.about-gallery-pagination:not([hidden]) {
+  display: flex; align-items: center; width: fit-content; margin: 12px auto 0; padding: 2px 12px 2px 5px;
+  border-radius: 99px; border: 1px solid #d5e4de; background: #f9fcfb;
+}
+.about-gallery-dots { --dot-step: 28px; display: flex; position: relative; }
+.about-gallery-dots button {
+  display: grid; place-items: center; width: var(--dot-step); height: 32px;
+  padding: 0; border: none; border-radius: 9px; background: transparent; cursor: pointer;
+}
+.about-gallery-dots button[hidden] { display: none; }
+.about-gallery-dots button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #78998e; }
+.about-gallery-dots::after {
+  content: ""; pointer-events: none; position: absolute; top: calc(50% - 4px); left: calc(var(--dot-step) / 2 - 9px);
+  width: 18px; height: 8px; border-radius: 10px; background: #176957;
+  transform: translateX(calc(var(--first-project,0) * var(--dot-step)));
+}
+.about-gallery-dots button:focus-visible { outline: 2px solid var(--about-green); outline-offset: -2px; }
+.about-section .about-gallery-status { margin: 0 0 0 5px; padding-left: 10px; border-left: 1px solid #cfdfd8; font-size: 13px; line-height: 1.4; color: #45635c; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-gallery-frame.is-paged .about-projects, .about-gallery-dots::after { transition: transform 480ms cubic-bezier(.22,.72,.24,1); }
+}
 @media (hover: hover) {
   .about-gallery-nav button[aria-disabled="false"]:hover { background: #e0efe8; border-color: #8db4a9; }
 }

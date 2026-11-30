@@ -30,6 +30,9 @@ ErrorDocument 404 /404/index.html
     # Nu modifica accesul la panoul de administrare.
     RewriteRule ^adminpanelcabitro(?:/.*)?$ - [L]
 
+    RewriteRule ^blog/$ blog/archive.php [END]
+    RewriteRule ^(?:blog/arhiva/|blog-search-index\.json)$ blog/publication.php [END]
+
     # Nu rescrie fișierele și directoarele existente.
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d

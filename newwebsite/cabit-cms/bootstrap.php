@@ -848,21 +848,8 @@ function cms_replace_marked_content(string $path, string $startMarker, string $e
 function cms_update_blog_index(PDO $pdo): void
 {
     $articles = $pdo->query('SELECT * FROM articles ORDER BY date_published DESC, created_at DESC, id DESC')->fetchAll();
-    $pinnedBlogSlug = 'site-custom-vs-wordpress-in-2026-avantaje-si-riscuri';
-    $displayArticles = $articles;
-    usort($displayArticles, static function (array $left, array $right) use ($pinnedBlogSlug): int {
-        $leftPinned = (string) $left['slug'] === $pinnedBlogSlug ? 1 : 0;
-        $rightPinned = (string) $right['slug'] === $pinnedBlogSlug ? 1 : 0;
-        if ($leftPinned !== $rightPinned) {
-            return $rightPinned <=> $leftPinned;
-        }
-        $leftImage = cms_article_has_cover_image($left) ? 1 : 0;
-        $rightImage = cms_article_has_cover_image($right) ? 1 : 0;
-        if ($leftImage !== $rightImage) {
-            return $rightImage <=> $leftImage;
-        }
-        return strcmp((string) $right['created_at'], (string) $left['created_at']);
-    });
+    require_once __DIR__ . '/blog-chronology.php';
+    $displayArticles = cabit_blog_newest_first($articles, 'date_published');
     $blogSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Blog',
