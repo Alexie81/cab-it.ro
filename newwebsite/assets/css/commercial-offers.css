@@ -2,8 +2,6 @@
 @media(min-width:981px) {
  body.cabit-web-call-page[data-service="magazin-online"] .web-call-hero h1 { font-size:clamp(44px,3.7vw,56px); }
 }
-body.cabit-web-call-page .web-offer-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:20px; font-size:12px; line-height:1.6; }
-body.cabit-web-call-page .web-offer-links a { color:#006c64; text-decoration:underline; text-underline-offset:4px; padding-block:5px; }
 body.cabit-web-call-page .web-offer-grid,body.cabit-web-call-page .web-shop-projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
 body.cabit-web-call-page .web-offer-card { display:flex; flex-direction:column; align-items:flex-start; padding:36px; border:1px solid #e0e5e5; border-radius:28px; background:#fff; }
 body.cabit-web-call-page .web-offer-card.is-featured { background:linear-gradient(140deg,#fff,#edf7f4); border-color:#d2e5df; }
@@ -32,9 +30,40 @@ body.cabit-web-call-page .web-shop-projects .web-project > a { height:100%; }
 }
 
 /* Shared website and e-commerce service components. */
-body.cabit-web-call-page[data-service] .web-call-hero .studio-feature { z-index: 3; text-decoration: none; background: #fffaf3; border-color: #e8c89c; }
-body.cabit-web-call-page[data-service] .studio-feature strong { color: #85430d; }
-.studio-feature strong svg { width: 15px; }
+/* The catalog preview uses the storefront's native layout at each size. */
+.shop-preview {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+  justify-self: center;
+  align-self: center;
+  overflow: hidden;
+  border: 1px solid #d6e0df;
+  border-radius: 20px;
+  background: #fff;
+  color: #172e2b;
+  text-decoration: none;
+  box-shadow: 0 16px 38px -25px #1c3e45a1;
+}
+.shop-preview picture, .shop-preview img { display: block; width: 100%; height: auto; }
+.shop-preview__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-top: 1px solid #e1e9e7;
+}
+.shop-preview__caption strong { font-size: 16px; }
+.shop-preview__caption > span { display: inline-flex; align-items: center; gap: 6px; color: #126557; font-weight: 650; font-size: 13px; }
+.shop-preview__caption svg { width: 14px; height: 14px; }
+.shop-preview:focus-visible { outline: 3px solid #14786c; outline-offset: 3px; }
+@media (max-width: 540px) {
+  .shop-preview { max-width: 352px; border-radius: 16px; }
+}
 #proiecte .studio-featured-project .web-project__tag { background: #fff2db; color: #6d3707; border-color: #f2d5a5; }
 body.cabit-web-call-page[data-service] .studio-icon { display: inline-block; flex: none; vertical-align: middle; }
 body.cabit-web-call-page[data-service] .web-call-hero .web-call-kicker {
@@ -55,26 +84,70 @@ body.cabit-web-call-page[data-service] .studio-estimate {
 .studio-estimate svg:last-child, .web-all-projects-link .studio-icon, .web-offer-action .studio-icon,
 .web-project__body strong .studio-icon, .web-offer-next a svg, .web-offer-note a svg { width: 15px; height: 15px; }
 body.cabit-web-call-page[data-service] .web-call-hero__actions { margin-top: 23px; }
-body.cabit-web-call-page[data-service] .web-offer-links { gap: 6px; }
-body.cabit-web-call-page[data-service] .web-offer-links a {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
-  padding: 6px 12px; color: #29544c; text-decoration: none; font-weight: 600; border-radius: 12px;
+body.cabit-web-call-page .web-offer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
 }
-.web-offer-links svg { width: 16px; height: 16px; }
-body.cabit-web-call-page[data-service] .web-offer-links a:hover { background: #e6f2ec; }
-@media (max-width:1100px) {
-  body.cabit-web-call-page[data-service] .web-offer-links { justify-content: center; }
+body.cabit-web-call-page .web-offer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #c7d9d4;
+  border-radius: 12px;
+  background: #fff;
+  color: #234e45;
+  box-shadow: 0 2px 4px #163c3110;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
 }
-@media (max-width:760px) {
+.web-offer-links svg { width: 17px; height: 17px; }
+.web-offer-links a::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline: 1px 2px;
+  border: solid currentColor;
+  border-width: 1.6px 1.6px 0 0;
+  transform: rotate(45deg);
+}
+body.cabit-web-call-page .web-offer-links .shop-shortcut {
+  min-height: 48px;
+  padding-inline: 18px;
+  border-color: #14594f;
+  background: #165f54;
+  color: #fff;
+  font-size: 15px;
+}
+.web-offer-links .shop-shortcut svg { width: 19px; height: 19px; }
+.web-offer-links a:focus-visible { outline: 3px solid #14786c; outline-offset: 3px; }
+@media (hover: hover) {
+  body.cabit-web-call-page .web-offer-links a:hover { background: #edf6f2; border-color: #78ab9d; }
+  body.cabit-web-call-page .web-offer-links .shop-shortcut:hover { background: #104c43; }
+  .shop-preview:hover .shop-preview__caption { background: #f3f8f6; }
+}
+@media (max-width: 1100px) {
+  body.cabit-web-call-page .web-offer-links { justify-content: center; }
+}
+@media (max-width: 760px) {
   body.cabit-web-call-page[data-service] .web-call-hero .web-call-hero__grid { box-sizing: border-box; padding-inline: clamp(16px,5vw,25px); }
-  body.cabit-web-call-page[data-service] .web-offer-links {
-    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0;
-    width: min(100%,340px); margin: 16px auto 0; padding: 3px; border: 1px solid #d6e5df;
-    border-radius: 16px; background: #f6faf8;
+  body.cabit-web-call-page .web-offer-links {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    width: min(100%,340px);
+    margin: 16px auto 0;
   }
-  body.cabit-web-call-page[data-service] .web-offer-links a { flex-direction: column; min-width: 0; gap: 3px; padding: 6px 2px; font-size: 11px; }
-  body.cabit-web-call-page[data-service] .web-offer-links a + a { position: relative; }
-  body.cabit-web-call-page[data-service] .web-offer-links a + a::before { content: ''; position: absolute; top: 10px; bottom: 10px; left: 0; width: 1px; background: #d7e5df; }
+  body.cabit-web-call-page .web-offer-links a { flex-wrap: wrap; gap: 4px; padding: 8px 4px; }
+  body.cabit-web-call-page[data-service="website"] .web-offer-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.cabit-web-call-page .web-offer-links .shop-shortcut { grid-column: 1 / -1; gap: 8px; }
 }
 body.cabit-web-call-page[data-service] .studio-tile {
   display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 17px;
@@ -103,9 +176,11 @@ body.cabit-web-call-page[data-service] .studio-tile {
 #oferta .web-offer-card > p:not(.web-offer-price) { margin: 0 0 19px; }
 #oferta .web-offer-action { background: var(--studio-ink); }
 #oferta .web-offer-action:hover { filter: brightness(.9); }
-#oferta .web-offer-next { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; padding: 18px 22px; margin-top: 14px; }
-#oferta .web-offer-next > svg { grid-row: span 2; color: #337568; margin-top: 3px; }
-#oferta .web-offer-next p { margin: 0; }
+:is(#oferta,.store-invite) .web-offer-next { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; padding: 18px 22px; margin-top: 14px; }
+:is(#oferta,.store-invite) .web-offer-next > svg { grid-row: span 2; color: #337568; margin-top: 3px; }
+:is(#oferta,.store-invite) .web-offer-next p { margin: 0; }
+.store-invite { margin-block: 16px 24px; }
+.store-invite .web-offer-next:first-child { margin-block: 0; }
 #proiecte .studio-stage { position: relative; }
 #proiecte .is-loop-ready .studio-stage { padding-inline: 52px; }
 #proiecte .web-carousel-arrows { display: none; }
