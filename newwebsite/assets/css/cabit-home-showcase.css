@@ -1993,6 +1993,8 @@
   line-height: 1.12;
   letter-spacing: -.052em;
 }
+.news-heading #news-title { display: flex; align-items: center; gap: clamp(8px,1vw,14px); }
+.news-heading #news-title img { display: block; flex: none; width: clamp(30px,3vw,44px); height: auto; }
 .news-heading h2 em {
   color: #286d5c;
   font-family: Georgia, serif;

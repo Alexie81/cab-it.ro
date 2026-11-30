@@ -247,14 +247,36 @@ body.cabit-page-about main {
 .about-story-brand { display: grid; place-items: center; }
 .about-story-brand img { display: block; width: min(100%, 290px); height: auto; }
 .about-story-copy p { margin-top: 12px; max-width: 67ch; }
-.about-story-copy a, .about-evidence a { color: var(--about-green); text-decoration: underline; text-underline-offset: .16em; }
+.about-story-copy a { color: var(--about-green); text-decoration: underline; text-underline-offset: .16em; }
 .about-team .about-evidence, .about-workflow {
   margin: 18px 0 0; padding: 16px; border: 1px solid #dce8e4; border-radius: 17px;
   background: linear-gradient(120deg,#f6faf8,#f9fbfc); font-size: 14px; line-height: 1.55;
 }
-.about-evidence strong, .about-evidence span { display: block; }
-.about-evidence span { margin: 4px 0; }
-.about-evidence a { font-weight: 600; }
+.about-team .about-evidence {
+  background: radial-gradient(ellipse at top right,#e9f1fb 0,transparent 58%),linear-gradient(130deg,#fff,#f8fbfa);
+}
+.about-achievement-meta, .about-achievement-meta span, .about-evidence h4, .about-source-link { display: flex; align-items: center; }
+.about-achievement-meta { justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; }
+.about-achievement-meta span { gap: 5px; color: #825416; font-size: 12px; font-weight: 650; }
+.about-achievement-meta .about-icon { width: 17px; height: 17px; }
+.about-achievement-meta time { color: #556668; font-size: 12px; }
+.about-evidence h4 { gap: 9px; margin: 12px 0 5px; color: var(--about-ink); font-size: clamp(19px,1.5vw,23px); line-height: 1.25; letter-spacing: -.03em; }
+.about-evidence h4 img { width: 34px; height: 34px; object-fit: contain; }
+.about-team .about-evidence p { margin: 0; font-size: 14px; line-height: 1.55; }
+.about-idea { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 8px; padding-top: 10px; }
+.about-idea > svg { box-sizing: content-box; width: 19px; height: 19px; padding: 5px; border-radius: 10px; color: #785521; background: #fff3d4; }
+.about-bulb { fill: #ffdd82; }
+.about-bulb-rays { stroke: #ad7415; }
+.about-evidence .about-source-link { display: inline-flex; gap: 4px; min-height: 44px; margin: 3px 0 -7px; color: var(--about-green); font-size: 14px; font-weight: 650; }
+.about-source-link svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-person.about-enter .about-idea > svg { animation: about-bulb-light 1.6s ease-out .25s backwards; }
+  @keyframes about-bulb-light {
+    from { background: #f2f4f3; }
+    55% { background: #ffe4a0; box-shadow: 0 0 12px 2px #f4c16166; }
+    to { background: #fff3d4; }
+  }
+}
 .about-company .about-identity { margin-top: 10px; }
 
 @media (max-width: 680px) {
