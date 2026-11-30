@@ -1877,3 +1877,78 @@
   .cabit-home .local-pillar:hover .local-pillar__icon { translate: 0 -4px; rotate: -6deg; }
   .cabit-home .home-project-card:hover b { translate: 2px 0; }
 }
+/* Homepage reviews */
+.cabit-home main > .testimonial-section {
+  width: min(calc(100% - 32px), 1500px);
+  padding: clamp(24px, 4.2vw, 60px);
+  border: 1px solid #234d52;
+  border-radius: clamp(24px, 3vw, 40px);
+  background: radial-gradient(ellipse at 0 0, #245b55, transparent 56%),
+    radial-gradient(ellipse at 95% 100%, #24485b, transparent 60%), #112f36;
+  box-shadow: inset 0 1px 0 #ffffff2b, 0 15px 40px #163b4617;
+}
+.cabit-home .testimonial-section .section-heading { align-items: end; margin-bottom: clamp(18px, 2.6vw, 32px); }
+.cabit-home #testimonial-title { margin: 0; color: #fbfffe; font-size: clamp(28px, 3.5vw, 51px); line-height: 1.06; letter-spacing: -.048em; text-wrap: balance; }
+.cabit-home .testimonial-section .section-heading p { margin: 0; max-width: 35ch; color: #c9dedc; font-size: 15px; line-height: 1.5; }
+.cabit-home .testimonial-track { padding-block: 2px 6px; align-items: stretch; }
+.cabit-home .testimonial-section .testimonial-card {
+  --review-accent: #236456;
+  --review-tint: #d9ede3;
+  display: flex;
+  gap: 0;
+  padding: clamp(19px, 2vw, 30px);
+  border: 1px solid #fffffff0;
+  border-radius: 23px;
+  background: linear-gradient(150deg, #fff 44%, #f0f7f4);
+  box-shadow: inset 0 1px 0 white;
+}
+.cabit-home .testimonial-card:nth-child(3n+2) { --review-accent: #315579; --review-tint: #deeaf7; }
+.cabit-home .testimonial-card:nth-child(3n) { --review-accent: #694e70; --review-tint: #ede4f0; }
+.cabit-home .testimonial-section .testimonial-stars { order: 0; margin: 0 0 12px; color: #9c650d; font-size: 15px; line-height: 1; letter-spacing: .14em; }
+.cabit-home .testimonial-section .testimonial-card > p {
+  order: 1;
+  margin: 0 0 22px;
+  color: #19363c;
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 550;
+  letter-spacing: -.025em;
+  line-height: 1.42;
+}
+.cabit-home .testimonial-card__top {
+  order: 2; align-items: center;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 9px; margin-top: auto; padding-top: 15px;
+  border-top: 1px solid #dce8e4;
+}
+.cabit-home .testimonial-card .testimonial-card__top > span {
+  border-radius: 13px; border: 0; font-size: 13px;
+  color: var(--review-accent); background: var(--review-tint);
+}
+.cabit-home .testimonial-card__top strong { font-size: 15px; line-height: 1.25; }
+.cabit-home .testimonial-card__top small { color: #52646d; font-size: 11px; line-height: 1.3; }
+.cabit-home .testimonial-google { grid-column: auto; margin: 0; padding: 5px 7px; background: white; color: #41566a; font-size: 10px; }
+.cabit-home .testimonial-section .testimonial-more {
+  order: 3; margin-top: 14px;
+  border: 1px solid transparent; padding: 8px 16px;
+  color: #fff; background: #1d514b;
+  font-size: 13px; font-weight: 650;
+}
+.cabit-home .testimonial-section .testimonial-more:hover { color: #fff; background: #123d38; }
+.cabit-home .testimonial-section :is(.testimonial-more, .project-carousel-controls button):focus-visible { outline: 3px solid #37a593; outline-offset: 2px; }
+.cabit-home .testimonial-carousel-controls { margin-top: 12px; }
+.cabit-home .testimonial-carousel-controls .project-carousel-dots i { background: #97b9b8; }
+.cabit-home .testimonial-carousel-controls .project-carousel-dots i.is-active { background: #fff; }
+.cabit-home .testimonial-modal__dialog { border-radius: 26px; background: linear-gradient(150deg, #fff 45%, #eff7f3); }
+.cabit-home .testimonial-modal blockquote { color: #234049; line-height: 1.6; }
+@media (max-width: 780px) {
+  .cabit-home main > .testimonial-section { width: calc(100% - 22px); padding: clamp(14px, 4.2vw, 27px); }
+  .cabit-home .testimonial-section .section-heading { gap: 8px; padding: 3px 2px; }
+  .cabit-home .testimonial-section .section-heading p { font-size: 14px; }
+  .cabit-home .testimonial-track { grid-auto-columns: min(94%, 440px); }
+  .cabit-home .testimonial-section .testimonial-card { padding: 17px; border-radius: 19px; }
+  .cabit-home .testimonial-section .testimonial-card > p { margin-bottom: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .cabit-home .testimonial-section .testimonial-more { transition: background .2s, box-shadow .2s; }
+  .cabit-home .testimonial-section .testimonial-more:hover { box-shadow: 0 4px 12px #214d4924; }
+}

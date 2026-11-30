@@ -224,50 +224,11 @@ $aboutSchema = (string) json_encode([
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 writePage('despre-noi', shell('Despre CAB-IT Expert | Agenție Digitală București', 'CAB-IT Expert este o agenție digitală din București pentru creare website, SEO, Google Ads și automatizări, cu proces transparent și rezultate măsurabile.', 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema));
 
-$contactForm = <<<'HTML'
-<form class="conversation-form reveal" action="../whatsapp-contact.php" method="post" data-conversation-form aria-label="Solicitare servicii prin WhatsApp">
-  <div class="cabit-contact-form-head"><span>Solicitare rapidă</span><strong>Începem cu obiectivul tău</strong><small>Completezi în aproximativ două minute.</small></div>
-  <fieldset><legend>1. Selectează obiectivul</legend><div class="choice-grid"><label><input type="radio" name="objective" value="website" required><span><span class="cabit-feature-icon is-web"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Am nevoie de un website</b></span></label><label><input type="radio" name="objective" value="seo"><span><span class="cabit-feature-icon is-seo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><b>Vreau să apar mai bine în Google</b></span></label><label><input type="radio" name="objective" value="reclame"><span><span class="cabit-feature-icon is-ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V9l12-5v14L4 13Z"/><path d="m7 14 1.5 6h3L10 15M19 8v6"/></svg></span><b>Vreau reclame</b></span></label><label><input type="radio" name="objective" value="automatizare"><span><span class="cabit-feature-icon is-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M9 2v4m6-4v4M2 10h3m14 0h3M9 12h.01M15 12h.01M9 15h6"/></svg></span><b>Vreau o automatizare AI</b></span></label><label><input type="radio" name="objective" value="nesigur"><span><span class="cabit-feature-icon is-audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17l4-5 4 3 6-9"/><path d="M17 6h3v3"/></svg></span><b>Nu știu încă</b></span></label></div></fieldset>
-  <div class="conversation-fields"><label>Nume și prenume<input type="text" name="name" autocomplete="name" placeholder="Cum te numești?" required></label><label>Email<input type="email" name="email" autocomplete="email" placeholder="nume@companie.ro" required></label><label>Telefon<input type="tel" name="phone" autocomplete="tel" placeholder="+40 7xx xxx xxx"></label><label>Companie <small>(opțional)</small><input type="text" name="company" autocomplete="organization" placeholder="Numele companiei"></label><label class="full">Pe scurt, ce vrei să obții?<textarea name="message" rows="5" placeholder="Obiectiv, problemă sau idee..." required></textarea></label></div>
-  <button class="button button-primary" type="submit">Trimite pe WhatsApp <span>→</span></button><p class="form-note">Se deschide conversația WhatsApp cu mesajul pregătit; îl poți verifica înainte de trimitere.</p>
-</form>
-HTML;
-$contactMain = breadcrumbNav('Contact') . "\n" . <<<'HTML'
-<section class="cabit-page-header cabit-contact-hero">
-  <div class="container">
-    <div class="cabit-contact-intro">
-      <span class="cabit-eyebrow">Contact CAB-IT Expert</span>
-      <h1>Spune-ne unde vrei să ajungi.</h1>
-      <p>Descrie-ne pe scurt obiectivul. Revenim cu pași clari, o recomandare potrivită și fără jargon inutil.</p>
-      <div class="cabit-contact-promises" aria-label="Cum începem colaborarea"><span>Discuție online</span><span>Recomandare clară</span><span>Plan adaptat</span></div>
-      <div class="cabit-contact-cards">
-        <a href="tel:+40771532949"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4 4.8 6.2c-.8.8-.5 3.2 1.7 6.6 2.2 3.3 5.5 6.2 8.5 7.1 1.4.4 2.5.2 3.1-.5l1.9-2.1-4.3-3.2-1.8 1.8c-1.6-.7-4.4-3.2-5.3-4.8l1.7-2L7 4Z"/></svg></i><span><b>Telefon</b><strong>+40 771 532 949</strong></span></a>
-        <a href="mailto:contact@cab-it.ro"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>Email</b><strong>contact@cab-it.ro</strong></span></a>
-        <a href="#locatie"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3z"/></svg></i><span><b>Întâlniri</b><strong>Online, cu programare</strong></span></a>
-      </div>
-    </div>
-HTML
-. $contactForm . <<<'HTML'
-  </div>
-</section>
-<section class="cabit-content-section cabit-contact-details" id="locatie">
-  <div class="container cabit-location-layout">
-    <div class="cabit-contact-location-copy">
-      <span class="cabit-eyebrow">Contact și locații</span>
-      <h2>Ne întâlnim online. Rămânem aproape.</h2>
-      <p>Lucrăm cu afaceri din București, Ilfov și din întreaga Românie. Întâlnirile au loc online, pe platforma stabilită împreună.</p>
-      <div class="cabit-address-grid">
-        <article class="cabit-address-card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 10h1m4 0h1m-6 4h1m4 0h1m-5 7v-4h4v4"/></svg></i><div><strong>Sediu social:</strong><address>Str. Humulești 131–135, cod poștal 052262, București, România.</address></div></article>
-        <article class="cabit-address-card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg></i><div><strong>Adresa:</strong><address>Intrarea Humulești 6A, 052034 București, România.</address></div></article>
-      </div>
-      <a class="button button-ghost" href="https://wa.me/40771532949?text=Bun%C4%83%2C%20doresc%20s%C4%83%20programez%20o%20%C3%AEnt%C3%A2lnire%20online." target="_blank" rel="noopener">Programează pe WhatsApp <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="cabit-online-card" aria-label="Întâlnirile CAB-IT Expert au loc online"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3z"/><path d="M7 9h5M7 13h3"/></svg><span>Punct de întâlnire</span><strong>Online</strong><p>Google Meet, Microsoft Teams sau platforma stabilită împreună.</p><div class="cabit-online-platforms" aria-hidden="true"><i>Meet</i><i>Teams</i><i>WhatsApp</i></div></div>
-  </div>
-</section>
-HTML;
+$contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');
 $contactDescription = 'Contactează CAB-IT Expert pentru website, SEO și promovare online. Întâlnirile au loc online, cu programare.';
-writePage('contact', shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription)));
+$contactPage = shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription));
+$contactStylesheet = '  <link rel="stylesheet" href="../assets/css/cabit-contact-page.css?v=20261130-1">';
+writePage('contact', str_replace('</head>', $contactStylesheet . "\n</head>", $contactPage));
 
 $pricingMain = breadcrumbNav('Prețuri') . "\n" . <<<'HTML'
   <div class="pricing-layout">
