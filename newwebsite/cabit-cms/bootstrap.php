@@ -537,7 +537,7 @@ function cms_article_visual_markup(array $article, array $metadata, int $depth, 
     return '<div class="cabit-article-visual cabit-article-visual--' . cms_e($context) . ' is-fallback is-theme-' . cms_e($theme) . '" role="img" aria-label="Reprezentare vizuală CAB-IT pentru ' . cms_e((string) ($article['title'] ?? $label)) . '"><span>Ghid CAB-IT</span>' . cms_article_visual_icon($theme) . '<strong>' . cms_e($label) . '</strong><i aria-hidden="true"></i><b aria-hidden="true"></b></div>';
 }
 
-function cms_article_card_markup(array $article, int $depth = 1, bool $priority = false): string
+function cms_article_card_markup(array $article, int $depth = 1): string
 {
     $metadata = cms_article_metadata($article);
     $label = trim((string) ($metadata['cluster'] ?? 'Articol'));
@@ -546,9 +546,8 @@ function cms_article_card_markup(array $article, int $depth = 1, bool $priority 
         $label .= ' · ' . $city;
     }
     $date = cms_article_date_label((string) $article['date_published']);
-    $classes = 'cabit-blog-card' . ($priority ? ' is-home-priority' : '') . (cms_article_has_cover_image($article) ? ' has-cover-image' : ' has-fallback-visual');
-    $priorityBadge = $priority ? '<span class="cabit-blog-card__priority">Recomandat CAB-IT</span>' : '';
-    return '<article class="' . $classes . '"><a class="cabit-blog-card__link" href="/blog/' . cms_e($article['slug']) . '/">' . cms_article_visual_markup($article, $metadata, $depth, 'card') . '<div class="cabit-blog-card__body">' . $priorityBadge . '<div class="cabit-blog-card__meta"><span>' . cms_e($label) . '</span><time datetime="' . cms_e($article['date_published']) . '">' . cms_e($date) . '</time></div><h3>' . cms_e($article['title']) . '</h3><p>' . cms_e($article['excerpt']) . '</p><span class="cabit-text-link">Citește articolul <span aria-hidden="true">→</span></span></div></a></article>';
+    $classes = 'cabit-blog-card' . (cms_article_has_cover_image($article) ? ' has-cover-image' : ' has-fallback-visual');
+    return '<article class="' . $classes . '"><a class="cabit-blog-card__link" href="/blog/' . cms_e($article['slug']) . '/">' . cms_article_visual_markup($article, $metadata, $depth, 'card') . '<div class="cabit-blog-card__body"><div class="cabit-blog-card__meta"><span>' . cms_e($label) . '</span><time datetime="' . cms_e($article['date_published']) . '">' . cms_e($date) . '</time></div><h3>' . cms_e($article['title']) . '</h3><p>' . cms_e($article['excerpt']) . '</p><span class="cabit-text-link">Citește articolul <span aria-hidden="true">→</span></span></div></a></article>';
 }
 
 function cms_article_metadata_related(array $metadata): string
@@ -1028,7 +1027,7 @@ function cms_update_blog_index(PDO $pdo): void
     }
     $homeCards = [];
     foreach ($homeSelection as $article) {
-        $homeCards[] = cms_article_card_markup($article, 0, (string) $article['slug'] === $pinnedHomeSlug);
+        $homeCards[] = cms_article_card_markup($article, 0);
     }
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/index.html', '<!-- CMS_HOME_ARTICLES_START -->', '<!-- CMS_HOME_ARTICLES_END -->', implode("\n", $homeCards));
 }
