@@ -233,7 +233,7 @@ $aboutSchema = (string) json_encode([
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $aboutPage = shell('Despre CAB-IT Expert | Agenție de dezvoltare web din București', $aboutDescription, 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema);
-$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-3"><script defer src="/assets/js/cabit-about.js?v=20261201-2"></script>';
+$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-4"><script defer src="/assets/js/cabit-about.js?v=20261201-3"></script>';
 writePage('despre-noi', str_replace('</head>', $aboutAssets . "\n</head>", $aboutPage));
 
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');

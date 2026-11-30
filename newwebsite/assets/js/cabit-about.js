@@ -11,7 +11,7 @@
         }
       }
     }, { threshold: 0.12 });
-    section.querySelectorAll('[data-about-enter], .about-story').forEach(element => observer.observe(element));
+    section.querySelectorAll('[data-about-enter], .about-story, .about-tech-group img').forEach(element => observer.observe(element));
   }
 
   const track = section.querySelector('#about-gallery');
