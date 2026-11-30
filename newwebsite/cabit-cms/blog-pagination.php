@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/blog-archive-view.php';
+
 // Pure HTML rendering for the public archive. Do not include the CMS bootstrap here.
 const CABIT_BLOG_PAGE_SIZE = 10;
 const CABIT_BLOG_PAGE_URL = 'https://cab-it.ro/blog/';
@@ -141,10 +143,12 @@ function cabit_blog_render_page(string $template, array $articles, int $page = 1
         unset($node);
         return '<script type="application/ld+json">' . json_encode($data, $jsonFlags | JSON_THROW_ON_ERROR) . '</script>';
     }, $html) ?? $html;
-    $html = preg_replace('~<nav class="cabit-blog-pagination"[^>]*>.*?</nav>~s', '<nav class="cabit-blog-pagination" aria-label="Paginarea articolelor" data-blog-pagination>' . cabit_blog_pager($page, $totalPages, $perPage) . '</nav>', $html, 1) ?? $html;
+    $archiveLink = '<p class="cabit-blog-archive-link" data-blog-archive-link><a href="/blog/arhiva/"><span class="archive-entry-icon" aria-hidden="true">' . cabit_archive_book_icon() . '</span>Vezi toate paginile bibliotecii<i class="archive-chevron" aria-hidden="true"></i></a></p>';
+    $navigation = '<nav class="cabit-blog-pagination" aria-label="Paginarea articolelor" data-blog-pagination>' . cabit_blog_pager($page, $totalPages, $perPage) . '</nav>';
+    $html = preg_replace_callback('~<nav class="cabit-blog-pagination"[^>]*>.*?</nav>(?:\s*<p\b[^>]*data-blog-archive-link[^>]*>.*?</p>)?~s', static fn(): string => $navigation . $archiveLink, $html, 1) ?? $html;
     $html = preg_replace('~<noscript>.*?</noscript>~s', '<noscript><p>Poți parcurge toate articolele folosind paginarea. Activează JavaScript pentru căutarea în bibliotecă.</p></noscript>', $html, 1) ?? $html;
-    if (!str_contains($html, 'data-blog-archive-link')) {
-        $html = str_replace('</nav><noscript>', '</nav><p class="cabit-blog-archive-link" data-blog-archive-link><a href="/blog/arhiva/">Vezi toate paginile bibliotecii →</a></p><noscript>', $html);
+    if (!str_contains($html, '/assets/css/cabit-blog-archive.css')) {
+        $html = str_replace('</head>', '<link rel="stylesheet" href="/assets/css/cabit-blog-archive.css?v=1"></head>', $html);
     }
     $html = preg_replace('~<span data-blog-result-count>.*?</span>~s', '<span data-blog-result-count><strong>' . count($articles) . '</strong> articole în bibliotecă</span>', $html, 1) ?? $html;
     $context = 'Pagina ' . $page . ' din ' . $totalPages . ' · articolele ' . (($page - 1) * $perPage + 1) . '–' . min($page * $perPage, count($articles));
@@ -154,29 +158,19 @@ function cabit_blog_render_page(string $template, array $articles, int $page = 1
 
 function cabit_blog_archive_map(string $template, array $articles): string
 {
-    $total = max(1, (int) ceil(count($articles) / CABIT_BLOG_PAGE_SIZE));
-    $items = '';
-    for ($page = 1; $page <= $total; $page++) {
-        $start = ($page - 1) * CABIT_BLOG_PAGE_SIZE;
-        $items .= '<li><a href="' . cabit_blog_escape(cabit_blog_page_href($page)) . '">Pagina ' . $page . '<span>Articolele ' . ($start + 1) . '–' . min($page * CABIT_BLOG_PAGE_SIZE, count($articles)) . '</span></a></li>';
-    }
     $html = cabit_blog_render_page($template, $articles);
     $html = cabit_blog_description($html, 'Arhiva CAB-IT reunește ' . number_format(count($articles), 0, ',', '.') . ' articole despre website-uri, promovare și automatizări. Alege o pagină pentru a explora ghidurile mai vechi.');
-    $html = cabit_blog_replace_marker($html, 'CMS_BLOG_CARDS', '<ol class="cabit-blog-archive-map">' . $items . '</ol>');
-    $html = cabit_blog_replace_marker($html, 'CMS_BLOG_SCHEMA', '');
+    $html = preg_replace_callback(
+        '~(<main\b[^>]*>).*?(?=<section class="cabit-blog-contact"|</main>)~s',
+        static fn(array $match): string => $match[1] . cabit_archive_body($articles),
+        $html,
+        1
+    ) ?? $html;
     $html = preg_replace('~<script[^>]+src="[^"]*blog-explorer(?:\.min)?\.js[^>]*></script>~', '', $html) ?? $html;
-    $html = preg_replace('~<div class="cabit-blog-tools">.*?(?=<div class="cabit-blog-result-bar")~s', '', $html, 1) ?? $html;
-    $html = preg_replace('~<nav class="cabit-blog-pagination"[^>]*>.*?</nav>~s', '', $html, 1) ?? $html;
-    $html = preg_replace('~<p class="cabit-blog-archive-link".*?</p>~s', '<p><a href="/blog/">Înapoi la blog și căutare</a></p>', $html, 1) ?? $html;
-    $html = preg_replace('~(<h1\b[^>]*>).*?</h1>~s', '${1}Arhiva articolelor CAB-IT</h1>', $html, 1) ?? $html;
-    $html = str_replace('Articole practice despre website-uri, SEO, promovare și automatizări. Alege un subiect sau caută răspunsul la întrebarea ta.', 'Alege o pagină pentru a parcurge ghidurile sau folosește căutarea din blog.', $html);
-    $html = preg_replace('~(<nav class="cabit-blog-topics"[^>]*>).*?</nav>~s', '${1}<a href="/blog/">Caută în blog</a></nav>', $html, 1) ?? $html;
     $html = preg_replace('~<title>.*?</title>~s', '<title>Arhiva articolelor | CAB-IT Expert</title>', $html, 1) ?? $html;
     $html = preg_replace('~<meta property="og:title" content="[^"]*">~', '<meta property="og:title" content="Arhiva articolelor | CAB-IT Expert">', $html, 1) ?? $html;
     $html = str_replace('href="https://cab-it.ro/blog/"', 'href="https://cab-it.ro/blog/arhiva/"', $html);
     $html = str_replace('content="https://cab-it.ro/blog/"', 'content="https://cab-it.ro/blog/arhiva/"', $html);
-    $html = str_replace('Găsește rapid articolul potrivit', 'Toate paginile bibliotecii', $html);
-    $html = str_replace('Scrie întrebarea, serviciul sau obiectivul. Sugestiile apar imediat, iar biblioteca de articole se filtrează numai după ce apeși săgeata sau Enter.', 'Alege o pagină pentru a citi articolele. Fiecare pagină conține până la 10 ghiduri, iar căutarea este disponibilă în blog.', $html);
     $html = preg_replace_callback('~<script type="application/ld\+json">(.*?)</script>~s', static function (array $match): string {
         $data = json_decode($match[1], true);
         if (!is_array($data) || !isset($data['@graph'])) {
@@ -196,7 +190,6 @@ function cabit_blog_archive_map(string $template, array $articles): string
         unset($node);
         return '<script type="application/ld+json">' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR) . '</script>';
     }, $html) ?? $html;
-    $html = preg_replace('~<span data-blog-result-context>.*?</span>~s', '<span data-blog-result-context>' . $total . ' pagini · câte 10 articole</span>', $html, 1) ?? $html;
     return $html;
 }
 
