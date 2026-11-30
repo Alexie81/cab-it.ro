@@ -163,7 +163,7 @@ $aboutSchema = (string) json_encode([
             '@id' => 'https://cab-it.ro/#organization',
             'name' => 'CAB-IT Expert',
             'legalName' => 'CAB IT EXPERT SRL',
-            'description' => 'CAB-IT Expert este o agenție digitală de familie din București. Echipa dezvoltă website-uri, magazine online și automatizări pentru firme din România.',
+            'description' => 'CAB-IT Expert este o agenție digitală de familie din București. Echipa dezvoltă website-uri, magazine online și automatizări pentru firme din toată România și din străinătate.',
             'foundingDate' => '2024',
             'taxID' => '49972605',
             'logo' => 'https://cab-it.ro/img/logo_home.png',
@@ -233,7 +233,7 @@ $aboutSchema = (string) json_encode([
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $aboutPage = shell('Despre CAB-IT Expert | Agenție de dezvoltare web din București', $aboutDescription, 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema);
-$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-4"><script defer src="/assets/js/cabit-about.js?v=20261201-3"></script>';
+$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-5"><script defer src="/assets/js/cabit-about.js?v=20261201-4"></script>';
 writePage('despre-noi', str_replace('</head>', $aboutAssets . "\n</head>", $aboutPage));
 
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');
