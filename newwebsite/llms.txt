@@ -33,6 +33,8 @@
 
 ## Articole actualizate din CMS
 
+- [Migrare site și redesign: cât costă refacerea și cum verifici traficul](https://cab-it.ro/blog/refacere-site-redesign-pret-seo-migrare/): Refaci sau muți un site? Calculează bugetul pe operațiuni, construiește harta URL și verifică redirecționările, formularele și traficul după lansare.
+- [Cum afișezi prețurile pe un site de servicii și cât costă realizarea lui](https://cab-it.ro/blog/website-pentru-servicii-cu-preturi-afisate-website-servicii-preturi-afisate/): Preț fix, tarif de pornire sau ofertă personalizată? Vezi exemple de afișare și cât costă un site de servicii, de la 999 lei fără TVA la CAB-IT.
 - [Cum alegi o firmă de creare site web și compari două oferte](https://cab-it.ro/blog/firma-creare-site-web-cum-alegi-oferta/): Cere o ofertă de creare site web cu același brief la două firme. Compară printr-un exemplu în lei costul primului an, accesurile, reviziile și suportul.
 - [Realizarea unui site web profesional: 5 etape și 4 teste înainte de lansare](https://cab-it.ro/blog/realizare-site-web-profesional-realizare-site-web-profesional/): De la prima pagină la prima cerere primită. Vezi etapele realizării unui site web, un proiect real de restaurant și patru teste pe care le poți face la predare.
 - [SEO local în București: ce primești în prima lună și cum urmărești apelurile](https://cab-it.ro/blog/seo-local-bucuresti-pret-strategie/): Compară oferte de SEO local în București. Vezi ce se livrează în primele patru săptămâni și unde verifici apelurile și cererile de traseu în Google Maps.

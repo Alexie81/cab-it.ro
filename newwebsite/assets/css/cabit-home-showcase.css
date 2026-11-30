@@ -2240,3 +2240,13 @@
   .cabit-home .portfolio-section .home-project-body b {border-radius:11px;padding:7px;justify-content:center;line-height:1.2;}
   .cabit-home .portfolio-section .home-project-body b::before {width:12px;height:12px;flex-shrink:0;}
 }
+/* Review sheet controls share the same optical centre at every breakpoint. */
+.cabit-home .testimonial-modal button.testimonial-modal__close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+.testimonial-modal__close svg { display: block; width: 16px; height: 16px; }
+.testimonial-modal .testimonial-modal__google { display: inline-flex; align-items: center; gap: 7px; }
+.testimonial-modal__google img { display: block; width: 15px; height: 15px; }
