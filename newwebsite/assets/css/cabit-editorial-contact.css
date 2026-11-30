@@ -1483,23 +1483,103 @@ body .mobile-contact__icon img { width: 27px; height: 27px; }
   }
 }
 
-/* The footer keeps its grid and uses painted surfaces inside its existing bounds. */
+/* Footer controls */
 html body footer.next-footer {
-  position:relative;isolation:isolate;border-top-color:#cbded8;
-  background:radial-gradient(ellipse at 14% 0%,#dcefe9 0,transparent 45%),radial-gradient(ellipse at 100% 30%,#e0e9f5 0,transparent 49%),#f6f9fa;
-  box-shadow:inset 0 1px #ffffffed;
+  background: #fff;
 }
-html .next-footer .next-footer-main {position:relative;isolation:isolate;}
-html .next-footer .next-footer-main::before {
-  content:"";position:absolute;inset:14px -10px 12px;z-index:-1;pointer-events:none;border:1px solid #ffffffdb;border-radius:24px;
-  background:linear-gradient(135deg,#ffffffda,#ffffff8a);box-shadow:inset 0 1px #fff,0 6px 22px #26494c09;
+.next-footer .next-footer-main h2 {
+  color: #202b30;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
-html .next-footer .next-footer-main h2 { color:#172f39;letter-spacing:-.025em; }
-html .next-footer .next-footer-main > div:nth-child(2) a,
-html .next-footer .next-footer-main > div:nth-child(3) a { color:#3e565c;text-underline-offset:4px; }
-html .next-footer .next-footer-main > div a:hover {color:#116655;}
-html .next-footer .footer-newsletter form > div {border:1px solid #c7d9d4;background:linear-gradient(140deg,#fffffffa,#f3f8f7e8);box-shadow:inset 0 1px white,0 5px 16px #113b320b;border-radius:18px;}
-html .next-footer .footer-newsletter button { background:linear-gradient(140deg,#35877a,#18594e);border-radius:13px;box-shadow:inset 0 1px #ffffff73,0 3px 8px #2b756b26; }
-html .next-footer .footer-newsletter button svg path { d:path("m9 6 6 6-6 6"); }
-html .next-footer .footer-brand .footer-partner-badge { border-color:#d7e5df;background:white;box-shadow:0 4px 14px #253c4010; }
-@media(max-width:760px){html .next-footer .next-footer-main::before {inset:7px -5px 7px;border-radius:19px;}}
+.next-footer .next-footer-main > div:not(:first-child) > a {
+  color: #4a575d;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+.next-footer .next-footer-main > div:not(:first-child) > a:hover {
+  color: #105e52;
+  text-decoration: underline;
+}
+.next-footer :is(a, button):focus-visible {
+  outline: 2px solid #227b70;
+  outline-offset: 3px;
+}
+.next-footer .footer-newsletter form > div {
+  gap: 8px;
+  padding-inline: 14px 5px;
+  border: 1px solid #ccd4d6 !important;
+  border-radius: 100px;
+  background: #f7f8f8 !important;
+  box-shadow: inset 0 1px 2px #172a3108;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.next-footer .footer-newsletter form > div::before {
+  content: "";
+  flex: 0 0 18px;
+  height: 18px;
+  background-color: #66777a;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='3.5'/%3E%3Cpath d='m4 7 6.7 5.2a2 2 0 0 0 2.6 0L20 7'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body .next-footer .footer-newsletter form > div:focus-within {
+  outline: 0;
+  border-color: #287c70 !important;
+  box-shadow: 0 0 0 3px #25796b24;
+}
+html body .next-footer .footer-newsletter input[type="email"] {
+  width: 0;
+  min-width: 0;
+  padding: 0 !important;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: 15px;
+}
+.next-footer .footer-newsletter input[type="email"]::placeholder {
+  color: #606b70;
+  opacity: 1;
+}
+.next-footer .footer-newsletter button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+  background: #1c6258;
+  box-shadow: inset 0 1px 0 #ffffff35;
+}
+.next-footer .footer-newsletter button:is(:hover, :active) {
+  background: #174e46;
+  transform: none;
+  box-shadow: inset 0 1px 0 #ffffff35;
+}
+.next-footer .footer-newsletter button:hover svg { transform: none; }
+.next-footer .footer-socials a {
+  color: #425256;
+  background: #f7f8f8;
+  border-color: #dce1e2;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 white;
+}
+.next-footer .footer-socials a:hover {
+  color: #14594f;
+  border-color: #b8cec7;
+  background: #eaf3ef;
+  transform: none;
+}
+.next-footer .footer-brand .footer-partner-badge {
+  border: 1px solid #e1e5e6;
+  border-radius: 14px;
+  background: white;
+  box-shadow: none;
+}
+.next-footer > .cabit-footer-contact {
+  border-color: transparent;
+  background: transparent;
+}
+.next-footer .cabit-footer-contact__link {
+  border-color: #dbe2e2;
+  background: #f8f9f9;
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  html body .next-footer .footer-newsletter input[type="email"] { font-size: 16px; }
+}
