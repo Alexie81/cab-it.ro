@@ -1500,9 +1500,11 @@ body .mobile-contact__icon img { width: 27px; height: 27px; }
 }
 
 body:is(.cabit-home, .cabit-next-shell) {
-  font-family: "DM Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cabit-font-family: "DM Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--cabit-font-family);
 }
 
-body:is(.cabit-home, .cabit-next-shell) :is(h1, h2, h3, h4, .launch-speed b, .audit-delivery strong, .proof-row strong) {
-  font-family: inherit;
+/* The shared typeface takes precedence over older, page-specific heading styles. */
+body:is(.cabit-home, .cabit-next-shell) :is(h1, h2, h3, h4, h5, h6, .launch-speed b, .audit-delivery strong, .proof-row strong, .price-card > strong, .faq-list summary, .conversation-form legend) {
+  font-family: var(--cabit-font-family) !important;
 }
