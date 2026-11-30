@@ -155,19 +155,29 @@ if (showcase) {
 /* Each dot selects one reachable viewport, including the final partial group. */
 document.querySelectorAll('[data-reader-controls]').forEach(controls => {
   const section = controls.closest('section');
-  const track = section.querySelector('.news-track, [data-testimonial-track], [data-home-articles]');
+  const track = section.querySelector('.news-track, [data-testimonial-track], [data-home-articles], [data-home-projects]');
   const cards = Array.from(track.children);
   const dots = controls.querySelector('[data-carousel-dots]');
   const prev = controls.querySelector('[data-carousel-prev]');
   const next = controls.querySelector('[data-carousel-next]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let offsets = [];
+  let centers = [];
   let active = 0;
   let timer;
 
   function select(index) {
     if (index < 0 || index >= offsets.length) return;
     track.scrollTo({ left: offsets[index], behavior: motion.matches ? 'instant' : 'smooth' });
+  }
+
+  function paintIndicator() {
+    if (centers.length < 2) return;
+    const x = Math.min(offsets[offsets.length - 1], Math.max(0, track.scrollLeft));
+    const i = Math.max(1, offsets.findIndex(offset => offset >= x));
+    const fraction = (x - offsets[i - 1]) / (offsets[i] - offsets[i - 1]);
+    const center = centers[i - 1] + fraction * (centers[i] - centers[i - 1]);
+    dots.style.setProperty('--dot-center', center + 'px');
   }
 
   function sync() {
@@ -199,12 +209,20 @@ document.querySelectorAll('[data-reader-controls]').forEach(controls => {
       }));
     }
     controls.hidden = offsets.length < 2;
+    const left = dots.getBoundingClientRect().left;
+    centers = Array.from(dots.children, button => {
+      const box = button.getBoundingClientRect();
+      return box.left - left + box.width / 2;
+    });
+    dots.classList.toggle('has-slider', offsets.length > 1);
+    paintIndicator();
     sync();
   }
 
   prev.addEventListener('click', () => select(active - 1));
   next.addEventListener('click', () => select(active + 1));
   track.addEventListener('scroll', () => {
+    paintIndicator();
     window.clearTimeout(timer);
     timer = window.setTimeout(sync, 55);
   }, { passive: true });
@@ -217,3 +235,54 @@ document.querySelectorAll('[data-reader-controls]').forEach(controls => {
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
   else window.addEventListener('resize', measure);
 });
+
+// The review shares the same dismissal path for the close button, backdrop and sheet gesture.
+const reviewDialog = document.querySelector('.testimonial-modal__dialog');
+if (reviewDialog) {
+  const grip = document.createElement('button');
+  grip.type = 'button';
+  grip.className = 'review-grabber';
+  grip.setAttribute('aria-label', 'Închide recenzia');
+  grip.setAttribute('data-testimonial-close', '');
+  reviewDialog.prepend(grip);
+  let pointer = null;
+  let startY = 0;
+  let distance = 0;
+  let moved = false;
+  grip.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointer = event.pointerId;
+    startY = event.clientY;
+    distance = 0;
+    moved = false;
+    grip.setPointerCapture(pointer);
+    reviewDialog.classList.add('is-dragging');
+  });
+  grip.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer) return;
+    distance = Math.max(0, event.clientY - startY);
+    moved ||= distance > 5;
+    reviewDialog.style.setProperty('--sheet-drag', distance + 'px');
+  });
+  function finishReviewDrag(event) {
+    if (event.pointerId !== pointer) return;
+    pointer = null;
+    const dismiss = event.type === 'pointerup' && distance >= Math.min(72, reviewDialog.offsetHeight * .2);
+    reviewDialog.classList.remove('is-dragging');
+    if (dismiss) reviewDialog.querySelector('.testimonial-modal__close').click();
+    reviewDialog.style.removeProperty('--sheet-drag');
+  }
+  grip.addEventListener('pointerup', finishReviewDrag);
+  grip.addEventListener('pointercancel', finishReviewDrag);
+  grip.addEventListener('lostpointercapture', finishReviewDrag);
+  grip.addEventListener('click', event => {
+    if (moved && event.detail !== 0) { event.stopPropagation(); moved = false; }
+  });
+  reviewDialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const close = reviewDialog.querySelector('.testimonial-modal__close');
+    const first = grip.offsetWidth ? grip : close;
+    if (event.shiftKey && document.activeElement === first) {event.preventDefault(); close.focus();}
+    else if (!event.shiftKey && document.activeElement === close) {event.preventDefault(); first.focus();}
+  });
+}

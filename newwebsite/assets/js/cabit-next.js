@@ -65,7 +65,7 @@
   function ensureShell() {
     if (body.classList.contains("cabit-home")) return;
     var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
-    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261130-shell-1", siteRootUrl).href;
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261130-shell-2", siteRootUrl).href;
     if (!contactStyle) {
       contactStyle = doc.createElement("link");
       contactStyle.rel = "stylesheet";
