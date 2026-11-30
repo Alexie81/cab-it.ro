@@ -141,14 +141,7 @@ writePage('servicii', shell(
     hubSchema('CollectionPage', 'servicii', 'Servicii CAB-IT Expert', $servicesDescription)
 ));
 
-$aboutMain = breadcrumbNav('Despre noi') . '
-<section class="cabit-page-header cabit-split-hero"><div class="container"><div><span class="cabit-eyebrow">CAB-IT Expert SRL · București</span><h1>Partener digital, nu doar furnizor.</h1><p>Construim soluții digitale pe care oamenii le înțeleg și afacerile le pot măsura. Combinăm dezvoltarea web, SEO, promovarea online și automatizarea într-un proces simplu și transparent.</p><div class="cabit-service-hero-actions"><a class="cabit-service-primary" href="/contact/">Hai să discutăm</a><a class="cabit-service-secondary" href="/portofoliu/">Vezi proiectele</a></div></div><figure class="cabit-brand-figure"><img src="../img/logo_home.png" alt="CAB-IT Expert SRL — Future is Online" width="560" height="195"><span>Google Partner</span></figure></div></section>
-<section class="cabit-content-section is-soft" aria-labelledby="entity-facts-title"><div class="container"><div class="cabit-section-heading"><span class="cabit-eyebrow">Identitate verificabilă</span><h2 id="entity-facts-title">Cine este CAB-IT Expert?</h2><p class="cabit-entity-answer"><strong>CAB-IT Expert este o agenție digitală din București</strong> care oferă servicii de creare website, web design, SEO, promovare online, Google Ads și automatizări digitale. Proiectul CAB-IT Expert este fondat și coordonat de Alexie Popescu, iar serviciile sunt operate legal de CAB IT EXPERT SRL, companie înființată de Florin Popescu Daniel.</p></div><dl class="cabit-entity-facts"><div><dt>Nume comercial</dt><dd>CAB-IT Expert</dd></div><div><dt>Operator</dt><dd>CAB IT EXPERT SRL · CUI 49972605</dd></div><div><dt>Servicii</dt><dd>Creare website, SEO, promovare online și automatizări digitale</dd></div><div><dt>Arie deservită</dt><dd>București, Ilfov și România · întâlniri online</dd></div><div><dt>Sediu social:</dt><dd>Str. Humulești 131-135, cod poștal 052262, București</dd></div><div><dt>Adresa:</dt><dd>Intrarea Humulești 6A, 052034 București</dd></div></dl></div></section>
-<section class="cabit-content-section"><div class="container cabit-rich-columns"><div><span class="cabit-eyebrow">Cum lucrăm</span><h2>Claritate înainte de execuție.</h2><p>Începem cu întrebările care contează: cine este clientul, ce problemă rezolvă oferta, ce acțiune trebuie să facă vizitatorul și cum verificăm rezultatul.</p><p>Nu livrăm doar pagini sau campanii. Documentăm deciziile, păstrăm administrarea simplă și construim un sistem care poate fi îmbunătățit pe baza datelor.</p></div><div class="cabit-values-grid"><article>' . icon('audit') . '<h3>Transparență</h3><p>Livrabile, termene și indicatori clar definiți.</p></article><article>' . icon('web') . '<h3>Execuție modernă</h3><p>Design responsive, performanță și administrare simplă.</p></article><article>' . icon('seo') . '<h3>Vizibilitate relevantă</h3><p>SEO și promovare conectate la cererea reală.</p></article><article>' . icon('cro') . '<h3>Rezultate măsurabile</h3><p>Urmărim solicitări, vânzări și acțiuni utile.</p></article></div></div></section>
-<section class="cabit-content-section is-soft"><div class="container"><div class="cabit-proof-grid"><article><strong>120+</strong><span>clienți mulțumiți</span></article><article><strong>200+</strong><span>proiecte finalizate</span></article><article><strong>8+</strong><span>ani de experiență profesională</span></article><article><strong>5.0</strong><span>rating pe Google</span></article></div></div></section>
-<section class="cabit-content-section" id="alexie-popescu"><div class="container cabit-rich-columns"><div><span class="cabit-eyebrow">Autor și coordonare editorială</span><h2>Alexie Popescu</h2><p><strong>Fondator al proiectului CAB-IT Expert și coordonator editorial.</strong> Documentează și revizuiește ghidurile despre creare website, SEO, promovare online, măsurarea conversiilor și automatizări digitale.</p><p>CAB IT EXPERT SRL a fost înființată legal de Florin Popescu Daniel și funcționează în actuala formă juridică din 2024. Recomandările și proiectele CAB-IT Expert sunt coordonate de Alexie Popescu, iar indicatorul de peste 8 ani se referă la experiența profesională acumulată înainte și după înființarea companiei.</p></div><div class="cabit-content-card"><h3>Principii editoriale</h3><ul><li>Nu garantăm poziții fixe în Google.</li><li>Publicăm rezultate cantitative numai după validare.</li><li>Separăm exemplele demonstrative de rezultatele clienților.</li><li>Indicăm sursele oficiale pentru informațiile despre platforme.</li><li>Actualizăm ghidurile când se schimbă procedurile sau instrumentele.</li></ul><a class="cabit-text-link" href="/blog/">Vezi ghidurile CAB-IT →</a></div></div></section>
-<section class="cabit-content-section"><div class="container"><div class="cabit-section-heading centered"><span class="cabit-eyebrow">Proces simplu</span><h2>De la idee la un sistem care produce rezultate</h2></div><ol class="cabit-timeline"><li><b>01</b><div><h3>Înțelegem afacerea</h3><p>Analizăm obiectivele, clienții și concurența.</p></div></li><li><b>02</b><div><h3>Construim strategia</h3><p>Stabilim ce merită implementat și în ce ordine.</p></div></li><li><b>03</b><div><h3>Implementăm</h3><p>Dezvoltăm, testăm și optimizăm fiecare componentă.</p></div></li><li><b>04</b><div><h3>Măsurăm</h3><p>Urmărim datele și îmbunătățim soluția.</p></div></li></ol></div></section>
-<section class="cabit-inner-cta section-shell"><span>Future is Online</span><h2>Ai un proiect în plan?</h2><p>Spune-ne ce vrei să obții, iar noi îți propunem pașii potriviți.</p><a class="button button-primary" href="/contact/">Hai să discutăm →</a></section>';
+$aboutMain = (string) file_get_contents(__DIR__ . '/about-main.html');
 $aboutSchema = (string) json_encode([
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -163,10 +156,16 @@ $aboutSchema = (string) json_encode([
             'inLanguage' => 'ro-RO',
         ],
         [
-            '@type' => 'Organization',
+            '@type' => ['Organization', 'ProfessionalService'],
             '@id' => 'https://cab-it.ro/#organization',
             'name' => 'CAB-IT Expert',
             'legalName' => 'CAB IT EXPERT SRL',
+            'foundingDate' => '2024',
+            'taxID' => '49972605',
+            'logo' => 'https://cab-it.ro/img/logo_home.png',
+            'telephone' => '+40771532949',
+            'email' => 'contact@cab-it.ro',
+            'hasMap' => 'https://www.google.com/maps?cid=11937919600482450171',
             'alternateName' => ['CAB-IT', 'Cab-IT Expert'],
             'url' => 'https://cab-it.ro/',
             'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'CUI', 'value' => '49972605'],
@@ -190,11 +189,15 @@ $aboutSchema = (string) json_encode([
                 'telephone' => '+40771532949',
                 'email' => 'contact@cab-it.ro',
                 'availableLanguage' => ['ro', 'en'],
+                '@id' => 'https://cab-it.ro/#contact-nonstop',
+                'areaServed' => 'RO',
+                'hoursAvailable' => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['https://schema.org/Monday', 'https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday', 'https://schema.org/Friday', 'https://schema.org/Saturday', 'https://schema.org/Sunday'], 'opens' => '00:00', 'closes' => '23:59'],
+                'description' => 'Sună la +40 771 532 949. Stabilim telefonic detaliile proiectului. Disponibilitate telefonică și online, 24/7.',
             ]],
             'founder' => ['@id' => 'https://cab-it.ro/despre-noi/#florin-popescu-daniel'],
             'employee' => ['@id' => 'https://cab-it.ro/despre-noi/#alexie-popescu'],
-            'knowsAbout' => ['Creare website', 'Web design', 'SEO', 'Promovare online', 'Google Ads', 'Social media', 'Automatizări digitale'],
-            'sameAs' => ['https://www.facebook.com/profile.php?id=61592087996523', 'https://www.instagram.com/cabitexpert/', 'https://www.linkedin.com/company/cab-it-expert/', 'https://www.youtube.com/@cabitexpert', 'https://www.tiktok.com/@cab.it.expert', 'https://x.com/cabitexpert'],
+            'knowsAbout' => ['Creare website', 'Web design', 'Creare magazin online', 'SEO', 'Promovare online', 'Google Ads', 'Social media', 'Automatizări digitale'],
+            'sameAs' => ['https://www.facebook.com/profile.php?id=61592087996523', 'https://www.instagram.com/cabitexpert/', 'https://www.linkedin.com/company/cab-it-expert/', 'https://www.youtube.com/@cabitexpert', 'https://www.tiktok.com/@cab.it.expert', 'https://x.com/cabitexpert', 'https://www.google.com/maps?cid=11937919600482450171', 'https://techbehemoths.com/company/cab-it-expert-srl'],
             'areaServed' => [['@type' => 'City', 'name' => 'București'], ['@type' => 'Country', 'name' => 'România']],
         ],
         [
@@ -222,7 +225,9 @@ $aboutSchema = (string) json_encode([
         ],
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-writePage('despre-noi', shell('Despre CAB-IT Expert | Agenție Digitală București', 'CAB-IT Expert este o agenție digitală din București pentru creare website, SEO, Google Ads și automatizări, cu proces transparent și rezultate măsurabile.', 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema));
+$aboutPage = shell('Despre CAB-IT Expert | Agenție digitală din București', 'Cunoaște echipa CAB-IT Expert din București, proiectele de web design și promovare și modul nostru de lucru. Sună la 0771 532 949 și discutăm despre proiect.', 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema);
+$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-1"><script defer src="/assets/js/cabit-about.js?v=20261201-1"></script>';
+writePage('despre-noi', str_replace('</head>', $aboutAssets . "\n</head>", $aboutPage));
 
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');
 $contactDescription = 'Contactează CAB-IT Expert pentru website, SEO și promovare online. Întâlnirile au loc online, cu programare.';
