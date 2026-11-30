@@ -7,12 +7,17 @@ if (showcase) {
   const dots = controls.querySelectorAll('.hero-showcase__dots i');
   const status = controls.querySelector('[data-hero-slide-status]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const queries = [
-    'creare website București',
-    'servicii web design București',
-    'creare magazin online',
+  const results = [
+    { query: 'creare magazin online', title: 'Creare magazin online | CAB-IT Expert', description: 'Magazine online cu produse, plăți și livrare. Vezi cum lucrăm și ce include proiectul.' },
+    { query: 'creare website București', title: 'Creare website în București | CAB-IT Expert', description: 'Website-uri de prezentare pentru firme. Descoperă proiectele, etapele de lucru și opțiunile de lansare.' },
+    { query: 'servicii web design București', title: 'Web design pentru firme | CAB-IT Expert', description: 'Design adaptat afacerii tale, de la prima schiță până la pagina pe care o văd clienții pe telefon.' },
   ];
   const searchQuery = track.querySelector('[data-search-query]');
+  const resultTitle = track.querySelector('[data-result-title]');
+  const resultDescription = track.querySelector('[data-result-description]');
+  let typingTimer;
+  let deleting = false;
+  let length = 0;
   const rotationDelay = 6000;
   let currentSlide = 0;
   let currentSearch = 0;
@@ -23,6 +28,39 @@ if (showcase) {
   let keyboardFocus = false;
   let scrollTimer;
   let rotationTimer;
+
+  function typeSearch() {
+    const result = results[currentSearch];
+    length = Math.max(0, Math.min(result.query.length, length + (deleting ? -1 : 1)));
+    searchQuery.textContent = result.query.slice(0, length);
+    let delay = deleting ? 38 : 82;
+    if (length === result.query.length) {
+      resultTitle.textContent = result.title;
+      resultDescription.textContent = result.description;
+      deleting = true;
+      delay = 1450;
+    } else if (length === 0) {
+      currentSearch = (currentSearch + 1) % results.length;
+      deleting = false;
+      delay = 220;
+    }
+    typingTimer = window.setTimeout(typeSearch, delay);
+  }
+
+  function syncTyping() {
+    window.clearTimeout(typingTimer);
+    if (!resultTitle || !resultDescription) return;
+    if (motion.matches) {
+      const result = results[currentSearch];
+      searchQuery.textContent = result.query;
+      resultTitle.textContent = result.title;
+      resultDescription.textContent = result.description;
+      length = result.query.length;
+      deleting = true;
+      return;
+    }
+    if (inView && !document.hidden && currentSlide === 0) typeSearch();
+  }
 
   function scheduleRotation() {
     window.clearTimeout(rotationTimer);
@@ -40,10 +78,7 @@ if (showcase) {
         slides[currentSlide].classList.remove('is-current');
         dots[currentSlide].classList.remove('is-current');
         currentSlide = slideIndex;
-        if (currentSlide === 0) {
-          currentSearch = (currentSearch + 1) % queries.length;
-          searchQuery.textContent = queries[currentSearch];
-        }
+        syncTyping();
         slides[currentSlide].classList.add('is-current');
         dots[currentSlide].classList.add('is-current');
         status.textContent = slides[currentSlide].getAttribute('aria-label');
@@ -105,11 +140,80 @@ if (showcase) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      syncTyping();
       scheduleRotation();
     }, { threshold: .25 }).observe(showcase);
   }
   document.addEventListener('visibilitychange', scheduleRotation);
   motion.addEventListener('change', scheduleRotation);
+  document.addEventListener('visibilitychange', syncTyping);
+  motion.addEventListener('change', syncTyping);
+  syncTyping();
   controls.hidden = false;
   scheduleRotation();
 }
+/* Each dot selects one reachable viewport, including the final partial group. */
+document.querySelectorAll('[data-reader-controls]').forEach(controls => {
+  const section = controls.closest('section');
+  const track = section.querySelector('.news-track, [data-testimonial-track], [data-home-articles]');
+  const cards = Array.from(track.children);
+  const dots = controls.querySelector('[data-carousel-dots]');
+  const prev = controls.querySelector('[data-carousel-prev]');
+  const next = controls.querySelector('[data-carousel-next]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let offsets = [];
+  let active = 0;
+  let timer;
+
+  function select(index) {
+    if (index < 0 || index >= offsets.length) return;
+    track.scrollTo({ left: offsets[index], behavior: motion.matches ? 'instant' : 'smooth' });
+  }
+
+  function sync() {
+    active = offsets.reduce((best, x, i) =>
+      Math.abs(x - track.scrollLeft) < Math.abs(offsets[best] - track.scrollLeft) ? i : best, 0);
+    prev.disabled = active === 0;
+    next.disabled = active === offsets.length - 1;
+    Array.from(dots.children).forEach((button, i) => button.setAttribute('aria-current', i === active ? 'page' : 'false'));
+  }
+
+  function measure() {
+    if (!cards.length) return;
+    const start = cards[0].getBoundingClientRect().left;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const perPage = Math.max(1, Math.round((track.clientWidth + gap) / (cards[0].getBoundingClientRect().width + gap)));
+    const end = Math.max(0, track.scrollWidth - track.clientWidth);
+    offsets = [];
+    for (let i = 0; i < cards.length; i += perPage) {
+      const x = Math.min(end, cards[i].getBoundingClientRect().left - start);
+      if (!offsets.length || x > offsets[offsets.length - 1] + 1) offsets.push(x);
+    }
+    if (offsets.length !== dots.childElementCount) {
+      dots.replaceChildren(...offsets.map((_, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Pagina ' + (i + 1) + ' din ' + offsets.length);
+        button.addEventListener('click', () => select(i));
+        return button;
+      }));
+    }
+    controls.hidden = offsets.length < 2;
+    sync();
+  }
+
+  prev.addEventListener('click', () => select(active - 1));
+  next.addEventListener('click', () => select(active + 1));
+  track.addEventListener('scroll', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(sync, 55);
+  }, { passive: true });
+  section.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(active + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
+  else window.addEventListener('resize', measure);
+});

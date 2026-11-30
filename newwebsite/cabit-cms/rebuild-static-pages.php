@@ -227,7 +227,7 @@ writePage('despre-noi', shell('Despre CAB-IT Expert | Agenție Digitală Bucure�
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');
 $contactDescription = 'Contactează CAB-IT Expert pentru website, SEO și promovare online. Întâlnirile au loc online, cu programare.';
 $contactPage = shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription));
-$contactStylesheet = '  <link rel="stylesheet" href="../assets/css/cabit-contact-page.css?v=20261130-1">';
+$contactStylesheet = '  <link rel="stylesheet" href="../assets/css/cabit-contact-page.css?v=20261130-2">';
 writePage('contact', str_replace('</head>', $contactStylesheet . "\n</head>", $contactPage));
 
 $pricingMain = breadcrumbNav('Prețuri') . "\n" . <<<'HTML'

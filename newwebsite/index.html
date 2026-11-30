@@ -22,8 +22,8 @@
   <meta name="twitter:title" content="Agenție Marketing și Promovare Online București | CAB-IT">
   <meta name="twitter:description" content="CAB-IT Expert oferă creare site web, SEO și promovare online pentru afaceri din București și Ilfov. Consultație gratuită, fără obligații.">
   <link rel="stylesheet" href="assets/css/cabit-home.min.css?v=20260819-5">
-  <link rel="stylesheet" href="assets/css/cabit-editorial-contact.css?v=20261130-type-2" data-cabit-editorial-contact-style>
-  <link rel="stylesheet" href="assets/css/cabit-home-showcase.css?v=20261130-reviews-1">
+  <link rel="stylesheet" href="assets/css/cabit-editorial-contact.css?v=20261130-shell-1" data-cabit-editorial-contact-style>
+  <link rel="stylesheet" href="assets/css/cabit-home-showcase.css?v=20261130-news-glass-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -198,19 +198,17 @@
       <div class="hero-showcase" data-hero-showcase role="region" aria-label="Exemple de servicii CAB-IT">
         <div class="hero-showcase__track" id="hero-showcase-track" tabindex="0" aria-label="Glisează pentru a vedea cele trei exemple">
           <figure class="hero-showcase__slide hero-search-demo is-current" aria-label="1 din 3, Promovare pe Google">
-            <figcaption><img class="hero-search-demo__mark" src="assets/img/partners/google-g-official.png" alt="" width="24" height="24"><strong>Căutare Google</strong></figcaption>
-            <div class="hero-search-demo__query">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
-              <span data-search-query>creare website București</span>
+            <figcaption class="sr-only">Exemplu de căutare Google pentru servicii web</figcaption>
+            <div class="search-mast"><img src="assets/img/partners/google-wordmark-official.png" alt="Google" width="92" height="30">
+              <div class="hero-search-demo__query" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span data-search-query>creare magazin online</span></div>
             </div>
-            <div class="hero-search-demo__result">
-              <img src="assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="96" height="89">
-              <div><small>cab-it.ro</small><strong>CAB-IT Expert</strong><span>Servicii, portofoliu și contact</span></div>
+            <div class="search-filters" aria-hidden="true"><b>Toate</b><span>Imagini</span><span>Videoclipuri</span><span>Știri</span></div>
+            <div class="search-listing">
+              <div class="search-source"><img src="assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="24" height="24"><div>CAB-IT Expert<small>cab-it.ro › servicii</small></div></div>
+              <strong class="search-title" data-result-title>Creare magazin online | CAB-IT Expert</strong>
+              <p data-result-description>Magazine online cu produse, plăți și livrare. Vezi cum lucrăm și ce include proiectul.</p>
             </div>
-            <ul class="hero-search-demo__alternatives" aria-label="Alte rezultate ilustrative">
-              <li><span><b aria-hidden="true">S</b>Studio Web</span><small>studio-web.example</small></li>
-              <li><span><b aria-hidden="true">A</b>Agenție Digitală</span><small>agentie-digitala.example</small></li>
-            </ul>
+            <div class="search-secondary" aria-hidden="true"><span class="search-source"><i>W</i> Studio Web</span><span>Design și dezvoltare web pentru companii</span></div>
             <div class="hero-search-demo__trend">
               <span>Vizibilitate în căutări</span>
               <svg viewBox="0 0 160 42" aria-hidden="true">
@@ -277,6 +275,27 @@
         <a class="mini-service reveal" href="/servicii/reclame-platite/"><span class="icon-box is-blue"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18V12l17-6v18L5 18Z"/><path d="M22 12c3 1 5 3 5 5s-2 4-5 5M9 19l2 8h5l-2-7"/></svg></span><div><strong>Google Ads</strong><small>Campanii care aduc clienți, nu doar clickuri.</small></div><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></i></a>
         <a class="mini-service reveal" href="/servicii/social-media/"><span class="icon-box is-amber"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v17H15l-6 4v-4H5V6Z"/><path d="M16 19s-6-3.4-6-7a3 3 0 0 1 5.5-1.7A3 3 0 0 1 21 12c0 3.6-5 7-5 7Z"/></svg></span><div><strong>Social Media Ads</strong><small>Conținut și reclame care conectează și vând.</small></div><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></i></a>
         <a class="mini-service reveal" href="/servicii/integrari-digitale/"><span class="icon-box is-purple"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="8" width="20" height="17" rx="5"/><path d="M16 4v4M12 16h.1M20 16h.1M11 21h10M3 14h3M26 14h3"/></svg></span><div><strong>Automatizări AI</strong><small>Soluții inteligente care economisesc timp și bani.</small></div><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></i></a>
+      </div>
+    </section>
+
+    <section class="section-shell home-news" id="noutati" aria-labelledby="news-title">
+      <header class="news-heading"><h2 id="news-title">Știri și noutăți</h2><a href="/blog/">Toate articolele <i aria-hidden="true"></i></a></header>
+      <div class="news-track">
+        <!-- HOME_NEWS_START -->
+<div class="news-pair"><article class="news-row"><a href="/blog/automatizare-comenzi-email-erp/"><div><time datetime="2026-09-29T13:57:50+03:00">29.09.2026</time><h3>Automatizare comenzi primite pe email: din mesaj și PDF în ERP</h3><p>Primești comenzi prin email sau PDF? Află cum se automatizează înregistrarea în ERP, cu verificarea produselor, cantităților și comenzilor duplicate.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/pregatire-comanda.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article>
+<article class="news-row"><a href="/blog/automatizare-preluare-facturi-furnizori/"><div><time datetime="2026-09-29T13:55:50+03:00">29.09.2026</time><h3>Preluare automată a facturilor de la furnizori: extragere, verificare și import</h3><p>Automatizează preluarea facturilor primite: câmpuri extrase, verificări, documente duplicate și import controlat în aplicația folosită de firmă.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/documente-oferta.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article></div>
+<div class="news-pair"><article class="news-row"><a href="/blog/automatizare-verificare-factura-comanda-receptie/"><div><time datetime="2026-09-29T13:53:50+03:00">29.09.2026</time><h3>Verificare automată între factură, comandă de achiziție și recepție</h3><p>Compară automat factura furnizorului cu achiziția aprobată și recepția. Află cum tratezi diferențele, livrările parțiale și aprobarea excepțiilor.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/analiza-raport.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article>
+<article class="news-row"><a href="/blog/automatizare-deconturi-cheltuieli-aprobare/"><div><time datetime="2026-09-29T13:51:50+03:00">29.09.2026</time><h3>Automatizare deconturi de cheltuieli: de la bon la aprobare</h3><p>Organizează deconturile angajaților într-un flux cu documente, categorii, aprobări și export. Vezi ce ceri furnizorului și cum controlezi excepțiile.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/analiza-costuri.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article></div>
+<div class="news-pair"><article class="news-row"><a href="/blog/automatizare-clasificare-documente-dosare/"><div><time datetime="2026-09-29T13:49:50+03:00">29.09.2026</time><h3>Clasificare automată a documentelor: dosare organizate fără mutări manuale</h3><p>Grupează documentele după tip, proiect și client, cu verificarea excepțiilor. Află ce presupune o automatizare de arhivare și ce drepturi trebuie păstrate.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/formulare-digitale.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article>
+<article class="news-row"><a href="/blog/automatizare-colectare-documente-contabilitate/"><div><time datetime="2026-09-29T13:47:50+03:00">29.09.2026</time><h3>Colectare automată de documente pentru firme de contabilitate</h3><p>Redu căutarea documentelor lipsă cu un flux lunar pe client: solicitări, încărcări, verificări și statusuri clare pentru firma de contabilitate.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/deviz-partial.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article></div>
+<div class="news-pair"><article class="news-row"><a href="/blog/automatizare-comparare-oferte-furnizori/"><div><time datetime="2026-09-29T13:45:50+03:00">29.09.2026</time><h3>Comparare automată a ofertelor de la furnizori: preț, cantități și condiții</h3><p>Compară ofertele de achiziție pe aceeași bază: ambalare, cantitate, transport, monedă și termen. Vezi ce automatizezi și ce decizie rămâne la cumpărător.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/lista-pret-b2b.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article>
+<article class="news-row"><a href="/blog/automatizare-cereri-interne-achizitie/"><div><time datetime="2026-09-29T13:43:50+03:00">29.09.2026</time><h3>Automatizare cereri interne de achiziție: cine aprobă și ce se comandă</h3><p>Transformă solicitările angajaților în achiziții urmărite: buget, aprobator, comandă și recepție. Află ce trebuie definit înainte de implementare.</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div><img src="/assets/img/blog/editorial-december-2026/formular-telefon.webp" alt="" width="224" height="148" loading="lazy" decoding="async"></a></article></div>
+        <!-- HOME_NEWS_END -->
+      </div>
+      <div class="project-carousel-controls" data-reader-controls role="group" aria-label="Navigare noutăți" hidden>
+        <button type="button" data-carousel-prev aria-label="Noutățile anterioare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="project-carousel-dots" data-carousel-dots role="group" aria-label="Pagini"></div>
+        <button type="button" data-carousel-next aria-label="Noutățile următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </section>
 
@@ -507,9 +526,9 @@
         <article class="testimonial-card reveal"><div class="testimonial-card__top"><span>AD</span><div><strong>Auto La Domiciliu</strong><small>Website · SEO local</small></div><i class="testimonial-google" role="img" aria-label="Recenzie Google"><img src="assets/img/partners/google-g-official.png" width="13" height="13" alt="" loading="lazy" decoding="async"> Google</i></div><div class="testimonial-stars" role="img" aria-label="5 din 5 stele">★★★★★</div><p>Website simplu de folosit pe telefon și poziționare mai bună în Google.</p><button type="button" class="testimonial-more">Citește recenzia <span>→</span></button><blockquote class="testimonial-full-text" hidden>Cab-IT ne-a ajutat cu site-ul și cu poziționarea în Google pentru serviciul nostru de reparații auto la domiciliu. Site-ul e simplu de folosit și se încarcă bine pe telefon, ceea ce contează mult pentru clienții care ne caută pe drum. Au fost disponibili ori de câte ori am avut nevoie de o modificare.</blockquote></article>
         <article class="testimonial-card reveal"><div class="testimonial-card__top"><span>IA</span><div><strong>Ioana Aura</strong><small>Administrator Maison Bébé</small></div><i class="testimonial-google" role="img" aria-label="Recenzie Google"><img src="assets/img/partners/google-g-official.png" width="13" height="13" alt="" loading="lazy" decoding="async"> Google</i></div><div class="testimonial-stars" role="img" aria-label="5 din 5 stele">★★★★★</div><p>Website modern și elegant, adaptat atent identității premium Maison Bébé.</p><button type="button" class="testimonial-more">Citește recenzia <span>→</span></button><blockquote class="testimonial-full-text" hidden>Am colaborat cu CAB-IT Expert pentru realizarea website-ului maison-bebe.ro și sunt foarte mulțumită de rezultat. Site-ul este modern, elegant, ușor de utilizat și adaptat foarte bine specificului brandului Maison Bébé. Comunicarea a fost promptă, cerințele mele au fost înțelese și implementate cu atenție, iar pe tot parcursul proiectului am primit sprijin și soluții potrivite. Recomand CAB-IT Expert pentru profesionalism, seriozitate și implicare.</blockquote></article>
         <article class="testimonial-card reveal"><div class="testimonial-card__top"><span>GA</span><div><strong>George Alin</strong><small>Administrator IFY</small></div><i class="testimonial-google" role="img" aria-label="Recenzie Google"><img src="assets/img/partners/google-g-official.png" width="13" height="13" alt="" loading="lazy" decoding="async"> Google</i></div><div class="testimonial-stars" role="img" aria-label="5 din 5 stele">★★★★★</div><p>Colaborare profesionistă, cu răbdare și comunicare foarte bună.</p><button type="button" class="testimonial-more">Citește recenzia <span>→</span></button><blockquote class="testimonial-full-text" hidden>Super de treabă, are răbdare și profesionist! 🤗</blockquote></article>      </div>
-      <div class="project-carousel-controls testimonial-carousel-controls" data-testimonial-carousel-controls role="group" aria-label="Navigare recenzii">
+      <div class="project-carousel-controls testimonial-carousel-controls" data-reader-controls role="group" aria-label="Navigare recenzii">
         <button type="button" data-carousel-prev aria-label="Recenziile anterioare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div class="project-carousel-dots" data-carousel-dots aria-hidden="true"></div>
+        <div class="project-carousel-dots" data-carousel-dots role="group" aria-label="Pagini"></div>
         <button type="button" data-carousel-next aria-label="Recenziile următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </section>
@@ -574,9 +593,9 @@
 <article class="cabit-blog-card has-cover-image"><a class="cabit-blog-card__link" href="/blog/cum-creezi-corect-un-cont-google-merchant-center-pentru-un-magazin-online-romanesc/"><div class="cabit-article-visual cabit-article-visual--card has-image"><img src="assets/img/blog/final-definitiv-2026/cum-creezi-corect-un-cont-google-merchant-center-pentru-un-magazin-online-romanesc.webp" alt="Ilustrație pentru Cum creezi corect un cont Google Merchant Center pentru un magazin online românesc" width="1200" height="630" loading="lazy" decoding="async"></div><div class="cabit-blog-card__body"><div class="cabit-blog-card__meta"><span>Google Merchant Center: pornire și configurare</span><time datetime="2026-08-20T21:00:53+03:00">20.08.2026, 21:00</time></div><h3>Cum creezi corect un cont Google Merchant Center pentru un magazin online românesc</h3><p>Pentru „cum creezi cont Google Merchant Center”, verifică mai întâi datele produsului din sursă și pagina finală văzută de client. În analiza „cum creezi cont Google Merchant Center”, aplică o singură schimbare — corectează o singură familie de erori…</p><span class="cabit-text-link">Citește articolul <span aria-hidden="true">→</span></span></div></a></article>
 <!-- CMS_HOME_ARTICLES_END -->
       </div>
-      <div class="project-carousel-controls article-carousel-controls" data-article-carousel-controls role="group" aria-label="Navigare ghiduri">
+      <div class="project-carousel-controls article-carousel-controls" data-reader-controls role="group" aria-label="Navigare ghiduri">
         <button type="button" data-carousel-prev aria-label="Ghidurile anterioare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div class="project-carousel-dots" data-carousel-dots aria-hidden="true"></div>
+        <div class="project-carousel-dots" data-carousel-dots role="group" aria-label="Pagini"></div>
         <button type="button" data-carousel-next aria-label="Ghidurile următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </section>
@@ -630,6 +649,6 @@
     <span class="mobile-contact__tooltip" role="tooltip"><span class="mobile-contact__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Hai să discutăm</span></span>
   </a>
   <script defer src="assets/js/cabit-next.min.js?v=20261130-mobile-nav-1"></script>
-  <script defer src="assets/js/cabit-home-showcase.js?v=20261129-4"></script>
+  <script defer src="assets/js/cabit-home-showcase.js?v=20261130-news-glass-1"></script>
 </body>
 </html>

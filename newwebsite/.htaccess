@@ -18,6 +18,8 @@ ErrorDocument 404 /404/index.html
     RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
     RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
 
+    RewriteRule ^$ home-news.php [END]
+
     # Păstrează semnalele acumulate de articolele mutate în iulie 2026.
     RewriteRule ^blog/cat-costa-website-profesional-2026/?$ /blog/cat-costa-un-site-web-profesional/ [R=301,L,NE]
     RewriteRule ^blog/prioritati-seo-pentru-imm/?$ /blog/optimizare-seo-pentru-site/ [R=301,L,NE]
