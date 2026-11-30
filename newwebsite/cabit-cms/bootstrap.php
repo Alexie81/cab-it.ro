@@ -1055,7 +1055,7 @@ function cms_update_portfolio_index(PDO $pdo): void
     $homeCards = [];
     foreach ($works as $work) {
         $image = cms_relative_asset($work['cover_image'], 0);
-        $homeCards[] = '<article class="home-project-card reveal"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="home-project-media"><img src="' . cms_e($image) . '" alt="' . cms_e($work['title']) . ' — proiect CAB-IT" loading="lazy" decoding="async"></div><div class="home-project-body"><span>' . cms_e($work['category_name'] ?: 'Proiect digital') . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['meta_description']) . '</p><b>Vezi studiul de caz →</b></div></a></article>';
+        $homeCards[] = '<article class="home-project-card reveal"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="home-project-media"><img src="' . cms_e($image) . '" alt="' . cms_e($work['title']) . ' — proiect CAB-IT" loading="lazy" decoding="async"></div><div class="home-project-body"><span>' . cms_e($work['category_name'] ?: 'Proiect digital') . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['meta_description']) . '</p><b>Vezi studiul de caz</b></div></a></article>';
     }
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/index.html', '<!-- CMS_HOME_PROJECTS_START -->', '<!-- CMS_HOME_PROJECTS_END -->', implode("\n", $homeCards));
 
@@ -1067,7 +1067,16 @@ function cms_update_portfolio_index(PDO $pdo): void
             $featuredImage = 'assets/img/case-studies/ify-ro-480.webp';
             $featuredDimensions = ' width="800" height="369" srcset="assets/img/case-studies/ify-ro-480.webp 480w, assets/img/case-studies/ify-ro-800.webp 800w, assets/img/case-studies/ify-ro.webp 1536w" sizes="(max-width: 700px) calc(100vw - 58px), 50vw"';
         }
-        $featured = '<section class="featured-project featured-project-wide section-shell reveal" aria-labelledby="featured-project-title"><div class="card-heading"><span>Proiect recent</span><a href="/portofoliu/">Vezi toate proiectele →</a></div><div class="featured-project-body"><img src="' . cms_e($featuredImage) . '" alt="Website ' . cms_e($latest['title']) . ' realizat de CAB-IT Expert"' . $featuredDimensions . ' loading="lazy" decoding="async"><div><span class="project-tag">' . cms_e($latest['category_name'] ?: 'Proiect digital') . '</span><h2 id="featured-project-title">' . cms_e($latest['title']) . '</h2><p>' . cms_e($latest['meta_description']) . '</p><a class="button button-ghost" href="/portofoliu/' . cms_e($latest['slug']) . '/">Vezi studiul de caz <span>→</span></a></div></div></section>';
+        $featuredPhone = '';
+        if ((string) $latest['slug'] === 'g-trots-platforma-service-magazin-automatizari'
+            && is_file(CABIT_PUBLIC_ROOT . '/assets/img/case-studies/g-trots-01-website-service-light.webp')
+            && is_file(CABIT_PUBLIC_ROOT . '/assets/img/case-studies/g-trots-09-aplicatie-mobila-shop.webp')) {
+            $featuredImage = 'assets/img/case-studies/g-trots-01-website-service-light.webp';
+            $featuredDimensions = ' width="1800" height="852"';
+            $featuredContainStyle = '';
+            $featuredPhone = '<img class="featured-project-phone" src="assets/img/case-studies/g-trots-09-aplicatie-mobila-shop.webp" alt="Aplicația G-Trots pe telefon" width="760" height="1690" loading="lazy" decoding="async">';
+        }
+        $featured = '<section class="featured-project featured-project-wide section-shell reveal" aria-labelledby="featured-project-title"><div class="card-heading"><h2 id="featured-project-title">Proiect recent</h2><a class="featured-projects-button" href="/portofoliu/">Vezi portofoliul <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div><div class="featured-project-body"><div class="featured-project-visual' . ($featuredPhone !== '' ? ' featured-project-visual--devices' : '') . '"><img src="' . cms_e($featuredImage) . '" alt="Website ' . cms_e($latest['title']) . ' realizat de CAB-IT Expert"' . $featuredDimensions . ' loading="lazy" decoding="async">' . $featuredPhone . '</div><div class="featured-project-copy"><span class="project-tag">' . cms_e($latest['category_name'] ?: 'Proiect digital') . '</span><h3>' . cms_e($latest['title']) . '</h3><p>' . cms_e($latest['meta_description']) . '</p><a class="button button-ghost" href="/portofoliu/' . cms_e($latest['slug']) . '/">Vezi studiul de caz <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div></div></section>';
         cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/index.html', '<!-- CMS_FEATURED_PROJECT_START -->', '<!-- CMS_FEATURED_PROJECT_END -->', $featured);
     }
 }
