@@ -217,7 +217,6 @@ $aboutSchema = (string) json_encode([
             'name' => 'Alexie Popescu',
             'url' => 'https://cab-it.ro/despre-noi/#alexie-popescu',
             'jobTitle' => 'Fondator principal al proiectului CAB-IT Expert',
-            'image' => 'https://cab-it.ro/assets/img/about/alexie-popescu-github.jpg',
             'description' => 'Fondator principal al proiectului CAB-IT Expert și coordonator al echipei. Are 9 ani de experiență în dezvoltare web și automatizări și lucrează cu platforme MLM și modele lingvistice mari (LLM).',
             'sameAs' => ['https://github.com/Alexie81', 'https://www.linkedin.com/in/alexie-popescu-756a34309/'],
             'worksFor' => ['@id' => 'https://cab-it.ro/#organization'],
@@ -234,7 +233,7 @@ $aboutSchema = (string) json_encode([
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $aboutPage = shell('Despre CAB-IT Expert | Agenție de dezvoltare web din București', $aboutDescription, 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema);
-$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-2"><script defer src="/assets/js/cabit-about.js?v=20261201-2"></script>';
+$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-3"><script defer src="/assets/js/cabit-about.js?v=20261201-2"></script>';
 writePage('despre-noi', str_replace('</head>', $aboutAssets . "\n</head>", $aboutPage));
 
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');

@@ -215,7 +215,6 @@ body.cabit-page-about main {
 .about-story-photo, .about-workflow { margin: 0; }
 .about-story-brand .about-story-photo img { width: 100%; height: auto; border: 1px solid var(--about-line); border-radius: 12px; box-shadow: 0 8px 24px #204a3b0d; }
 .about-story-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--about-muted); }
-.about-person-head .about-portrait { flex: none; width: clamp(74px,8vw,108px); height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 2px 6px #193b3230; }
 .about-workflow { padding: 14px; margin-top: 16px; border-radius: 16px; background: #f2f7f5; }
 .about-workflow figcaption { font-size: 13px; font-weight: 600; color: var(--about-muted); margin-bottom: 8px; }
 .about-workflow ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; list-style: none; gap: 7px; }
@@ -267,3 +266,32 @@ body.cabit-page-about main {
 .about-hero .about-badge img { object-fit: contain; }
 .about-person .about-profiles .about-link { padding-inline: 13px; border-radius: 18px; background: #e6f0ec; }
 .about-person .about-profiles .about-link:last-child { background: #e5eef7; color: #285a7e; }
+
+.about-studio .about-readme { background: white; border: 1px solid var(--about-line); border-radius: 26px; overflow: hidden; }
+.about-readme-intro {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); align-items: center;
+  gap: clamp(20px,4vw,60px); padding: clamp(24px,4vw,52px);
+  color: #f3fbfa; background: radial-gradient(ellipse at 92% 20%, #245657, transparent 53%), #182b36;
+}
+.about-readme .about-source { display: inline-flex; gap: 5px; align-items: center; min-height: 34px; color: #b6e1d3; font: 500 14px/1.5 ui-monospace, monospace; }
+.about-source svg { width: 14px; height: 14px; }
+.about-readme #about-readme-title { margin: 4px 0; color: white; font-size: clamp(32px,3.8vw,56px); }
+.about-readme-intro .about-readme-role { color: #c9e6d9; font-size: 15px; }
+.about-readme-bio p { color: #e7f2ef; font-size: 16px; }
+.about-readme-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.about-readme-links a { display: inline-flex; align-items: center; min-height: 42px; color: #dcf4ed; font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.about-tech-stack { padding: clamp(20px,3.6vw,48px); }
+.about-tech-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px clamp(19px,4vw,56px); margin-top: 22px; }
+.about-tech-group { border-top: 1px solid var(--about-line); }
+.about-tech-group h4 { margin: 12px 0; font-size: 15px; font-weight: 650; color: var(--about-ink); }
+.about-tech-group ul { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.about-tech-group li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; min-height: 38px; border: 1px solid #e0e9e5; border-radius: 11px; background: #f8fbfa; color: #213e40; font-size: 13px; font-weight: 550; line-height: 1.2; }
+.about-tech-group img { flex: none; width: 23px; height: 23px; object-fit: contain; }
+.about-readme .about-source:focus-visible, .about-readme-links a:focus-visible { outline-color: #b8efdc; }
+@media (max-width: 700px) {
+  .about-readme-intro, .about-tech-groups { grid-template-columns: minmax(0,1fr); }
+  .about-readme-intro { gap: 12px; }
+  .about-tech-groups { gap: 18px; }
+  .about-tech-group li { padding: 5px 8px; }
+  .about-studio .about-readme { border-radius: 18px; }
+}
