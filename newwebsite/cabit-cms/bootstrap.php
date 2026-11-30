@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/article-covers.php';
 
 const CABIT_SEO_RELEASE_DATE = '2026-08-19';
 
@@ -539,6 +540,7 @@ function cms_article_visual_markup(array $article, array $metadata, int $depth, 
 
 function cms_article_card_markup(array $article, int $depth = 1): string
 {
+    $article = cabit_article_with_editorial_cover($article, CABIT_PUBLIC_ROOT);
     $metadata = cms_article_metadata($article);
     $label = trim((string) ($metadata['cluster'] ?? 'Articol'));
     $city = trim((string) ($metadata['city'] ?? ''));
@@ -658,8 +660,8 @@ function cms_smart_article_recommendations(array $article, array $metadata): str
 
     $cards = '';
     foreach (array_slice($ranked, 0, 3) as $recommendation) {
-        $candidate = $recommendation['article'];
-        $candidateMetadata = $recommendation['metadata'];
+        $candidate = cabit_article_with_editorial_cover($recommendation['article'], CABIT_PUBLIC_ROOT);
+        $candidateMetadata = cms_article_metadata($candidate);
         $candidateCluster = (string) ($candidateMetadata['cluster'] ?? 'Ghid CAB-IT');
         $cards .= '<a class="cabit-smart-related-card' . (cms_article_has_cover_image($candidate) ? ' has-cover-image' : ' has-fallback-visual') . '" href="/blog/' . cms_e($candidate['slug']) . '/"><figure>' . cms_article_visual_markup($candidate, $candidateMetadata, 2, 'related') . '</figure><span>' . cms_e($candidateCluster) . '</span><strong>' . cms_e($candidate['title']) . '</strong><small>Citește ghidul <b aria-hidden="true">→</b></small></a>';
     }
@@ -681,6 +683,7 @@ function cms_article_contact(): string
 
 function cms_article_page(array $article): string
 {
+    $article = cabit_article_with_editorial_cover($article, CABIT_PUBLIC_ROOT);
     $metadata = cms_article_metadata($article);
     $title = cms_e($article['title']);
     $seoTitle = cms_e($article['seo_title']);
@@ -893,6 +896,7 @@ function cms_update_blog_index(PDO $pdo): void
     $searchEntries = [];
     $knowledgeEntries = [];
     foreach ($displayArticles as $article) {
+        $article = cabit_article_with_editorial_cover($article, CABIT_PUBLIC_ROOT);
         $metadata = cms_article_metadata($article);
         $coverImage = trim((string) ($article['cover_image'] ?? ''));
         $image = cms_article_has_cover_image($article)

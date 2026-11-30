@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/cabit-cms/article-covers.php';
+
 // The homepage keeps a static copy of the news for fallback and offline use.
 function cabit_home_news_rows(string $root, int $now): string
 {
@@ -45,19 +47,8 @@ function cabit_home_news_rows(string $root, int $now): string
         }
         $image = preg_replace('~^https://cab-it\.ro/~', '/', $image);
         if ($image === '') {
-            $covers = [
-                'automatizare-comenzi-email-erp' => 'pregatire-comanda',
-                'automatizare-preluare-facturi-furnizori' => 'documente-oferta',
-                'automatizare-verificare-factura-comanda-receptie' => 'analiza-raport',
-                'automatizare-deconturi-cheltuieli-aprobare' => 'analiza-costuri',
-                'automatizare-clasificare-documente-dosare' => 'formulare-digitale',
-                'automatizare-colectare-documente-contabilitate' => 'deviz-partial',
-                'automatizare-comparare-oferte-furnizori' => 'lista-pret-b2b',
-                'automatizare-cereri-interne-achizitie' => 'formular-telefon',
-            ];
-            if (isset($covers[$slug])) {
-                $image = '/assets/img/blog/editorial-december-2026/' . $covers[$slug] . '.webp';
-            }
+            $cover = cabit_editorial_cover($root, $slug, $entry['title']);
+            $image = $cover['image'] ?? '';
         }
         $thumb = preg_match('~^/(?:assets|uploads|img)/~', $image)
             ? '<img src="' . $escape($image) . '" alt="" width="224" height="148" loading="lazy" decoding="async">' : '';
