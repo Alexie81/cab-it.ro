@@ -1571,15 +1571,6 @@ html body .next-footer .footer-newsletter input[type="email"] {
   background: white;
   box-shadow: none;
 }
-.next-footer > .cabit-footer-contact {
-  border-color: transparent;
-  background: transparent;
-}
-.next-footer .cabit-footer-contact__link {
-  border-color: #dbe2e2;
-  background: #f8f9f9;
-  box-shadow: none;
-}
 @media (max-width: 760px) {
   html body .next-footer .footer-newsletter input[type="email"] { font-size: 16px; }
 }
