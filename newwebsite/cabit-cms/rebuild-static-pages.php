@@ -142,6 +142,7 @@ writePage('servicii', shell(
 ));
 
 $aboutMain = (string) file_get_contents(__DIR__ . '/about-main.html');
+$aboutDescription = 'Descoperă povestea CAB-IT Expert, agenție digitală de familie din București. Cunoaște-i pe Alexie și Florin Popescu și vezi proiectele de dezvoltare web și automatizare.';
 $aboutSchema = (string) json_encode([
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -150,6 +151,8 @@ $aboutSchema = (string) json_encode([
             '@id' => 'https://cab-it.ro/despre-noi/#about',
             'url' => 'https://cab-it.ro/despre-noi/',
             'name' => 'Despre CAB-IT Expert',
+            'description' => $aboutDescription,
+            'mainEntity' => ['@id' => 'https://cab-it.ro/#organization'],
             'about' => [['@id' => 'https://cab-it.ro/#organization'], ['@id' => 'https://cab-it.ro/despre-noi/#alexie-popescu']],
             'isPartOf' => ['@id' => 'https://cab-it.ro/#website'],
             'breadcrumb' => ['@id' => 'https://cab-it.ro/despre-noi/#breadcrumb'],
@@ -160,6 +163,7 @@ $aboutSchema = (string) json_encode([
             '@id' => 'https://cab-it.ro/#organization',
             'name' => 'CAB-IT Expert',
             'legalName' => 'CAB IT EXPERT SRL',
+            'description' => 'CAB-IT Expert este o agenție digitală de familie din București. Echipa dezvoltă website-uri, magazine online și automatizări pentru firme din România.',
             'foundingDate' => '2024',
             'taxID' => '49972605',
             'logo' => 'https://cab-it.ro/img/logo_home.png',
@@ -204,16 +208,20 @@ $aboutSchema = (string) json_encode([
             '@type' => 'Person',
             '@id' => 'https://cab-it.ro/despre-noi/#florin-popescu-daniel',
             'name' => 'Florin Popescu Daniel',
-            'description' => 'Fondator legal al CAB IT EXPERT SRL',
+            'description' => 'A înființat societatea CAB IT EXPERT SRL și este proprietarul ei. Are peste 25 de ani de experiență în IT, cu accent pe dezvoltare software în .NET și automatizarea proceselor în Excel.',
+            'knowsAbout' => ['Dezvoltare software în .NET', 'Automatizarea proceselor în Excel'],
         ],
         [
             '@type' => 'Person',
             '@id' => 'https://cab-it.ro/despre-noi/#alexie-popescu',
             'name' => 'Alexie Popescu',
             'url' => 'https://cab-it.ro/despre-noi/#alexie-popescu',
-            'jobTitle' => 'Fondator al proiectului CAB-IT Expert și coordonator editorial',
+            'jobTitle' => 'Fondator principal al proiectului CAB-IT Expert',
+            'image' => 'https://cab-it.ro/assets/img/about/alexie-popescu-github.jpg',
+            'description' => 'Fondator principal al proiectului CAB-IT Expert și coordonator al echipei. Are 9 ani de experiență în dezvoltare web și automatizări și lucrează cu platforme MLM și modele lingvistice mari (LLM).',
+            'sameAs' => ['https://github.com/Alexie81', 'https://www.linkedin.com/in/alexie-popescu-756a34309/'],
             'worksFor' => ['@id' => 'https://cab-it.ro/#organization'],
-            'knowsAbout' => ['Creare website', 'SEO', 'Promovare online', 'Google Ads', 'Analytics', 'Automatizări digitale'],
+            'knowsAbout' => ['Dezvoltare web', 'Automatizări digitale', 'Platforme MLM', 'Modele lingvistice mari (LLM)', 'SEO'],
         ],
         [
             '@type' => 'BreadcrumbList',
@@ -225,12 +233,12 @@ $aboutSchema = (string) json_encode([
         ],
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-$aboutPage = shell('Despre CAB-IT Expert | Agenție digitală din București', 'Cunoaște echipa CAB-IT Expert din București, proiectele de web design și promovare și modul nostru de lucru. Sună la 0771 532 949 și discutăm despre proiect.', 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema);
-$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-1"><script defer src="/assets/js/cabit-about.js?v=20261201-1"></script>';
+$aboutPage = shell('Despre CAB-IT Expert | Agenție de dezvoltare web din București', $aboutDescription, 'despre-noi/', 'cabit-page-about', $aboutMain, $aboutSchema);
+$aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-2"><script defer src="/assets/js/cabit-about.js?v=20261201-2"></script>';
 writePage('despre-noi', str_replace('</head>', $aboutAssets . "\n</head>", $aboutPage));
 
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');
-$contactDescription = 'Contactează CAB-IT Expert pentru website, SEO și promovare online. Întâlnirile au loc online, cu programare.';
+$contactDescription = 'Sună la +40 771 532 949 pentru creare website, SEO, campanii sau automatizări. Echipa CAB-IT Expert din București este disponibilă telefonic și online, 24/7.';
 $contactPage = shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription));
 $contactStylesheet = '  <link rel="stylesheet" href="../assets/css/cabit-contact-page.css?v=20261130-2">';
 writePage('contact', str_replace('</head>', $contactStylesheet . "\n</head>", $contactPage));
