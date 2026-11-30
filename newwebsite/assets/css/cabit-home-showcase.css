@@ -1320,12 +1320,30 @@
 }
 
 .cabit-home .featured-project-wide .featured-project-body .button {
-  gap: 8px;
-  background: linear-gradient(145deg, #258174, #15564f);
-  box-shadow: 0 8px 20px #12554e26, inset 0 1px #ffffff40;
+  gap: 11px;
+  padding: 6px 7px 6px 15px;
+  border-color: #c9e0d7;
+  color: #1b594f;
+  background: #e8f5ee;
+  box-shadow: inset 0 1px 0 #fff;
+  font-weight: 720;
 }
 
-.cabit-home .featured-project-wide .featured-project-body .button:is(:hover, :focus-visible) { filter: brightness(1.1); }
+.cabit-home .featured-project-wide .featured-project-body .button svg {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border: 1px solid #d7e7e2;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cabit-home .featured-project-wide .featured-project-body .button::after { content: none; }
+
+.cabit-home .featured-project-wide .featured-project-body .button:is(:hover, :focus-visible) {
+  border-color: #8fbab1;
+  background: #d9eee6;
+}
 
 .cabit-home .services-showcase .services-editorial-heading {
   display: grid;
@@ -1696,13 +1714,50 @@
 
   .cabit-home .portfolio-section { --project-gap: 8px; width: calc(100% - 22px); padding-inline: 11px; }
   .cabit-home .portfolio-section .split-heading > .button { justify-self: start; }
-  .cabit-home .home-project-media { height: auto; aspect-ratio: 4 / 3; }
-  .cabit-home .home-project-media img[style] { padding: 6px !important; }
-  .cabit-home .home-project-body { padding: 9px; }
-  .cabit-home .home-project-body > span { font-size: 9px; }
+  .cabit-home .home-project-card { border-radius: 16px; }
+  .cabit-home .home-project-media { height: auto; aspect-ratio: 7 / 5; }
+  .cabit-home .home-project-media img[style] { padding: 12px !important; }
+  .cabit-home .home-project-media img[style][width="2560"] {
+    object-fit: cover !important;
+    object-position: center top;
+    padding: 0 !important;
+  }
+  .cabit-home .home-project-body { padding: 9px 10px 6px; }
+  .cabit-home .home-project-body > span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 9px;
+  }
   .cabit-home .home-project-body h3 { font-size: clamp(14px, 3.6vw, 19px); }
-  .cabit-home .home-project-body p { margin-bottom: 9px; font-size: 12px; }
-  .cabit-home .home-project-body b { gap: 5px; padding-inline: 7px; font-size: 11px; }
+  .cabit-home .home-project-body p { display: none; }
+  .cabit-home .home-project-body b {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: auto;
+    padding: 8px 0;
+    border: 0;
+    border-top: 1px solid #edf2f0;
+    border-radius: 0;
+    color: #245d54;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .cabit-home .home-project-body b::after {
+    width: 7px;
+    height: 7px;
+    flex-basis: 7px;
+    margin-inline-end: 4px;
+  }
+  .cabit-home .home-project-card > a:is(:hover, :focus-visible) b {
+    color: #123e37;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
   .cabit-home .home-project-carousel .project-carousel-controls > button {
     position: static;
