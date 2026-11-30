@@ -930,49 +930,137 @@
 .cabit-home .price-card .button-primary { background: #156b5f; }
 .cabit-home .pricing-section a.text-link { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; }
 
-.cabit-home .contact-section {
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-  justify-items: stretch;
-  gap: clamp(16px, 3.8vw, 52px);
-  color: var(--ink);
+.cabit-home main > :is(.home-editorial, .contact-section) {
+  width: min(calc(100% - 32px), 1500px);
+  margin-inline: auto;
 }
 
-.cabit-home .contact-copy { padding: 0; text-align: left; }
-.cabit-home .contact-copy h2 { margin-top: 0; color: var(--ink); font-size: clamp(25px, 3.2vw, 44px); line-height: 1.12; }
-.cabit-home .contact-copy > p { margin: 8px 0 0; color: var(--home-copy); font-size: 15px; line-height: 1.45; }
-.cabit-home .contact-direct { justify-items: stretch; gap: 7px; margin-top: 16px; }
+.cabit-home .contact-section {
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 84px);
+  padding: clamp(28px, 4.5vw, 64px);
+  border: 1px solid #d4e4e0;
+  border-radius: clamp(22px, 3vw, 40px);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 0 100%, #d7eee5 0, transparent 57%),
+    radial-gradient(ellipse at 96% 0, #dfedf9 0, transparent 58%), #f6faf9;
+  box-shadow: inset 0 1px 0 #fff, 0 12px 36px #213e4b0b;
+}
 
+.cabit-home .contact-copy { min-width: 0; padding: 0; text-align: left; }
+.cabit-home .contact-copy h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(29px, 3.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.cabit-home .contact-copy > p { margin: 10px 0 0; color: #435965; font-size: 15px; line-height: 1.5; }
+
+.cabit-home .contact-direct {
+  width: min(100%, 440px);
+  gap: 0;
+  margin-top: clamp(16px, 2vw, 28px);
+  padding: 2px 14px;
+  border: 1px solid #d4e4df;
+  border-radius: 21px;
+  background: #ffffffbd;
+  box-shadow: inset 0 1px 0 #fff;
+}
 .cabit-home .contact-direct > a {
   width: 100%;
-  gap: 8px;
-  padding: 6px 9px;
-  border-color: #ffffffed;
-  border-radius: 13px;
-  background: #ffffffba;
+  min-height: 55px;
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-
-.cabit-home .contact-direct > a:hover { border-color: #a9cfc4; background: #fff; transform: none; }
-.cabit-home .contact-direct i { width: 32px; height: 32px; border-radius: 10px; color: #24675d; background: #deeee8; box-shadow: none; }
-.cabit-home .contact-direct svg { width: 17px; height: 17px; }
-.cabit-home .contact-direct small { color: #3f625b; }
-.cabit-home .contact-direct b { margin-top: 2px; color: #173d39; font-size: 13px; overflow-wrap: anywhere; }
-.cabit-home .conversation-form { width: 100%; min-width: 0; }
-.cabit-home .conversation-form legend { margin-bottom: 8px; font-size: 16px; }
-.cabit-home .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.cabit-home .choice-grid label { min-height: 44px; gap: 6px; padding: 5px 7px; border-radius: 11px; background: #fff9; line-height: 1.2; }
-.cabit-home .choice-grid label > span { width: 27px; height: 27px; border-radius: 8px; color: #155d53; background: #e1f2eb; }
-.cabit-home .choice-grid label > span svg { width: 16px; height: 16px; }
+.cabit-home .contact-direct > a + a { border-top: 1px solid #dbe7e3; }
+.cabit-home .contact-direct > a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline: auto 4px;
+  border: solid #627e76;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.cabit-home .contact-direct > a:hover { background: transparent; transform: none; }
+.cabit-home .contact-direct > a:is(:hover, :focus-visible) b { color: #07665a; text-decoration: underline; text-underline-offset: .2em; }
+.cabit-home .contact-direct > a:focus-visible { outline: 2px solid #167063; outline-offset: 2px; border-radius: 8px; }
+.cabit-home .contact-direct i {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #196858;
+  background: #e1f1e9;
+  box-shadow: inset 0 1px 0 #ffffffb3;
+}
+.cabit-home .contact-direct svg { width: 18px; height: 18px; }
+.cabit-home .contact-direct small { font-size: 11px; font-weight: 550; letter-spacing: 0; text-transform: none; color: #526963; }
+.cabit-home .contact-direct b { margin-top: 1px; color: #193b35; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.cabit-home .conversation-form {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 36px);
+  border: 1px solid #fff;
+  border-radius: clamp(20px, 2vw, 28px);
+  background: linear-gradient(135deg, #fffffffa, #ffffffcf);
+  box-shadow: 0 1px 3px #244c5710, 0 14px 36px #2348510c;
+}
+.cabit-home .conversation-form fieldset { min-inline-size: 0; }
+.cabit-home .conversation-form legend { margin: 0 0 15px; padding: 0; font-size: clamp(19px, 1.65vw, 24px); line-height: 1.2; letter-spacing: -.025em; }
+.cabit-home .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cabit-home .choice-grid label {
+  min-height: 52px;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid #d7e2e4;
+  border-radius: 14px;
+  color: #273c46;
+  background: #fafcfb;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cabit-home .choice-grid label:last-child { grid-column: 1 / -1; }
+.cabit-home .choice-grid label > span { width: 32px; height: 32px; border-radius: 10px; color: #17695d; background: #e1f1ea; }
+.cabit-home .choice-grid label:nth-child(2) > span { color: #345e91; background: #e7eff9; }
+.cabit-home .choice-grid label:nth-child(3) > span { color: #8b5727; background: #faf0e0; }
+.cabit-home .choice-grid label:nth-child(4) > span { color: #6b518e; background: #f0eaf7; }
+.cabit-home .choice-grid label:last-child > span { color: #526774; background: #eaf0f2; }
+.cabit-home .choice-grid label > span svg { width: 18px; height: 18px; }
+.cabit-home .choice-grid label:hover { border-color: #95b7ac; background: #f4faf7; }
+.cabit-home .choice-grid label:has(input:checked) { border-color: #247566; color: #144e44; background: #e8f5ee; box-shadow: inset 0 0 0 1px #247566; }
+.cabit-home .choice-grid label:has(input:checked) > span { background: #176759; color: #fff; }
 .cabit-home .choice-grid label:has(input:focus-visible) { outline: 2px solid #176c60; outline-offset: 2px; }
-.cabit-home .conversation-form .conversation-lock-note { margin-top: 8px; padding: 6px 9px; }
-.cabit-home .conversation-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.cabit-home .conversation-fields label { min-width: 0; gap: 3px; font-size: 12px; }
-.cabit-home .conversation-fields :is(input, textarea) { min-height: 42px; padding: 8px 10px; background: #ffffffb9; }
-.cabit-home .conversation-fields textarea { min-height: 66px; }
+.cabit-home .conversation-form .conversation-lock-note {
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4c616b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.cabit-home .conversation-lock-note > span { width: 21px; height: 21px; border-radius: 50%; background: #e8eef0; color: #425762; }
+.cabit-home .conversation-lock-note.is-complete > span { background: #dcefe5; color: #125949; }
+.cabit-home .conversation-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.cabit-home .conversation-fields label { min-width: 0; gap: 5px; font-size: 13px; }
+.cabit-home .conversation-fields :is(input, textarea) { min-height: 44px; padding: 10px 12px; background: #fcfdfd; }
+.cabit-home .conversation-fields textarea { min-height: 80px; }
 .cabit-home .conversation-fields :is(label.is-full, .button),
 .cabit-home .conversation-fields > small { grid-column: 1 / -1; }
 .cabit-home .conversation-form.is-choice-locked .conversation-fields { display: none; }
-.cabit-home .conversation-fields .button { min-height: 44px; border-radius: 999px; background: #166b5f; box-shadow: none; }
-.cabit-home .conversation-fields > small { font-size: 11px; }
+.cabit-home .conversation-fields .button { min-height: 46px; border-radius: 14px; background: #166b5f; box-shadow: none; }
+.cabit-home .conversation-fields > small { font-size: 12px; }
 
 @keyframes showcase-lift {
   from { translate: 0 9px; scale: .975; }
@@ -1094,56 +1182,17 @@
   .home-project-carousel [data-project-next] { right: -9px; }
   .cabit-home .testimonial-track { grid-auto-columns: 88%; }
   .cabit-home .contact-section {
-    width: calc(100% - 22px);
     grid-template-columns: minmax(0, 1fr);
-    gap: 13px;
-    padding: clamp(12px, 4vw, 22px);
-    background: radial-gradient(ellipse at 100% 65%, #e7f1f9, transparent 70%), linear-gradient(155deg, #f9fcfb, #edf6f2);
+    gap: 20px;
+    padding: clamp(14px, 4vw, 28px);
   }
-  .cabit-home .contact-copy h2 { font-size: clamp(23px, 5.8vw, 30px); letter-spacing: -.035em; }
-  .cabit-home .contact-copy > p { margin-top: 5px; font-size: 13px; }
-  .cabit-home .contact-direct { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
-  .cabit-home .contact-direct > a {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    align-items: center;
-    gap: 4px 5px;
-    padding: 7px;
-    border-radius: 11px;
-  }
-  .cabit-home .contact-direct i { width: 24px; height: 24px; border-radius: 7px; }
-  .cabit-home .contact-direct svg { width: 14px; height: 14px; }
-  .cabit-home .contact-direct > a > span { display: contents; }
-  .cabit-home .contact-direct small { font-size: 10px; letter-spacing: 0; text-transform: none; }
-  .cabit-home .contact-direct b { grid-column: 1 / -1; margin-top: 0; font-size: clamp(11px, 3.4vw, 14px); line-height: 1.25; }
-  .cabit-home .contact-direct .contact-location {
-    grid-column: 1 / -1;
-    grid-template-columns: 24px auto minmax(0, 1fr);
-    gap: 6px;
-    min-height: 44px;
-  }
-  .cabit-home .contact-direct .contact-location b { grid-column: auto; justify-self: end; text-align: right; }
-  .cabit-home .conversation-form { padding: 12px; border-radius: 15px; }
-  .cabit-home .conversation-form legend { margin-bottom: 7px; font-size: 15px; }
-  .cabit-home .choice-grid label {
-    min-height: 44px;
-    border-color: #dce8e5;
-    background: #ffffffac;
-    font-size: 12px;
-  }
-  .cabit-home .choice-grid label:last-child { grid-column: 1 / -1; }
-  .cabit-home .choice-grid label:has(input:checked) { border-color: #48968a; background: #e1f3ed; }
-  .cabit-home .conversation-form .conversation-lock-note {
-    margin-bottom: 0;
-    border-color: #dce9e7;
-    border-radius: 10px;
-    color: #375960;
-    background: #e8f3f1;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-  .cabit-home .conversation-lock-note > span { width: 21px; height: 21px; border-radius: 7px; background: #537972; }
+  .cabit-home .contact-copy h2 { font-size: clamp(27px, 5.6vw, 34px); }
+  .cabit-home .contact-copy > p { margin-top: 6px; font-size: 14px; }
+  .cabit-home .contact-direct { width: 100%; margin-top: 15px; }
+  .cabit-home .contact-direct > a { min-height: 48px; padding-block: 5px; }
+  .cabit-home .conversation-form { padding: clamp(13px, 3.5vw, 21px); }
+  .cabit-home .choice-grid label { gap: 6px; padding: 7px; font-size: 13px; }
+  .cabit-home .choice-grid label > span { width: 26px; height: 26px; border-radius: 8px; }
   .cabit-home .conversation-fields :is(input, textarea) { font-size: 16px; }
 }
 
@@ -1692,13 +1741,12 @@
   margin-block-start: var(--home-section-space);
 }
 
-@media (min-width: 1021px) {
-  .cabit-home main > .contact-section {
-    width: min(calc(100% - 64px), 1200px);
-    max-width: 1200px;
-    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-    margin-inline: auto;
-  }
+@media (max-width: 760px) {
+  .cabit-home main > :is(.home-editorial, .contact-section) { width: calc(100% - 22px); }
+}
+
+@media (max-width: 355px) {
+  .cabit-home .choice-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 780px) {
