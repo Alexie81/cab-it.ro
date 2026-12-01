@@ -1,3 +1,93 @@
+/* CAB-IT contact measurement: use the existing Google tag and its consent state. */
+(function () {
+  "use strict";
+
+  if (window.__cabitTrackingInitialized) return;
+  window.__cabitTrackingInitialized = true;
+
+  var capturedAudits = Object.create(null);
+  var allowedPlacements = ["hero", "mid-page", "final", "sticky", "header", "footer", "assistant", "page"];
+
+  var script = document.currentScript;
+  var localReport = script && script.src ? new URL("../../site-event.php", script.src) : null;
+  function recordSiteEvent(name) {
+    if (!localReport || localReport.origin !== location.origin || !window.fetch ||
+        navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+    window.fetch(localReport.href, {
+      method: "POST", body: JSON.stringify(name), keepalive: true,
+      credentials: "omit", referrerPolicy: "no-referrer", headers: { "Content-Type": "application/json" }
+    }).catch(function () {});
+  }
+  if (document.prerendering) {
+    document.addEventListener("prerenderingchange", function () { recordSiteEvent("views"); }, { once: true });
+  } else {
+    recordSiteEvent("views");
+  }
+
+  function emit(eventName, parameters) {
+    if (typeof window.gtag !== "function") return false;
+    parameters.send_to = "G-QPKXFL2GW9";
+    try {
+      window.gtag("event", eventName, parameters);
+      return true;
+    } catch (error) {
+      // Measurement must never interrupt a contact action or form response.
+      return false;
+    }
+  }
+
+  function placementFor(link) {
+    var placement = link.getAttribute("data-placement");
+    if (allowedPlacements.indexOf(placement) !== -1) return placement;
+    if (link.closest("[data-site-header], .next-header, .cabit-global-header, .cabit-global-drawer")) return "header";
+    if (link.closest("footer")) return "footer";
+    if (link.closest(".cabi-ai-panel")) return "assistant";
+    return "page";
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || (typeof event.button === "number" && event.button !== 0)) return;
+    var target = event.target;
+    if (target && target.nodeType === 3) target = target.parentElement;
+    var link = target && typeof target.closest === "function" ? target.closest("a[href]") : null;
+    if (!link) return;
+    var href = (link.getAttribute("href") || "").trim();
+    var method = "";
+    if (/^tel:/i.test(href)) {
+      method = "phone";
+    } else if (/^mailto:[^?\s]+@[^?\s]+(?:\?|$)/i.test(href)) {
+      method = "email";
+    } else {
+      try {
+        var destination = new URL(href, window.location.href);
+        if (destination.protocol === "whatsapp:" ||
+            ((destination.protocol === "https:" || destination.protocol === "http:") &&
+             (destination.hostname === "wa.me" || destination.hostname === "api.whatsapp.com"))) {
+          method = "whatsapp";
+        }
+      } catch (error) {
+        return;
+      }
+    }
+    if (method) {
+      recordSiteEvent(method);
+      emit(method + "_click", { method: method, placement: placementFor(link) });
+    }
+  });
+
+  window.cabitTracking = {
+    auditCaptured: function (requestId) {
+      // Only a persisted request has an ID. Honeypot success deliberately has none.
+      if (!Number.isSafeInteger(requestId) || requestId <= 0 || capturedAudits[requestId] || typeof window.gtag !== "function") return false;
+      capturedAudits[requestId] = true;
+      ["form_submit_success", "audit_request", "generate_lead"].forEach(function (eventName) {
+        emit(eventName, { form_id: "audit_request", method: "audit_form" });
+      });
+      return true;
+    }
+  };
+})();
+
 (function () {
   "use strict";
 
@@ -6,7 +96,6 @@
   var runtimeScript = doc.currentScript || doc.querySelector('script[src*="cabit-next.js"]');
   var siteRootUrl = runtimeScript ? new URL("../../", runtimeScript.src) : new URL("/", window.location.href);
   var siteRootPath = siteRootUrl.pathname.endsWith("/") ? siteRootUrl.pathname : siteRootUrl.pathname + "/";
-
   var phoneIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.6v3a2 2 0 0 1-2.2 2 17.6 17.6 0 0 1-7.7-2.7 17 17 0 0 1-5.2-5.2 17.6 17.6 0 0 1-2.7-7.8 2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.1 11.7a14 14 0 0 0 4.1 4.1l1.3-1.2a2 2 0 0 1 2.1-.5l2.8.6a2 2 0 0 1 1.6 1.9Z"/></svg>';
   var chevronIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>';
 
@@ -57,6 +146,7 @@
         '<div><h2>Companie</h2><a href="/despre-noi/">Despre noi</a><a href="/portofoliu/">Proiecte</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/termeni-si-conditii/">Termeni și condiții</a></div>' +
         '<div class="footer-newsletter"><h2>Resurse utile, fără spam</h2><p>Primește ghiduri practice despre SEO, promovare online și website-uri.</p><form action="/newsletter-subscribe.php" method="post"><label class="sr-only" for="next-footer-email">Adresa ta de email</label><div><input id="next-footer-email" type="email" name="email" autocomplete="email" placeholder="nume@companie.ro" required><button type="submit" aria-label="Abonează-te"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><input type="hidden" name="source" value="footer-global"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>' +
       '</div>' +
+      '<section class="section-shell cabit-footer-contact" aria-labelledby="footer-contact-title"><div class="cabit-footer-contact__copy"><h2 id="footer-contact-title">Contact direct</h2><p>Disponibili telefonic și online, 24/7.</p></div><a class="cabit-footer-contact__link" href="tel:+40771532949"><span>Sună-ne</span><strong>+40 771 532 949</strong></a><a class="cabit-footer-contact__link" href="mailto:contact@cab-it.ro"><span>Scrie-ne</span><strong>contact@cab-it.ro</strong></a></section>' +
       '<div class="section-shell footer-bottom"><span>© <span data-current-year>' + new Date().getFullYear() + '</span> CAB IT EXPERT SRL. Toate drepturile rezervate.</span><div class="footer-socials"><a href="https://www.facebook.com/profile.php?id=61592087996523" rel="noopener" target="_blank" aria-label="CAB-IT pe Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h4v-8h3.5l.5-4h-4V9c0-.7.3-1 1-1Z"/></svg></a><a href="https://www.instagram.com/cabitexpert/" rel="noopener" target="_blank" aria-label="CAB-IT pe Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a><a href="https://www.linkedin.com/company/cab-it-expert/" rel="noopener" target="_blank" aria-label="CAB-IT pe LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5.5v.1M10 19V9h4v1.5c1-1.5 5-2 5 2.5v6M10 13c0-2.2 1.3-4 4-4"/></svg></a><a href="https://www.youtube.com/@cabitexpert" rel="noopener" target="_blank" aria-label="CAB-IT pe YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></a><a href="https://www.tiktok.com/@cab.it.expert" rel="noopener" target="_blank" aria-label="CAB-IT pe TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v11.2a5.2 5.2 0 1 1-4-5.1"/><path d="M15 3c.6 3.1 2.3 4.8 5 5"/></svg></a><a href="https://x.com/cabitexpert" rel="noopener" target="_blank" aria-label="CAB-IT pe X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 19 20M19 4 5 20"/></svg></a></div></div>' +
       '<div class="footer-cta"><span>Ai o idee? Hai să o transformăm într-un proiect care produce rezultate.</span><a href="/contact/">Hai să discutăm <b>→</b></a></div>' +
     '</footer>';
@@ -163,8 +253,6 @@
   }
 
   enhanceArticle();
-  localizeRootPaths(doc);
-
   localizeRootPaths(doc);
 
   function mountCabiButton() {
@@ -1116,7 +1204,7 @@
           intent: "website_general"
         },
         website_price: {
-          text: "Prețurile publice CAB-IT pentru crearea website-urilor sunt:\n\n• Website de prezentare: de la 999 lei, fără TVA — până la 5 pagini, design responsive, structură SEO de bază, formular și administrare.\n• Magazin online cu mai puțin de 100 de produse: de la 1.799 lei, fără TVA.\n• Magazin online cu 100–500 de produse: de la 2.399 lei, fără TVA.\n• Magazin online cu peste 500 de produse: de la 3.199 lei, fără TVA.\n• Website sau aplicație custom: ofertă după funcționalități și integrări.\n\nAcestea sunt praguri de pornire; conținutul, importurile, variantele și complexitatea pot modifica oferta finală.",
+          text: "Prețurile publice CAB-IT pentru crearea website-urilor sunt:\n\n• Website de prezentare: de la 999 lei, fără TVA — până la 5 pagini, design responsive, structură SEO de bază, formular și administrare.\n• Magazin online cu până la 100 de produse inclusiv: de la 1.799 lei, fără TVA.\n• Magazin online cu 101–500 de produse: de la 2.399 lei, fără TVA.\n• Magazin online cu peste 500 de produse: de la 3.199 lei, fără TVA.\n• Website sau aplicație custom: ofertă după funcționalități și integrări.\n\nAcestea sunt praguri de pornire; conținutul, importurile, variantele și complexitatea pot modifica oferta finală.",
           followup: "Ai nevoie de un site de prezentare sau de un magazin online și, dacă este magazin, câte produse va avea?",
           source: "https://cab-it.ro/preturi/",
           actions: [{ label: "Vezi prețurile", href: "/preturi/", kind: "link" }],
@@ -1301,7 +1389,7 @@
         script.addEventListener("load", finish, { once: true });
         script.addEventListener("error", fail, { once: true });
         if (!existing) {
-          script.src = new URL("assets/js/cabit-assistant-engine.min.js?v=20260821-26", siteRootUrl).href;
+          script.src = new URL("assets/js/cabit-assistant-engine.min.js?v=20260927-1", siteRootUrl).href;
           script.async = true;
           script.setAttribute("data-cabit-assistant-engine", "");
           doc.head.appendChild(script);
@@ -2483,7 +2571,31 @@
       if (submitLabel) submitLabel.textContent = "Cere auditul 100% gratuit";
     }
 
+    var auditDialog = auditModal.querySelector(".audit-modal__dialog");
+    var auditMobile = window.matchMedia("(max-width: 700px)");
+    var auditMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var auditAnimation = null;
+    var auditClosing = false;
+    var auditGesture = null;
+
+    function moveAuditDialog(from, to, milliseconds, finished) {
+      if (auditAnimation) auditAnimation.cancel();
+      auditDialog.style.transform = to;
+      if (auditMotion.matches || !auditDialog.animate) {
+        if (finished) finished();
+        return;
+      }
+      auditAnimation = auditDialog.animate([{ transform: from }, { transform: to }], {
+        duration: milliseconds, easing: "cubic-bezier(.22,.82,.22,1)"
+      });
+      auditAnimation.onfinish = function () {
+        auditAnimation = null;
+        if (finished) finished();
+      };
+    }
+
     function openAuditModal() {
+      if (!auditModal.hidden) return;
       var parsed = normalizeUrl();
       if (!parsed || !urlInput.reportValidity()) return;
       resetAuditModal();
@@ -2492,28 +2604,74 @@
       auditModal.hidden = false;
       auditModal.setAttribute("aria-hidden", "false");
       body.classList.add("audit-modal-open");
-      window.requestAnimationFrame(function () {
-        var nameField = modalForm.querySelector("[name=name]");
-        if (nameField) nameField.focus();
-      });
+      auditDialog.scrollTop = 0;
+      moveAuditDialog(auditMobile.matches ? "translateY(100%)" : "translateY(12px) scale(.98)", "translateY(0)", 390);
+      var focusTarget = auditMobile.matches ? auditDialog : modalForm.querySelector("[name=name]");
+      focusTarget.focus({ preventScroll: true });
       if (auditStatus) auditStatus.textContent = "Website acceptat. Completează datele în fereastra deschisă.";
     }
 
     function closeAuditModal() {
-      if (auditSending) return;
-      auditModal.hidden = true;
-      auditModal.setAttribute("aria-hidden", "true");
-      body.classList.remove("audit-modal-open");
-      if (!auditSucceeded) window.setTimeout(resetAuditModal, 50);
-      continueButton.focus();
+      if (auditSending || auditClosing || auditModal.hidden) return;
+      auditClosing = true;
+      auditGesture = null;
+      var backdrop = auditModal.querySelector(".audit-modal__backdrop");
+      if (backdrop.animate && !auditMotion.matches) backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
+      moveAuditDialog(getComputedStyle(auditDialog).transform, auditMobile.matches ? "translateY(105%)" : "translateY(12px) scale(.98)", 260, function () {
+        auditModal.hidden = true;
+        auditDialog.style.removeProperty("transform");
+        auditClosing = false;
+        body.classList.remove("audit-modal-open");
+        continueButton.focus({ preventScroll: true });
+        auditModal.setAttribute("aria-hidden", "true");
+      });
     }
+
+    auditDialog.addEventListener("pointerdown", function (event) {
+      var surface = event.target.closest(".audit-modal__grip,.audit-modal__heading");
+      if (!surface || !event.isPrimary || event.button !== 0 || !auditMobile.matches || auditClosing || auditSending) return;
+      auditGesture = { id: event.pointerId, start: event.clientY, time: event.timeStamp, distance: 0 };
+      surface.setPointerCapture(event.pointerId);
+    });
+    auditDialog.addEventListener("pointermove", function (event) {
+      if (!auditGesture || auditGesture.id !== event.pointerId) return;
+      if (auditAnimation) { auditAnimation.cancel(); auditAnimation = null; }
+      auditGesture.distance = Math.max(0, event.clientY - auditGesture.start);
+      auditDialog.style.transform = "translateY(" + auditGesture.distance + "px)";
+    });
+    function finishAuditGesture(event) {
+      if (!auditGesture || auditGesture.id !== event.pointerId) return;
+      var distance = auditGesture.distance;
+      var speed = distance / Math.max(1, event.timeStamp - auditGesture.time);
+      auditGesture = null;
+      if (event.type === "pointerup" && (distance > Math.min(115, auditDialog.offsetHeight * .24) || (distance > 35 && speed > .6))) {
+        closeAuditModal();
+      } else {
+        moveAuditDialog(getComputedStyle(auditDialog).transform, "translateY(0)", 230);
+      }
+    }
+    auditDialog.addEventListener("pointerup", finishAuditGesture);
+    auditDialog.addEventListener("pointercancel", finishAuditGesture);
+    auditDialog.addEventListener("lostpointercapture", finishAuditGesture);
 
     continueButton.addEventListener("click", openAuditModal);
     urlInput.addEventListener("keydown", function (event) {
       if (event.key === "Enter") { event.preventDefault(); openAuditModal(); }
     });
     auditModal.querySelectorAll("[data-audit-modal-close]").forEach(function (button) { button.addEventListener("click", closeAuditModal); });
-    doc.addEventListener("keydown", function (event) { if (event.key === "Escape" && !auditModal.hidden) closeAuditModal(); });
+    doc.addEventListener("keydown", function (event) {
+      if (auditModal.hidden) return;
+      if (event.key === "Escape") closeAuditModal();
+      if (event.key !== "Tab") return;
+      var tabbable = Array.from(auditDialog.querySelectorAll("button:not(:disabled),input:not(:disabled),a[href]"))
+        .filter(function (el) { return el.tabIndex >= 0 && el.getClientRects().length; });
+      var first = tabbable[0], last = tabbable[tabbable.length - 1];
+      if (event.shiftKey && (doc.activeElement === first || doc.activeElement === auditDialog)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && doc.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    });
 
     modalForm.addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -2535,6 +2693,7 @@
         var payload = await response.json();
         if (!response.ok || !payload.ok) throw new Error(payload.message || "Solicitarea nu a putut fi trimisă.");
         auditSucceeded = true;
+        if (window.cabitTracking) window.cabitTracking.auditCaptured(payload.request_id);
         submitButton.classList.add("is-morphing");
         formPanel.classList.add("is-completing");
         window.setTimeout(function () {

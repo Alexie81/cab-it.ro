@@ -1,0 +1,113 @@
+.directory-photo {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #d5e4e6;
+  border-radius: clamp(24px, 3vw, 40px);
+  overflow: hidden;
+  background: #e8f2f5;
+  box-shadow: 0 24px 60px -38px #204a56a8;
+}
+.directory-photo > img { display: block; width: 100%; height: auto; }
+.directory-photo figcaption { position: absolute; bottom: 14px; right: 14px; }
+.directory-photo figcaption .seo-link {
+  padding: 9px 16px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  background: #fffffff5;
+  color: #15574e;
+  box-shadow: 0 3px 14px #153d3f15;
+}
+.directory-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.directory-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; }
+.directory-controls button {
+  min-height: 44px;
+  padding: 8px 17px;
+  border-radius: 99px;
+  border: 1px solid #cededb;
+  background: #fff;
+  color: #274c4a;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.directory-controls button[aria-pressed=true] { color: #fff; background: #165c53; border-color: #165c53; }
+.directory-controls[hidden], .directory-card[hidden], .rate-inputs[hidden] { display: none; }
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr)); gap: clamp(12px, 1.65vw, 22px); margin-top: 20px; }
+.directory-card {
+  --card-ink: #216151;
+  --card-tint: #e4f4ed;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #d4e2de;
+  background: linear-gradient(155deg, white 50%, #f6faf8);
+}
+.directory-card[data-group=reach] { --card-ink: #315d8c; --card-tint: #e8f0fc; }
+.directory-card[data-group=improve] { --card-ink: #675087; --card-tint: #f0ebf9; }
+.directory-card > a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(20px, 2.2vw, 30px);
+  text-decoration: none;
+  color: inherit;
+}
+.directory-card > a:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.directory-icon, .rate-glyph {
+  display: grid; place-items: center;
+  width: 47px; height: 47px;
+  border-radius: 15px;
+  color: var(--card-ink);
+  background: var(--card-tint);
+  box-shadow: inset 0 1px 0 #ffffffbf;
+}
+.directory .directory-card h3 { margin: 15px 0 8px; font-size: clamp(21px, 1.8vw, 27px); }
+.directory .directory-card p { margin-bottom: 20px; font-size: 15px; }
+.directory-price { margin-top: auto; display: grid; gap: 3px; border-top: 1px solid #deebe6; padding-top: 13px; }
+.directory-price strong { color: var(--card-ink); font-size: 16px; }
+.directory-price small { font-size: 13px; color: #476059; }
+.directory-go { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid #d8e5e0; color: var(--card-ink); }
+.directory-go svg { width: 15px; height: 15px; }
+.directory-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seo-final .directory-call { color: inherit; font-weight: 650; text-underline-offset: 3px; }
+.agenda-cover { position: relative; }
+.agenda-cover img { display: block; width: 100%; height: clamp(120px, 14vw, 200px); object-fit: cover; }
+.agenda-cover span { position: absolute; left: 16px; bottom: 12px; border-radius: 30px; color: white; background: #173231f2; padding: 5px 11px; font-size: 12px; }
+.sample-copy { padding: clamp(16px, 2.2vw, 28px); }
+.sample-copy > small, .rate-readout small { display: block; color: #526565; font-size: 12px; font-weight: 600; }
+.seo-page .sample-copy h3 { margin: 5px 0 9px; font-size: clamp(21px, 2vw, 29px); }
+.seo-page .sample-copy p, .sample-copy dd { font-size: 14px; line-height: 1.55; }
+.rate-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.rate-inputs label { display: flex; flex-direction: column; justify-content: end; gap: 5px; font-size: 13px; font-weight: 600; color: #39514e; }
+.rate-inputs input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; border: 1px solid #b9d1c9; border-radius: 11px; background: #fbfdfc; font: inherit; font-size: 16px; color: #133e36; padding: 7px 10px; }
+.rate-inputs input:focus-visible { outline: 2px solid #157c66; outline-offset: 1px; }
+.rate-readout { display: flex; align-items: center; gap: 14px; margin-block: 14px 9px; padding: 15px; border-radius: 16px; background: #eaf5ee; }
+.rate-glyph { color: #206146; background: #d3eadc; }
+.rate-readout output { display: block; color: #194f3c; font-weight: 680; font-size: clamp(22px, 2.6vw, 36px); letter-spacing: -.035em; line-height: 1.22; }
+.rate-readout output[data-invalid] { font-size: 15px; letter-spacing: normal; }
+.report-issue { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #eef0fb; color: #48436e; font-size: 14px; font-weight: 650; }
+.report-issue svg { width: 18px; height: 18px; }
+.report-panel dl { margin: 14px 0 0; }
+.report-panel dt { font-size: 13px; font-weight: 700; color: #204e48; }
+.report-panel dd { margin: 2px 0 12px; color: #435758; }
+.report-panel dd:last-child { margin-bottom: 0; }
+.service-proof .seo-proof-image img { aspect-ratio: 1.95; object-fit: cover; }
+@media (hover: hover) {
+  .directory-card:has(a:hover) { border-color: #90b8ac; box-shadow: 0 9px 24px -17px #24564980; }
+  .directory-card a:hover .directory-go { background: var(--card-tint); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory-controls button, .directory-go { transition: background-color .18s, color .18s; }
+  .directory-card { transition: border-color .2s, box-shadow .2s; }
+  .directory-hero > *, .directory-grid[data-filtered] > :not([hidden]),
+  .seo-example.is-playing .sample-copy { animation: directory-enter .36s ease-out backwards; }
+  @keyframes directory-enter { from { opacity: .15; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 560px) {
+  .directory-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .directory-controls button { padding-inline: 5px; }
+  .directory-photo figcaption { bottom: 8px; right: 8px; }
+  .directory-photo figcaption .seo-link { font-size: 13px; }
+}

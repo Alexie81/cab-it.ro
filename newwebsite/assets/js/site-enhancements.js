@@ -208,7 +208,7 @@
           '<nav class="cabit-global-drawer__nav" aria-label="Navigare mobilă">' + mobileMenuLinks + '</nav>' +
           '<div class="cabit-global-drawer__visual"><img src="' + siteUrl("/assets/img/hero/mobile-menu.png") + '" alt="Echipă care dezvoltă o strategie digitală" width="600" height="600" loading="lazy"></div>' +
           '<a class="cabit-global-drawer__cta" href="' + siteUrl("/contact/") + '">Hai să discutăm <span aria-hidden="true">→</span></a>' +
-          '<div class="cabit-global-drawer__contact"><a href="tel:+40771532949">+40 771 532 949</a><a href="mailto:contact@cab-it.ro">contact@cab-it.ro</a><span>Disponibili non-stop</span></div>' +
+          '<div class="cabit-global-drawer__contact"><a href="tel:+40771532949">+40 771 532 949</a><a href="mailto:contact@cab-it.ro">contact@cab-it.ro</a><span>Telefon și online: NONSTOP 24/7, luni–duminică</span></div>' +
           '<div class="cabit-global-drawer__social" role="group" aria-label="Rețele sociale">' + globalSocialLinks + '</div>' +
         '</div>' +
       '</aside>' +
@@ -366,7 +366,7 @@
             '<a href="https://www.youtube.com/@cabitexpert" aria-label="Cab-IT Expert pe YouTube">' + youtubeIcon + '</a><a href="https://www.facebook.com/profile.php?id=61592087996523" aria-label="Cab-IT Expert pe Facebook"><strong>f</strong></a><a href="https://www.instagram.com/cabitexpert/" aria-label="Cab-IT Expert pe Instagram">' + instagramIcon + '</a><a href="https://www.linkedin.com/company/cab-it-expert/" aria-label="Cab-IT Expert pe LinkedIn"><strong>in</strong></a><a href="https://x.com/cabitexpert" aria-label="Cab-IT Expert pe X">' + xIcon + '</a>' +
           '</div></div></div>' +
           '<div class="col-xl-3 col-lg-2 col-sm-6 col-12"><div class="tp-footer-widget-3 tp-space-col-2 mb-40"><span class="tp-footer-widget__title">Quick Links</span><ul><li><a href="' + siteUrl("/") + '">Acasa</a></li><li><a href="' + siteUrl("/despre-noi/") + '">Despre Noi</a></li><li><a href="' + siteUrl("/servicii/") + '">Servicii</a></li><li><a href="' + siteUrl("/portofoliu/") + '">Portofoliu</a></li><li><a href="' + siteUrl("/blog/") + '">Blog</a></li><li><a href="' + siteUrl("/glosar-seo/") + '">Ghid SEO</a></li><li><a href="' + siteUrl("/contact/") + '">Contact</a></li></ul></div></div>' +
-          '<div class="col-xl-2 col-lg-3 col-sm-6 col-12"><div class="tp-footer-widget-3 tp-space-col-3 footer-info mb-40"><span class="tp-footer-widget__title">Contact info</span><ul><li>Sediu social: Intrarea Humulești 6A, 052034 București, România</li><li>Întâlniri online, cu programare</li><li><a href="mailto:contact@cab-it.ro">contact@cab-it.ro</a></li><li><a href="mailto:office@cab-it.ro">HR: office@cab-it.ro</a></li><li><a href="tel:+40771532949">+40 771 532 949</a></li></ul></div></div>' +
+          '<div class="col-xl-2 col-lg-3 col-sm-6 col-12"><div class="tp-footer-widget-3 tp-space-col-3 footer-info mb-40"><span class="tp-footer-widget__title">Contact</span><ul><li>Disponibili telefonic și online, 24/7.</li><li><a href="tel:+40771532949">+40 771 532 949</a></li><li><a href="mailto:contact@cab-it.ro">contact@cab-it.ro</a></li></ul></div></div>' +
           '<div class="col-xl-4 col-lg-4 col-sm-6 col-12"><div class="tp-footer-widget-3 tp-space-col-4 mb-30"><span class="tp-footer-widget__title">Subscribe Newsletter</span><p>Primește ghiduri practice despre SEO, promovare online și website-uri.</p><div class="tp-footer-subscribe-input-3"><form class="p-relative" action="' + siteUrl("/newsletter-subscribe.php") + '" method="post"><label class="visually-hidden" for="cabit-shared-footer-email">Adresa de email</label><input id="cabit-shared-footer-email" type="email" name="email" placeholder="Adresa ta de email" autocomplete="email" required><input type="hidden" name="source" value="footer-pagini-noi"><input class="cabit-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="tp-footer-btn" type="submit" aria-label="Abonează-te">→</button></form></div></div></div>' +
         '</div></div></div><div class="tp-footer-bottom-widget"><div class="container container-large"><div class="tp-footer-copyright-2"><div class="row"><div class="col-md-12 col-lg-6"><div class="tp-footer-copyright-inner-2 pb-20"><p>©Copyright <span data-current-year>2026</span> All Rights Reserved</p></div></div><div class="col-md-12 col-lg-6"><div class="tp-footer-copyright-link-2 text-lg-end pb-20"><a href="' + siteUrl("/termeni-si-conditii/") + '">Terms and conditions</a></div></div></div></div></div></div></div>' +
       '</footer>';
@@ -381,9 +381,10 @@
         '<div class="cabit-global-footer__grid">' +
           '<div class="cabit-global-footer__brand-column"><a class="cabit-global-footer__brand" href="' + siteUrl("/") + '" aria-label="Cab-IT Expert — Acasă"><img src="' + siteUrl("/img/logo_home.png") + '" alt="Cab-IT Expert — Future is Online" width="560" height="195"></a><p>CAB-IT EXPERT SRL ajută afacerile să crească prin website-uri profesionale, SEO și campanii digitale construite pe date.</p><div class="cabit-global-footer__social" role="group" aria-label="Rețele sociale">' + globalSocialLinks + '</div></div>' +
           '<nav class="cabit-global-footer__column" aria-labelledby="cabit-footer-navigation"><h2 id="cabit-footer-navigation">Navigare</h2><ul>' + footerNavigation + '</ul></nav>' +
-          '<div class="cabit-global-footer__column cabit-global-footer__contact"><h2>Contact</h2><address><span>Sediu social</span><br>Intrarea Humulești 6A<br>052034 București, România</address><p><span>Întâlniri</span><strong>Online, cu programare</strong></p><a href="tel:+40771532949">+40 771 532 949</a><a href="mailto:contact@cab-it.ro">contact@cab-it.ro</a><a href="mailto:office@cab-it.ro">HR: office@cab-it.ro</a></div>' +
+          '<div class="cabit-global-footer__column"><h2>Servicii</h2><ul><li><a href="' + siteUrl("/servicii/creare-site-web/") + '">Creare website</a></li><li><a href="' + siteUrl("/servicii/creare-magazin-online/") + '">Creare magazin online</a></li><li><a href="' + siteUrl("/servicii/seo/") + '">Optimizare SEO</a></li></ul></div>' +
           '<div class="cabit-global-footer__column cabit-global-footer__newsletter"><span class="cabit-global-footer__eyebrow">Resurse utile, fără spam</span><h2>Subscribe Newsletter</h2><p>Primește ghiduri practice despre SEO, promovare online și website-uri.</p><form class="cabit-global-footer__form" action="' + siteUrl("/newsletter-subscribe.php") + '" method="post"><label for="cabit-global-footer-email">Adresa ta de email</label><div class="cabit-global-footer__input-row"><input id="cabit-global-footer-email" type="email" name="email" placeholder="nume@companie.ro" autocomplete="email" required><button type="submit" aria-label="Abonează-te la newsletter">Abonează-te <span aria-hidden="true">→</span></button></div><input type="hidden" name="source" value="footer-global"><input class="cabit-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>' +
         '</div>' +
+        '<section class="cabit-footer-contact" aria-labelledby="footer-contact-title"><div class="cabit-footer-contact__copy"><h2 id="footer-contact-title">Contact direct</h2><p>Disponibili telefonic și online, 24/7.</p></div><a class="cabit-footer-contact__link" href="tel:+40771532949"><span>Sună-ne</span><strong>+40 771 532 949</strong></a><a class="cabit-footer-contact__link" href="mailto:contact@cab-it.ro"><span>Scrie-ne</span><strong>contact@cab-it.ro</strong></a></section>' +
         '<section class="cabit-global-footer__cta-band" aria-labelledby="cabit-footer-cta-title"><div><span>Ai un obiectiv de creștere?</span><h2 id="cabit-footer-cta-title">Hai să-l transformăm într-un plan digital clar.</h2></div><a href="' + siteUrl("/contact/") + '">Solicită un audit <span aria-hidden="true">→</span></a></section>' +
         '<div class="cabit-global-footer__bottom"><p>©Copyright <span data-current-year>' + new Date().getFullYear() + '</span> All Rights Reserved</p><div><span>CAB-IT EXPERT SRL</span><a href="' + siteUrl("/termeni-si-conditii/") + '">Termeni și condiții</a></div></div>' +
       '</div>' +
@@ -391,7 +392,16 @@
 
   var existingFooter = document.querySelector("footer");
   if (existingFooter && !isNextHome) existingFooter.remove();
-  if (!useNextShell) document.body.insertAdjacentHTML("beforeend", globalFooterMarkup);
+  if (!useNextShell) {
+    if (!document.querySelector("[data-cabit-editorial-contact-style]")) {
+      var footerStyle = document.createElement("link");
+      footerStyle.rel = "stylesheet";
+      footerStyle.href = siteUrl("/assets/css/cabit-editorial-contact.css");
+      footerStyle.setAttribute("data-cabit-editorial-contact-style", "");
+      document.head.appendChild(footerStyle);
+    }
+    document.body.insertAdjacentHTML("beforeend", globalFooterMarkup);
+  }
 
   function observeHeaderThreshold(header, className, distance) {
     if (!header) return;

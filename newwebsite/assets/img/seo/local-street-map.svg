@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <pattern id="blocks" width="86" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <rect width="86" height="62" fill="#faf8ef"/>
+      <rect x="4" y="4" width="43" height="23" rx="4" fill="#e1dfd5"/>
+      <rect x="50" y="4" width="31" height="23" rx="4" fill="#ece6d8"/>
+      <rect x="4" y="31" width="27" height="26" rx="4" fill="#e1ded4"/>
+      <rect x="35" y="31" width="46" height="26" rx="4" fill="#e4e6dc"/>
+    </pattern>
+    <path id="avenue" d="M-20 240C69 201 104 202 175 174S319 66 431 67s136 7 229-35"/>
+    <path id="cross" d="M194-20c30 64 74 103 104 144s28 106 86 177"/>
+    <path id="east" d="M380 294c24-44 66-66 94-90s65-86 89-132 41-56 68-86"/>
+  </defs>
+  <rect width="640" height="280" fill="url(#blocks)"/>
+  <path d="M-19 22c46-9 85-3 116 25l32 27-9 31-119 34zM426-13l53 9 27 33-61 20-39-21zM424 165l45-17 32 30-45 38-41-22z" fill="#bbdabe"/>
+  <path d="M-16 5c70 22 107 83 165 82 66-2 86-44 142-43s109 39 150 71 78 46 118 48c40 3 65-10 103-24" stroke="#aad6df" stroke-width="23"/>
+  <path d="M-16 3c70 22 107 83 165 82 66-2 86-44 142-43s109 39 150 71 78 46 118 48c40 3 65-10 103-24" stroke="#bce2e7" stroke-width="12"/>
+  <g stroke="#d6d3c7" stroke-width="16"><use href="#avenue"/><use href="#cross"/></g>
+  <g stroke="#fffdf5" stroke-width="12"><use href="#avenue"/><use href="#cross"/></g>
+  <use href="#east" stroke="#d6d3c7" stroke-width="11"/><use href="#east" stroke="#fff" stroke-width="8"/>
+  <g fill="#88b799"><circle cx="69" cy="58" r="5"/><circle cx="82" cy="65" r="4"/><circle cx="60" cy="68" r="4"/><circle cx="453" cy="181" r="4"/><circle cx="463" cy="178" r="4"/></g>
+</svg>

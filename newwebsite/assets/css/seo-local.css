@@ -1,0 +1,55 @@
+.seo-local .seo-hero h1 { max-width: 13ch; }
+.seo-local .seo-demo { padding: clamp(14px, 2vw, 24px); }
+.local-map-caption { display:flex; align-items:center; gap:10px; }
+.local-map-caption img { width:32px; height:32px; }
+.seo-local .seo-switch button { min-height:44px; }
+.seo-local .seo-example { padding:0; }
+.seo-local-map { position:relative; isolation:isolate; height:clamp(170px,14vw,218px); overflow:hidden; background:#e9e9df url("../img/seo/local-street-map.svg") center/cover; }
+.local-map-query { position:absolute; inset:12px 12px auto; z-index:2; display:flex; align-items:center; gap:9px; margin:0; padding:9px 13px; border:1px solid #d5dad3; border-radius:22px; background:#fff; color:#2c3c42; font-size:clamp(12px,1vw,14px); font-weight:550; box-shadow:0 3px 12px #20352f1c; }
+.local-map-query .seo-icon { width:16px; height:16px; }
+.local-map-pin { position:absolute; left:53%; top:66%; width:44px; height:52px; transform:translate(-50%,-100%); color:#bb3b30; filter:drop-shadow(0 3px 2px #38322138); }
+.local-map-pin svg { width:100%; height:100%; }
+.local-route { position:absolute; inset:30% 0 0; width:100%; height:70%; }
+.local-route path { stroke:#347fd3; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.local-area { position:absolute; left:22%; top:29%; width:59%; height:66%; background:#4d9ee62e; border:2px dashed #497db7; border-radius:43% 54% 46% 58%; transform:rotate(-11deg); }
+.local-map-legend { position:absolute; bottom:9px; right:10px; border-radius:20px; padding:3px 8px; background:#fffc; color:#34443c; font-size:10px; }
+.local-listing { padding:clamp(15px,1.8vw,22px); display:grid; grid-template-columns:1fr 54px; gap:6px 12px; align-items:center; }
+.seo-local .local-listing h3 { font-size:clamp(18px,1.65vw,24px); line-height:1.15; }
+.local-listing small { display:block; font-size:12px; color:#536769; margin-top:3px; }
+.local-listing .seo-tile { grid-column:2; grid-row:1; justify-self:end; border-radius:50%; width:40px; height:40px; }
+.local-listing .seo-tile svg { width:20px; height:20px; }
+.seo-page .local-listing p { grid-column:1/-1; font-size:14px; line-height:1.5; }
+.local-listing .seo-link { grid-column:1/-1; min-height:34px; font-size:13px; }
+.seo-local .local-summary { max-width:68ch; margin-top:14px; }
+.local-services { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.5vw,24px); margin-top:24px; }
+.local-services .seo-card { padding:clamp(20px,2.4vw,36px); }
+.local-services .seo-card .seo-checks { margin-top:auto; padding-bottom:0; }
+.local-services .seo-card:nth-child(3) .seo-tile { background:#fff2d6; color:#825623; border-color:#eedec4; }
+.local-cases { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,28px); margin-top:22px; }
+.local-case { overflow:hidden; display:grid; grid-template-rows:auto 1fr; border:1px solid var(--seo-line); border-radius:24px; background:#fff; box-shadow:var(--seo-surface-shadow); }
+.local-case img { display:block; width:100%; aspect-ratio:2.55; object-fit:cover; object-position:50% 35%; background:#e7eeed; }
+.local-case div { display:flex; flex-direction:column; align-items:start; gap:9px; padding:clamp(18px,2vw,32px); }
+.local-case .seo-link { margin-top:auto; }
+.seo-local .seo-partner-mark img { padding:15%; }
+.seo-local .local-program .seo-partner-mark img { padding:0; }
+@media (max-width:820px) {
+  .local-services { grid-template-columns:1fr; }
+  .local-services .seo-card { display:grid; grid-template-columns:auto 1fr; gap:0 16px; }
+  .local-services .seo-card .seo-tile { grid-row:1/4; }
+  .local-services .seo-card h3 { margin-top:0; }
+  .local-services .seo-checks { grid-column:2; }
+}
+@media (max-width:660px) {
+  .local-cases { grid-template-columns:1fr; }
+  .local-map-caption img { width:25px; height:25px; }
+  .local-services .seo-card { display:flex; }
+  .local-services .seo-card h3 { margin-top:12px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .seo-example.is-playing .local-map-pin { animation:local-pin-in .5s cubic-bezier(.2,.8,.25,1) both; }
+  .seo-example.is-playing .local-route path { stroke-dasharray:1; animation:local-route-in .95s ease-out both; }
+  .seo-example.is-playing .local-area { animation:local-area-in .6s ease-out both; }
+  @keyframes local-pin-in { from { opacity:0; transform:translate(-50%,calc(-100% - 12px)); } }
+  @keyframes local-route-in { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes local-area-in { from { opacity:0; transform:rotate(-11deg) scale(.9); } }
+}
