@@ -4,17 +4,19 @@ Bifează fiecare pagină după ce ai verificat versiunea publicată pe telefon, 
 
 ## 1. Paginile de servicii
 
-- [ ] **[Catalogul de servicii](https://cab-it.ro/servicii/)** — grupează serviciile după ce vrea să obțină clientul. Fiecare card trebuie să aibă o destinație clară și un buton ușor de apăsat.
-- [ ] **[Creare magazin online](https://cab-it.ro/servicii/creare-magazin-online/)** — arată traseul de la catalog la comandă. Prezintă G-Trots primul, cu o captură lizibilă pe telefon și un link către studiul de caz.
+- [x] **[Catalogul de servicii](https://cab-it.ro/servicii/)** — grupează serviciile după ce vrea să obțină clientul. Fiecare card trebuie să aibă o destinație clară și un buton ușor de apăsat.
+- [x] **[Creare magazin online](https://cab-it.ro/servicii/creare-magazin-online/)** — arată traseul de la catalog la comandă. Prezintă G-Trots primul, cu o captură lizibilă pe telefon și un link către studiul de caz.
 - [x] **[SEO](https://cab-it.ro/servicii/seo/)** — explică ce primește clientul la audit, în prima lună și în raportul lunar. Include un exemplu de recomandare și de verificare a rezultatului.
-- [ ] **[SEO local](https://cab-it.ro/servicii/seo-local/)** — arată cum lucrează împreună profilul din Google Maps și paginile site-ului. Include un exemplu de traseu de la căutare la apel.
-- [ ] **[Reclame plătite](https://cab-it.ro/servicii/reclame-platite/)** — prezintă separat bugetul media și administrarea. Explică ce măsurăm când obiectivul este un apel, o cerere de ofertă sau o comandă.
-- [ ] **[Social media](https://cab-it.ro/servicii/social-media/)** — prezintă un exemplu de calendar editorial și pașii de aprobare pentru postări și reclame.
-- [ ] **[Automatizări și integrări](https://cab-it.ro/servicii/integrari-digitale/)** — ilustrează traseul formular → CRM → ofertă → factură și arată unde verifică echipa datele.
-- [ ] **[Optimizarea conversiilor](https://cab-it.ro/servicii/optimizare-conversii/)** — pornește de la un formular sau un checkout și arată ce testezi, ce măsori și cum decizi dacă păstrezi schimbarea.
-- [ ] **[Analiză digitală](https://cab-it.ro/servicii/analiza-digitala/)** — arată un exemplu de livrabil și cum se transformă constatările unui audit într-o listă de priorități.
+- [x] **[SEO local](https://cab-it.ro/servicii/seo-local/)** — arată cum lucrează împreună profilul din Google Maps și paginile site-ului. Include un exemplu de traseu de la căutare la apel.
+- [x] **[Reclame plătite](https://cab-it.ro/servicii/reclame-platite/)** — prezintă separat bugetul media și administrarea. Explică ce măsurăm când obiectivul este un apel, o cerere de ofertă sau o comandă.
+- [x] **[Social media](https://cab-it.ro/servicii/social-media/)** — prezintă un exemplu de calendar editorial și pașii de aprobare pentru postări și reclame.
+- [x] **[Automatizări și integrări](https://cab-it.ro/servicii/integrari-digitale/)** — ilustrează traseul formular → CRM → ofertă → factură și arată unde verifică echipa datele.
+- [x] **[Optimizarea conversiilor](https://cab-it.ro/servicii/optimizare-conversii/)** — pornește de la un formular sau un checkout și arată ce testezi, ce măsori și cum decizi dacă păstrezi schimbarea.
+- [x] **[Analiză digitală](https://cab-it.ro/servicii/analiza-digitala/)** — arată un exemplu de livrabil și cum se transformă constatările unui audit într-o listă de priorități.
 
 **Verificare pentru fiecare pagină.** Citește titlul și oferta pe un ecran de 360 px. Verifică și la 768, 1180 și 1440 px. Probează apelul direct, formularul și linkurile către proiecte. Compară titlul SEO, descrierea și imaginea de distribuire cu oferta reală a paginii.
+
+Verificat și publicat la 1 decembrie 2026: toate cele 9 pagini la 360, 768, 1180 și 1440 px, fără depășirea lățimii ecranului. Titluri, descrieri, canonical, JSON-LD și 72 de destinații interne verificate; exemplele interactive și întrebările extensibile funcționează.
 
 ## 2. CMS · interfață și opțiuni
 
