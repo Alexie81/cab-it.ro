@@ -1145,8 +1145,6 @@
 }
 
 @media (max-width: 1020px) {
-  .cabit-home .hero + .proof-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cabit-home .hero + .proof-row .proof-cta { min-height: 0; grid-column: 1 / -1; }
   .cabit-home .testimonial-track { grid-auto-columns: calc((100% - var(--review-gap)) / 2); }
 }
 
@@ -1196,11 +1194,23 @@
   .cabit-home .conversation-fields :is(input, textarea) { font-size: 16px; }
 }
 
-@media (max-width: 780px), (max-width: 1020px) and (hover: none) and (pointer: coarse) {
+/* Keep all four figures aligned with the contact card across tablet widths. */
+@media (min-width: 1201px) {
+  .cabit-home .hero + .proof-row .proof-cta { grid-column: auto; }
+}
+@media (max-width: 1200px) {
+  .cabit-home .hero + .proof-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cabit-home .hero + .proof-row > div { min-height: 90px; padding: 14px; }
+  .cabit-home .hero + .proof-row .proof-cta {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
+    min-height: 64px; padding: 10px clamp(14px, 2.2vw, 26px); gap: 12px;
+  }
+}
+@media (max-width: 680px) {
   .cabit-home .hero + .proof-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cabit-home .hero + .proof-row > div { min-height: 70px; padding: 8px; }
-  .cabit-home .hero + .proof-row .proof-cta { min-height: 45px; padding: 0 12px; }
-  .cabit-home .hero + .proof-row .proof-cta b { min-height: 0; padding: 0; border: 0; color: #fff; background: transparent; }
+  .cabit-home .hero + .proof-row > div { min-height: 74px; padding: 10px; }
+  .cabit-home .hero + .proof-row .proof-cta { min-height: 55px; padding: 7px 12px; }
+  .cabit-home .hero + .proof-row .proof-cta b { flex-shrink: 0; min-height: 36px; }
 }
 
 @media (max-width: 560px) {
