@@ -1,0 +1,27 @@
+.auto-achievement { width:min(1200px,calc(100% - clamp(32px,8vw,144px))); margin:clamp(44px,6vw,88px) auto; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:clamp(20px,4vw,60px); align-items:center; padding:clamp(20px,4vw,55px); border-radius:clamp(24px,3vw,38px); color:#f5fcf9; background:radial-gradient(ellipse at 98% 0%,#3e5a56,transparent 58%),linear-gradient(130deg,#142e32,#203f40); }
+.auto-achievement * { box-sizing:border-box; }
+.auto-achievement .auto-achievement__award { display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin:0 0 17px; color:#ffe1a0; font-size:14px; font-weight:650; }
+.auto-achievement__award>span:last-child { color:#e4e6d9; font-weight:500; }
+.auto-trophy { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; margin-right:3px; background:#fff1bf1b; border:1px solid #fff3b648; }
+.auto-achievement h2 { margin:0; max-width:22ch; font-family:inherit; font-weight:650; font-size:clamp(30px,3.8vw,55px); line-height:1.07; letter-spacing:-.045em; color:white; }
+.auto-achievement h2 em { color:#ade5ce; font-style:normal; }
+.auto-achievement__copy>p:not(.auto-achievement__award), .auto-achievement__details p { margin:16px 0 0; color:#dfebe6; font-size:16px; line-height:1.55; }
+.auto-achievement .auto-achievement__result { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-block:20px; padding:15px 0; border-block:1px solid #ffffff3b; }
+.auto-achievement__result strong { color:#ffdf91; font-size:clamp(28px,3vw,42px); letter-spacing:-.045em; line-height:1.1; }.auto-achievement__result span { flex:1 1 240px; font-size:14px; }
+.auto-achievement__details summary { width:fit-content; display:flex; align-items:center; gap:9px; min-height:44px; cursor:pointer; font-weight:600; color:white; list-style:none; }.auto-achievement__details summary::-webkit-details-marker {display:none;}
+.auto-achievement__details summary:focus-visible {outline:2px solid #ffe1a0;outline-offset:3px;border-radius:6px;}.auto-achievement__details summary span {font-size:20px;}.auto-achievement__details[open] summary span {transform:rotate(180deg);}.auto-bulb { color:#ffe1a0;flex:none; }
+.auto-achievement .auto-achievement__visual { margin:0; background:#fbfcf8; border:1px solid #ffffff6b; border-radius:19px; overflow:hidden; }
+.auto-achievement__visual img { width:100%; height:auto; display:block; }
+.auto-achievement__visual figcaption { padding:clamp(16px,2.1vw,28px); }.auto-achievement__visual blockquote {color:#193734; margin:0 0 10px; font-size:clamp(18px,1.6vw,23px); line-height:1.4; letter-spacing:-.025em;font-weight:550;}.auto-achievement__visual cite {color:#50605a; font-size:13px; font-style:normal;}
+.auto-achievement__copy .auto-case-link { display:inline-flex; align-items:center; min-height:44px; color:#cbf5e1; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:820px) { .auto-achievement {grid-template-columns:minmax(0,1fr);} }
+.seo-page .seo-google-note { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:clamp(12px,2.5vw,32px); padding:clamp(18px,3.5vw,44px); border:1px solid #c9dbeb; border-radius:24px; background:linear-gradient(112deg,#eef5ff,#f9fbfe 70%,#edf6f1); }
+.seo-notice-sign { display:grid; place-items:center; width:clamp(44px,5vw,70px); height:clamp(44px,5vw,70px); background:#e2edff; border:1px solid #c0d3ec; border-radius:24%; font-size:clamp(29px,3.8vw,48px); line-height:1; font-weight:700; color:#315b90; }
+.seo-page .seo-google-note h2 { max-width:28ch; font-size:clamp(26px,3vw,42px); }.seo-page .seo-google-note p { max-width:78ch; margin:10px 0; }.seo-google-note a { color:#165e55; font-size:14px; text-underline-offset:3px; }
+@media(max-width:480px) { .seo-google-note>div { display:contents; }.seo-page .seo-google-note p,.seo-google-note a { grid-column:1/-1; }.seo-page .seo-google-note p { margin:0; } }
+@media(prefers-reduced-motion:no-preference) {
+ .auto-achievement__details[open] .auto-bulb { animation:auto-light .65s ease-out; }
+ .auto-achievement:hover .auto-spark,.auto-achievement:focus-within .auto-spark { animation:auto-spark 1.4s ease-in-out 2; transform-origin:25px 4px; }
+ @keyframes auto-spark { 50% {opacity:.55;transform:scale(.62) rotate(22deg);} }
+ @keyframes auto-light { 45% { color:#fff9de; filter:drop-shadow(0 0 4px #f1ce4d); transform:rotate(-9deg); } }
+}

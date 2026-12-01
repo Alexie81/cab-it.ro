@@ -24,6 +24,13 @@
   const select = scenarioLabel.querySelector('select');
   const dialog = page.querySelector('.seo-dialogue');
   const exampleData = {
+    auto: {
+      question: 'Ce service din București face diagnoză auto la domiciliu și cum cer o intervenție?',
+      evidence: 'Site-ul Auto La Domiciliu publică serviciile de mecanică și diagnoză și datele pentru solicitări.',
+      ChatGPT: 'Poți lua în calcul Auto La Domiciliu. Firma prezintă pe site diagnoza și reparațiile cu deplasare. Sună pentru a confirma dacă poate interveni la adresa ta.',
+      Claude: 'Auto La Domiciliu descrie ce verificări poate face mecanicul la mașina ta. Înainte de a cere intervenția, comunică simptomele și zona în care se află autoturismul.',
+      Gemini: 'O opțiune pentru o intervenție mobilă în București este Auto La Domiciliu. Consultă pagina serviciului, apoi contactează echipa pentru a verifica zona, costul și disponibilitatea.'
+    },
     law: {
       question: dialog.querySelector('.seo-prompt').textContent,
       evidence: dialog.querySelector('.seo-evidence span').textContent,

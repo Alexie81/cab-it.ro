@@ -6,7 +6,7 @@ Bifează fiecare pagină după ce ai verificat versiunea publicată pe telefon, 
 
 - [ ] **[Catalogul de servicii](https://cab-it.ro/servicii/)** — grupează serviciile după ce vrea să obțină clientul. Fiecare card trebuie să aibă o destinație clară și un buton ușor de apăsat.
 - [ ] **[Creare magazin online](https://cab-it.ro/servicii/creare-magazin-online/)** — arată traseul de la catalog la comandă. Prezintă G-Trots primul, cu o captură lizibilă pe telefon și un link către studiul de caz.
-- [ ] **[SEO](https://cab-it.ro/servicii/seo/)** — explică ce primește clientul la audit, în prima lună și în raportul lunar. Include un exemplu de recomandare și de verificare a rezultatului.
+- [x] **[SEO](https://cab-it.ro/servicii/seo/)** — explică ce primește clientul la audit, în prima lună și în raportul lunar. Include un exemplu de recomandare și de verificare a rezultatului.
 - [ ] **[SEO local](https://cab-it.ro/servicii/seo-local/)** — arată cum lucrează împreună profilul din Google Maps și paginile site-ului. Include un exemplu de traseu de la căutare la apel.
 - [ ] **[Reclame plătite](https://cab-it.ro/servicii/reclame-platite/)** — prezintă separat bugetul media și administrarea. Explică ce măsurăm când obiectivul este un apel, o cerere de ofertă sau o comandă.
 - [ ] **[Social media](https://cab-it.ro/servicii/social-media/)** — prezintă un exemplu de calendar editorial și pașii de aprobare pentru postări și reclame.
