@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 /** Build the crawler's service record from the same public offer customers see. */
-function cabit_seo_service_document(string $root): array
+function cabit_seo_service_document(string $root, string $serviceSlug = 'seo'): array
 {
-    $file = $root . '/servicii/seo/index.html';
+    $file = $root . '/servicii/' . $serviceSlug . '/index.html';
     $dom = new DOMDocument();
     $previous = libxml_use_internal_errors(true);
     try {
@@ -21,7 +21,7 @@ function cabit_seo_service_document(string $root): array
         $parts[] = trim((string) preg_replace('/\s+/u', ' ', $node->textContent));
     }
     return [
-        'id' => 'cab-it-page-servicii-seo',
+        'id' => 'cab-it-page-servicii-' . $serviceSlug,
         'type' => 'service',
         'url' => $service['url'],
         'title' => $service['name'],

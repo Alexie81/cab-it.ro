@@ -1,77 +1,186 @@
 (function () {
   "use strict";
 
-  var popup = document.getElementById("admin-error-popup");
-  var popupMessage = popup ? popup.querySelector("[data-popup-message]") : null;
-  var lastInvalidField = null;
+  var passwordForm = document.querySelector('.cms-password-form');
+  if (passwordForm) {
+    passwordForm.querySelectorAll('[data-password-toggle]').forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        var input = document.getElementById(button.dataset.passwordToggle);
+        var visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(visible));
+        button.setAttribute('aria-label', (visible ? 'Ascunde ' : 'Afișează ') + button.dataset.passwordLabel);
+        button.querySelector('[data-eye]').hidden = visible;
+        button.querySelector('[data-eye-off]').hidden = !visible;
+      });
+    });
+    var feedback = passwordForm.querySelector('.cms-password-feedback');
+    feedback.hidden = false;
+    function passwordFeedback() {
+      var next = passwordForm.elements.new_password.value;
+      var confirm = passwordForm.elements.confirm_password.value;
+      feedback.querySelector('[data-password-length]').classList.toggle('is-met', Array.from(next).length >= 6);
+      feedback.querySelector('[data-password-match]').classList.toggle('is-met', next.length > 0 && next === confirm);
+    }
+    passwordForm.addEventListener('input', passwordFeedback);
+    passwordFeedback();
+  }
+
+  document.querySelectorAll("[data-toast]").forEach(function (toast) {
+    var closeButton = toast.querySelector("[data-toast-close]");
+    var timer = 0, remaining = 3000, started = 0, ready = false, closing = false, hovered = false;
+    function paused() { return hovered || toast.contains(document.activeElement) || document.hidden; }
+    function pause() {
+      if (timer) { clearTimeout(timer); timer = 0; remaining = Math.max(0, remaining - (performance.now() - started)); }
+      toast.classList.add("is-paused");
+    }
+    function resume() {
+      if (!ready || closing || paused()) return;
+      pause();
+      toast.classList.remove("is-paused");
+      started = performance.now();
+      timer = setTimeout(dismiss, remaining);
+    }
+    function remove() {
+      document.removeEventListener("visibilitychange", onVisibility);
+      var region = toast.parentElement;
+      toast.remove();
+      if (region && !region.children.length) region.remove();
+    }
+    function dismiss() {
+      if (closing) return;
+      closing = true;
+      pause();
+      if (toast.contains(document.activeElement)) {
+        var target = document.querySelector(".cms-dashboard-heading h1, .admin-main h1");
+        if (target) { target.setAttribute("tabindex", "-1"); target.focus({preventScroll:true}); }
+      }
+      toast.classList.add("is-leaving");
+      toast.addEventListener("animationend", function (event) { if (event.target === toast) remove(); }, {once:true});
+      setTimeout(remove, 550);
+    }
+    function onVisibility() { if (document.hidden) pause(); else resume(); }
+    closeButton.addEventListener("click", dismiss);
+    toast.addEventListener("pointerenter", function (event) { if (event.pointerType === "mouse") { hovered = true; pause(); } });
+    toast.addEventListener("pointerleave", function () { hovered = false; resume(); });
+    toast.addEventListener("focusin", pause);
+    toast.addEventListener("focusout", function () { queueMicrotask(resume); });
+    toast.addEventListener("keydown", function (event) { if (event.key === "Escape") dismiss(); });
+    document.addEventListener("visibilitychange", onVisibility);
+    function entered() {
+      if (ready || closing) return;
+      ready = true;
+      toast.classList.add("is-ready");
+      if (paused()) pause(); else resume();
+    }
+    toast.addEventListener("animationend", function (event) { if (event.target === toast && !closing) entered(); });
+    // The fallback also covers reduced motion and stylesheets without animations.
+    setTimeout(entered, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
+  });
 
   function openPopup(message, invalidField) {
-    if (!popup || !popupMessage) {
-      window.alert(message);
-      return;
-    }
-    lastInvalidField = invalidField || null;
-    popupMessage.textContent = message;
-    popup.hidden = false;
-    popup.setAttribute("aria-hidden", "false");
-    document.body.classList.add("admin-popup-open");
-    var closeButton = popup.querySelector(".admin-popup__close");
-    if (closeButton) {
-      closeButton.focus();
-    }
+    window.CmsDialogs.ask({title:'Verifică formularul', message:message, accept:'Continuă editarea', notice:true}).then(function () {
+      if (invalidField) { invalidField.focus({preventScroll:true}); invalidField.scrollIntoView({behavior:'smooth',block:'center'}); }
+    });
   }
-
-  function closePopup() {
-    if (!popup) {
-      return;
-    }
-    popup.hidden = true;
-    popup.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("admin-popup-open");
-    if (lastInvalidField) {
-      lastInvalidField.focus({ preventScroll: true });
-      lastInvalidField.scrollIntoView({ behavior: "smooth", block: "center" });
-      lastInvalidField = null;
-    }
-  }
-
-  document.querySelectorAll("[data-popup-close]").forEach(function (button) {
-    button.addEventListener("click", closePopup);
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && popup && !popup.hidden) {
-      closePopup();
-    }
-  });
-
-  if (popup && !popup.hidden) {
-    document.body.classList.add("admin-popup-open");
-  }
+  var serverError = document.querySelector('[data-cms-error]');
+  if (serverError) openPopup(serverError.textContent);
 
   var menuButton = document.querySelector(".admin-menu-button");
-  var menuBackdrop = document.querySelector(".admin-menu-backdrop");
-  var sidebar = document.querySelector(".admin-sidebar");
-  function closeAdminMenu() {
-    document.body.classList.remove("admin-menu-open");
-  }
-  if (menuButton) {
-    menuButton.addEventListener("click", function () {
-      document.body.classList.toggle("admin-menu-open");
+  var sidebar = document.querySelector(".cms-sidebar");
+  if (menuButton && sidebar) {
+    var closeButton = sidebar.querySelector(".cms-menu-close");
+    var grip = sidebar.querySelector(".cms-grip");
+    var shell = document.querySelector(".admin-shell");
+    var mobile = window.matchMedia("(max-width:820px)");
+    var railToggle = document.querySelector(".cms-rail-toggle");
+    var compactRail = false;
+    try { compactRail = localStorage.getItem("cabit.compactRail") === "1"; } catch (_) {}
+    function syncRail() {
+      var compact = !mobile.matches && compactRail;
+      document.body.classList.toggle("cms-rail-compact", compact);
+      railToggle.hidden = mobile.matches;
+      railToggle.setAttribute("aria-expanded", String(!compact));
+      railToggle.title = compact ? "Extinde meniul lateral" : "Restrânge meniul lateral";
+      railToggle.setAttribute("aria-label", railToggle.title);
+    }
+    railToggle.addEventListener("click", function () {
+      compactRail = !compactRail;
+      try { localStorage.setItem("cabit.compactRail", compactRail ? "1" : "0"); } catch (_) {}
+      syncRail();
     });
-  }
-  if (menuBackdrop) {
-    menuBackdrop.addEventListener("click", closeAdminMenu);
-  }
-  if (sidebar) {
-    sidebar.querySelectorAll("nav a").forEach(function (link) {
-      link.addEventListener("click", closeAdminMenu);
+    syncRail();
+    var menuOpen = false;
+    var dragStart = null;
+    function setMenu(open, restoreFocus) {
+      menuOpen = open && mobile.matches;
+      sidebar.classList.remove("is-dragging");
+      sidebar.style.removeProperty("--drag");
+      dragStart = null;
+      document.body.classList.toggle("admin-menu-open", menuOpen);
+      menuButton.setAttribute("aria-expanded", String(menuOpen));
+      sidebar.inert = mobile.matches && !menuOpen;
+      shell.inert = menuOpen;
+      if (menuOpen) {
+        sidebar.setAttribute("role", "dialog");
+        sidebar.setAttribute("aria-modal", "true");
+        closeButton.focus({ preventScroll: true });
+      } else {
+        sidebar.removeAttribute("role");
+        sidebar.removeAttribute("aria-modal");
+        if (restoreFocus && mobile.matches) menuButton.focus({ preventScroll: true });
+      }
+    }
+    menuButton.addEventListener("click", function () { setMenu(true); });
+    closeButton.addEventListener("click", function () { setMenu(false, true); });
+    document.querySelector(".cms-menu-backdrop").addEventListener("click", function () { setMenu(false, true); });
+    mobile.addEventListener("change", function () { syncRail(); setMenu(false); });
+    window.addEventListener("pageshow", function () { setMenu(false); });
+    document.addEventListener("keydown", function (event) {
+      if (!menuOpen) return;
+      if (event.key === "Escape") { setMenu(false, true); return; }
+      if (event.key !== "Tab") return;
+      var first = sidebar.querySelector("a");
+      var last = sidebar.querySelector("button[type=submit]");
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
+    grip.addEventListener("pointerdown", function (event) {
+      if (!menuOpen || !event.isPrimary || event.button !== 0) return;
+      dragStart = event.clientY;
+      grip.setPointerCapture(event.pointerId);
+      sidebar.classList.add("is-dragging");
+    });
+    grip.addEventListener("pointermove", function (event) {
+      if (dragStart !== null) sidebar.style.setProperty("--drag", Math.max(0, event.clientY - dragStart) + "px");
+    });
+    grip.addEventListener("pointerup", function (event) {
+      if (dragStart !== null) {
+        var dismiss = event.clientY - dragStart > 55;
+        if (dismiss) setMenu(false, true);
+        else resetDrag();
+      }
+    });
+    function resetDrag() {
+      dragStart = null;
+      sidebar.classList.remove("is-dragging");
+      sidebar.style.removeProperty("--drag");
+    }
+    grip.addEventListener("lostpointercapture", resetDrag);
+    grip.addEventListener("pointercancel", resetDrag);
+    setMenu(false);
   }
+
+  document.addEventListener("pointerdown", function (event) {
+    var picker = document.querySelector(".cms-range[open]");
+    if (picker && !picker.contains(event.target)) picker.open = false;
+  });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && document.body.classList.contains("admin-menu-open")) {
-      closeAdminMenu();
-      if (menuButton) menuButton.focus();
+    var picker = event.target.closest(".cms-range[open]");
+    if (picker && event.key === "Escape") {
+      picker.open = false;
+      picker.querySelector("summary").focus();
     }
   });
 
@@ -192,17 +301,25 @@
       });
     });
 
-    wrapper.querySelector('[data-editor-action="link"]').addEventListener("click", function () {
-      var href = window.prompt("Adresa linkului (https://... sau /pagina/):", "https://");
+    wrapper.querySelector('[data-editor-action="link"]').addEventListener("click", async function () {
+      var selection = window.getSelection();
+      var savedRange = selection.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+      var href = await window.CmsDialogs.ask({title:'Adaugă un link',message:'Adresă web sau cale internă, de exemplu /servicii/.',value:'https://',input:true,accept:'Adaugă linkul'});
+      if (href && !/^(https?:\/\/|\/(?!\/)|#|mailto:|tel:)/i.test(href)) { openPopup('Folosește o adresă https:// sau o cale internă /pagina/.'); return; }
+      if (savedRange) { selection.removeAllRanges(); selection.addRange(savedRange); }
       if (!href) return;
       canvas.focus();
       document.execCommand("createLink", false, href);
       syncFromVisual();
     });
 
-    wrapper.querySelector('[data-editor-action="table"]').addEventListener("click", function () {
-      var rows = Math.min(10, Math.max(1, parseInt(window.prompt("Număr de rânduri:", "3"), 10) || 3));
-      var columns = Math.min(6, Math.max(1, parseInt(window.prompt("Număr de coloane:", "2"), 10) || 2));
+    wrapper.querySelector('[data-editor-action="table"]').addEventListener("click", async function () {
+      var rowAnswer = await window.CmsDialogs.ask({title:'Inserează un tabel',message:'Număr de rânduri (1–10)',value:'3',input:true,type:'number',min:1,max:10,accept:'Continuă'});
+      if (rowAnswer === null) return;
+      var colAnswer = await window.CmsDialogs.ask({title:'Coloanele tabelului',message:'Număr de coloane (1–6)',value:'2',input:true,type:'number',min:1,max:6,accept:'Inserează tabelul'});
+      if (colAnswer === null) return;
+      var rows = Math.min(10, Math.max(1, parseInt(rowAnswer,10) || 3));
+      var columns = Math.min(6, Math.max(1, parseInt(colAnswer,10) || 2));
       var html = "<table><thead><tr>";
       for (var column = 0; column < columns; column += 1) html += "<th>Titlu " + (column + 1) + "</th>";
       html += "</tr></thead><tbody>";
@@ -240,7 +357,7 @@
         var uploadResponse = await fetch(window.location.href, { method: "POST", body: uploadData, credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" } });
         var uploadResult = await uploadResponse.json();
         if (!uploadResponse.ok || !uploadResult.ok || !uploadResult.url) throw new Error(uploadResult.message || "Imaginea nu a putut fi încărcată.");
-        var altText = window.prompt("Text alternativ pentru SEO și accesibilitate:", fileInput.files[0].name.replace(/\.[^.]+$/, "")) || "Imagine articol CAB-IT";
+        var altText = (await window.CmsDialogs.ask({title:'Descrie imaginea',message:'Text alternativ pentru accesibilitate și SEO.',input:true,value:fileInput.files[0].name.replace(/\.[^.]+$/, ''),accept:'Adaugă imaginea'})) || "Imagine articol CAB-IT";
         insertHtml('<figure><img src="' + escapeEditorHtml(uploadResult.url) + '" alt="' + escapeEditorHtml(altText) + '" loading="lazy"><figcaption>Descriere opțională a imaginii</figcaption></figure><p><br></p>');
       } catch (uploadError) {
         openPopup(uploadError.message || "Imaginea nu a putut fi încărcată.");
@@ -293,10 +410,10 @@
     } else if (action === "save_category") {
       checks = [["name", 2, "Numele categoriei trebuie să aibă cel puțin 2 caractere."]];
     } else if (action === "change_password") {
-      if (value(form, "new_password").length < 12) {
-        return { message: "Parola nouă trebuie să aibă minimum 12 caractere.", field: field(form, "new_password") };
+      if (Array.from(field(form, "new_password").value).length < 6) {
+        return { message: "Parola nouă trebuie să aibă minimum 6 caractere.", field: field(form, "new_password") };
       }
-      if (value(form, "new_password") !== value(form, "confirm_password")) {
+      if (field(form, "new_password").value !== field(form, "confirm_password").value) {
         return { message: "Confirmarea nu este identică cu parola nouă.", field: field(form, "confirm_password") };
       }
     }

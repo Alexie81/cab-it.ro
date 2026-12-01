@@ -11,6 +11,7 @@
 /newwebsite/storage/ai/*.jsonl
 /newwebsite/storage/cabit-cms.sqlite-shm
 /newwebsite/storage/cabit-cms.sqlite-wal
+/newwebsite/storage/site-statistics.sqlite*
 
 # Local imports, performance reports and deployment archives.
 /newwebsite/tmp/
@@ -27,3 +28,8 @@
 # exceed GitHub's regular file limit. Their checksums stay in the tracked manifest.
 /newwebsite/ai/models/qwen3.5-0.8b/
 /newwebsite/ai/models/multilingual-e5-small/
+
+# Private notification storage and installed Composer dependencies.
+/newwebsite/storage/cms-notifications.sqlite*
+/newwebsite/storage/cms-push.lock
+/newwebsite/cabit-cms/push/vendor/

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../cabit-cms/bootstrap.php';
 require_once __DIR__ . '/../cabit-cms/remember-login.php';
+require_once __DIR__ . '/../cabit-cms/notifications.php';
 
 cms_start_session();
 $pdo = cms_db();
@@ -66,7 +67,30 @@ function admin_work_by_id(PDO $pdo, int $id): ?array
 
 function admin_icon(string $name): string
 {
+    if ($name === 'whatsapp') {
+        return '<img src="' . cms_e(cms_web_base() . '/assets/img/partners/whatsapp-official.svg') . '" width="20" height="20" alt="" aria-hidden="true">';
+    }
     $paths = [
+        'bell' => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M3 5 1 8m20-3 2 3"/>',
+        'menu' => '<path d="M4 7h16M4 12h12M4 17h8"/>',
+        'sidebar' => '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+        'visitors' => '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',
+        'account' => '<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+        'calendar' => '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4m9-4v4m-13 3.5h17M8 14h2m4 0h2m-8 3h2"/>',
+        'close' => '<path d="m7 7 10 10M17 7 7 17"/>',
+        'plus' => '<path d="M12 5v14M5 12h14"/>',
+        'minus' => '<path d="M5 12h14"/>',
+        'chevron' => '<path d="m9 6 6 6-6 6"/>',
+        'expand' => '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>',
+        'collapse' => '<path d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/>',
+        'lock' => '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+        'shield' => '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>',
+        'eye' => '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+        'eye-off' => '<path d="m3 3 18 18M10.5 5.1A11 11 0 0 1 12 5c6 0 10 7 10 7a21 21 0 0 1-3.1 3.8M6.2 6.2A22 22 0 0 0 2 12s4 7 10 7a12 12 0 0 0 5.5-1.5M10 10a3 3 0 0 0 4 4"/>',
+        'external' => '<path d="M8 16 18 6M9 6h9v9"/>',
+        'logout' => '<path d="M10 4H5v16h5m5-12 4 4-4 4M9 12h10"/>',
+        'phone' => '<path d="m6 3 3 1 1 4-2 2c1 3 3 5 6 6l2-2 4 1 1 3c0 2-2 3-4 3C10 20 4 14 3 7c0-2 1-4 3-4Z"/>',
+        'chart' => '<path d="M4 19h16M6 15l4-5 4 2 5-7"/>',
         'dashboard' => '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
         'audits' => '<path d="M9 5h6"/><path d="M9 3h6a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2Z"/><path d="m8 14 2.2 2.2L16.5 10"/>',
         'articles' => '<path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h7M8 16h7"/>',
@@ -75,7 +99,7 @@ function admin_icon(string $name): string
         'subscribers' => '<path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/><path d="M18 3v4M16 5h4"/>',
         'settings' => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/>',
     ];
-    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($paths[$name] ?? $paths['dashboard']) . '</svg>';
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($paths[$name==='notifications'?'bell':$name] ?? $paths['dashboard']) . '</svg>';
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && admin_post('action') === 'login') {
@@ -107,7 +131,7 @@ if (!cms_is_admin()) {
       <title>Autentificare CMS | Cab-IT Expert</title>
       <link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>">
       <link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>">
-      <link rel="stylesheet" href="styles.css?v=20261201-login">
+      <link rel="stylesheet" href="styles.css?v=20261201-login"><link rel="manifest" href="app.webmanifest">
     </head>
     <body class="admin-login-page">
       <main class="admin-login-shell">
@@ -154,29 +178,27 @@ if (!cms_is_admin()) {
 }
 
 if (isset($_GET['export']) && $_GET['export'] === 'subscribers') {
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="abonati-cabit-' . date('Y-m-d') . '.csv"');
-    $output = fopen('php://output', 'wb');
-    fwrite($output, "\xEF\xBB\xBF");
-    fputcsv($output, ['Email', 'Sursă', 'Data abonării']);
-    foreach ($pdo->query('SELECT email, source, created_at FROM subscribers ORDER BY created_at DESC') as $subscriber) {
-        fputcsv($output, [$subscriber['email'], $subscriber['source'], $subscriber['created_at']]);
-    }
-    fclose($output);
-    exit;
+    try {
+        $input=$_GET;if(!array_key_exists('status',$input))$input['status']='active';
+        $filter=cms_subscriber_filter($input);
+        header('Cache-Control: private, no-store');
+        cms_subscriber_excel($pdo,$filter)->downloadAs('abonati-cabit-'.date('Y-m-d').'.xlsx');exit;
+    }catch(InvalidArgumentException $e){admin_flash($e->getMessage(),'error');admin_redirect('subscribers');}
 }
 
 if (isset($_GET['export']) && $_GET['export'] === 'audits') {
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="audituri-cabit-' . date('Y-m-d') . '.csv"');
-    $output = fopen('php://output', 'wb');
-    fwrite($output, "\xEF\xBB\xBF");
-    fputcsv($output, ['ID', 'Nume', 'Email', 'Telefon', 'Website', 'Status', 'Notițe', 'Primit', 'Livrat']);
-    foreach ($pdo->query('SELECT id, name, email, phone, website_url, status, notes, created_at, delivered_at FROM audit_requests ORDER BY created_at DESC') as $audit) {
-        fputcsv($output, [$audit['id'], $audit['name'], $audit['email'], $audit['phone'], $audit['website_url'], $audit['status'], $audit['notes'], $audit['created_at'], $audit['delivered_at']]);
+    require_once __DIR__ . '/../cabit-cms/audit-excel.php';
+    try {
+        $filter = cms_audit_filters($_GET);
+        $rows = cms_audit_rows($pdo, $filter, false);
+        $book = cms_audit_excel($rows, $filter);
+        header('Cache-Control: private, no-store');
+        $book->downloadAs('audituri-cabit-' . ($filter['from'] ? $filter['from']->format('Y-m-d') . '_' . $filter['until']->format('Y-m-d') : 'toata-perioada') . '.xlsx');
+        exit;
+    } catch (InvalidArgumentException $exception) {
+        admin_flash($exception->getMessage(), 'error');
+        admin_redirect('audits');
     }
-    fclose($output);
-    exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -185,6 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $action = admin_post('action');
 
         if ($action === 'logout') {
+            cms_push_revoke_current_device((int)$_SESSION['admin_id']);
             cms_forget_device($pdo);
             cms_logout();
             header('Location: index.php');
@@ -245,6 +268,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             cms_update_blog_index($pdo);
             cms_update_sitemap($pdo);
             $pdo->commit();
+            $draftKey=admin_post('notification_draft_key');
+            if($draftKey){cms_notice_db()->prepare('DELETE FROM article_drafts WHERE draft_key=? AND admin_id=?')->execute([$draftKey,(int)$_SESSION['admin_id']]);cms_notice_db()->prepare("DELETE FROM notices WHERE kind='draft' AND url=? AND admin_id=?")->execute(['index.php?section=articles&draft='.rawurlencode($draftKey),(int)$_SESSION['admin_id']]);}
             admin_flash('Articolul a fost salvat și pagina indexabilă a fost generată.');
             admin_redirect('articles', ['edit' => $id]);
         }
@@ -384,8 +409,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($action === 'delete_subscriber') {
-            $pdo->prepare('DELETE FROM subscribers WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
-            admin_flash('Abonatul a fost șters.');
+            cms_subscriber_change($pdo,(int)($_POST['id']??0),'delete',(int)($_POST['version']??0),'admin:'.(int)$_SESSION['admin_id']);
+            admin_flash('Contactul a fost șters și dezabonat.');
             admin_redirect('subscribers');
         }
 
@@ -396,17 +421,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!in_array($status, ['new', 'in_progress', 'delivered'], true)) {
                 throw new RuntimeException('Statusul auditului nu este valid.');
             }
-            $deliveredAt = $status === 'delivered' ? date('c') : null;
+            $existingQuery = $pdo->prepare('SELECT delivered_at, status FROM audit_requests WHERE id = ?');
+            $existingQuery->execute([$id]);
+            $existing = $existingQuery->fetch();
+            if (!$existing) throw new RuntimeException('Solicitarea nu mai există. Reîncarcă lista.');
+            $deliveredAt = $status === 'delivered' ? ($existing['delivered_at'] ?: date('c')) : null;
             $statement = $pdo->prepare('UPDATE audit_requests SET status = ?, notes = ?, updated_at = ?, delivered_at = ? WHERE id = ?');
             $statement->execute([$status, $notes, date('c'), $deliveredAt, $id]);
             admin_flash('Solicitarea de audit a fost actualizată.');
-            admin_redirect('audits');
+            admin_redirect('audits', array_intersect_key(array_filter($_GET, 'is_string'), array_flip(['q', 'status', 'period', 'from', 'until', 'sort', 'page', 'per_page'])));
         }
 
         if ($action === 'delete_audit') {
             $pdo->prepare('DELETE FROM audit_requests WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
             admin_flash('Solicitarea de audit a fost ștearsă.');
-            admin_redirect('audits');
+            admin_redirect('audits', array_intersect_key(array_filter($_GET, 'is_string'), array_flip(['q', 'status', 'period', 'from', 'until', 'sort', 'page', 'per_page'])));
         }
 
         if ($action === 'change_password') {
@@ -417,11 +446,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $current = (string) ($_POST['current_password'] ?? '');
             $new = (string) ($_POST['new_password'] ?? '');
             $confirmation = (string) ($_POST['confirm_password'] ?? '');
-            if (!password_verify($current, $hash) || strlen($new) < 12 || $new !== $confirmation) {
-                throw new RuntimeException('Parola curentă sau confirmarea nu este corectă. Parola nouă trebuie să aibă minimum 12 caractere.');
+            if (!password_verify($current, $hash) || mb_strlen($new, 'UTF-8') < 6 || $new !== $confirmation) {
+                throw new RuntimeException('Parola curentă sau confirmarea nu este corectă. Parola nouă trebuie să aibă minimum 6 caractere.');
             }
             $pdo->prepare('UPDATE admins SET password_hash=?, updated_at=? WHERE id=?')->execute([password_hash($new, PASSWORD_DEFAULT), date('c'), $adminId]);
             cms_forget_device($pdo);
+            cms_notice_event('security','Parola contului a fost schimbată','Dacă nu ai făcut tu schimbarea, verifică imediat securitatea contului.','index.php?section=settings','password:'.$adminId.':'.time());
+            cms_notice_db()->prepare("DELETE FROM notices WHERE admin_id=? AND kind='security' AND title='Schimbă parola inițială'")->execute([$adminId]);
             admin_flash('Parola a fost schimbată.');
             admin_redirect('settings');
         }
@@ -458,8 +489,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $section = (string) ($_GET['section'] ?? 'dashboard');
-$allowedSections = ['dashboard', 'audits', 'articles', 'portfolio', 'categories', 'subscribers', 'settings'];
-if (!in_array($section, $allowedSections, true)) {
+$sectionNames = ['dashboard' => 'Dashboard', 'notifications'=>'Notificări', 'audits' => 'Audituri', 'articles' => 'Articole', 'portfolio' => 'Portofoliu', 'categories' => 'Categorii', 'subscribers' => 'Abonați', 'settings' => 'Securitate'];
+if (!isset($sectionNames[$section])) {
     $section = 'dashboard';
 }
 $flash = $_SESSION['flash'] ?? null;
@@ -470,51 +501,71 @@ $counts = [
     'articles' => (int) $pdo->query('SELECT COUNT(*) FROM articles')->fetchColumn(),
     'works' => (int) $pdo->query('SELECT COUNT(*) FROM works')->fetchColumn(),
     'categories' => (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn(),
-    'subscribers' => (int) $pdo->query('SELECT COUNT(*) FROM subscribers')->fetchColumn(),
-    'audits' => (int) $pdo->query('SELECT COUNT(*) FROM audit_requests')->fetchColumn(),
-    'new_audits' => (int) $pdo->query('SELECT COUNT(*) FROM audit_requests WHERE status = "new"')->fetchColumn(),
+    'subscribers' => (int) $pdo->query("SELECT COUNT(*) FROM subscribers WHERE status='active' AND is_demo=0")->fetchColumn(),
+    'audits' => (int) $pdo->query('SELECT COUNT(*) FROM audit_requests WHERE is_demo = 0')->fetchColumn(),
+    'new_audits' => (int) $pdo->query('SELECT COUNT(*) FROM audit_requests WHERE status = "new" AND is_demo = 0')->fetchColumn(),
 ];
 $csrf = cms_csrf();
 ?><!doctype html>
 <html lang="ro-RO">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-  <title>Admin Cab-IT Expert</title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20260719-4"><link rel="stylesheet" href="editor.css?v=20260719-4">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+  <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
+<link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
+<?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
+<?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 </head>
-<body class="admin-app">
-  <aside class="admin-sidebar">
-    <a class="admin-logo" href="index.php"><img src="<?= cms_e($base . '/img/logo_home.png') ?>" alt="Cab-IT Expert"></a>
-    <nav>
-      <a class="<?= $section === 'dashboard' ? 'is-active' : '' ?>" href="?section=dashboard"><?= admin_icon('dashboard') ?><b>Dashboard</b></a>
-      <a class="<?= $section === 'audits' ? 'is-active' : '' ?>" href="?section=audits"><?= admin_icon('audits') ?><b>Audituri</b><span><?= $counts['new_audits'] ?></span></a>
-      <a class="<?= $section === 'articles' ? 'is-active' : '' ?>" href="?section=articles"><?= admin_icon('articles') ?><b>Articole</b><span><?= $counts['articles'] ?></span></a>
-      <a class="<?= $section === 'portfolio' ? 'is-active' : '' ?>" href="?section=portfolio"><?= admin_icon('portfolio') ?><b>Portofoliu</b><span><?= $counts['works'] ?></span></a>
-      <a class="<?= $section === 'categories' ? 'is-active' : '' ?>" href="?section=categories"><?= admin_icon('categories') ?><b>Categorii</b><span><?= $counts['categories'] ?></span></a>
-      <a class="<?= $section === 'subscribers' ? 'is-active' : '' ?>" href="?section=subscribers"><?= admin_icon('subscribers') ?><b>Abonați</b><span><?= $counts['subscribers'] ?></span></a>
-      <a class="<?= $section === 'settings' ? 'is-active' : '' ?>" href="?section=settings"><?= admin_icon('settings') ?><b>Securitate</b></a>
+<body class="admin-app" data-admin-section="<?= cms_e($section) ?>">
+  <aside class="cms-sidebar" id="cms-menu" aria-label="Meniu de administrare">
+    <div class="cms-grip" aria-hidden="true"></div>
+    <div class="cms-sheet-head">
+      <a class="cms-brand" href="?section=dashboard" aria-label="CAB-IT Expert · Dashboard"><img src="<?= cms_e($base . '/assets/img/brand/cab-it-header-symbol-clean.webp') ?>" width="34" height="32" alt=""><span>CAB-IT Expert<small>Administrare</small></span></a>
+      <button class="cms-rail-toggle" type="button" aria-controls="cms-menu" aria-expanded="true" aria-label="Restrânge meniul lateral" title="Restrânge meniul lateral" hidden><?= admin_icon('sidebar') ?></button>
+      <button class="cms-menu-close" type="button" aria-label="Închide meniul"><?= admin_icon('close') ?></button>
+    </div>
+    <nav aria-label="Secțiunile panoului">
+      <?php $badges = ['audits' => $counts['new_audits'], 'articles' => $counts['articles'], 'portfolio' => $counts['works'], 'categories' => $counts['categories'], 'subscribers' => $counts['subscribers']];
+      foreach ($sectionNames as $key => $label): ?>
+        <?php if (isset(['dashboard' => 'Activitate', 'articles' => 'Conținut', 'subscribers' => 'Administrare'][$key])): ?><div class="cms-nav-group"><?= ['dashboard' => 'Activitate', 'articles' => 'Conținut', 'subscribers' => 'Administrare'][$key] ?></div><?php endif; ?>
+        <a href="?section=<?= $key ?>" class="cms-nav-link" title="<?= cms_e($label) ?>" <?= $key === $section ? 'aria-current="page"' : '' ?>>
+          <i class="cms-icon cms-tone-<?= $key ?>"><?= admin_icon($key) ?></i><span class="cms-nav-label"><?= cms_e($label) ?></span>
+          <?php if (isset($badges[$key])): ?><span class="cms-count"><?= $badges[$key] ?><?= $key === 'audits' ? '<span class="cms-sr"> noi</span>' : '' ?></span><?php endif; ?>
+        </a>
+      <?php endforeach; ?>
+      <a class="cms-nav-link cms-menu-site" href="<?= cms_e($base . '/') ?>" target="_blank" rel="noopener"><i class="cms-icon"><?= admin_icon('external') ?></i><span class="cms-nav-label">Vezi site-ul</span></a>
     </nav>
-    <form method="post"><input type="hidden" name="action" value="logout"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><button class="admin-logout" type="submit">Ieșire din cont</button></form>
+    <form class="cms-account" method="post">
+      <span class="cms-account-identity">
+        <i class="cms-account-avatar" aria-hidden="true"><?= admin_icon('account') ?></i>
+        <span class="cms-account-name"><small>Conectat ca</small> <strong><?= cms_e((string) $_SESSION['admin_username']) ?></strong></span>
+      </span>
+      <input type="hidden" name="action" value="logout"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>">
+      <button type="submit" title="Ieșire din cont" aria-label="Ieșire din cont"><?= admin_icon('logout') ?><span>Ieșire</span></button>
+    </form>
   </aside>
-  <button class="admin-menu-backdrop" type="button" aria-label="Închide meniul" tabindex="-1"></button>
+  <noscript><style>@media(max-width:820px){body .cms-sidebar{position:static;width:auto;max-height:none;transform:none;visibility:visible}body .admin-menu-button,body .cms-menu-close,body .cms-grip{display:none}}</style></noscript>
+  <div class="cms-menu-backdrop" aria-hidden="true"></div>
   <div class="admin-shell">
-    <header class="admin-topbar"><button class="admin-menu-button" type="button" aria-label="Deschide meniul">☰</button><div><strong>Cab-IT Expert CMS</strong><span>Conectat ca <?= cms_e((string) $_SESSION['admin_username']) ?></span></div><a href="<?= cms_e($base . '/') ?>" target="_blank" rel="noopener">Vezi site-ul ↗</a></header>
+    <header class="cms-toolbar">
+      <button class="admin-menu-button" type="button" aria-controls="cms-menu" aria-expanded="false" aria-label="Deschide meniul"><?= admin_icon('menu') ?> Meniu</button>
+      <a class="cms-toolbar-brand" href="<?= $section === 'dashboard' ? '#content-heading' : '?section=dashboard' ?>" aria-label="CAB-IT Expert · Dashboard"><img src="<?= cms_e($base . '/assets/img/brand/cab-it-header-symbol-clean.webp') ?>" width="27" height="26" alt=""><strong>CAB-IT</strong></a>
+      <span class="cms-location">Administrare <span aria-hidden="true">›</span> <b><?= cms_e($sectionNames[$section]) ?></b></span>
+      <a class="cms-site-link" href="<?= cms_e($base . '/') ?>" target="_blank" rel="noopener">Vezi site-ul <?= admin_icon('external') ?></a>
+      <?php require __DIR__.'/../cabit-cms/notifications-view.php'; ?>
+    </header>
     <main class="admin-main">
-      <?php if ($flash && $flash['type'] !== 'error'): ?><div class="admin-alert"><?= cms_e($flash['message']) ?></div><?php endif; ?>
-      <div class="admin-popup" id="admin-error-popup" <?= $flash && $flash['type'] === 'error' ? '' : 'hidden' ?> aria-hidden="<?= $flash && $flash['type'] === 'error' ? 'false' : 'true' ?>">
-        <div class="admin-popup__backdrop" data-popup-close></div><section class="admin-popup__dialog" role="alertdialog" aria-modal="true" aria-labelledby="admin-popup-title"><span class="admin-popup__icon" aria-hidden="true">!</span><div><span class="admin-kicker">Verifică formularul</span><h2 id="admin-popup-title">Modificările tale sunt păstrate</h2><p data-popup-message><?= $flash && $flash['type'] === 'error' ? cms_e($flash['message']) : '' ?></p></div><button class="admin-popup__close" type="button" data-popup-close>Închide și continuă editarea</button></section>
-      </div>
+      <?php if ($flash && $flash['type'] === 'error'): ?><span hidden data-cms-error><?= cms_e($flash['message']) ?></span><?php endif; ?>
 
       <?php if ($section === 'dashboard'): ?>
-        <div class="admin-heading"><div><span class="admin-kicker">Prezentare generală</span><h1>Dashboard</h1></div></div>
-        <div class="admin-stats"><a href="?section=audits"><strong><?= $counts['new_audits'] ?></strong><span>Audituri noi</span></a><a href="?section=articles"><strong><?= $counts['articles'] ?></strong><span>Articole indexabile</span></a><a href="?section=portfolio"><strong><?= $counts['works'] ?></strong><span>Lucrări în portofoliu</span></a><a href="?section=subscribers"><strong><?= $counts['subscribers'] ?></strong><span>Abonați newsletter</span></a></div>
-        <section class="admin-panel"><h2>Ce actualizează automat CMS-ul</h2><div class="admin-help-grid"><p><strong>Blog:</strong> creează URL separat, canonical, schema BlogPosting și afișează pe homepage ultimele 6 articole după data publicării.</p><p><strong>Portofoliu:</strong> creează studiul de caz, galeria, filtrul de categorie și cardul public.</p><p><strong>SEO și AI:</strong> actualizează sitemap-ul complet, sitemap-ul articolelor/proiectelor, datele <code>lastmod</code> și fișierele <code>llms.txt</code> după fiecare adăugare, editare sau ștergere.</p></div></section>
+        <?php require __DIR__ . '/../cabit-cms/dashboard-view.php'; ?>
       <?php endif; ?>
 
       <?php if ($section === 'articles'):
           $editArticle = isset($_GET['edit']) ? admin_article_by_id($pdo, (int) $_GET['edit']) : null;
-          $articles = $pdo->query('SELECT * FROM articles ORDER BY created_at DESC, id DESC')->fetchAll(); ?>
+          $draftFields=null; if(isset($_GET['draft'])&&is_string($_GET['draft'])){$dq=cms_notice_db()->prepare('SELECT fields FROM article_drafts WHERE draft_key=? AND admin_id=?');$dq->execute([$_GET['draft'],(int)$_SESSION['admin_id']]);$df=$dq->fetchColumn();if($df)$draftFields=json_decode($df,true);}
+          require_once __DIR__.'/../cabit-cms/content-list.php';$contentList=cms_content_list($pdo,'articles');$articles=$contentList['rows']; ?>
         <div class="admin-heading"><div><span class="admin-kicker">Blog</span><h1><?= $editArticle ? 'Editează articolul' : 'Articole' ?></h1></div><a class="admin-primary-link" href="?section=articles&new=1">Articol nou</a></div>
-        <?php if ($editArticle || isset($_GET['new'])): $article = $editArticle ?: ['id'=>'','title'=>'','seo_title'=>'','meta_description'=>'','slug'=>'','excerpt'=>'','content'=>'','cover_image'=>'','date_published'=>date('Y-m-d')]; if (($formRecovery['action'] ?? '') === 'save_article') { $article = array_replace($article, $formRecovery['values']); } ?>
+        <?php if ($editArticle || isset($_GET['new']) || $draftFields): $article = $editArticle ?: ['id'=>'','title'=>'','seo_title'=>'','meta_description'=>'','slug'=>'','excerpt'=>'','content'=>'','cover_image'=>'','date_published'=>date('Y-m-d')]; if($draftFields)$article=array_replace($article,$draftFields); if (($formRecovery['action'] ?? '') === 'save_article') { $article = array_replace($article, $formRecovery['values']); } ?>
           <form class="admin-panel admin-form" method="post" enctype="multipart/form-data"><input type="hidden" name="action" value="save_article"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $article['id'] ?>">
             <div class="admin-form-grid"><label>Titlul articolului<input name="title" value="<?= cms_e($article['title']) ?>" required></label><label>Data publicării<input type="date" name="date_published" value="<?= cms_e($article['date_published']) ?>" required></label></div>
             <label>SEO Title <small>recomandat maximum 60 caractere</small><input name="seo_title" maxlength="80" value="<?= cms_e($article['seo_title']) ?>" required></label>
@@ -527,12 +578,12 @@ $csrf = cms_csrf();
             <div class="admin-form-actions"><button type="submit">Salvează și generează pagina</button><a href="?section=articles">Anulează</a></div>
           </form>
         <?php endif; ?>
-        <section class="admin-panel"><div class="admin-panel-head"><h2>Toate articolele</h2></div><div class="admin-table-wrap"><table><thead><tr><th>Articol</th><th>Data</th><th>Slug</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($articles as $article): ?><tr><td><strong><?= cms_e($article['title']) ?></strong><small><?= cms_e($article['seo_title']) ?></small></td><td><?= cms_e($article['date_published']) ?></td><td><code>/blog/<?= cms_e($article['slug']) ?>/</code></td><td class="admin-row-actions"><a href="?section=articles&edit=<?= (int) $article['id'] ?>">Editează</a><a href="<?= cms_e($base . '/blog/' . $article['slug'] . '/') ?>" target="_blank">Vezi</a><form method="post" onsubmit="return confirm('Ștergi articolul și pagina publică?')"><input type="hidden" name="action" value="delete_article"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $article['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?></tbody></table></div></section>
+        <section class="admin-panel"><div class="admin-panel-head"><h2>Toate articolele</h2></div><?php cms_content_list_controls($contentList); ?><div class="admin-table-wrap"><table><thead><tr><th>Articol</th><th>Data</th><th>Slug</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($articles as $article): ?><tr><td><strong><?= cms_e($article['title']) ?></strong><small><?= cms_e($article['seo_title']) ?></small></td><td data-label="Publicat la"><?= cms_e($article['date_published']) ?></td><td data-label="Adresă"><code>/blog/<?= cms_e($article['slug']) ?>/</code></td><td class="admin-row-actions"><a href="?section=articles&edit=<?= (int) $article['id'] ?>">Editează</a><a href="<?= cms_e($base . '/blog/' . $article['slug'] . '/') ?>" target="_blank">Vezi</a><form method="post" data-confirm="Ștergi articolul și pagina publică?"><input type="hidden" name="action" value="delete_article"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $article['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?></tbody></table></div><?php cms_content_list_controls($contentList,true); ?></section>
       <?php endif; ?>
 
       <?php if ($section === 'portfolio'):
           $editWork = isset($_GET['edit']) ? admin_work_by_id($pdo, (int) $_GET['edit']) : null;
-          $works = $pdo->query('SELECT w.*, c.name AS category_name FROM works w LEFT JOIN categories c ON c.id=w.category_id ORDER BY w.date_added DESC, w.id DESC')->fetchAll();
+          require_once __DIR__.'/../cabit-cms/content-list.php';$contentList=cms_content_list($pdo,'portfolio');$works=$contentList['rows'];
           $categories = $pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll(); ?>
         <div class="admin-heading"><div><span class="admin-kicker">Studii de caz</span><h1><?= $editWork ? 'Editează lucrarea' : 'Portofoliu' ?></h1></div><a class="admin-primary-link" href="?section=portfolio&new=1">Lucrare nouă</a></div>
         <?php if ($editWork || isset($_GET['new'])): $work = $editWork ?: ['id'=>'','title'=>'','seo_title'=>'','meta_description'=>'','slug'=>'','category_id'=>'','objective'=>'','work_done'=>'','results'=>'','testimonial'=>'','external_url'=>'','cover_image'=>'','date_added'=>date('Y-m-d')]; if (($formRecovery['action'] ?? '') === 'save_work') { $work = array_replace($work, $formRecovery['values']); } ?>
@@ -549,66 +600,68 @@ $csrf = cms_csrf();
             <?php if ($work['cover_image']): ?><img class="admin-preview" src="<?= cms_e($base . $work['cover_image']) ?>" alt="Copertă proiect"><?php endif; ?>
             <div class="admin-form-actions"><button type="submit">Salvează și generează studiul de caz</button><a href="?section=portfolio">Anulează</a></div>
           </form>
-          <?php if ($editWork): $gallery = cms_work_images($pdo, (int) $editWork['id']); if ($gallery): ?><section class="admin-panel"><h2>Imagini în galerie</h2><div class="admin-gallery"><?php foreach ($gallery as $image): ?><figure><img src="<?= cms_e($base . $image['path']) ?>" alt="<?= cms_e($image['alt_text']) ?>"><form method="post" onsubmit="return confirm('Ștergi imaginea?')"><input type="hidden" name="action" value="delete_work_image"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="image_id" value="<?= (int) $image['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></figure><?php endforeach; ?></div></section><?php endif; endif; ?>
+          <?php if ($editWork): $gallery = cms_work_images($pdo, (int) $editWork['id']); if ($gallery): ?><section class="admin-panel"><h2>Imagini în galerie</h2><div class="admin-gallery"><?php foreach ($gallery as $image): ?><figure><img src="<?= cms_e($base . $image['path']) ?>" alt="<?= cms_e($image['alt_text']) ?>"><form method="post" data-confirm="Ștergi imaginea?"><input type="hidden" name="action" value="delete_work_image"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="image_id" value="<?= (int) $image['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></figure><?php endforeach; ?></div></section><?php endif; endif; ?>
         <?php endif; ?>
-        <section class="admin-panel"><h2>Toate lucrările</h2><div class="admin-table-wrap"><table><thead><tr><th>Lucrare</th><th>Categorie</th><th>Data</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($works as $work): ?><tr><td><strong><?= cms_e($work['title']) ?></strong><small><code>/portofoliu/<?= cms_e($work['slug']) ?>/</code></small></td><td><?= cms_e($work['category_name'] ?: '—') ?></td><td><?= cms_e($work['date_added']) ?></td><td class="admin-row-actions"><a href="?section=portfolio&edit=<?= (int) $work['id'] ?>">Editează</a><a href="<?= cms_e($base . '/portofoliu/' . $work['slug'] . '/') ?>" target="_blank">Vezi</a><form method="post" onsubmit="return confirm('Ștergi lucrarea, imaginile și pagina publică?')"><input type="hidden" name="action" value="delete_work"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $work['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?></tbody></table></div></section>
+        <section class="admin-panel"><h2>Toate lucrările</h2><?php cms_content_list_controls($contentList); ?><div class="admin-table-wrap"><table><thead><tr><th>Lucrare</th><th>Categorie</th><th>Data</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($works as $work): ?><tr><td><strong><?= cms_e($work['title']) ?></strong><small><code>/portofoliu/<?= cms_e($work['slug']) ?>/</code></small></td><td data-label="Categorie"><?= cms_e($work['category_name'] ?: '—') ?></td><td data-label="Adăugat la"><?= cms_e($work['date_added']) ?></td><td class="admin-row-actions"><a href="?section=portfolio&edit=<?= (int) $work['id'] ?>">Editează</a><a href="<?= cms_e($base . '/portofoliu/' . $work['slug'] . '/') ?>" target="_blank">Vezi</a><form method="post" data-confirm="Ștergi lucrarea, imaginile și pagina publică?"><input type="hidden" name="action" value="delete_work"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $work['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?></tbody></table></div><?php cms_content_list_controls($contentList,true); ?></section>
       <?php endif; ?>
 
-      <?php if ($section === 'categories'): $categories = $pdo->query('SELECT c.*, COUNT(w.id) AS works_count FROM categories c LEFT JOIN works w ON w.category_id=c.id GROUP BY c.id ORDER BY c.name')->fetchAll(); $editCategory = null; if (isset($_GET['edit'])) { foreach ($categories as $candidate) { if ((int) $candidate['id'] === (int) $_GET['edit']) $editCategory = $candidate; } } if (($formRecovery['action'] ?? '') === 'save_category') { $editCategory = array_replace($editCategory ?: ['id'=>'','name'=>'','slug'=>''], $formRecovery['values']); } ?>
-        <div class="admin-heading"><div><span class="admin-kicker">Portofoliu</span><h1>Categorii lucrări</h1></div></div><div class="admin-two-columns"><form class="admin-panel admin-form" method="post"><input type="hidden" name="action" value="save_category"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) ($editCategory['id'] ?? 0) ?>"><h2><?= $editCategory ? 'Editează categoria' : 'Categorie nouă' ?></h2><label>Nume<input name="name" value="<?= cms_e($editCategory['name'] ?? '') ?>" required></label><label>Slug<input name="slug" pattern="[a-z0-9-]+" value="<?= cms_e($editCategory['slug'] ?? '') ?>"></label><button type="submit">Salvează categoria</button></form><section class="admin-panel"><h2>Categorii existente</h2><div class="admin-table-wrap"><table><thead><tr><th>Nume</th><th>Lucrări</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($categories as $category): ?><tr><td><?= cms_e($category['name']) ?><small><code><?= cms_e($category['slug']) ?></code></small></td><td><?= (int) $category['works_count'] ?></td><td class="admin-row-actions"><a href="?section=categories&edit=<?= (int) $category['id'] ?>">Editează</a><form method="post" onsubmit="return confirm('Ștergi categoria? Lucrările vor rămâne fără categorie.')"><input type="hidden" name="action" value="delete_category"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $category['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?></tbody></table></div></section></div>
-      <?php endif; ?>
+      <?php if ($section === 'categories') require __DIR__ . '/../cabit-cms/categories-view.php'; ?>
 
-      <?php if ($section === 'subscribers'): $subscribers = $pdo->query('SELECT * FROM subscribers ORDER BY created_at DESC')->fetchAll(); ?>
-        <div class="admin-heading"><div><span class="admin-kicker">Newsletter CRM</span><h1>Abonați</h1></div><a class="admin-primary-link" href="?export=subscribers">Exportă CSV</a></div><section class="admin-panel"><p>Lista este completată de formularele „Subscribe Newsletter” conectate la endpointul securizat al site-ului.</p><div class="admin-table-wrap"><table><thead><tr><th>Email</th><th>Sursă</th><th>Data abonării</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($subscribers as $subscriber): ?><tr><td><strong><?= cms_e($subscriber['email']) ?></strong></td><td><?= cms_e($subscriber['source']) ?></td><td><?= cms_e($subscriber['created_at']) ?></td><td><form method="post" onsubmit="return confirm('Ștergi abonatul?')"><input type="hidden" name="action" value="delete_subscriber"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $subscriber['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?><?php if (!$subscribers): ?><tr><td colspan="4">Nu există încă abonați.</td></tr><?php endif; ?></tbody></table></div></section>
-      <?php endif; ?>
+      <?php if ($section === 'subscribers') require __DIR__ . '/../cabit-cms/subscribers-view.php'; ?>
 
-      <?php if ($section === 'audits'):
-          $audits = $pdo->query('SELECT * FROM audit_requests ORDER BY CASE status WHEN "new" THEN 0 WHEN "in_progress" THEN 1 ELSE 2 END, created_at DESC')->fetchAll();
-          $auditStats = ['new' => 0, 'in_progress' => 0, 'delivered' => 0];
-          foreach ($audits as $auditItem) {
-              if (isset($auditStats[$auditItem['status']])) {
-                  $auditStats[$auditItem['status']]++;
-              }
-          }
-      ?>
-        <div class="admin-heading"><div><span class="admin-kicker">Lead-uri cu termen de 30 minute</span><h1>Solicitări audit</h1></div><a class="admin-primary-link" href="?export=audits">Exportă CSV</a></div>
-        <div class="admin-audit-stats">
-          <article><span class="is-new">●</span><div><strong><?= $auditStats['new'] ?></strong><small>Solicitări noi</small></div></article>
-          <article><span class="is-progress">◔</span><div><strong><?= $auditStats['in_progress'] ?></strong><small>În lucru</small></div></article>
-          <article><span class="is-delivered">✓</span><div><strong><?= $auditStats['delivered'] ?></strong><small>Audituri livrate</small></div></article>
-          <article><span class="is-total">↗</span><div><strong><?= count($audits) ?></strong><small>Total solicitări</small></div></article>
-        </div>
-        <section class="admin-panel admin-audits-panel"><div class="admin-audits-intro"><div><strong>Coada de audituri</strong><p>Solicitările noi sunt primele. După trimiterea evaluării pe email, marchează solicitarea drept „Livrat”.</p></div><span>Actualizare manuală, control total</span></div><div class="admin-audit-list">
-          <?php foreach ($audits as $audit): ?>
-            <article class="admin-audit-card is-<?= cms_e($audit['status']) ?>">
-              <div class="admin-audit-head">
-                <div><span class="admin-status"><?= $audit['status'] === 'new' ? 'Nou' : ($audit['status'] === 'in_progress' ? 'În lucru' : 'Livrat') ?></span><h2>#<?= (int) $audit['id'] ?> · <?= cms_e($audit['name']) ?></h2><small>Primit <?= cms_e($audit['created_at']) ?></small></div>
-                <a class="admin-audit-site" href="<?= cms_e($audit['website_url']) ?>" target="_blank" rel="noopener">Deschide website <span>↗</span></a>
-              </div>
-              <dl>
-                <div><dt>Email</dt><dd><a href="mailto:<?= cms_e($audit['email']) ?>"><?= cms_e($audit['email']) ?></a></dd></div>
-                <div><dt>Telefon</dt><dd><?= cms_e($audit['phone'] ?: '—') ?></dd></div>
-                <div class="is-wide"><dt>Website analizat</dt><dd><?= cms_e($audit['website_url']) ?></dd></div>
-                <div><dt>Livrat</dt><dd><?= cms_e($audit['delivered_at'] ?: 'Nelivrat încă') ?></dd></div>
-              </dl>
-              <form class="admin-form admin-audit-form" method="post">
-                <input type="hidden" name="action" value="update_audit"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $audit['id'] ?>">
-                <label>Status<select name="status"><option value="new" <?= $audit['status'] === 'new' ? 'selected' : '' ?>>Nou</option><option value="in_progress" <?= $audit['status'] === 'in_progress' ? 'selected' : '' ?>>În lucru</option><option value="delivered" <?= $audit['status'] === 'delivered' ? 'selected' : '' ?>>Livrat</option></select></label>
-                <label>Notițe interne<textarea name="notes" rows="3" placeholder="Observații, verificări și pașii următori…"><?= cms_e($audit['notes']) ?></textarea></label>
-                <button type="submit">Salvează starea <span>→</span></button>
-              </form>
-              <form class="admin-audit-delete" method="post" onsubmit="return confirm('Ștergi definitiv solicitarea?')"><input type="hidden" name="action" value="delete_audit"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $audit['id'] ?>"><button class="is-danger" type="submit">Șterge solicitarea</button></form>
-            </article>
-          <?php endforeach; ?>
-          <?php if (!$audits): ?><p>Nu există încă solicitări de audit.</p><?php endif; ?>
-        </div></section>
-      <?php endif; ?>
+      <?php if ($section === 'notifications') require __DIR__.'/../cabit-cms/notifications-page.php'; ?>
+      <?php if ($section === 'audits') require __DIR__ . '/../cabit-cms/audits-view.php'; ?>
 
       <?php if ($section === 'settings'): ?>
-        <div class="admin-heading"><div><span class="admin-kicker">Securitate</span><h1>Schimbă parola</h1></div></div><form class="admin-panel admin-form admin-narrow" method="post"><input type="hidden" name="action" value="change_password"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><label>Parola curentă<input type="password" name="current_password" autocomplete="current-password" required></label><label>Parola nouă <small>minimum 12 caractere</small><input type="password" name="new_password" autocomplete="new-password" minlength="12" required></label><label>Confirmă parola nouă<input type="password" name="confirm_password" autocomplete="new-password" minlength="12" required></label><button type="submit">Actualizează parola</button></form>
+        <section class="cms-security" aria-labelledby="security-heading">
+          <header class="cms-security-heading">
+            <span class="cms-heading-symbol" aria-hidden="true"><?= admin_icon('shield') ?></span>
+            <div><h1 id="security-heading">Securitate</h1><p>Gestionează parola contului tău CAB-IT.</p></div>
+          </header>
+          <div class="cms-security-grid">
+            <aside class="cms-security-account" aria-label="Contul conectat">
+              <div class="cms-security-orb" aria-hidden="true"><?= admin_icon('shield') ?></div>
+              <span class="cms-session-badge"><i aria-hidden="true"></i>Sesiune activă</span>
+              <h2>Contul tău.<br><span>Accesul tău.</span></h2>
+              <div class="cms-security-identity"><span aria-hidden="true"><?= admin_icon('account') ?></span><div><strong><?= cms_e((string) $_SESSION['admin_username']) ?></strong><small>Administrator CAB-IT</small></div></div>
+              <p>Ai nevoie de parola curentă pentru a o schimba. Parola nouă se aplică acestui cont.</p>
+            </aside>
+            <form class="admin-form cms-password-form" method="post">
+              <input type="hidden" name="action" value="change_password"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>">
+              <div class="cms-password-form-head"><span aria-hidden="true"><?= admin_icon('lock') ?></span><div><h2>Schimbă parola</h2><p>Alege o parolă de minimum 6 caractere.</p></div></div>
+              <?php foreach (['current_password' => 'Parola curentă', 'new_password' => 'Parola nouă', 'confirm_password' => 'Confirmă parola nouă'] as $name => $label): ?>
+                <div class="cms-password-field">
+                  <label for="security-<?= $name ?>"><?= $label ?></label>
+                  <div class="cms-password-input"><span aria-hidden="true"><?= admin_icon('lock') ?></span><input id="security-<?= $name ?>" type="password" name="<?= $name ?>" autocomplete="<?= $name === 'current_password' ? 'current-password' : 'new-password' ?>" <?= $name === 'current_password' ? '' : 'minlength="6" aria-describedby="password-feedback"' ?> placeholder="<?= $name === 'current_password' ? 'Parola cu care te autentifici' : ($name === 'new_password' ? 'Minimum 6 caractere' : 'Reintrodu parola nouă') ?>" required><button type="button" class="cms-password-toggle" data-password-toggle="security-<?= $name ?>" data-password-label="<?= strtolower($label) ?>" aria-label="Afișează <?= strtolower($label) ?>" aria-pressed="false" hidden><span data-eye><?= admin_icon('eye') ?></span><span data-eye-off hidden><?= admin_icon('eye-off') ?></span></button></div>
+                </div>
+              <?php endforeach; ?>
+              <div class="cms-password-feedback" id="password-feedback" aria-live="polite" hidden><span data-password-length><i aria-hidden="true"></i>Minimum 6 caractere</span><span data-password-match><i aria-hidden="true"></i>Parole identice</span></div>
+              <div class="cms-password-actions"><button type="submit"><?= admin_icon('shield') ?>Actualizează parola</button><a href="?section=dashboard">Înapoi la dashboard <?= admin_icon('chevron') ?></a></div>
+            </form>
+          </div>
+        </section>
       <?php endif; ?>
     </main>
   </div>
-  <script src="admin.js?v=20260719-5"></script>
+  <?php if ($flash && $flash['type'] !== 'error'): ?>
+    <aside class="cms-toast-region" aria-label="Notificări">
+      <div class="cms-toast" data-toast>
+        <span class="cms-toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+        <p role="status" aria-atomic="true"><?= cms_e($flash['message']) ?></p>
+        <button type="button" class="cms-toast-close" data-toast-close aria-label="Închide notificarea"><?= admin_icon('close') ?></button>
+        <span class="cms-toast-progress" aria-hidden="true"></span>
+      </div>
+    </aside>
+  <?php endif; ?>
+  <script src="cms-dialogs.js?v=20261201-audits3"></script>
+  <script src="admin.js?v=20261201-audits3"></script>
+  <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
+  <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
+  <script src="notifications.js?v=20261201-device-auth"></script>
+  <?php if ($section === 'audits'): ?><script src="audits.js?v=20261201-audits3"></script><?php endif; ?>
+  <?php if ($section === 'dashboard'): ?>
+    <script defer src="<?= cms_e($base . '/assets/js/vendor/chartjs-4.6.2/chart.umd.min.js') ?>"></script>
+    <script defer src="<?= cms_e($base . '/assets/js/dashboard-chart.js?v=20261201-security-cursor') ?>"></script>
+  <?php endif; ?>
 </body>
 </html>

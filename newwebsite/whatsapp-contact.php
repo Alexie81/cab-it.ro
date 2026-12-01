@@ -44,5 +44,15 @@ if ($phone !== '') {
 $lines[] = '';
 $lines[] = 'Mesaj: ' . $message;
 
+if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'same-origin'
+    && ($_SERVER['HTTP_DNT'] ?? '') !== '1' && ($_SERVER['HTTP_SEC_GPC'] ?? '') !== '1') {
+    try {
+        require_once __DIR__ . '/cabit-cms/site-statistics.php';
+        cms_stats_record('whatsapp', $_SERVER['REMOTE_ADDR'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');
+    } catch (Throwable $error) {
+        // The handoff to WhatsApp must also work when reporting is unavailable.
+    }
+}
+
 header('Location: https://wa.me/40771532949?text=' . rawurlencode(implode("\n", $lines)), true, 303);
 exit;

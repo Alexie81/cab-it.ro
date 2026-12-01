@@ -1,0 +1,6 @@
+{
+  "name": "cabit/cms-notifications",
+  "description": "Private CMS Web Push delivery",
+  "require": { "php": "^8.2", "minishlink/web-push": "^10.0" },
+  "config": { "allow-plugins": false, "sort-packages": true }
+}
