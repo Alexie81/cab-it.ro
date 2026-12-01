@@ -949,6 +949,8 @@ function cms_update_blog_index(PDO $pdo): void
         'count' => count($searchEntries),
         'articles' => $searchEntries,
     ]));
+    require_once __DIR__ . '/seo-service-document.php';
+    $knowledgeEntries[] = cabit_seo_service_document(CABIT_PUBLIC_ROOT);
     cms_write_file(CABIT_PUBLIC_ROOT . '/ai-knowledge-base.json', cms_json([
         'version' => date('c'),
         'language' => 'ro-RO',
@@ -1197,7 +1199,7 @@ function cms_update_sitemap(PDO $pdo): void
         . "- X: https://x.com/cabitexpert\n\n"
         . "## Servicii principale\n\n"
         . "- [Creare website București](" . CABIT_SITE_URL . "/servicii/creare-site-web/): site-uri de prezentare și magazine online rapide, responsive și ușor de administrat.\n"
-        . "- [Optimizare SEO](" . CABIT_SITE_URL . "/servicii/seo/): SEO tehnic, conținut și vizibilitate organică pentru București, Ilfov și România.\n"
+        . "- [Optimizare SEO](" . CABIT_SITE_URL . "/servicii/seo/): Servicii pentru site-uri și magazine online din toată România. SEO tehnic punctual cu ajustări on-page limitate de la 850 lei; abonament cu SEO tehnic, on-page, off-page și strategie personalizată de backlink-uri de la 1.399 lei/lună, fără TVA. Optimizare pentru căutarea cu AI în pachetele extinse sau separat, pe bază de ofertă.\n"
         . "- [Promovare online](" . CABIT_SITE_URL . "/servicii/reclame-platite/): Google Ads, Meta Ads și TikTok Ads orientate spre cereri și vânzări măsurabile.\n"
         . "- [SEO local](" . CABIT_SITE_URL . "/servicii/seo-local/): optimizare locală pentru firme din București și Ilfov.\n"
         . "- [Automatizări digitale](" . CABIT_SITE_URL . "/servicii/integrari-digitale/): integrări și fluxuri AI pentru procese comerciale.\n\n"
