@@ -1895,11 +1895,25 @@
   var mobileMenu = header && header.querySelector(".next-mobile-menu");
   var mobileMenuBackdrop = null;
 
-  function updateHeader() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+  function observeHeaderThreshold(header, className, distance) {
+    if (!header) return;
+    function update() { header.classList.toggle(className, window.scrollY > distance); }
+    update();
+    if (!("IntersectionObserver" in window)) {
+      window.addEventListener("scroll", update, { passive: true });
+      return;
+    }
+    var marker = document.createElement("span");
+    marker.setAttribute("aria-hidden", "true");
+    marker.style.cssText = "position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none;height:" + distance + "px";
+    document.body.appendChild(marker);
+    new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      header.classList.toggle(className, !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+    }).observe(marker);
   }
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  observeHeaderThreshold(header, "is-scrolled", 24);
 
   if (menuToggle && mobileMenu) {
     mobileMenu.insertAdjacentHTML("afterbegin", '<div class="next-mobile-menu__grab" aria-hidden="true"></div><div class="next-mobile-menu__head"><a class="next-mobile-menu__brand" href="/" aria-label="CAB-IT Expert — Acasă"><img src="/assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="192" height="192"><span><strong>Meniu</strong><small>CAB-IT Expert</small></span></a><button class="next-mobile-menu__close" type="button" aria-label="Închide meniul"><span></span><span></span></button></div>');

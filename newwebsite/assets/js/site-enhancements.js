@@ -393,6 +393,24 @@
   if (existingFooter && !isNextHome) existingFooter.remove();
   if (!useNextShell) document.body.insertAdjacentHTML("beforeend", globalFooterMarkup);
 
+  function observeHeaderThreshold(header, className, distance) {
+    if (!header) return;
+    function update() { header.classList.toggle(className, window.scrollY > distance); }
+    update();
+    if (!("IntersectionObserver" in window)) {
+      window.addEventListener("scroll", update, { passive: true });
+      return;
+    }
+    var marker = document.createElement("span");
+    marker.setAttribute("aria-hidden", "true");
+    marker.style.cssText = "position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none;height:" + distance + "px";
+    document.body.appendChild(marker);
+    new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      header.classList.toggle(className, !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+    }).observe(marker);
+  }
+
   var sharedLegacyHeader = document.querySelector("[data-cabit-shared-header]");
   var sharedOffcanvas = document.querySelector("[data-cabit-shared-offcanvas]");
   if (sharedLegacyHeader && sharedOffcanvas) {
@@ -417,11 +435,7 @@
       if (event.key === "Escape") { setMobileMenu(false); }
     });
 
-    var updateLegacyHeader = function () {
-      sharedLegacyHeader.classList.toggle("header-sticky", window.scrollY > 70);
-    };
-    updateLegacyHeader();
-    window.addEventListener("scroll", updateLegacyHeader, { passive: true });
+    observeHeaderThreshold(sharedLegacyHeader, "header-sticky", 70);
   }
 
   var globalDrawer = document.querySelector("[data-cabit-global-drawer]");
@@ -555,11 +569,7 @@
       }
     });
 
-    function updateGlobalHeader() {
-      globalHeader.classList.toggle("is-scrolled", window.scrollY > 12);
-    }
-    updateGlobalHeader();
-    window.addEventListener("scroll", updateGlobalHeader, { passive: true });
+    observeHeaderThreshold(globalHeader, "is-scrolled", 12);
     window.addEventListener("resize", function () {
       if (window.innerWidth >= 1100 && !globalDrawer.hidden) {
         closeDrawer(false);

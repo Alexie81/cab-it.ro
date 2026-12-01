@@ -1,4 +1,4 @@
-const CACHE_VERSION = "cabit-pwa-20261201-perf";
+const CACHE_VERSION = "cabit-pwa-20261201-scroll";
 const BASE_URL = new URL("./", self.registration.scope);
 const OFFLINE_URL = new URL("offline.html", BASE_URL).href;
 const HOME_URL = BASE_URL.href;
@@ -8,7 +8,7 @@ const PRECACHE_URLS = [
   new URL("assets/css/cabit-editorial-contact.css?v=20261130-type-2", BASE_URL).href,
   new URL("assets/css/cabit-article.css", BASE_URL).href,
   new URL("assets/css/cabit-home.min.css?v=20260819-5", BASE_URL).href,
-  new URL("assets/js/cabit-next.min.js?v=20261201-perf", BASE_URL).href,
+  new URL("assets/js/cabit-next.min.js?v=20261201-scroll", BASE_URL).href,
   new URL("assets/js/cabit-assistant-engine.min.js?v=20260821-26", BASE_URL).href,
   new URL("assets/img/brand/cab-it-header-symbol-clean.webp", BASE_URL).href,
   new URL("assets/img/brand/cab-it-c-symbol-app-v7.png", BASE_URL).href
