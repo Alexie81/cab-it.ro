@@ -2,9 +2,11 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../cabit-cms/bootstrap.php';
+require_once __DIR__ . '/../cabit-cms/remember-login.php';
 
 cms_start_session();
 $pdo = cms_db();
+cms_resume_device($pdo);
 $base = cms_web_base();
 
 function admin_flash(string $message, string $type = 'success'): void
@@ -82,6 +84,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && admin_post('action') === 'login') {
         if (!cms_login(admin_post('username'), (string) ($_POST['password'] ?? ''), $_SERVER['REMOTE_ADDR'] ?? '')) {
             throw new RuntimeException('Utilizator sau parolă incorectă.');
         }
+        cms_forget_device($pdo);
+        if (admin_post('remember') === '1') {
+            cms_remember_device($pdo);
+        }
         cms_refresh_indexes($pdo);
         admin_flash('Autentificare reușită.');
         admin_redirect();
@@ -101,7 +107,7 @@ if (!cms_is_admin()) {
       <title>Autentificare CMS | Cab-IT Expert</title>
       <link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>">
       <link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>">
-      <link rel="stylesheet" href="styles.css?v=20260719-4">
+      <link rel="stylesheet" href="styles.css?v=20261201-login">
     </head>
     <body class="admin-login-page">
       <main class="admin-login-shell">
@@ -110,36 +116,36 @@ if (!cms_is_admin()) {
             <span></span><span></span><span></span>
             <img src="<?= cms_e($base . '/img/logo.png') ?>" alt="">
           </div>
-          <span class="admin-login-badge"><i></i> Panou de administrare securizat</span>
-          <h2>Tot conținutul website-ului, într-un singur loc.</h2>
-          <p>Administrezi articolele, proiectele, auditurile și abonații într-o interfață clară, construită în identitatea CAB-IT.</p>
-          <div class="admin-login-features" aria-hidden="true">
-            <span>Articole &amp; SEO</span>
-            <span>Proiecte</span>
-            <span>Audituri</span>
+          <span class="admin-login-badge"><i aria-hidden="true"></i> CAB-IT CMS</span>
+          <div class="admin-login-intro-copy">
+            <h2>Conținutul tău,<br><em>într-un singur loc.</em></h2>
+            <p>Articole, proiecte, audituri și abonați.</p>
           </div>
         </section>
         <section class="admin-login-card">
           <div class="admin-login-brand">
             <img src="<?= cms_e($base . '/img/logo_home.png') ?>" alt="Cab-IT Expert">
-            <span>CMS</span>
           </div>
-          <span class="admin-kicker">Administrare website</span>
           <h1>Bine ai revenit.</h1>
-          <p>Autentifică-te pentru a administra în siguranță website-ul Cab-IT Expert.</p>
-          <?php if (!empty($loginError)): ?><div class="admin-alert is-error"><?= cms_e($loginError) ?></div><?php endif; ?>
+          <p>Autentifică-te în panoul de administrare.</p>
+          <?php if (!empty($loginError)): ?><div class="admin-alert is-error" role="alert"><?= cms_e($loginError) ?></div><?php endif; ?>
           <form method="post">
             <input type="hidden" name="action" value="login">
             <input type="hidden" name="csrf" value="<?= cms_e(cms_csrf()) ?>">
             <label>Utilizator
-              <span class="admin-login-input"><i aria-hidden="true">◎</i><input name="username" autocomplete="username" placeholder="Numele de utilizator" required autofocus></span>
+              <span class="admin-login-input"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Numele de utilizator" value="<?= cms_e(admin_post('username')) ?>" required></span>
             </label>
             <label>Parolă
-              <span class="admin-login-input"><i aria-hidden="true">◇</i><input type="password" name="password" autocomplete="current-password" placeholder="Parola contului" required></span>
+              <span class="admin-login-input"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><input type="password" name="password" autocomplete="current-password" placeholder="Parola contului" required></span>
             </label>
-            <button type="submit">Intră în panou <span aria-hidden="true">→</span></button>
+            <label class="admin-remember">
+              <span><strong>Ține-mă minte</strong><small id="remember-duration">30 de zile pe acest dispozitiv</small></span>
+              <input type="checkbox" name="remember" value="1" role="switch" aria-label="Ține-mă minte" aria-describedby="remember-duration" <?= admin_post('remember') === '1' ? 'checked' : '' ?>>
+              <i aria-hidden="true"></i>
+            </label>
+            <button type="submit">Intră în panou <span aria-hidden="true">›</span></button>
           </form>
-          <div class="admin-login-foot"><span><i></i> Conexiune protejată</span><a class="admin-back" href="<?= cms_e($base . '/') ?>">Înapoi la site ↗</a></div>
+          <div class="admin-login-foot"><a class="admin-back" href="<?= cms_e($base . '/') ?>"><span aria-hidden="true">‹</span> Înapoi la site</a></div>
         </section>
       </main>
     </body>
@@ -179,6 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $action = admin_post('action');
 
         if ($action === 'logout') {
+            cms_forget_device($pdo);
             cms_logout();
             header('Location: index.php');
             exit;
@@ -414,6 +421,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('Parola curentă sau confirmarea nu este corectă. Parola nouă trebuie să aibă minimum 12 caractere.');
             }
             $pdo->prepare('UPDATE admins SET password_hash=?, updated_at=? WHERE id=?')->execute([password_hash($new, PASSWORD_DEFAULT), date('c'), $adminId]);
+            cms_forget_device($pdo);
             admin_flash('Parola a fost schimbată.');
             admin_redirect('settings');
         }
