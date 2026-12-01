@@ -25,3 +25,11 @@ Bifează fiecare pagină după ce ai verificat versiunea publicată pe telefon, 
 - [ ] **Publicare și istoric** — afișează clar stările „Schiță”, „Programat” și „Publicat”, cu ora Bucureștiului. Testează salvarea automată, previzualizarea și restaurarea unei versiuni.
 - [ ] **Stil inspirat de Apple** — folosește tipografia site-ului, spațiere consecventă, iconițe cu etichete și tranziții discrete. Verifică contrastul, focalizarea cu tastatura și preferința pentru mișcare redusă.
 - [ ] **Probă completă** — editează o pagină de test, înlocuiește fotografia, programează publicarea și verifică rezultatul pe site. Restaurează apoi versiunea anterioară și compară pagina cu previzualizarea.
+
+## 3. Verificare SEO finală și harta site-ului pentru Google și agenții AI
+
+- [ ] **Reverifică toate paginile publice după publicarea modificărilor.** Începe cu pagina principală, serviciile, prețurile, contactul și paginile cu multe afișări în Google Search Console. Continuă cu pagina despre firmă, portofoliul, blogul, arhiva și paginile legale.
+  - [ ] Compară pentru fiecare URL titlul SEO, meta descrierea și H1 cu subiectul paginii. Identifică valorile lipsă sau duplicate. Pentru paginile prioritare, verifică și interogările reale din Search Console înainte de a rescrie textul.
+  - [ ] Verifică răspunsul HTTP, adresa canonică, directivele de indexare, legăturile interne și datele structurate relevante. Notează pentru fiecare problemă URL-ul, corecția și rezultatul verificării după publicare.
+  - [ ] Construiește harta de descoperire pornind de la pagina principală. Arată cum ajunge un crawler prin linkuri HTML la servicii, studii de caz și articole. Compară URL-urile găsite cu inventarul CMS și cu `sitemap-index.xml`. Adaugă legături către paginile publice care ar trebui descoperite și apar doar în inventar.
+  - [ ] Aliniază `robots.txt`, sitemap-urile și cataloagele pentru agenți AI (`llms.txt` și `ai-knowledge-base.json`) cu URL-urile canonice și conținutul publicat. Verifică în Search Console procesarea sitemap-ului și inspectează URL-uri prioritare. Testează separat dacă un crawler poate accesa și citi conținutul public din HTML.
