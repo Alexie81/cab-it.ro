@@ -18,15 +18,15 @@ Bifează fiecare pagină după ce ai verificat versiunea publicată pe telefon, 
 
 Verificat și publicat la 1 decembrie 2026: toate cele 9 pagini la 360, 768, 1180 și 1440 px, fără depășirea lățimii ecranului. Titluri, descrieri, canonical, JSON-LD și 72 de destinații interne verificate; exemplele interactive și întrebările extensibile funcționează.
 
-## 2. CMS · interfață și opțiuni
+## 2. CMS · următoarele funcționalități
 
-- [ ] **Navigare și panou principal** — inventariază opțiunile existente. Grupează paginile, articolele, proiectele și imaginile. Pune la îndemână ultimele schițe și următoarele publicări.
-- [ ] **Editor de secțiuni** — permite adăugarea, reordonarea și ascunderea blocurilor de servicii, proiecte, prețuri și întrebări frecvente. Previzualizează schimbarea înainte de a o publica.
-- [ ] **Imagini** — adaugă căutare în bibliotecă, text alternativ și punct focal. Afișează decupajul pentru telefon, pentru calculator și pentru distribuirea pe rețele.
-- [ ] **SEO și distribuire** — editează titlul, descrierea și imaginea socială. Arată o previzualizare și semnalează câmpurile lipsă ori duplicatele.
-- [ ] **Publicare și istoric** — afișează clar stările „Schiță”, „Programat” și „Publicat”, cu ora Bucureștiului. Testează salvarea automată, previzualizarea și restaurarea unei versiuni.
-- [ ] **Stil inspirat de Apple** — folosește tipografia site-ului, spațiere consecventă, iconițe cu etichete și tranziții discrete. Verifică contrastul, focalizarea cu tastatura și preferința pentru mișcare redusă.
-- [ ] **Probă completă** — editează o pagină de test, înlocuiește fotografia, programează publicarea și verifică rezultatul pe site. Restaurează apoi versiunea anterioară și compară pagina cu previzualizarea.
+- [ ] **1. Editare prețuri din CMS.**
+- [ ] **2. Activare și dezactivare servicii** — iar pe viitor, creare de bannere și activarea sau dezactivarea lor pe prima pagină.
+- [ ] **3. Oferte și moduri sezoniere** — oferte vizuale, bandă în partea de sus a website-ului, secțiuni speciale și efecte. Prioritate pentru stilul de Crăciun. Un tab separat „Moduri”, cu Paște, Crăciun și 1 Decembrie; activare și dezactivare separată pentru oferte și pentru modul sezonier.
+- [ ] **4. Articole ca pe Medium** — adăugare și editare într-un editor vizual, simplu și plăcut de utilizat.
+- [ ] **5. SEO** — opțiuni de editare și optimizare SEO direct din CMS.
+- [ ] **6. Portofoliu în CMS** — administrare completă și ușor de utilizat pentru adăugarea și editarea proiectelor.
+- [ ] **7. Știri, AdSense și distribuire** — dezvoltarea secțiunii de știri și a logicii editoriale, integrarea AdSense, date structurate NewsArticle și pregătirea pentru Google Discover și Google News.
 
 ## 3. Verificare SEO finală și harta site-ului pentru Google și agenții AI
 
