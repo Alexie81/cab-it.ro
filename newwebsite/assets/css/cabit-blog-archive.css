@@ -187,7 +187,21 @@
 .archive-toolbar p { color: #4b625c; margin: 6px 0 0; font-size: 14px; }
 .archive-jump { background: #f5f9f7; padding: 3px 3px 3px 13px; }
 .archive-jump label { color: #34574e; font-weight: 600; font-size: 14px; }
-.archive-jump input { width: 4ch; text-align: center; appearance: textfield; }
+.archive-jump input {
+  box-sizing: border-box;
+  width: 5.2em;
+  padding: 0 8px;
+  border: 1px solid #819e96;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+.archive-jump input:focus {
+  outline: 2px solid #176a59;
+  outline-offset: 1px;
+}
 .archive-jump input::-webkit-inner-spin-button { appearance: none; }
 .archive-group { margin: 0 0 9px; border: 1px solid #d7e4dd; border-radius: 17px; background: #fafcfb; }
 .archive-group[open] { background: #f3f8f5; }

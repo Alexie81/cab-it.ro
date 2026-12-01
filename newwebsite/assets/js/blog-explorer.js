@@ -44,6 +44,10 @@
   var hasAnimatedArticleTotal = false;
   var pendingArticleTotal = null;
   var resultCountObserver = null;
+  var indexReady = false;
+  var loadingIndex = null;
+  var pendingRender = null;
+  var pendingSuggestions = false;
 
   var synonymGroups = [
     ["site", "website", "web", "pagina", "siteul", "siteuri", "websiteul", "websiteuri"],
@@ -255,15 +259,23 @@
     };
   }
 
-  function buildSearchIndex() {
-    articleSearchIndex = articles.map(prepareArticle);
+  async function buildSearchIndex() {
+    var prepared = [];
     var locations = Object.create(null);
-    articles.forEach(function (article) {
+    var sliceStart = performance.now();
+    for (var index = 0; index < articles.length; index++) {
+      var article = articles[index];
+      prepared.push(prepareArticle(article, index));
       [article.city, article.county, article.region].forEach(function (value) {
         var location = normalize(value);
         if (location.length > 2) locations[location] = true;
       });
-    });
+      if (performance.now() - sliceStart >= 8) {
+        await new Promise(function (resolve) { setTimeout(resolve, 0); });
+        sliceStart = performance.now();
+      }
+    }
+    articleSearchIndex = prepared;
     locationNames = Object.keys(locations).sort(function (left, right) { return right.length - left.length; });
     rankCache = Object.create(null);
     rankCacheKeys = [];
@@ -285,19 +297,22 @@
     return previous[right.length];
   }
 
-  function fuzzyTokenScore(token, words) {
+  function fuzzyTokenScore(token, words, distances) {
     if (token.length < 4) return 0;
+    if (!distances[token]) distances[token] = Object.create(null);
+    var known = distances[token];
     var threshold = token.length > 7 ? 2 : 1;
     var best = threshold + 1;
     words.some(function (word) {
       if (Math.abs(word.length - token.length) > threshold) return false;
-      best = Math.min(best, editDistance(token, word));
+      if (known[word] === undefined) known[word] = editDistance(token, word);
+      best = Math.min(best, known[word]);
       return best === 0;
     });
     return best <= threshold ? 28 - (best * 4) : 0;
   }
 
-  function articleScore(prepared, query, queryTokens, hasLocationIntent) {
+  function articleScore(prepared, query, queryTokens, hasLocationIntent, distances) {
     if (!query) return 1;
     var score = 0;
     var exactCoverage = 0;
@@ -391,7 +406,7 @@
         }
         bestTokenScore = Math.max(bestTokenScore, variantScore);
       });
-      if (!bestTokenScore) bestTokenScore = fuzzyTokenScore(token, prepared.allWords);
+      if (!bestTokenScore) bestTokenScore = fuzzyTokenScore(token, prepared.allWords, distances);
       score += bestTokenScore;
     });
 
@@ -428,8 +443,9 @@
     var hasLocationIntent = locationNames.some(function (location) {
       return paddedQuery.indexOf(" " + location + " ") !== -1;
     });
+    var distances = Object.create(null);
     var rankedArticles = articleSearchIndex.map(function (prepared) {
-      return { article: prepared.article, score: articleScore(prepared, normalizedQuery, queryTokens, hasLocationIntent), index: prepared.index };
+      return { article: prepared.article, score: articleScore(prepared, normalizedQuery, queryTokens, hasLocationIntent, distances), index: prepared.index };
     }).filter(function (item) {
       return item.score > 0;
     }).sort(function (left, right) {
@@ -500,9 +516,15 @@
 
   function render(options) {
     options = options || {};
+    if (!indexReady) {
+      pendingRender = options;
+      loadIndex();
+      return;
+    }
     var state = currentState();
     if (Object.prototype.hasOwnProperty.call(options, "query")) state.query = options.query;
     filtered = ranked(state.query);
+    if (state.requestedSize === "all") state.perPage = Math.max(1, filtered.length);
     var totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
     state.page = Math.min(state.page, totalPages);
     var start = (state.page - 1) * state.perPage;
@@ -549,6 +571,8 @@
   }
 
   function closeSuggestions() {
+    window.clearTimeout(inputTimer);
+    pendingSuggestions = false;
     suggestions.hidden = true;
     suggestions.innerHTML = "";
     activeSuggestion = -1;
@@ -595,6 +619,11 @@
   }
 
   function renderSuggestions() {
+    if (!indexReady) {
+      pendingSuggestions = true;
+      loadIndex();
+      return;
+    }
     var query = input.value.trim();
     if (normalize(query).length < 2) {
       closeSuggestions();
@@ -612,6 +641,11 @@
   }
 
   function renderRecentSearches() {
+    if (!indexReady) {
+      pendingSuggestions = true;
+      loadIndex();
+      return;
+    }
     if (!articles.length) {
       closeSuggestions();
       return;
@@ -660,7 +694,6 @@
 
   input.addEventListener("focus", function () {
     openMobileSearch();
-    if (!articles.length) return;
     if (normalize(input.value).length >= 2) renderSuggestions();
     else renderRecentSearches();
   });
@@ -778,26 +811,44 @@
 
   loadRecentSearches();
 
-  fetch(indexUrl, { credentials: "same-origin", cache: "force-cache" })
-    .then(function (response) {
-      if (!response.ok) throw new Error("Indexul articolelor nu este disponibil.");
-      return response.json();
-    })
-    .then(function (payload) {
-      articles = Array.isArray(payload.articles) ? payload.articles : [];
-      buildSearchIndex();
-      var parameters = new URLSearchParams(window.location.search);
-      appliedQuery = parameters.get("q") || "";
-      input.value = appliedQuery;
-      pageSize.value = parameters.get("per_page") || "10";
-      render();
-      if (document.activeElement === input) {
-        if (normalize(input.value).length >= 2) renderSuggestions();
-        else renderRecentSearches();
-      }
-    })
-    .catch(function () {
-      resultContext.textContent = "căutarea inteligentă este temporar indisponibilă; primele articole rămân accesibile";
-      clearButton.hidden = true;
-    });
+  function loadIndex() {
+    if (loadingIndex) return;
+    loadingIndex = fetch(indexUrl, { credentials: "same-origin", cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Indexul articolelor nu este disponibil.");
+        return response.json();
+      })
+      .then(async function (payload) {
+        if (!Array.isArray(payload.articles)) throw new Error("Index invalid");
+        articles = payload.articles;
+        await buildSearchIndex();
+        indexReady = true;
+        if (pendingRender) {
+          var draft = input.value;
+          render(pendingRender);
+          pendingRender = null;
+          if (document.activeElement === input) input.value = draft;
+        }
+        if (pendingSuggestions && document.activeElement === input) {
+          if (normalize(input.value).length >= 2) renderSuggestions();
+          else renderRecentSearches();
+        }
+        pendingSuggestions = false;
+      })
+      .catch(function () {
+        loadingIndex = null;
+        resultContext.textContent = "Căutarea este temporar indisponibilă. Poți răsfoi articolele pe pagini.";
+      });
+  }
+
+  var parameters = new URLSearchParams(window.location.search);
+  appliedQuery = parameters.get("q") || "";
+  input.value = appliedQuery;
+  pageSize.value = parameters.get("per_page") || "10";
+  if (appliedQuery || pageSize.value !== "10" || !document.querySelector("[data-blog-archive-link]")) {
+    render();
+  } else {
+    var serverCount = resultCount.querySelector("strong");
+    if (serverCount) updateResultCount(Number(serverCount.textContent), "articole în bibliotecă", true);
+  }
 })();

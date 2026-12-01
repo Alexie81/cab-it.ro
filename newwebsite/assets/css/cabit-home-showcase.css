@@ -1850,17 +1850,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .cabit-home .hero::before { animation: home-hero-depth 1.35s var(--home-easing) both; }
-  .cabit-home .hero-copy h1 { animation: home-hero-title .55s var(--home-easing) both; }
-  .cabit-home .hero-showcase { animation: home-rise .62s var(--home-easing) both; }
+  .cabit-home .hero-copy h1 { animation: home-hero-title .55s var(--home-easing) backwards; }
+  .cabit-home .hero-showcase { animation: home-rise .62s var(--home-easing) backwards; }
   .cabit-home .hero-showcase { animation-delay: .07s; }
 
   .cabit-home :is(.mini-service, .service-showcase-card, .local-pillar, .contact-copy, .services-editorial-heading, .comparison-section, .featured-project-wide, .why-card).is-visible:not(:focus-within) {
-    animation: home-rise .65s var(--home-easing) both;
+    animation: home-rise .65s var(--home-easing) backwards;
   }
 
   .cabit-home :is(.mini-service, .service-showcase-card, .local-pillar):nth-child(3n + 2).is-visible { animation-delay: .07s; }
   .cabit-home :is(.mini-service, .service-showcase-card, .local-pillar):nth-child(3n).is-visible { animation-delay: .14s; }
-  .cabit-home .process-grid > li.is-visible .process-card { animation: home-side .72s var(--home-easing) both; }
+  .cabit-home .process-grid > li.is-visible .process-card { animation: home-side .72s var(--home-easing) backwards; }
 
   .cabit-home .process-grid > li.is-visible .process-icon [pathLength="1"] {
     stroke-dasharray: 1;
@@ -2322,4 +2322,11 @@
   .cabit-home .service-rail .mini-service { padding: 13px 14px; border-radius: 17px; }
   .cabit-home .service-rail .mini-service .icon-box { width: 39px; height: 39px; border-radius: 12px; }
   .cabit-home .service-rail .mini-service .icon-box svg { width: 22px; height: 22px; }
+}
+.cabit-home .audit-delivery.is-outside-viewport::before,
+.cabit-home .audit-delivery.is-outside-viewport::after,
+.cabit-home .audit-delivery.is-outside-viewport .audit-delivery__icon,
+.cabit-home main > .testimonial-section.is-outside-viewport::before,
+.cabit-home main > .contact-section.is-outside-viewport::before {
+  animation-play-state: paused;
 }

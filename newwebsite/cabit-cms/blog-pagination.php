@@ -147,7 +147,8 @@ function cabit_blog_render_page(string $template, array $articles, int $page = 1
     $navigation = '<nav class="cabit-blog-pagination" aria-label="Paginarea articolelor" data-blog-pagination>' . cabit_blog_pager($page, $totalPages, $perPage) . '</nav>';
     $html = preg_replace_callback('~<nav class="cabit-blog-pagination"[^>]*>.*?</nav>(?:\s*<p\b[^>]*data-blog-archive-link[^>]*>.*?</p>)?~s', static fn(): string => $navigation . $archiveLink, $html, 1) ?? $html;
     $html = preg_replace('~<noscript>.*?</noscript>~s', '<noscript><p>Poți parcurge toate articolele folosind paginarea. Activează JavaScript pentru căutarea în bibliotecă.</p></noscript>', $html, 1) ?? $html;
-    $archiveStyle = '/assets/css/cabit-blog-archive.css?v=2';
+    $html = preg_replace('~(assets/js/blog-explorer\.min\.js)(?:\?v=[^"]*)?(?=")~', '$1?v=20261201-perf', $html, 1) ?? $html;
+    $archiveStyle = '/assets/css/cabit-blog-archive.css?v=3';
     if (str_contains($html, '/assets/css/cabit-blog-archive.css')) {
         $html = preg_replace('~/assets/css/cabit-blog-archive\.css(?:\?v=[^"]*)?(?=")~', $archiveStyle, $html, 1) ?? $html;
     } else {

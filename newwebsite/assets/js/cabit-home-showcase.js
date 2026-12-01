@@ -1,5 +1,16 @@
 const showcase = document.querySelector('[data-hero-showcase]');
 
+// Resume decorative loops just before the section enters the viewport.
+if ('IntersectionObserver' in window) {
+  const decorations = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('is-outside-viewport', !entry.isIntersecting);
+    }
+  }, { rootMargin: '250px 0px' });
+  document.querySelectorAll('.audit-delivery, .testimonial-section, .contact-section')
+    .forEach(element => decorations.observe(element));
+}
+
 if (showcase) {
   const track = showcase.querySelector('.hero-showcase__track');
   const slides = Array.from(track.children);

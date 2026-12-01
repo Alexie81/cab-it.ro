@@ -67,7 +67,8 @@ function cabit_archive_body(array $articles): string
           <?php if ($total > 1): ?>
           <form class="archive-jump" action="/blog/" method="get">
             <label for="archive-page">Mergi la pagina</label>
-            <input id="archive-page" type="number" inputmode="numeric" name="page" min="1" max="<?= $total ?>" placeholder="1" required>
+            <input id="archive-page" type="number" inputmode="numeric" enterkeyhint="go" name="page" min="1" max="<?= $total ?>" placeholder="Ex. <?= min(12, $total) ?>" aria-describedby="archive-page-hint" required>
+            <span id="archive-page-hint" class="archive-sr">Introdu un număr de pagină între 1 și <?= $total ?>.</span>
             <button type="submit" aria-label="Deschide pagina aleasă"><i class="archive-chevron" aria-hidden="true"></i></button>
           </form>
           <?php endif; ?>

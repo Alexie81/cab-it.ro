@@ -517,7 +517,9 @@
       return nextState;
     }
 
-    var chatState = loadChatState();
+    var chatState = null;
+    var orbit = panel.querySelector(".cabi-ai-atom");
+    if (orbit && orbit.pauseAnimations) orbit.pauseAnimations();
 
     function saveChatState() {
       chatState.conversations.sort(function (left, right) {
@@ -1692,7 +1694,7 @@
     }
 
     function syncVisualViewport() {
-      if (viewportFrame !== null) return;
+      if (panel.hidden || viewportFrame !== null) return;
       viewportFrame = window.requestAnimationFrame(applyVisualViewport);
     }
 
@@ -1713,10 +1715,17 @@
         panel.style.setProperty("--cabi-clip-radius", window.getComputedStyle(launcher).borderRadius || "18px");
         var openMenu = doc.querySelector('.next-menu-toggle[aria-expanded="true"]');
         if (openMenu) openMenu.click();
-        syncVisualViewport();
         panel.classList.remove("is-closing");
         panel.classList.add("is-opening");
         panel.hidden = false;
+        if (orbit && orbit.unpauseAnimations) orbit.unpauseAnimations();
+        if (!chatState) {
+          chatState = loadChatState();
+          renderAll(false);
+          updateComposerButton();
+        }
+        resizeComposer();
+        syncVisualViewport();
         panel.setAttribute("aria-hidden", "false");
         launchers.forEach(function (button) { button.setAttribute("aria-expanded", "true"); });
         panel.offsetWidth;
@@ -1749,6 +1758,7 @@
       launchers.forEach(function (button) { button.setAttribute("aria-expanded", "false"); });
       panelTimer = window.setTimeout(function () {
         panel.hidden = true;
+        if (orbit && orbit.pauseAnimations) orbit.pauseAnimations();
         panel.classList.remove("is-closing");
         if (lastLauncher) focusWithoutScroll(lastLauncher);
       }, 760);
@@ -1863,14 +1873,10 @@
       window.visualViewport.addEventListener("scroll", syncVisualViewport, { passive: true });
     }
     window.addEventListener("storage", function (event) {
-      if (event.key !== STORAGE_KEY || Object.keys(pendingReplies).length) return;
+      if (!chatState || event.key !== STORAGE_KEY || Object.keys(pendingReplies).length) return;
       chatState = loadChatState();
       renderAll(false);
     });
-    applyVisualViewport();
-    resizeComposer();
-    updateComposerButton();
-    renderAll(false);
   }
 
   mountCabiButton();
@@ -2139,6 +2145,24 @@
     revealItems.forEach(function (item) { revealObserver.observe(item); });
   }
 
+  function watchTimeline(section, update, schedule) {
+    update();
+    if (reducedMotion) return;
+    if (!("IntersectionObserver" in window)) {
+      window.addEventListener("scroll", schedule, { passive: true });
+    } else {
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) {
+          window.addEventListener("scroll", schedule, { passive: true });
+        } else {
+          window.removeEventListener("scroll", schedule);
+        }
+        schedule();
+      }, { rootMargin: "200px 0px" }).observe(section);
+    }
+    window.addEventListener("resize", schedule, { passive: true });
+  }
+
   var processTimeline = doc.querySelector(".process-section");
   if (processTimeline) {
     var processGrid = processTimeline.querySelector(".process-grid");
@@ -2172,9 +2196,7 @@
       processFrame = window.requestAnimationFrame(updateProcessTimeline);
     }
 
-    updateProcessTimeline();
-    window.addEventListener("scroll", requestProcessTimelineUpdate, { passive: true });
-    window.addEventListener("resize", requestProcessTimelineUpdate, { passive: true });
+    watchTimeline(processTimeline, updateProcessTimeline, requestProcessTimelineUpdate);
   }
 
   var serviceTimeline = doc.querySelector(".cabit-service-timeline-section");
@@ -2210,9 +2232,7 @@
       serviceTimelineFrame = window.requestAnimationFrame(updateServiceTimeline);
     }
 
-    updateServiceTimeline();
-    window.addEventListener("scroll", requestServiceTimelineUpdate, { passive: true });
-    window.addEventListener("resize", requestServiceTimelineUpdate, { passive: true });
+    watchTimeline(serviceTimeline, updateServiceTimeline, requestServiceTimelineUpdate);
   }
 
   var typed = doc.querySelector("[data-typed-search]");
@@ -2253,7 +2273,8 @@
     function tick(now) {
       var progress = Math.min(1, (now - start) / duration);
       var eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = Math.round(target * eased);
+      var value = String(Math.round(target * eased));
+      if (element.textContent !== value) element.textContent = value;
       if (progress < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
