@@ -1,0 +1,49 @@
+<div class="project-library">
+  <section class="project-intro" aria-labelledby="project-title">
+    <div class="project-intro__copy">
+      <nav class="project-breadcrumb" aria-label="Navigare ierarhică"><a href="/">Acasă</a><i aria-hidden="true"></i><span>Portofoliu</span></nav>
+      <h1 id="project-title">Proiecte digitale.<br><em>Studii de caz.</em></h1>
+      <p>Un magazin de piese conectat la atelier. Un cabinet cu programări online. Descoperă o selecție din cele peste 250 de proiecte realizate până la începutul lui 2026.</p>
+      <div class="project-actions">
+        <a class="project-button project-button--primary" href="#projects">Explorează proiectele <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+        <a class="project-text-link" href="/servicii/">Vezi serviciile <i aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="project-intro__image"><img src="/assets/img/case-studies/portfolio-hero-showcase.webp" alt="Magazine online, site-uri de servicii și aplicații CAB-IT prezentate pe desktop și telefon" width="1448" height="1086" fetchpriority="high" decoding="async"></div>
+  </section>
+
+  <section id="projects" class="project-index" aria-labelledby="project-index-title">
+    <div class="project-index__heading">
+      <div><h2 id="project-index-title" tabindex="-1">Colecția de proiecte</h2><p class="project-count" role="status" aria-atomic="true"></p></div>
+    </div>
+    <form class="project-search" role="search" aria-label="Căutare în portofoliu" hidden>
+      <label for="project-search">Ce fel de proiect cauți?</label>
+      <div class="project-search__field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="project-search" name="q" type="search" placeholder="Nume, domeniu sau funcționalitate" maxlength="160" autocomplete="off" enterkeyhint="search" aria-controls="project-results">
+        <button type="button" class="project-search__clear" aria-label="Șterge căutarea" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+      </div>
+      <div class="project-search__ideas" role="group" aria-label="Exemple de căutări"><button type="button">Magazin de piese</button><button type="button">Site cu programări</button><button type="button">CRM pentru service</button></div>
+    </form>
+    <div class="project-tools" hidden>
+      <div class="project-filters" role="group" aria-label="Filtrează după categorie"><!-- CMS_PORTFOLIO_FILTERS_START -->
+{{filters}}
+<!-- CMS_PORTFOLIO_FILTERS_END --></div>
+      <label class="project-picker"><span>Categorie</span><span class="project-picker__field"><select aria-label="Categoria proiectelor"></select><i aria-hidden="true"></i></span></label>
+    </div>
+    <div class="cabit-portfolio-grid project-grid" id="project-results"><!-- CMS_PORTFOLIO_CARDS_START -->
+{{cards}}
+<!-- CMS_PORTFOLIO_CARDS_END --></div>
+    <nav class="project-pagination" aria-label="Pagini de proiecte" hidden>
+      <button type="button" class="project-page-arrow" data-step="-1" aria-label="Pagina anterioară" aria-controls="project-results"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+      <div class="project-page-numbers"></div>
+      <button type="button" class="project-page-arrow" data-step="1" aria-label="Pagina următoare" aria-controls="project-results"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+    </nav>
+    <div class="project-empty" hidden><p>Niciun proiect nu corespunde selecției.</p><button class="project-button" type="button">Arată toate proiectele</button></div>
+  </section>
+
+  <section class="project-contact" aria-labelledby="project-contact-title">
+    <div><h2 id="project-contact-title">Ai un proiect în minte?</h2><p>Spune-ne ce vrei să construiești sau ce ai vrea să funcționeze mai bine.</p></div>
+    <div class="project-actions"><a class="project-button" href="tel:+40771532949"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 2.5 4.8-2 2a14 14 0 0 0 6.7 6.7l2-2L21 17v3a1.5 1.5 0 0 1-1.6 1.5A19 19 0 0 1 2.5 4.6 1.5 1.5 0 0 1 4 3z"/></svg>Sună la 0771 532 949</a><a class="project-text-link" href="/contact/">Scrie-ne <i aria-hidden="true"></i></a></div>
+  </section>
+</div>

@@ -303,12 +303,25 @@ writePage('preturi', str_replace('</head>', $pricingStylesheet . "\n</head>", $p
 
 $portfolioFilters = marker(PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_FILTERS_START -->', '<!-- CMS_PORTFOLIO_FILTERS_END -->', '<button class="active" data-filter="*"><span>Toate</span></button>');
 $portfolioCards = marker(PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_CARDS_START -->', '<!-- CMS_PORTFOLIO_CARDS_END -->');
-$portfolioMain = breadcrumbNav('Portofoliu') . '
-<section class="cabit-page-header cabit-split-hero"><div class="container"><div><span class="cabit-eyebrow">Proiecte CAB-IT</span><h1>Probleme reale. Soluții construite clar.</h1><p>Website-uri, magazine online, SEO și campanii digitale construite pentru obiective concrete. Publicăm rezultate cantitative numai când sunt validate.</p><div class="cabit-service-hero-actions"><a class="cabit-service-primary" href="/contact/">Vreau un proiect similar</a><a class="cabit-service-secondary" href="/servicii/">Vezi serviciile</a></div></div><div class="cabit-project-stack"><img src="../assets/img/case-studies/maison-bebe.png" alt="Proiect Maison Bébé" width="800" height="520"><span>200+ proiecte finalizate</span></div></div></section>
-<section class="cabit-content-section"><div class="container"><div class="cabit-section-heading"><span class="cabit-eyebrow">Portofoliu</span><h2>Studii de caz și proiecte recente</h2><p>Filtrează proiectele după tipul de intervenție.</p></div><div class="cabit-portfolio-filters" data-portfolio-filters><!-- CMS_PORTFOLIO_FILTERS_START -->' . $portfolioFilters . '<!-- CMS_PORTFOLIO_FILTERS_END --></div><div class="cabit-portfolio-grid" data-portfolio-grid><!-- CMS_PORTFOLIO_CARDS_START -->' . $portfolioCards . '<!-- CMS_PORTFOLIO_CARDS_END --></div></div></section>
-<section class="cabit-inner-cta section-shell"><span>Următorul proiect poate fi al tău</span><h2>Spune-ne obiectivul și îți propunem soluția.</h2><a class="button button-primary" href="/contact/">Hai să discutăm →</a></section>';
-$portfolioDescription = 'Descoperă proiecte CAB-IT Expert: website-uri, magazine online, SEO și promovare online pentru afaceri din București și România.';
-writePage('portofoliu', shell('Portofoliu Website, SEO și Promovare | CAB-IT Expert', $portfolioDescription, 'portofoliu/', 'cabit-page-portfolio', $portfolioMain, hubSchema('CollectionPage', 'portofoliu', 'Portofoliu CAB-IT Expert', $portfolioDescription)));
+$portfolioMain = strtr((string) file_get_contents(__DIR__ . '/portfolio-main.html'), [
+    '{{filters}}' => $portfolioFilters,
+    '{{cards}}' => $portfolioCards,
+]);
+$portfolioDescription = 'Explorează proiectele CAB-IT de web design, magazine online, aplicații și automatizări. Filtrează studiile de caz după serviciu și vezi ce am construit.';
+$portfolioPath = PUBLIC_ROOT . '/portofoliu/index.html';
+$portfolioHtml = is_file($portfolioPath) ? (string) file_get_contents($portfolioPath) : '';
+$portfolioSchema = hubSchema('CollectionPage', 'portofoliu', 'Portofoliu CAB-IT Expert', $portfolioDescription);
+if (preg_match('~<script type="application/ld\\+json">(.*?)</script>~s', $portfolioHtml, $schemaMatch)) {
+    $existing = json_decode($schemaMatch[1], true);
+    if (isset($existing['@graph']) && in_array('ItemList', array_column($existing['@graph'], '@type'), true)) {
+        $portfolioSchema = $schemaMatch[1];
+    }
+}
+$portfolioPage = shell('Portofoliu de proiecte web și studii de caz | CAB-IT Expert', $portfolioDescription, 'portofoliu/', 'cabit-page-portfolio', $portfolioMain, $portfolioSchema);
+$portfolioPage = str_replace('<meta property="og:image" content="https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png">', '<meta property="og:image" content="https://cab-it.ro/assets/img/case-studies/portfolio-hero-showcase.webp">', $portfolioPage);
+writePage('portofoliu', str_replace('</head>', '<link rel="stylesheet" href="/assets/css/portfolio-library.css?v=3">
+<script defer src="/assets/js/portfolio-library.js?v=3"></script>
+<meta name="twitter:card" content="summary_large_image">' . "\n</head>", $portfolioPage));
 
 $blogSchema = marker(PUBLIC_ROOT . '/blog/index.html', '<!-- CMS_BLOG_SCHEMA_START -->', '<!-- CMS_BLOG_SCHEMA_END -->');
 $blogCards = marker(PUBLIC_ROOT . '/blog/index.html', '<!-- CMS_BLOG_CARDS_START -->', '<!-- CMS_BLOG_CARDS_END -->');

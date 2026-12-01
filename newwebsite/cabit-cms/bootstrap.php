@@ -1028,6 +1028,7 @@ function cms_update_blog_index(PDO $pdo): void
 
 function cms_update_portfolio_index(PDO $pdo): void
 {
+    require_once __DIR__ . '/portfolio-search.php';
     $categories = $pdo->query('SELECT c.*, COUNT(w.id) AS works_count FROM categories c LEFT JOIN works w ON w.category_id = c.id GROUP BY c.id ORDER BY c.name')->fetchAll();
     $filters = ['<button class="active" data-filter="*"><span>Toate</span></button>'];
     foreach ($categories as $category) {
@@ -1040,7 +1041,7 @@ function cms_update_portfolio_index(PDO $pdo): void
     foreach ($works as $work) {
         $class = $work['category_id'] ? ' cms-cat-' . (int) $work['category_id'] : '';
         $image = cms_relative_asset($work['cover_image'], 1);
-        $cards[] = '<article class="cabit-portfolio-card grid-item' . $class . '" data-meta-tag="' . cms_e($work['category_name'] ?: 'Proiect') . '"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="cabit-portfolio-card__media"><img src="' . cms_e($image) . '" alt="Studiu de caz ' . cms_e($work['title']) . '" loading="lazy" decoding="async"></div><div class="cabit-portfolio-card__body"><span>' . cms_e($work['category_name'] ?: 'Proiect') . '</span><h2>' . cms_e($work['title']) . '</h2><p>' . cms_e($work['meta_description']) . '</p><strong>Vezi studiul de caz <i aria-hidden="true">→</i></strong></div></a></article>';
+        $cards[] = '<article class="cabit-portfolio-card grid-item' . $class . '" data-search-topics="' . cms_e(cabit_portfolio_topics((string) $work['slug'])) . '" data-meta-tag="' . cms_e($work['category_name'] ?: 'Proiect') . '"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="cabit-portfolio-card__media"><img src="' . cms_e($image) . '" alt="Studiu de caz ' . cms_e($work['title']) . '" loading="lazy" decoding="async"></div><div class="cabit-portfolio-card__body"><span>' . cms_e($work['category_name'] ?: 'Proiect') . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['meta_description']) . '</p><strong>Vezi studiul de caz <i aria-hidden="true"></i></strong></div></a></article>';
     }
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_FILTERS_START -->', '<!-- CMS_PORTFOLIO_FILTERS_END -->', implode("\n", $filters));
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_CARDS_START -->', '<!-- CMS_PORTFOLIO_CARDS_END -->', implode("\n", $cards));
