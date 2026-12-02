@@ -20,7 +20,7 @@ Verificat și publicat la 1 decembrie 2026: toate cele 9 pagini la 360, 768, 118
 
 ## 2. CMS · următoarele funcționalități
 
-- [ ] **1. Editare prețuri din CMS.**
+- [x] **1. Editare prețuri din CMS.** — Publicat și verificat la 2 decembrie 2026: 13 servicii și pachete, sumă, monedă, perioadă, TVA și formulare editabilă; actualizare în paginile website-ului și în datele SEO/AI. Interfață verificată pe telefon, tabletă și desktop.
 - [ ] **2. Activare și dezactivare servicii** — iar pe viitor, creare de bannere și activarea sau dezactivarea lor pe prima pagină.
 - [ ] **3. Oferte și moduri sezoniere** — oferte vizuale, bandă în partea de sus a website-ului, secțiuni speciale și efecte. Prioritate pentru stilul de Crăciun. Un tab separat „Moduri”, cu Paște, Crăciun și 1 Decembrie; activare și dezactivare separată pentru oferte și pentru modul sezonier.
 - [ ] **4. Articole ca pe Medium** — adăugare și editare într-un editor vizual, simplu și plăcut de utilizat.
