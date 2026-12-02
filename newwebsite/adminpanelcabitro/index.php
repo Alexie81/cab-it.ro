@@ -556,7 +556,7 @@ $csrf = cms_csrf();
   <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
 <?php if ($section === 'display-modes'): ?><link rel="stylesheet" href="display-modes.css?v=20261202-annual2"><?php endif; ?>
-<?php if ($section === 'offers'): ?><link rel="stylesheet" href="offers.css?v=1"><?php endif; ?>
+<?php if ($section === 'offers'): ?><link rel="stylesheet" href="offers.css?v=20261202-controls2"><?php endif; ?>
 <?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-export1"><?php endif; ?>
 <?php if ($section === 'portfolio'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="portfolio.css?v=20261202-2"><?php endif; ?>
 <?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="content-pins.css?v=20261202-1"><?php endif; ?>
@@ -681,7 +681,7 @@ $csrf = cms_csrf();
   <script src="cms-dialogs.js?v=20261201-audits3"></script>
   <script src="admin.js?v=20261202-articles1"></script>
   <?php if ($section === 'display-modes'): ?><script src="display-modes.js?v=20261202-national1"></script><?php endif; ?>
-  <?php if ($section === 'offers'): ?><script src="offers.js?v=1"></script><?php endif; ?>
+  <?php if ($section === 'offers'): ?><script src="offers.js?v=20261202-controls2"></script><?php endif; ?>
   <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-export1"></script><?php endif; ?>
   <?php if ($section === 'portfolio'): ?><script src="portfolio.js?v=20261202-1"></script><script defer src="portfolio-editor.js?v=20261202-1"></script><script defer src="portfolio-statistics.js?v=20261202-1"></script><?php endif; ?>
   <?php if (in_array($section,['articles','news'],true)): require __DIR__.'/../cabit-cms/content-pins-view.php'; ?><script defer src="content-pins.js?v=20261202-1"></script><?php endif; ?>
