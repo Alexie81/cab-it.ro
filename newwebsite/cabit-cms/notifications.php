@@ -109,6 +109,8 @@ function cms_push_after_response(): void
 function cms_notice_maintenance(): void
 {
     cms_notice_cleanup();$db=cms_notice_db();
+    require_once __DIR__.'/performance-reports.php';
+    try { cms_performance_maintenance(); } catch(Throwable $e) { error_log('Weekly report pending: '.get_class($e)); }
     $q=$db->prepare('SELECT * FROM article_drafts WHERE notified=0 AND updated_at<=?');$q->execute([time()-1800]);
     foreach($q->fetchAll() as $draft){
         cms_notice_add((int)$draft['admin_id'],'draft','Articol de continuat',$draft['title'] ?: 'Ai un articol neterminat salvat în panou.','index.php?section=articles&draft='.rawurlencode($draft['draft_key']),'draft:'.$draft['draft_key']);
@@ -163,7 +165,7 @@ function cms_push_drain(?callable $transportFactory=null, int $budgetSeconds=50)
             try {
                 $sub=cms_push_validate(json_decode($row['subscription'],true,512,JSON_THROW_ON_ERROR));
                 // Lock-screen text intentionally omits client contact details and audit notes.
-                $payload=json_encode(['title'=>$row['title'],'body'=>'Deschide CAB-IT pentru detalii.','url'=>$row['url'],'id'=>$row['notice_id']],JSON_UNESCAPED_UNICODE);
+                $payload=json_encode(['title'=>$row['title'],'body'=>$row['kind']==='performance'?$row['body']:'Deschide CAB-IT pentru detalii.','url'=>$row['url'],'id'=>$row['notice_id']],JSON_UNESCAPED_UNICODE);
                 $report=$webpush->sendOneNotification(\Minishlink\WebPush\Subscription::create($sub),$payload);
                 if($report->isSuccess()){$db->prepare('DELETE FROM push_jobs WHERE id=?')->execute([$row['id']]);$sent++;continue;}
                 if($report->isSubscriptionExpired()){$db->prepare('DELETE FROM push_devices WHERE id=?')->execute([$row['device_id']]);continue;}

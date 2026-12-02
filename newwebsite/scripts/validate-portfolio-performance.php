@@ -1,0 +1,47 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../cabit-cms/bootstrap.php';
+require __DIR__.'/../cabit-cms/portfolio-list.php';
+require __DIR__.'/../cabit-cms/categories.php';
+require __DIR__.'/../cabit-cms/performance-reports.php';
+require __DIR__.'/../cabit-cms/article-statistics.php';
+function pp_check(bool $ok,string $label): void {if(!$ok)throw new RuntimeException($label);echo "PASS: $label\n";}
+function pp_db(): PDO {return new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);}
+$db=pp_db();$db->exec('CREATE TABLE works(id INTEGER PRIMARY KEY,title TEXT,seo_title TEXT,meta_description TEXT,slug TEXT UNIQUE,category_id INTEGER,objective TEXT,work_done TEXT,results TEXT,testimonial TEXT,external_url TEXT,cover_image TEXT,date_added TEXT,created_at TEXT,updated_at TEXT);
+ CREATE TABLE categories(id INTEGER PRIMARY KEY,name TEXT,slug TEXT,created_at TEXT);
+ CREATE TABLE work_categories(work_id INTEGER,category_id INTEGER,PRIMARY KEY(work_id,category_id));
+ CREATE TABLE work_images(id INTEGER PRIMARY KEY,work_id INTEGER,path TEXT,alt_text TEXT,sort_order INTEGER);
+ CREATE TABLE admins(id INTEGER PRIMARY KEY);
+ CREATE TABLE articles(id INTEGER PRIMARY KEY,title TEXT,seo_title TEXT,meta_description TEXT,slug TEXT,excerpt TEXT,content TEXT,cover_image TEXT,date_published TEXT,created_at TEXT,updated_at TEXT,seo_metadata TEXT);');
+cms_portfolio_schema($db);$db->exec("INSERT INTO categories(id,name,slug,created_at,default_image) VALUES(1,'Web design','web-design','2026-01-01','/default.webp');INSERT INTO admins VALUES(1);");
+$input=['title'=>'Magazin de verificare izolat','slug'=>'portfolio-test-'.bin2hex(random_bytes(5)),'state'=>'draft','objective'=>'<p>Obiectiv suficient de detaliat pentru un proiect demonstrativ izolat.</p>','work_done'=>'<h2>Implementare</h2><p>Un magazin cu funcționalități verificate și imagini responsive.</p>','results'=>'<p>Rezultatele testelor tehnice, prezentate fără indicatori inventați.</p>','testimonial'=>'','auto_seo_title'=>true,'auto_meta_description'=>true,'indexable'=>true,'ai_visible'=>true,'category'=>'Web design','category_ids'=>[1],'cover_image'=>'','date_added'=>'2026-12-01','external_url'=>'https://example.test/','gallery'=>[['path'=>'/one.webp','alt_text'=>'Prima imagine'],['path'=>'/two.webp','alt_text'=>'A doua imagine']]];
+$item=cms_portfolio_save($db,$input);$id=(int)$item['id'];$slug=$item['slug'];
+pp_check(count(cms_portfolio_rows($db))===0&&cms_portfolio_list($db,[])['counts']['draft']===1,'Draft appears only in administration');
+pp_check(!cms_portfolio_slug_available($db,$slug)&&cms_portfolio_slug_available($db,$slug,$slug)&&!cms_portfolio_slug_available($db,'../bad'),'Slug validation rejects duplicates and unsafe paths');
+pp_check(cms_portfolio_effective($db,$item)['cover_image']==='/default.webp'&&cms_portfolio_effective($db,array_replace($item,['cover_image'=>'/own.webp']))['cover_image']==='/own.webp','Category cover fallback preserves an individual cover');
+$payload=array_replace($input,['id'=>$id,'revision'=>$item['revision'],'state'=>'scheduled','date_published'=>'2031-02-20T14:35','gallery'=>array_reverse($input['gallery']),'auto_seo_title'=>false,'seo_title'=>'SEO manual pentru magazin']);$item=cms_portfolio_save($db,$payload);$at=strtotime('2031-02-20T14:35:00+02:00');
+pp_check(!cms_portfolio_visible($item,$at-1)&&cms_portfolio_visible($item,$at),'Scheduled project becomes visible at the exact Bucharest minute');
+pp_check($item['gallery'][0]['path']==='/two.webp'&&$item['seo_title']===$payload['seo_title'],'Gallery order, alternative text and manual SEO survive saving');
+$stale=false;try{cms_portfolio_save($db,$payload);}catch(UnexpectedValueException $e){$stale=true;}pp_check($stale,'A stale editor cannot overwrite a newer project');
+$payload['revision']=$item['revision'];$payload['state']='published';$payload['indexable']=false;$item=cms_portfolio_save($db,$payload);
+pp_check(count(cms_portfolio_rows($db))===1&&cms_portfolio_rows($db,true)===[]&&cms_portfolio_knowledge($db)===[],'Public noindex project stays in portfolio but leaves search-engine and AI catalogs');
+$html=cms_work_page($db,$item);pp_check(str_contains($html,'noindex, follow')&&str_contains($html,'CreativeWork')&&str_contains($html,'article-engagement.js'),'Project template includes robots, structured data and engagement tracking');
+$preview=cms_work_page($db,array_replace($item,['gallery'=>[['path'=>'/unsaved-preview.webp','alt_text'=>'Nou']]]));pp_check(str_contains($preview,'unsaved-preview.webp')&&!str_contains($preview,'/two.webp'),'Preview uses unsaved gallery without mutating saved images');
+$payload['revision']=$item['revision'];$payload['indexable']=true;$payload['ai_visible']=false;$item=cms_portfolio_save($db,$payload);pp_check(count(cms_portfolio_rows($db,true))===1&&cms_portfolio_knowledge($db)===[],'AI visibility can be disabled independently from Google indexing');
+$payload['revision']=$item['revision'];$payload['ai_visible']=true;$item=cms_portfolio_save($db,$payload);pp_check(count(cms_portfolio_assistant_rows([['url'=>CABIT_SITE_URL.'/portofoliu/'.$slug.'/','title'=>'Stale']],$db))===1,'Assistant replaces stale case-study records without duplicates');
+pp_check(cms_portfolio_list($db,['q'=>'publicate magazin'])['total']===1&&cms_portfolio_list($db,['q'=>'programate magazin'])['total']===0,'Search understands status and project keywords');
+$category=cms_category_get($db,1);cms_category_change($db,['id'=>1,'action'=>'save','revision'=>$category['revision'],'name'=>'Web design','slug'=>'web-design','default_image'=>'/new-default.webp']);pp_check(cms_category_get($db,1)['revision']!==$category['revision'],'Category cover changes participate in edit-conflict protection');
+cms_portfolio_delete($db,$id,(int)$item['revision']);pp_check(cms_portfolio_list($db,[])['total']===0&&cms_portfolio_rows($db)===[]&&cms_portfolio_assistant_rows([['url'=>CABIT_SITE_URL.'/portofoliu/'.$slug.'/']],$db)===[],'Deleted project is suppressed in the library and all public adapters');
+$metrics=pp_db();cms_article_stats_schema($metrics);$metrics->exec("UPDATE article_metric_settings SET started_at='2026-10-01';");$q=$metrics->prepare('INSERT INTO article_metrics VALUES(?,?,?,?)');
+foreach([['2026-11-29','article-one','views',20],['2026-11-30','portfolio--project-one','views',30],['2026-11-30','article-one','phone',2],['2026-11-22','article-one','views',10],['2026-12-06','article-one','views',999],['2026-11-30','private-project','views',500]] as $r)$q->execute($r);
+$catalog=['article-one'=>['slug'=>'article-one','title'=>'Articol public','kind'=>'article'],'portfolio--project-one'=>['slug'=>'project-one','title'=>'Proiect public','kind'=>'portfolio']];
+$until=new DateTimeImmutable('2026-12-05',new DateTimeZone('Europe/Bucharest'));$report=cms_performance_build($metrics,$catalog,$until);
+pp_check($report['totals']['views']===50&&$report['totals']['phone']===2&&$report['previous']['views']===10,'Weekly totals use seven complete days and a non-overlapping previous interval');
+pp_check($report['items'][0]['kind']==='portfolio'&&$report['items'][0]['totals']['views']===30&&count($report['days'])===7,'Top content distinguishes projects from articles and provides daily points');
+pp_check($report['complete_history'],'Comparison is enabled only with sufficient measured history');
+$due=strtotime('2026-12-06T21:00:00+02:00');pp_check(cms_performance_due($due-1,$due-86400)===null&&cms_performance_due($due,$due-86400)?->format('Y-m-d')==='2026-12-05','Weekly report is due Sunday at 21:00 Bucharest');
+pp_check(cms_performance_due($due,$due+1)===null&&cms_performance_due($due+36*3600+1,$due-86400)===null,'New accounts receive no historical backlog; stale schedules are not spammed');
+$notices=pp_db();$notices->exec('CREATE TABLE notice_keys(event_key TEXT PRIMARY KEY,created_at INTEGER);');cms_performance_schema($notices);$notices->prepare('INSERT INTO performance_preferences VALUES(1,1,?)')->execute([$due-86400]);$notices->prepare('INSERT INTO performance_reports VALUES(?,?,?)')->execute(['2026-12-05',$due,json_encode($report)]);
+$deliver=static function($admin,$kind,$title,$body,$url,$key,$push)use($notices,$due){pp_check($kind==='performance'&&$push&&str_contains($url,'report=2026-12-05'),'Weekly delivery queues the existing push channel with a report deep link');$notices->prepare('INSERT INTO notice_keys VALUES(?,?)')->execute([$admin.':'.$key,$due]);};
+pp_check(cms_performance_dispatch($notices,$db,$metrics,$due,$deliver)===1&&cms_performance_dispatch($notices,$db,$metrics,$due+60,$deliver)===0,'Repeated worker and inbox checks deliver only one report per administrator');
+$notices->exec('DELETE FROM notice_keys;UPDATE performance_preferences SET enabled=0');pp_check(cms_performance_dispatch($notices,$db,$metrics,$due,$deliver)===0,'Disabled weekly reports do not queue a notification');

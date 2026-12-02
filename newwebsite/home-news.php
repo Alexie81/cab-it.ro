@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/cabit-cms/article-covers.php';
+require_once __DIR__ . '/cabit-cms/bootstrap.php';
+try{cms_portfolio_sync(cms_db());}catch(Throwable $e){error_log('Portfolio publication pending: '.get_class($e));}
 
 // The homepage keeps a static copy of the news for fallback and offline use.
 function cabit_home_news_rows(string $root, int $now): string

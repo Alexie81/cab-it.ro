@@ -7,7 +7,7 @@ function cms_category_rows(PDO $pdo): array
     $rows = $pdo->query('SELECT * FROM categories ORDER BY name, id')->fetchAll(PDO::FETCH_ASSOC);
     $links = $pdo->query('SELECT id AS work_id, category_id FROM works WHERE category_id IS NOT NULL
         UNION SELECT work_id, category_id FROM work_categories')->fetchAll(PDO::FETCH_ASSOC);
-    $works = $pdo->query('SELECT id, title, slug FROM works ORDER BY title, id')->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
+    $works = $pdo->query("SELECT id, title, slug FROM works WHERE state<>'deleted' ORDER BY title, id")->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
     $map = [];
     foreach ($links as $link) {
         $id = (int) $link['work_id'];
@@ -18,7 +18,7 @@ function cms_category_rows(PDO $pdo): array
         $row['works'] = $map[$row['id']] ?? [];
         usort($row['works'], static fn($a, $b) => $a['id'] <=> $b['id']);
         $row['works_count'] = count($row['works']);
-        $row['revision'] = hash('sha256', json_encode([$row['name'], $row['slug'], $row['created_at'], array_column($row['works'], 'id')]));
+        $row['revision'] = hash('sha256', json_encode([$row['name'], $row['slug'], $row['created_at'], $row['default_image']??'', array_column($row['works'], 'id')]));
     }
     return $rows;
 }
@@ -99,6 +99,8 @@ function cms_category_change(PDO $pdo, array $input): array
                 $id = (int) $pdo->lastInsertId();
             }
         }
+        if(array_key_exists('default_image',$input)&&$action==='save')$pdo->prepare('UPDATE categories SET default_image=? WHERE id=?')->execute([cms_portfolio_image((string)$input['default_image']),$id]);
+        $pdo->exec('UPDATE portfolio_publication SET dirty=1');
         $pdo->commit();
         return ['id' => $id, 'affected_works' => array_column($old['works'] ?? [], 'id')];
     } catch (Throwable $error) {

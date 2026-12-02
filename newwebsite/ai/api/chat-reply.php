@@ -1841,6 +1841,8 @@ function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
     $rows = $statement->fetchAll();
     }
     $rows = cabit_article_assistant_rows($rows, cabit_editorial_schedule());
+    require_once __DIR__.'/../../cabit-cms/bootstrap.php';
+    $rows = cms_portfolio_assistant_rows($rows);
 
     $rankedRows = [];
     foreach ($rows as $row) {
@@ -1928,6 +1930,11 @@ function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
  */
 function cabit_ai_site_article_fragment(PDO $pdo, string $url): ?array
 {
+    if(str_starts_with($url,'https://cab-it.ro/portofoliu/')){
+        require_once __DIR__.'/../../cabit-cms/bootstrap.php';
+        foreach(cms_portfolio_assistant_rows([]) as $row)if($row['url']===$url)return ['priority'=>90,'source_type'=>'cab_it_project','source_url'=>$url,'title'=>$row['title'],'heading'=>$row['heading'],'text'=>mb_substr($row['content'],0,760),'editorial_recommendation'=>true];
+        return null;
+    }
     $schedule = cabit_editorial_schedule();
     $managed = false;
     foreach ($schedule as $post) if ($url === 'https://cab-it.ro/blog/'.$post['slug'].'/') {$managed = true; break;}

@@ -33,7 +33,8 @@ function cms_stats_connection(): PDO
 
 function cms_stats_record(string $event, string $address, string $agent): void
 {
-    if (!in_array($event, ['views', 'phone', 'whatsapp', 'email'], true) || $address === '' || $agent === '') {
+    if (!in_array($event, ['views', 'phone', 'whatsapp', 'email'], true) || $address === '' || $agent === ''
+        || preg_match('/bot|crawler|spider|preview|headless/i', $agent)) {
         return;
     }
     $db = cms_stats_connection();
@@ -63,7 +64,7 @@ function cms_stats_record(string $event, string $address, string $agent): void
             cms_notice_event($event,$event==='phone'?'Clic nou pe apel':'Clic nou pe WhatsApp','Un vizitator a apăsat butonul de contact de pe website.','index.php?section=dashboard','click:'.$event.':'.$visitor.':'.intdiv(time(),60));
         }
     } catch (Throwable $error) {
-        $db->rollBack();
+        if ($db->inTransaction()) $db->rollBack();
         throw $error;
     }
 }

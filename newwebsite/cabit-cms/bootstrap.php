@@ -5,6 +5,7 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/notifications.php';
 require_once __DIR__ . '/subscribers.php';
 require_once __DIR__ . '/article-covers.php';
+require_once __DIR__ . '/portfolio-studio.php';
 require_once __DIR__ . '/project-gshop-app-content.php';
 require_once __DIR__ . '/project-g-trots-content.php';
 require_once __DIR__ . '/project-case-evidence.php';
@@ -137,6 +138,7 @@ function cms_db(): PDO
         $pdo->exec('ALTER TABLE audit_requests ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0');
     }
 
+    cms_portfolio_schema($pdo);
     cms_seed($pdo);
     $pdo->exec('INSERT OR IGNORE INTO work_categories (work_id, category_id)
         SELECT id, category_id FROM works WHERE category_id IS NOT NULL');
@@ -1248,11 +1250,12 @@ function cms_work_lastmod(array $work): string
 
 function cms_work_page(PDO $pdo, array $work): string
 {
+    $work = cms_portfolio_effective($pdo, $work);
     $slug = (string) $work['slug'];
     $workUrl = CABIT_SITE_URL . '/portofoliu/' . $slug . '/';
     $workCategories = cms_work_categories($pdo, (int) $work['id']);
     $workCategoryLabel = cms_work_category_label($work, $workCategories);
-    $images = cms_work_images($pdo, (int) $work['id']);
+    $images = $work['gallery'] ?? cms_work_images($pdo, (int) $work['id']);
     $allImages = [];
     if (!empty($work['cover_image'])) {
         $allImages[] = ['path' => $work['cover_image'], 'alt_text' => $work['title']];
@@ -1286,7 +1289,7 @@ function cms_work_page(PDO $pdo, array $work): string
         ];
         $gallery .= '<figure class="cabit-gallery__item"><button class="cabit-gallery__trigger" type="button" data-case-gallery-item data-gallery-src="' . cms_e($gallerySrc) . '" aria-label="Mărește imaginea: ' . cms_e($galleryAlt) . '" aria-haspopup="dialog"><img src="' . cms_e($gallerySrc) . '" alt="' . cms_e($galleryAlt) . '" width="' . $galleryWidth . '" height="' . $galleryHeight . '" loading="lazy" decoding="async"><span class="cabit-gallery__zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5m-2.5-2.5v5"/></svg>Mărește</span></button></figure>';
     }
-    $topics = cms_work_seo_topics($slug);
+    $topics = cms_portfolio_topics($work);
     $faqs = cms_work_faqs($slug);
     $imageReferences = array_map(static fn(array $image): array => ['@id' => $image['@id']], $imageObjects);
     $creativeWork = [
@@ -1349,6 +1352,8 @@ function cms_work_page(PDO $pdo, array $work): string
         'arra-events-by-monica-trif' => 'Website de prezentare pentru organizator de evenimente ARRA Events by Monica Trif',
         default => 'Proiectul ' . $work['title'],
     };
+    $studioMeta=json_decode($work['studio_meta']??'{}',true)?:[];
+    if(!empty($studioMeta['cover_alt']))$coverAlt=$studioMeta['cover_alt'];
     $heroTitle = match ($slug) {
         'g-trots-platforma-service-magazin-automatizari' => 'G-Trots<small>Website, service, magazin online și aplicații desktop/mobile într-un singur ecosistem</small>',
         'gshop-app-crm-service' => 'G-Shop App<small>Aplicație mobilă CRM pentru service, vânzări și gestiune</small>',
@@ -1377,18 +1382,19 @@ function cms_work_page(PDO $pdo, array $work): string
     $externalHero = $work['external_url'] !== '' ? '<a class="cabit-service-primary" href="' . cms_e($work['external_url']) . '" rel="noopener" target="_blank">Vezi website-ul proiectului <span aria-hidden="true">↗</span></a>' : '';
     $testimonial = $work['testimonial'] !== '' ? '<section class="cabit-content-section is-soft"><div class="container"><div class="cabit-content-card cabit-testimonial-card"><span class="cabit-eyebrow">Recenzie client</span><h2>Experiența colaborării</h2><blockquote>' . cms_rich_content($work['testimonial']) . '</blockquote></div></div></section>' : '';
     return '<!doctype html><html lang="ro-RO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' .
-        '<title>' . cms_e($work['seo_title']) . '</title><meta name="description" content="' . cms_e($work['meta_description']) . '"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><link rel="canonical" href="' . cms_e($workUrl) . '">' . cms_agent_discovery_head() . '<meta property="og:locale" content="ro_RO"><meta property="og:type" content="article"><meta property="og:site_name" content="CAB-IT Expert"><meta property="og:title" content="' . cms_e($work['seo_title']) . '"><meta property="og:description" content="' . cms_e($work['meta_description']) . '"><meta property="og:url" content="' . cms_e($workUrl) . '"><meta property="og:image" content="' . cms_e($coverUrl) . '"><meta property="og:image:width" content="' . $coverWidth . '"><meta property="og:image:height" content="' . $coverHeight . '"><meta property="og:image:alt" content="' . cms_e($coverAlt) . '"><meta property="article:published_time" content="' . cms_e($work['date_added']) . '"><meta name="twitter:card" content="summary_large_image">' .
+        '<title>' . cms_e($work['seo_title']) . '</title><meta name="description" content="' . cms_e($work['meta_description']) . '"><meta name="robots" content="' . (!empty($work['indexable']) || !array_key_exists('indexable',$work) ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow') . '"><link rel="canonical" href="' . cms_e($workUrl) . '">' . cms_agent_discovery_head() . '<meta property="og:locale" content="ro_RO"><meta property="og:type" content="article"><meta property="og:site_name" content="CAB-IT Expert"><meta property="og:title" content="' . cms_e($work['seo_title']) . '"><meta property="og:description" content="' . cms_e($work['meta_description']) . '"><meta property="og:url" content="' . cms_e($workUrl) . '"><meta property="og:image" content="' . cms_e($coverUrl) . '"><meta property="og:image:width" content="' . $coverWidth . '"><meta property="og:image:height" content="' . $coverHeight . '"><meta property="og:image:alt" content="' . cms_e($coverAlt) . '"><meta property="article:published_time" content="' . cms_e($work['date_added']) . '"><meta name="twitter:card" content="summary_large_image">' .
         '<link rel="shortcut icon" type="image/png" href="../../assets/img/brand/cab-it-c-symbol-tab-v7.png"><link rel="icon" type="image/png" sizes="48x48" href="../../assets/img/brand/cab-it-c-symbol-tab-v7.png"><link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/brand/cab-it-c-symbol-app-v7.png"><link rel="apple-touch-icon" sizes="192x192" href="../../assets/img/brand/cab-it-c-symbol-app-v7.png"><link rel="manifest" href="../../site.webmanifest"><link rel="stylesheet" href="../../assets/css/site.min.css?v=20260819-4"><link rel="stylesheet" href="../../assets/css/cabit-next.min.css?v=20260819-13"><link rel="stylesheet" href="../../assets/css/case-gallery.css?v=20260926-4"><script type="application/ld+json">' . $schema . '</script>' . cms_google_tag_head() . '' . ($slug === 'auto-la-domiciliu' ? '<link rel="stylesheet" href="/assets/css/seo-auto-case.css?v=1">' : '') . '</head><body class="cabit-theme-2026 cabit-page-case cabit-inner-page">' . cms_google_tag_body() .
         '<main><nav class="cabit-article-breadcrumb" aria-label="Breadcrumb"><a href="/">Acasă</a><span aria-hidden="true">/</span><a href="/portofoliu/">Portofoliu</a><span aria-hidden="true">/</span><span>' . cms_e($work['title']) . '</span></nav><section class="cabit-page-header cabit-case-hero' . $heroSectionClass . '"><div class="container"><div><span class="cabit-eyebrow">Studiu de caz · ' . cms_e($workCategoryLabel) . '</span><h1>' . $heroTitle . '</h1><p>' . cms_e($work['meta_description']) . '</p><div class="cabit-service-hero-actions">' . $externalHero . '<a class="cabit-service-secondary" href="/contact/">Vreau un proiect similar</a><a class="cabit-service-secondary" href="/portofoliu/">Toate proiectele</a></div></div><figure' . $heroMediaClass . '><img src="' . cms_e(cms_relative_asset($work['cover_image'], 2)) . '" alt="' . cms_e($coverAlt) . '" width="' . $coverWidth . '" height="' . $coverHeight . '" fetchpriority="high" decoding="async"></figure></div></section>' .
         $evidence .
         ($slug === 'auto-la-domiciliu' ? (string) file_get_contents(__DIR__ . '/auto-la-domiciliu-highlight.html') : '') .
         '<section class="cabit-content-section"><div class="container cabit-case-layout"><article class="cabit-case-story"><div class="cabit-content-card"><span>01</span><h2>Obiectivul inițial</h2>' . cms_rich_content($work['objective']) . '</div><div class="cabit-content-card"><span>02</span><h2>Ce am construit</h2>' . cms_rich_content($work['work_done']) . '</div><div class="cabit-content-card"><span>03</span><h2>Rezultate și măsurare</h2>' . cms_rich_content($work['results']) . '</div></article><aside class="cabit-sticky-aside"><div class="cabit-note"><strong>Proiect publicat</strong><br><time datetime="' . cms_e($work['date_added']) . '">' . cms_e($work['date_added']) . '</time></div>' . $external . '</aside></div></section>' .
         $details . ($gallery !== '' ? '<section class="cabit-content-section is-soft"><div class="container"><div class="cabit-section-heading"><span class="cabit-eyebrow">Detalii vizuale</span><h2>Galeria proiectului</h2><p>Deschide orice imagine pentru vizualizare mărită, zoom și navigare între capturi.</p></div><div class="cabit-gallery">' . $gallery . '</div></div></section>' : '') . $testimonial . cms_work_related((string) ($work['category_name'] ?? '')) . '<section class="cabit-inner-cta section-shell"><span>Ai un proiect în plan?</span><h2>Construim o soluție potrivită obiectivului tău.</h2><a class="button button-primary" href="/contact/">Hai să discutăm →</a></section></main>' .
-        '<script src="../../assets/js/site-enhancements.js?v=20261128-office-1"></script><script src="../../assets/js/case-gallery.js?v=20260924-2"></script><script defer src="../../assets/js/cabit-next.min.js?v=20261128-office-1"></script></body></html>';
+        '<script src="../../assets/js/site-enhancements.js?v=20261128-office-1"></script><script src="../../assets/js/case-gallery.js?v=20260924-2"></script><script defer src="../../assets/js/cabit-next.min.js?v=20261128-office-1"></script><script defer src="/assets/js/article-engagement.js?v=20261202-portfolio1"></script></body></html>';
 }
 
 function cms_generate_work(PDO $pdo, array $work): void
 {
+    if (!cms_portfolio_visible($work)) { cms_remove_generated_page('portofoliu', $work['slug']); return; }
     $path = CABIT_PUBLIC_ROOT . '/portofoliu/' . $work['slug'] . '/index.html';
     cms_write_file($path, cms_work_page($pdo, $work));
 }
@@ -1440,7 +1446,7 @@ function cms_replace_marked_content(string $path, string $startMarker, string $e
 function cms_update_blog_index(PDO $pdo): void
 {
     $articles = $pdo->query('SELECT * FROM articles ORDER BY date_published DESC, created_at DESC, id DESC')->fetchAll();
-    $works = $pdo->query('SELECT * FROM works ORDER BY date_added DESC, created_at DESC, id DESC')->fetchAll();
+    $works = cms_portfolio_rows($pdo, true, true);
     require_once __DIR__ . '/blog-chronology.php';
     $displayArticles = cabit_blog_newest_first($articles, 'date_published');
     $searchEntries = [];
@@ -1637,9 +1643,10 @@ function cms_update_blog_index(PDO $pdo): void
 function cms_update_portfolio_index(PDO $pdo): void
 {
     require_once __DIR__ . '/portfolio-search.php';
-    $categories = $pdo->query('SELECT c.*, COUNT(DISTINCT wc.work_id) AS works_count
+    $categories = $pdo->query('SELECT c.*, COUNT(DISTINCT w.id) AS works_count
         FROM categories c
         LEFT JOIN work_categories wc ON wc.category_id = c.id
+        LEFT JOIN works w ON w.id=wc.work_id AND w.state IN (\'published\',\'scheduled\') AND w.publish_at<=CAST(strftime(\'%s\',\'now\') AS INTEGER)
         GROUP BY c.id
         ORDER BY c.name')->fetchAll();
     $filters = ['<button class="active" data-filter="*"><span>Toate</span></button>'];
@@ -1648,7 +1655,7 @@ function cms_update_portfolio_index(PDO $pdo): void
             $filters[] = '<button data-filter=".cms-cat-' . (int) $category['id'] . '"><span>' . cms_e($category['name']) . '</span></button>';
         }
     }
-    $works = $pdo->query('SELECT w.*, c.name AS category_name FROM works w LEFT JOIN categories c ON c.id = w.category_id ORDER BY w.date_added DESC, w.id DESC')->fetchAll();
+    $works = array_map(fn($w) => cms_portfolio_effective($pdo, $w), cms_portfolio_rows($pdo));
     $categoryMap = [];
     foreach ($pdo->query('SELECT wc.work_id, c.id, c.name, c.slug FROM work_categories wc INNER JOIN categories c ON c.id = wc.category_id ORDER BY c.name, c.id') as $category) {
         $categoryMap[(int) $category['work_id']][] = $category;
@@ -1720,7 +1727,7 @@ function cms_update_portfolio_index(PDO $pdo): void
         $preview = $portfolioPreviews[ltrim($asset, '/')] ?? $asset;
         $image = cms_relative_asset($preview, 1);
         [$imageWidth, $imageHeight] = cms_asset_image_dimensions($preview);
-        $cards[] = '<article class="cabit-portfolio-card grid-item' . $class . '" data-search-topics="' . cms_e(cabit_portfolio_topics((string) $work['slug'])) . '" data-meta-tag="' . cms_e($categoryLabel) . '"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="cabit-portfolio-card__media"><img src="' . cms_e($image) . '" alt="Studiu de caz ' . cms_e($work['title']) . '" width="' . $imageWidth . '" height="' . $imageHeight . '"' . ' loading="lazy" decoding="async"></div><div class="cabit-portfolio-card__body"><span>' . cms_e($categoryLabel) . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['meta_description']) . '</p><strong>Vezi studiul de caz <i aria-hidden="true"></i></strong></div></a></article>';
+        $cards[] = '<article class="cabit-portfolio-card grid-item' . $class . '" data-search-topics="' . cms_e(mb_substr(cms_portfolio_search_text($work),0,2400)) . '" data-meta-tag="' . cms_e($categoryLabel) . '"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="cabit-portfolio-card__media"><img src="' . cms_e($image) . '" alt="Studiu de caz ' . cms_e($work['title']) . '" width="' . $imageWidth . '" height="' . $imageHeight . '"' . ' loading="lazy" decoding="async"></div><div class="cabit-portfolio-card__body"><span>' . cms_e($categoryLabel) . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['excerpt']) . '</p><strong>Vezi studiul de caz <i aria-hidden="true"></i></strong></div></a></article>';
     }
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_FILTERS_START -->', '<!-- CMS_PORTFOLIO_FILTERS_END -->', implode("\n", $filters));
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/portofoliu/index.html', '<!-- CMS_PORTFOLIO_CARDS_START -->', '<!-- CMS_PORTFOLIO_CARDS_END -->', implode("\n", $cards));
@@ -1734,7 +1741,7 @@ function cms_update_portfolio_index(PDO $pdo): void
         $containStyle = (string) $work['slug'] === 'gshop-app-crm-service'
             ? ' style="object-fit:contain;background:radial-gradient(circle at 78% 18%,rgba(44,130,246,.14),transparent 32%),linear-gradient(145deg,#f8fbff,#edf4fb);padding:clamp(26px,4vw,54px)"'
             : (in_array((string) $work['slug'], $containCoverSlugs, true) ? ' style="object-fit:contain;background:linear-gradient(145deg,#f8fbff,#edf4fb);padding:10px"' : '');
-        $homeCards[] = '<article class="home-project-card reveal"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="home-project-media"><img src="' . cms_e($image) . '" alt="' . cms_e($work['title']) . ' — proiect CAB-IT" width="' . $imageWidth . '" height="' . $imageHeight . '"' . $containStyle . ' loading="lazy" decoding="async"></div><div class="home-project-body"><span>' . cms_e($categoryLabel) . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['meta_description']) . '</p><b>Vezi studiul de caz</b></div></a></article>';
+        $homeCards[] = '<article class="home-project-card reveal"><a href="/portofoliu/' . cms_e($work['slug']) . '/"><div class="home-project-media"><img src="' . cms_e($image) . '" alt="' . cms_e($work['title']) . ' — proiect CAB-IT" width="' . $imageWidth . '" height="' . $imageHeight . '"' . $containStyle . ' loading="lazy" decoding="async"></div><div class="home-project-body"><span>' . cms_e($categoryLabel) . '</span><h3>' . cms_e($work['title']) . '</h3><p>' . cms_e($work['excerpt']) . '</p><b>Vezi studiul de caz</b></div></a></article>';
     }
     cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/index.html', '<!-- CMS_HOME_PROJECTS_START -->', '<!-- CMS_HOME_PROJECTS_END -->', implode("\n", $homeCards));
 
@@ -1763,8 +1770,10 @@ function cms_update_portfolio_index(PDO $pdo): void
             $featuredContainStyle = '';
             $featuredPhone = '<img class="featured-project-phone" src="assets/img/case-studies/g-trots-09-aplicatie-mobila-shop.webp" alt="Aplicația G-Trots pe telefon" width="760" height="1690" loading="lazy" decoding="async">';
         }
-        $featured = '<section class="featured-project featured-project-wide section-shell reveal" aria-labelledby="featured-project-title"><div class="card-heading"><h2 id="featured-project-title">Proiect recent</h2><a class="featured-projects-button" href="/portofoliu/">Vezi portofoliul <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div><div class="featured-project-body"><div class="featured-project-visual' . ($featuredPhone !== '' ? ' featured-project-visual--devices' : '') . '"><img src="' . cms_e($featuredImage) . '" alt="Website ' . cms_e($latest['title']) . ' realizat de CAB-IT Expert"' . $featuredDimensions . $featuredContainStyle . ' loading="lazy" decoding="async">' . $featuredPhone . '</div><div class="featured-project-copy"><span class="project-tag">' . cms_e($latestCategoryLabel) . '</span><h3>' . cms_e($latest['title']) . '</h3><p>' . cms_e($latest['meta_description']) . '</p><a class="button button-ghost" href="/portofoliu/' . cms_e($latest['slug']) . '/">Vezi studiul de caz <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div></div></section>';
+        $featured = '<section class="featured-project featured-project-wide section-shell reveal" aria-labelledby="featured-project-title"><div class="card-heading"><h2 id="featured-project-title">Proiect recent</h2><a class="featured-projects-button" href="/portofoliu/">Vezi portofoliul <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div><div class="featured-project-body"><div class="featured-project-visual' . ($featuredPhone !== '' ? ' featured-project-visual--devices' : '') . '"><img src="' . cms_e($featuredImage) . '" alt="Website ' . cms_e($latest['title']) . ' realizat de CAB-IT Expert"' . $featuredDimensions . $featuredContainStyle . ' loading="lazy" decoding="async">' . $featuredPhone . '</div><div class="featured-project-copy"><span class="project-tag">' . cms_e($latestCategoryLabel) . '</span><h3>' . cms_e($latest['title']) . '</h3><p>' . cms_e($latest['excerpt']) . '</p><a class="button button-ghost" href="/portofoliu/' . cms_e($latest['slug']) . '/">Vezi studiul de caz <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div></div></section>';
         cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/index.html', '<!-- CMS_FEATURED_PROJECT_START -->', '<!-- CMS_FEATURED_PROJECT_END -->', $featured);
+    } else {
+        cms_replace_marked_content(CABIT_PUBLIC_ROOT . '/index.html', '<!-- CMS_FEATURED_PROJECT_START -->', '<!-- CMS_FEATURED_PROJECT_END -->', '');
     }
 }
 
@@ -1790,7 +1799,7 @@ function cms_update_sitemap(PDO $pdo): void
     ksort($staticUrls);
 
     $articles = $pdo->query('SELECT title, slug, excerpt, cover_image, date_published, created_at, updated_at FROM articles ORDER BY created_at DESC, id DESC')->fetchAll();
-    $works = $pdo->query('SELECT id, title, slug, meta_description, cover_image, date_added, updated_at FROM works ORDER BY date_added DESC, id DESC')->fetchAll();
+    $works = cms_portfolio_rows($pdo, true);
     $workImages = [];
     foreach ($works as $work) {
         $cover = trim((string) ($work['cover_image'] ?? ''));
@@ -1959,6 +1968,7 @@ function cms_update_sitemap(PDO $pdo): void
     }
     $llms .= "\n## Studii de caz\n\n";
     foreach ($works as $work) {
+        if (!$work['ai_visible']) continue;
         $llms .= '- [' . trim((string) $work['title']) . '](' . CABIT_SITE_URL . '/portofoliu/' . $work['slug'] . '/): '
             . trim((string) $work['meta_description']) . "\n";
     }
@@ -2000,6 +2010,7 @@ function cms_update_sitemap(PDO $pdo): void
     }
     $agents .= "\n## Studii de caz publice\n\n";
     foreach ($works as $work) {
+        if (!$work['ai_visible']) continue;
         $agents .= '- [' . trim((string) $work['title']) . '](' . CABIT_SITE_URL . '/portofoliu/' . $work['slug'] . '/): '
             . trim((string) $work['meta_description']) . "\n";
     }

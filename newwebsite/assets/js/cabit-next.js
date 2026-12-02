@@ -26,11 +26,15 @@
       credentials: "omit", referrerPolicy: "no-referrer", headers: { "Content-Type": "application/json" }
     }).catch(function () {});
   }
-  if (document.prerendering) {
-    document.addEventListener("prerenderingchange", function () { recordSiteEvent("views"); }, { once: true });
-  } else {
+  var pageViewed = false;
+  function recordVisiblePage() {
+    if (pageViewed || document.prerendering || document.visibilityState === "hidden") return;
+    pageViewed = true;
     recordSiteEvent("views");
   }
+  recordVisiblePage();
+  document.addEventListener("visibilitychange", recordVisiblePage);
+  document.addEventListener("prerenderingchange", recordVisiblePage);
 
   function emit(eventName, parameters) {
     if (typeof window.gtag !== "function") return false;
@@ -54,11 +58,11 @@
   }
 
   document.addEventListener("click", function (event) {
-    if (event.defaultPrevented || (typeof event.button === "number" && event.button !== 0)) return;
+    if (typeof event.button === "number" && event.button !== 0) return;
     var target = event.target;
     if (target && target.nodeType === 3) target = target.parentElement;
     var link = target && typeof target.closest === "function" ? target.closest("a[href]") : null;
-    if (!link) return;
+    if (!link || link.closest('[data-article-share-dialog]')) return;
     var href = (link.getAttribute("href") || "").trim();
     var method = "";
     if (/^tel:/i.test(href)) {
@@ -70,7 +74,7 @@
         var destination = new URL(href, window.location.href);
         if (destination.protocol === "whatsapp:" ||
             ((destination.protocol === "https:" || destination.protocol === "http:") &&
-             (destination.hostname === "wa.me" || destination.hostname === "api.whatsapp.com"))) {
+             (destination.hostname === "wa.me" || destination.hostname === "api.whatsapp.com" || destination.hostname === "web.whatsapp.com"))) {
           method = "whatsapp";
         }
       } catch (error) {
@@ -81,7 +85,7 @@
       recordSiteEvent(method);
       emit(method + "_click", { method: method, placement: placementFor(link) });
     }
-  });
+  }, { capture: true });
 
   window.cabitTracking = {
     auditCaptured: function (requestId) {
@@ -2799,4 +2803,4 @@
 })();
 
 /* Load article entry tracking on other public pages too; article routes also include it directly. */
-(()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-2',document.currentScript.src).href;s.defer=true;document.head.append(s);})();
+(()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-portfolio1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();

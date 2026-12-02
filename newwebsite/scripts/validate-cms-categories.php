@@ -10,9 +10,10 @@ $db->exec('PRAGMA foreign_keys=ON; CREATE TABLE categories(id INTEGER PRIMARY KE
  CREATE TABLE works(id INTEGER PRIMARY KEY,title TEXT,slug TEXT,category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL);
  CREATE TABLE work_categories(work_id INTEGER,category_id INTEGER,PRIMARY KEY(work_id,category_id));');
 function category_check(bool $ok, string $message): void { if (!$ok) throw new RuntimeException($message); }
+cms_portfolio_schema($db);
 $a=cms_category_change($db,['action'=>'save','name'=>'Automatizări','slug'=>''])['id'];
 $b=cms_category_change($db,['action'=>'save','name'=>'Magazine online','slug'=>''])['id'];
-$db->exec("INSERT INTO works VALUES (1,'Atelier central','atelier',{$a}), (2,'Magazin piese','magazin',{$b}); INSERT INTO work_categories VALUES (1,{$a}),(1,{$b})");
+$db->exec("INSERT INTO works(id,title,slug,category_id) VALUES (1,'Atelier central','atelier',{$a}), (2,'Magazin piese','magazin',{$b}); INSERT INTO work_categories VALUES (1,{$a}),(1,{$b})");
 category_check(cms_category_get($db,$a)['works_count']===1,'Primary + extra association counted twice');
 category_check(cms_category_get($db,$b)['works_count']===2,'Extra association was not counted');
 category_check(cms_category_list($db,['q'=>'automatizari'])['total']===1,'Diacritic-free search');

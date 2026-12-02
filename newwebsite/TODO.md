@@ -25,8 +25,10 @@ Verificat și publicat la 1 decembrie 2026: toate cele 9 pagini la 360, 768, 118
 - [ ] **3. Oferte și moduri sezoniere** — oferte vizuale, bandă în partea de sus a website-ului, secțiuni speciale și efecte. Prioritate pentru stilul de Crăciun. Un tab separat „Moduri”, cu Paște, Crăciun și 1 Decembrie; activare și dezactivare separată pentru oferte și pentru modul sezonier.
 - [ ] **4. Articole ca pe Medium** — adăugare și editare într-un editor vizual, simplu și plăcut de utilizat.
 - [ ] **5. SEO** — opțiuni de editare și optimizare SEO direct din CMS.
-- [ ] **6. Portofoliu în CMS** — administrare completă și ușor de utilizat pentru adăugarea și editarea proiectelor.
+- [x] **6. Portofoliu în CMS** — publicat la 2 decembrie 2026: editor vizual cu galerie, categorii, SEO, ciorne, publicare și programare; statistici pe proiect și sincronizare cu website-ul, căutarea, asistentul, sitemap-ul și catalogul AI, conform setărilor de vizibilitate. Verificat pe telefon, tabletă și desktop.
 - [ ] **7. Știri, AdSense și distribuire** — dezvoltarea secțiunii de știri și a logicii editoriale, integrarea AdSense, date structurate NewsArticle și pregătirea pentru Google Discover și Google News.
+
+Rapoarte săptămânale de performanță: disponibile în notificările CMS, duminica la 21:00, cu datele ultimelor 7 zile complete și cele mai vizitate articole și proiecte. Push-ul folosește doar dispozitivele autorizate ale administratorului; activarea alertelor se face pe fiecare dispozitiv. Colectarea vizualizărilor și a interacțiunilor a fost verificată separat, inclusiv pentru toate numerele de telefon, WhatsApp, email și audituri.
 
 ## 3. Verificare SEO finală și harta site-ului pentru Google și agenții AI
 

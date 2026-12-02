@@ -211,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         cms_check_csrf(admin_post('csrf'));
         $action = admin_post('action');
-        if(in_array($action,['save_article','save_editorial','delete_article','delete_editorial'],true)) throw new RuntimeException('Editorul articolelor a fost actualizat. Reîncarcă pagina și folosește noul editor.');
+        if(in_array($action,['save_work','delete_work','delete_work_image','save_article','save_editorial','delete_article','delete_editorial'],true)) throw new RuntimeException('Editorul articolelor a fost actualizat. Reîncarcă pagina și folosește noul editor.');
 
         if ($action === 'logout') {
             cms_push_revoke_current_device((int)$_SESSION['admin_id']);
@@ -537,7 +537,7 @@ $formRecovery = $_SESSION['form_recovery'] ?? null;
 unset($_SESSION['form_recovery']);
 $counts = [
     'articles' => count(array_filter($articleLibrary,static fn($row)=>$row['status']==='published')),
-    'works' => (int) $pdo->query('SELECT COUNT(*) FROM works')->fetchColumn(),
+    'works' => (int) $pdo->query("SELECT COUNT(*) FROM works WHERE state<>'deleted'")->fetchColumn(),
     'categories' => (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn(),
     'subscribers' => (int) $pdo->query("SELECT COUNT(*) FROM subscribers WHERE status='active' AND is_demo=0")->fetchColumn(),
     'audits' => (int) $pdo->query('SELECT COUNT(*) FROM audit_requests WHERE is_demo = 0')->fetchColumn(),
@@ -551,7 +551,8 @@ $csrf = cms_csrf();
   <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
 <?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-2"><?php endif; ?>
-<?php if ($section === 'articles'): ?><link rel="stylesheet" href="articles.css?v=20261202-writer1"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><?php endif; ?>
+<?php if ($section === 'portfolio'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="portfolio.css?v=20261202-2"><?php endif; ?>
+<?php if ($section === 'articles'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 </head>
@@ -611,27 +612,10 @@ $csrf = cms_csrf();
       <?php endif; ?>
 
       <?php if ($section === 'portfolio'):
-          $editWork = isset($_GET['edit']) ? admin_work_by_id($pdo, (int) $_GET['edit']) : null;
-          require_once __DIR__.'/../cabit-cms/content-list.php';$contentList=cms_content_list($pdo,'portfolio');$works=$contentList['rows'];
-          $categories = $pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll(); ?>
-        <div class="admin-heading"><div><span class="admin-kicker">Studii de caz</span><h1><?= $editWork ? 'Editează lucrarea' : 'Portofoliu' ?></h1></div><a class="admin-primary-link" href="?section=portfolio&new=1">Lucrare nouă</a></div>
-        <?php if ($editWork || isset($_GET['new'])): $work = $editWork ?: ['id'=>'','title'=>'','seo_title'=>'','meta_description'=>'','slug'=>'','category_id'=>'','objective'=>'','work_done'=>'','results'=>'','testimonial'=>'','external_url'=>'','cover_image'=>'','date_added'=>date('Y-m-d')]; if (($formRecovery['action'] ?? '') === 'save_work') { $work = array_replace($work, $formRecovery['values']); } ?>
-          <form class="admin-panel admin-form" method="post" enctype="multipart/form-data"><input type="hidden" name="action" value="save_work"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $work['id'] ?>">
-            <div class="admin-form-grid"><label>Numele lucrării<input name="title" value="<?= cms_e($work['title']) ?>" required></label><label>Data adăugării<input type="date" name="date_added" value="<?= cms_e($work['date_added']) ?>" required></label></div>
-            <div class="admin-form-grid"><label>Categorie<select name="category_id"><option value="">Fără categorie</option><?php foreach ($categories as $category): ?><option value="<?= (int) $category['id'] ?>" <?= (int) $work['category_id'] === (int) $category['id'] ? 'selected' : '' ?>><?= cms_e($category['name']) ?></option><?php endforeach; ?></select></label><label>Slug URL<input name="slug" pattern="[a-z0-9-]+" value="<?= cms_e($work['slug']) ?>"></label></div>
-            <label>SEO Title<input name="seo_title" maxlength="80" value="<?= cms_e($work['seo_title']) ?>" required></label><label>Meta description<textarea name="meta_description" rows="3" maxlength="190" required><?= cms_e($work['meta_description']) ?></textarea></label>
-            <div class="admin-field"><label for="work-objective">Obiectivul inițial</label><textarea id="work-objective" class="admin-editor" name="objective" rows="5" data-rich-editor data-editor-title="Obiectivul proiectului" required><?= cms_e($work['objective']) ?></textarea></div>
-            <div class="admin-field"><label for="work-done">Ce am făcut</label><textarea id="work-done" class="admin-editor" name="work_done" rows="7" data-rich-editor data-editor-title="Implementare" required><?= cms_e($work['work_done']) ?></textarea></div>
-            <div class="admin-field"><label for="work-results">Rezultate și măsurare</label><textarea id="work-results" class="admin-editor" name="results" rows="5" data-rich-editor data-editor-title="Rezultate și măsurare" required><?= cms_e($work['results']) ?></textarea></div>
-            <div class="admin-field"><label for="work-testimonial">Testimonial client <small>opțional; publică doar citate verificabile</small></label><textarea id="work-testimonial" class="admin-editor" name="testimonial" rows="4" data-rich-editor data-editor-title="Testimonial client"><?= cms_e($work['testimonial']) ?></textarea></div>
-            <div class="admin-form-grid"><label>Website extern<input type="url" name="external_url" value="<?= cms_e($work['external_url']) ?>" placeholder="https://"></label><label>Imagine copertă<input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp"></label></div>
-            <label>Galerie proiect <small>poți selecta mai multe imagini JPG, PNG sau WebP</small><input type="file" name="gallery_images[]" accept="image/jpeg,image/png,image/webp" multiple></label>
-            <?php if ($work['cover_image']): ?><img class="admin-preview" src="<?= cms_e($base . $work['cover_image']) ?>" alt="Copertă proiect"><?php endif; ?>
-            <div class="admin-form-actions"><button type="submit">Salvează și generează studiul de caz</button><a href="?section=portfolio">Anulează</a></div>
-          </form>
-          <?php if ($editWork): $gallery = cms_work_images($pdo, (int) $editWork['id']); if ($gallery): ?><section class="admin-panel"><h2>Imagini în galerie</h2><div class="admin-gallery"><?php foreach ($gallery as $image): ?><figure><img src="<?= cms_e($base . $image['path']) ?>" alt="<?= cms_e($image['alt_text']) ?>"><form method="post" data-confirm="Ștergi imaginea?"><input type="hidden" name="action" value="delete_work_image"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="image_id" value="<?= (int) $image['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></figure><?php endforeach; ?></div></section><?php endif; endif; ?>
-        <?php endif; ?>
-        <section class="admin-panel"><h2>Toate lucrările</h2><?php cms_content_list_controls($contentList); ?><div class="admin-table-wrap"><table><thead><tr><th>Lucrare</th><th>Categorie</th><th>Data</th><th>Acțiuni</th></tr></thead><tbody><?php foreach ($works as $work): ?><tr><td><strong><?= cms_e($work['title']) ?></strong><small><code>/portofoliu/<?= cms_e($work['slug']) ?>/</code></small></td><td data-label="Categorie"><?= cms_e($work['category_name'] ?: '—') ?></td><td data-label="Adăugat la"><?= cms_e($work['date_added']) ?></td><td class="admin-row-actions"><a href="?section=portfolio&edit=<?= (int) $work['id'] ?>">Editează</a><a href="<?= cms_e($base . '/portofoliu/' . $work['slug'] . '/') ?>" target="_blank">Vezi</a><form method="post" data-confirm="Ștergi lucrarea, imaginile și pagina publică?"><input type="hidden" name="action" value="delete_work"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $work['id'] ?>"><button class="is-danger" type="submit">Șterge</button></form></td></tr><?php endforeach; ?></tbody></table></div><?php cms_content_list_controls($contentList,true); ?></section>
+        require_once __DIR__.'/../cabit-cms/portfolio-list.php';
+        $portfolioList=cms_portfolio_list($pdo,$_GET);$portfolioCategories=$pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll(); ?>
+        <header class="article-heading"><div><span class="article-app-icon portfolio-app-icon" aria-hidden="true"><?= admin_icon('portfolio') ?></span><div><h1>Portofoliu<span>.</span></h1><p>Proiecte cu o poveste. Rezultate care contează.</p></div></div><div class="writer-list-actions"><button type="button" data-writer-categories aria-label="Gestionează categoriile portofoliului" title="Categorii portofoliu"><?= admin_icon('categories') ?></button><a href="?section=portfolio&new=1" data-writer-new aria-label="Proiect nou" title="Proiect nou"><?= admin_icon('plus') ?></a></div></header>
+        <?php require __DIR__.'/../cabit-cms/portfolio-editor-view.php';require __DIR__.'/../cabit-cms/portfolio-view.php'; ?>
       <?php endif; ?>
 
       <?php if ($section === 'prices') require __DIR__ . '/../cabit-cms/prices-view.php'; ?>
@@ -686,10 +670,11 @@ $csrf = cms_csrf();
   <script src="cms-dialogs.js?v=20261201-audits3"></script>
   <script src="admin.js?v=20261202-articles1"></script>
   <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-2"></script><?php endif; ?>
+  <?php if ($section === 'portfolio'): ?><script src="portfolio.js?v=20261202-1"></script><script defer src="portfolio-editor.js?v=20261202-1"></script><script defer src="portfolio-statistics.js?v=20261202-1"></script><?php endif; ?>
   <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-2"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
-  <script src="notifications.js?v=20261201-device-auth"></script>
+  <script src="notifications.js?v=20261202-performance"></script><?php if($section==='notifications'): ?><link rel="stylesheet" href="performance.css?v=20261202-1"><script src="performance.js?v=20261202-1"></script><?php endif; ?>
   <?php if ($section === 'audits'): ?><script src="audits.js?v=20261201-audits3"></script><?php endif; ?>
   <?php if ($section === 'dashboard'): ?>
     <script defer src="<?= cms_e($base . '/assets/js/vendor/chartjs-4.6.2/chart.umd.min.js') ?>"></script>

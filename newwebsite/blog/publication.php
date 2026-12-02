@@ -16,6 +16,8 @@ $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
 header('Cache-Control: public, max-age=0, must-revalidate');
 
 try {
+    require_once $root.'/cabit-cms/bootstrap.php';
+    $portfolioDb=cms_db();cms_portfolio_sync($portfolioDb);
     $schedule = cabit_editorial_schedule();
     $posts = cabit_editorial_posts();
     if (preg_match('~^/blog/([a-z0-9][a-z0-9-]*)/?$~D', $path, $match) && $match[1] !== 'arhiva') {
@@ -56,6 +58,7 @@ try {
         '/blog-search-index.json' => 'application/json',
         '/ai-knowledge-base.json' => 'application/json',
         '/sitemap-articles.xml' => 'application/xml',
+        '/sitemap-projects.xml' => 'application/xml',
         '/sitemap-index.xml' => 'application/xml',
         '/sitemap.xml' => 'application/xml',
         '/feed.xml' => 'application/rss+xml',
@@ -67,7 +70,7 @@ try {
         exit;
     }
     header('Content-Type: ' . $types[$path] . '; charset=UTF-8');
-    $file = $path === '/blog/arhiva/' ? '/blog/index.html' : $path;
+    $file = $path === '/blog/arhiva/' ? '/blog/index.html' : ($path==='/AGENTS.md'?'/agents.md':$path);
     if (!is_readable($root . $file)) {
         throw new RuntimeException('Baseline unavailable');
     }
@@ -75,6 +78,12 @@ try {
         exit;
     }
     $baseline = (string) file_get_contents($root . $file);
+    if ($path === '/ai-knowledge-base.json') {
+        $knowledge=json_decode($baseline,true,512,JSON_THROW_ON_ERROR);
+        $knowledge['documents']=array_values(array_filter($knowledge['documents'],static fn($d)=>!str_contains($d['url']??'', '/portofoliu/')));
+        $knowledge['documents']=array_merge($knowledge['documents'],cms_portfolio_knowledge($portfolioDb));
+        $knowledge['count']=count($knowledge['documents']);$baseline=json_encode($knowledge,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+    }
     if ($path === '/blog/arhiva/') {
         require_once $root.'/cabit-cms/blog-pagination.php';
         $index=json_decode((string)file_get_contents($root.'/blog-search-index.json'),true,512,JSON_THROW_ON_ERROR);

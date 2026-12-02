@@ -26,7 +26,7 @@ $articleDate=static fn(int $at,string $format)=>(new DateTimeImmutable('@'.$at))
         <?php foreach($list['rows'] as $row): $scheduled=$row['status']==='scheduled';$draft=$row['status']==='draft';$calendar=$row['source']==='calendar';$url=$calendar&&($scheduled||$draft)?'article-editor-api.php?preview=1&slug='.rawurlencode($row['slug']):$base.'/blog/'.$row['slug'].'/'; ?>
           <tr class="article-row">
             <td class="article-identity"><span class="article-document <?= $scheduled?'is-scheduled':'' ?>" aria-hidden="true"><?= admin_icon('articles') ?></span><div><span class="article-topic"><?= cms_e($row['topic']) ?></span><strong><?= cms_e($row['title']) ?></strong><small>/blog/<?= cms_e($row['slug']) ?>/</small></div></td>
-            <td class="article-state-cell"><span class="article-state <?= $scheduled?'is-scheduled':'' ?>"><?= admin_icon($scheduled?'calendar':'globe') ?><?= $draft?'Ciornă':($scheduled?'Programat':'Publicat') ?></span></td>
+            <td class="article-state-cell"><span class="article-state <?= $draft?'is-draft':($scheduled?'is-scheduled':'') ?>"><?= admin_icon($draft?'edit':($scheduled?'calendar':'globe')) ?><?= $draft?'Ciornă':($scheduled?'Programat':'Publicat') ?></span></td>
             <td class="article-date"><time datetime="<?= cms_e($row['date_published']) ?>"><?= $articleDate($row['timestamp'],'d.m.Y') ?></time><small><?= $articleDate($row['timestamp'],'H:i') ?></small></td>
             <td class="article-actions"><div class="article-action-group">
               <button type="button" data-article-stats="<?= cms_e($row['slug']) ?>" aria-label="<?= cms_e('Statistici: '.$row['title']) ?>" title="Statisticile articolului"><?= admin_icon('chart') ?></button>

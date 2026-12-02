@@ -10,7 +10,9 @@ try{
     $raw=file_get_contents('php://input',false,null,0,601);if(strlen($raw)>600)throw new InvalidArgumentException();
     $input=json_decode($raw,true,8,JSON_THROW_ON_ERROR);if(!is_array($input)||!is_string($input['slug']??null))throw new InvalidArgumentException();
     require_once __DIR__.'/cabit-cms/article-statistics.php';
-    if(!cms_article_stats_public($input['slug'])){http_response_code(404);exit;}
+    $isProject=($input['kind']??'article')==='portfolio';
+    if($isProject){require_once __DIR__.'/cabit-cms/bootstrap.php';$q=cms_db()->prepare('SELECT * FROM works WHERE slug=?');$q->execute([$input['slug']]);$work=$q->fetch();$public=$work&&cms_portfolio_visible($work);$input['slug']='portfolio--'.$input['slug'];}else $public=cms_article_stats_public($input['slug']);
+    if(!$public){http_response_code(404);exit;}
     cms_article_stats_record(cms_article_stats_db(),$input,$_SERVER['REMOTE_ADDR']??'',$agent);http_response_code(204);
 }catch(InvalidArgumentException|JsonException $e){http_response_code(400);}
 catch(Throwable $e){error_log('CAB-IT article measurement unavailable.');http_response_code(503);}

@@ -58,7 +58,7 @@ try{
     $page=max(1,(int)($_GET['page']??1));$limit=in_array((int)($_GET['per_page']??20),[10,20,50],true)?(int)($_GET['per_page']??20):20;
     $where='admin_id=?';$params=[$admin];
     $kind=is_string($_GET['kind']??null)?$_GET['kind']:'';$state=is_string($_GET['state']??null)?$_GET['state']:'';$search=is_string($_GET['q']??null)?mb_substr(trim($_GET['q']),0,100):'';
-    if(in_array($kind,['audit','phone','whatsapp','subscriber','security','draft'],true)){$where.=' AND kind=?';$params[]=$kind;}
+    if(in_array($kind,['audit','phone','whatsapp','subscriber','security','draft','performance'],true)){$where.=' AND kind=?';$params[]=$kind;}
     if($state==='unread')$where.=' AND read_at IS NULL';elseif($state==='read')$where.=' AND read_at IS NOT NULL';
     if($search!==''){require_once __DIR__.'/../cabit-cms/audit-search.php';$db->sqliteCreateFunction('notice_contains',static fn($value,$query)=>str_contains(cms_audit_normalize((string)$value),cms_audit_normalize((string)$query))?1:0,2);$where.=" AND notice_contains(title||' '||body||' '||note,?)=1";$params[]=$search;}
     $q=$db->prepare('SELECT COUNT(*) FROM notices WHERE admin_id=?');$q->execute([$admin]);$total=(int)$q->fetchColumn();

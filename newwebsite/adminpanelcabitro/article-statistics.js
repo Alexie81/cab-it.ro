@@ -26,4 +26,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-article-st
 dialog.addEventListener('click',e=>{const b=e.target.closest('[data-stat-metric]');if(b){metric=b.dataset.statMetric;draw();}});
 dialog.addEventListener('change',e=>{if(e.target.matches('[name^=stats_]'))load();});dialog.addEventListener('close',()=>controller?.abort());
 const now=new Date(),end=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest'}).format(now);$('[name=stats_until]').value=end;$('[name=stats_until]').max=end;$('[name=stats_from]').max=end;now.setDate(now.getDate()-29);$('[name=stats_from]').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest'}).format(now);
+
+const deep=new URLSearchParams(location.search);if(deep.get('stats')){slug=deep.get('stats');if(deep.get('stats_from')&&deep.get('stats_until')){$('[name=stats_period]').value='custom';$('[name=stats_from]').value=deep.get('stats_from');$('[name=stats_until]').value=deep.get('stats_until');}window.CmsDialogs.open(dialog,{focus:false});load();}
 })();
