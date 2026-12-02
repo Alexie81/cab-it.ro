@@ -68,6 +68,7 @@ function admin_work_by_id(PDO $pdo, int $id): ?array
 
 function admin_icon(string $name): string
 {
+    if($name==='news')return '<img src="/assets/img/partners/google-news.png" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain">';
     if ($name === 'whatsapp') {
         return '<img src="' . cms_e(cms_web_base() . '/assets/img/partners/whatsapp-official.svg') . '" width="20" height="20" alt="" aria-hidden="true">';
     }
@@ -527,7 +528,7 @@ if (isset($_GET['preview_editorial'])) {
     $previewHtml=preg_replace('~<head>~','<head><base href="'.cms_e($base.'/blog/'.$previewSlug.'/').'">',$previewHtml,1);
     echo $previewHtml;exit;
 }
-$sectionNames = ['dashboard' => 'Dashboard', 'notifications'=>'Notificări', 'audits' => 'Audituri', 'articles' => 'Articole', 'portfolio' => 'Portofoliu', 'categories' => 'Categorii', 'prices' => 'Prețuri', 'subscribers' => 'Abonați', 'settings' => 'Securitate'];
+$sectionNames = ['dashboard' => 'Dashboard', 'notifications'=>'Notificări', 'audits' => 'Audituri', 'articles' => 'Articole', 'news'=>'Știri', 'portfolio' => 'Portofoliu', 'categories' => 'Categorii', 'prices' => 'Prețuri', 'subscribers' => 'Abonați', 'settings' => 'Securitate'];
 if (!isset($sectionNames[$section])) {
     $section = 'dashboard';
 }
@@ -552,7 +553,7 @@ $csrf = cms_csrf();
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
 <?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-2"><?php endif; ?>
 <?php if ($section === 'portfolio'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="portfolio.css?v=20261202-2"><?php endif; ?>
-<?php if ($section === 'articles'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><?php endif; ?>
+<?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 </head>
@@ -611,6 +612,7 @@ $csrf = cms_csrf();
         <?php require __DIR__.'/../cabit-cms/articles-view.php'; ?>
       <?php endif; ?>
 
+      <?php if ($section === 'news') require __DIR__.'/../cabit-cms/news-admin-view.php'; ?>
       <?php if ($section === 'portfolio'):
         require_once __DIR__.'/../cabit-cms/portfolio-list.php';
         $portfolioList=cms_portfolio_list($pdo,$_GET);$portfolioCategories=$pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll(); ?>
@@ -671,6 +673,7 @@ $csrf = cms_csrf();
   <script src="admin.js?v=20261202-articles1"></script>
   <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'portfolio'): ?><script src="portfolio.js?v=20261202-1"></script><script defer src="portfolio-editor.js?v=20261202-1"></script><script defer src="portfolio-statistics.js?v=20261202-1"></script><?php endif; ?>
+  <?php if ($section === 'news'): ?><script src="articles.js?v=20261202-news1"></script><script defer src="news-editor.js?v=20261202-news1"></script><script defer src="news-statistics.js?v=20261202-news1"></script><?php endif; ?>
   <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-2"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>

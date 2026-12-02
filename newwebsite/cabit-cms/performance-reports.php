@@ -16,7 +16,7 @@ function cms_performance_catalog(PDO $cms): array
         $catalog[$post['slug']]=['slug'=>$post['slug'],'title'=>$post['title'],'kind'=>'article'];
     }
     foreach(cms_portfolio_rows($cms) as $work)$catalog['portfolio--'.$work['slug']]=['slug'=>$work['slug'],'title'=>$work['title'],'kind'=>'portfolio'];
-    // Future NewsArticle content can supply kind=news and news--slug in this same catalog.
+    require_once __DIR__.'/news.php';foreach(cms_news_posts() as $post)$catalog['news--'.$post['slug']]=['slug'=>$post['slug'],'title'=>$post['record']['title'],'kind'=>'news'];
     return $catalog;
 }
 function cms_performance_build(PDO $metrics,array $catalog,DateTimeImmutable $until,?int $now=null): array

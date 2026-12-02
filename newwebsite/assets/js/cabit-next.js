@@ -140,13 +140,13 @@
           '</div></div>' +
           '<a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a>' +
           '<div class="next-nav-dropdown"><button type="button" aria-expanded="false">Resurse <span class="nav-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></button><div class="next-nav-menu is-compact">' +
-            '<a href="/blog/"><span class="nav-menu-icon is-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Blog</strong><small>Ghiduri aplicate</small></a><a href="/glosar-seo/"><span class="nav-menu-icon is-guide" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v18H7.5A3.5 3.5 0 0 0 4 23Z"/><path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H12v18h4.5A3.5 3.5 0 0 1 20 23Z"/></svg></span><strong>Glosar SEO</strong><small>Termeni explicați simplu</small></a><a href="/preturi/"><span class="nav-menu-icon is-price" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 12 9-9h7l2 2v7l-9 9Z"/><circle cx="16.5" cy="7.5" r="1.5"/></svg></span><strong>Prețuri</strong><small>Pachete și puncte de pornire</small></a>' +
+            '<a href="/blog/"><span class="nav-menu-icon is-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Blog</strong><small>Ghiduri aplicate</small></a><a href="/stiri/"><span class="nav-menu-icon is-guide" aria-hidden="true"><img src="/assets/img/partners/google-news.png" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain"></span><strong>Știri</strong><small>Tehnologie și actualitate</small></a><a href="/glosar-seo/"><span class="nav-menu-icon is-guide" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v18H7.5A3.5 3.5 0 0 0 4 23Z"/><path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H12v18h4.5A3.5 3.5 0 0 1 20 23Z"/></svg></span><strong>Glosar SEO</strong><small>Termeni explicați simplu</small></a><a href="/preturi/"><span class="nav-menu-icon is-price" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 12 9-9h7l2 2v7l-9 9Z"/><circle cx="16.5" cy="7.5" r="1.5"/></svg></span><strong>Prețuri</strong><small>Pachete și puncte de pornire</small></a>' +
           '</div></div><a href="/contact/">Contact</a>' +
         '</nav>' +
         '<div class="next-nav-actions">' + call + audit + '</div><div class="cabit-mobile-call">' + mobileCall + '</div>' +
         '<button class="next-menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>' +
       '</div>' +
-      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + mobileCall + audit + '</div></div>' +
+      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + mobileCall + audit + '</div></div>' +
     '</header>';
   }
 
@@ -155,7 +155,7 @@
       '<div class="section-shell next-footer-main">' +
         '<div class="footer-brand"><img src="/img/logo_home.png" alt="CAB-IT Expert SRL" width="560" height="195"><p>Construim soluții digitale pe care oamenii le înțeleg și afacerile le pot măsura.</p><strong>Future is Online.</strong><img class="footer-partner-badge" src="/assets/img/partners/google-partner.png" alt="Google Partner" width="550" height="550" loading="lazy" decoding="async"></div>' +
         '<div><h2>Servicii</h2><a href="/servicii/creare-site-web/">Creare website</a><a href="/servicii/seo/">Optimizare SEO</a><a href="/servicii/reclame-platite/">Google &amp; Social Ads</a><a href="/servicii/integrari-digitale/">Automatizări AI</a></div>' +
-        '<div><h2>Companie</h2><a href="/despre-noi/">Despre noi</a><a href="/portofoliu/">Proiecte</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/termeni-si-conditii/">Termeni și condiții</a></div>' +
+        '<div><h2>Companie</h2><a href="/despre-noi/">Despre noi</a><a href="/portofoliu/">Proiecte</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/contact/">Contact</a><a href="/termeni-si-conditii/">Termeni și condiții</a><a href="/politica-de-confidentialitate/">Confidențialitate și cookie-uri</a></div>' +
         '<div class="footer-newsletter"><h2>Resurse utile, fără spam</h2><p>Primește ghiduri practice despre SEO, promovare online și website-uri.</p><form action="/newsletter-subscribe.php" method="post"><label class="sr-only" for="next-footer-email">Adresa ta de email</label><div><input id="next-footer-email" type="email" name="email" autocomplete="email" placeholder="nume@companie.ro" required><button type="submit" aria-label="Abonează-te"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><input type="hidden" name="source" value="footer-global"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>' +
       '</div>' +
       '<section class="section-shell cabit-footer-contact" aria-labelledby="footer-contact-title"><div class="cabit-footer-contact__copy"><h2 id="footer-contact-title">Contact direct</h2><p>Disponibili telefonic și online, 24/7.</p></div><a class="cabit-footer-contact__link" href="tel:+40771532949"><span>Sună-ne</span><strong>+40 771 532 949</strong></a><a class="cabit-footer-contact__link" href="mailto:contact@cab-it.ro"><span>Scrie-ne</span><strong>contact@cab-it.ro</strong></a></section>' +
@@ -2170,7 +2170,7 @@
 
   var currentPath = normalizedPath(window.location.href);
   var serviceSection = currentPath.indexOf("/servicii/") === 0;
-  var resourceSection = currentPath.indexOf("/blog/") === 0 || currentPath.indexOf("/glosar-seo/") === 0 || currentPath.indexOf("/preturi/") === 0 || currentPath.indexOf("/termeni-si-conditii/") === 0;
+  var resourceSection = currentPath.indexOf("/blog/") === 0 || currentPath.indexOf("/stiri/") === 0 || currentPath.indexOf("/glosar-seo/") === 0 || currentPath.indexOf("/preturi/") === 0 || currentPath.indexOf("/termeni-si-conditii/") === 0;
 
   function markActiveLink(link, active) {
     link.classList.toggle("is-active", active);
@@ -2803,4 +2803,4 @@
 })();
 
 /* Load article entry tracking on other public pages too; article routes also include it directly. */
-(()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-portfolio1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();
+(()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-news1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();

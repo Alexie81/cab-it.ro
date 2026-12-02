@@ -41,7 +41,7 @@ function cms_article_search_plan(string $query): array
     $query=cms_audit_normalize($query);$status=null;
     $query=preg_replace_callback('/\b(ciorne|ciorna|draft|programate|programat|nepublicate|nepublicat|publicate|publicat)\b/u',static function($m)use(&$status){$status=in_array($m[1],['ciorne','ciorna','draft'],true)?'draft':(in_array($m[1],['publicate','publicat'],true)?'published':'scheduled');return ' ';},$query);
     $query=str_replace(['inteligenta artificiala','magazine online','magazin online','retele sociale','site-uri','site-ului'],['ai','ecommerce','ecommerce','social','site','site'],$query);
-    $query=preg_replace('/\b(arata|arata-mi|afiseaza|gaseste|cauta|vreau|articole|articolele|articol|despre|pentru|care|sunt|toate|de|din|cu|la|pe|si|in|un|o)\b/u',' ',$query);
+    $query=preg_replace('/\b(arata|arata-mi|afiseaza|gaseste|cauta|vreau|articole|articolele|articol|stiri|stirile|stire|despre|pentru|care|sunt|toate|de|din|cu|la|pe|si|in|un|o)\b/u',' ',$query);
     return ['status'=>$status,'terms'=>array_slice(preg_split('/[^a-z0-9\-]+/u',trim($query),-1,PREG_SPLIT_NO_EMPTY),0,12)];
 }
 
@@ -107,5 +107,5 @@ function cms_articles_list(array $library,array $input,?int $now=null): array
 
 function cms_articles_url(array $list,array $changes=[]): string
 {
-    return '?'.http_build_query(array_merge(['section'=>'articles'],$list['filters'],['per_page'=>$list['per_page'],'page'=>$list['page']],$changes));
+    return '?'.http_build_query(array_merge(['section'=>$list['section']??'articles'],$list['filters'],['per_page'=>$list['per_page'],'page'=>$list['page']],$changes));
 }

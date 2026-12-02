@@ -31,10 +31,10 @@ function cms_editorial_record(string $slug,string $directory=CABIT_EDITORIAL_DIR
 }
 
 /** All public discovery feeds use this same record; future dates remain private. */
-function cms_editorial_updated_post(array $post,array $record): array
+function cms_editorial_updated_post(array $post,array $record,string $namespace='blog'): array
 {
     $date=new DateTimeImmutable($record['date_published']);$iso=$date->format('c');$slug=$post['slug'];
-    $url='https://cab-it.ro/blog/'.$slug.'/';$plain=html_entity_decode(strip_tags($record['content']),ENT_QUOTES|ENT_HTML5,'UTF-8');
+    $url='https://cab-it.ro/'.$namespace.'/'.$slug.'/';$plain=html_entity_decode(strip_tags($record['content']),ENT_QUOTES|ENT_HTML5,'UTF-8');
     $post['publish_at']=$date->getTimestamp();$post['rss_date']=$date->format(DATE_RSS);
     $post['search']=array_replace($post['search'],['title'=>$record['title'],'description'=>$record['meta_description'],'excerpt'=>$record['excerpt'],'date'=>$iso,'date_label'=>$date->format('d.m.Y'),'image'=>$record['cover_image'],'search_text'=>mb_substr($plain,0,1600),'direct_answer'=>$record['excerpt']]);
     $post['knowledge']=array_replace($post['knowledge'],['title'=>$record['title'],'summary'=>$record['meta_description'],'published'=>$iso,'updated'=>$record['updated_at'],'content'=>$plain,'direct_answer'=>$record['excerpt']]);

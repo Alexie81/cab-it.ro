@@ -62,14 +62,14 @@ function cms_writer_plain(string $html): string
 }
 
 /** Read-only availability check; saving repeats this check under the publication lock. */
-function cms_writer_slug_available(PDO $db,string $slug,string $original='',string $directory=CABIT_EDITORIAL_DIR): bool
+function cms_writer_slug_available(PDO $db,string $slug,string $original='',string $directory=CABIT_EDITORIAL_DIR,string $namespace='blog'): bool
 {
     if(strlen($slug)>180||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))return false;
     if($original===$slug){cms_writer_get($db,$original,$directory);return true;}
-    if(in_array($slug,['arhiva','page','index','publication','archive'],true))return false;
+    if(in_array($slug,['arhiva','page','index','publication','archive','politica-editoriala','feed'],true))return false;
     foreach(cabit_editorial_schedule($directory) as $post)if($post['slug']===$slug)return false;
     $q=$db->prepare('SELECT 1 FROM articles WHERE slug=?');$q->execute([$slug]);
-    return !$q->fetchColumn()&&!is_dir(CABIT_PUBLIC_ROOT.'/blog/'.$slug);
+    return !$q->fetchColumn()&&!is_dir(CABIT_PUBLIC_ROOT.'/'.$namespace.'/'.$slug);
 }
 
 function cms_writer_normalize(array $input,?array $old=null,?int $now=null): array
@@ -106,10 +106,10 @@ function cms_writer_normalize(array $input,?array $old=null,?int $now=null): arr
 }
 
 /** The calendar is the publication manifest. An atomic replacement makes all discovery routes agree. */
-function cms_writer_save(PDO $db,array $input,string $directory=CABIT_EDITORIAL_DIR): array
+function cms_writer_save(PDO $db,array $input,string $directory=CABIT_EDITORIAL_DIR,string $namespace='blog'): array
 {
     $original=trim((string)($input['original_slug']??''));$old=$original!==''?cms_writer_get($db,$original,$directory):null;
-    $record=cms_writer_normalize($input,$old);$slug=$record['slug'];
+    $record=cms_writer_normalize($input,$old);if($namespace==='stiri')$record=cms_news_enrich($record,$input);$slug=$record['slug'];
     $lock=fopen($directory.'/.cms-write.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Nu pot bloca articolul pentru salvare.');
     try{
         $schedule=cabit_editorial_schedule($directory);$index=null;$current=null;
@@ -119,12 +119,12 @@ function cms_writer_save(PDO $db,array $input,string $directory=CABIT_EDITORIAL_
             if(!hash_equals($fresh['revision'],(string)($input['revision']??'')))throw new UnexpectedValueException('Articolul a fost modificat în altă fereastră. Reîncarcă-l înainte de salvare.');
         }else{
             $q=$db->prepare('SELECT 1 FROM articles WHERE slug=?');$q->execute([$slug]);
-            if($current||!cms_writer_slug_available($db,$slug,'',$directory))throw new InvalidArgumentException('Această adresă a articolului nu este disponibilă.');
+            if($current||!cms_writer_slug_available($db,$slug,'',$directory,$namespace))throw new InvalidArgumentException('Această adresă a articolului nu este disponibilă.');
         }
-        $url='https://cab-it.ro/blog/'.$slug.'/';$meta=cms_article_metadata($record);
-        $post=$current??['slug'=>$slug,'search'=>['slug'=>$slug,'url'=>$url],'knowledge'=>['id'=>'blog/'.$slug,'url'=>$url]];
+        $url='https://cab-it.ro/'.$namespace.'/'.$slug.'/';$meta=cms_article_metadata($record);
+        $post=$current??['slug'=>$slug,'search'=>['slug'=>$slug,'url'=>$url],'knowledge'=>['id'=>$namespace.'/'.$slug,'url'=>$url]];
         $effective=cabit_article_category_cover($record,$db);
-        $post=cms_editorial_updated_post($post,$effective);$post['record']=$record;
+        $post=cms_editorial_updated_post($post,$effective,$namespace);$post['record']=$record;
         $post['state']=$record['state'];$post['indexable']=$record['indexable'];$post['ai_visible']=$record['ai_visible'];
         foreach(['search','knowledge'] as $field){$post[$field]['cluster']=$meta['cluster'];$post[$field]['keywords']=array_merge([$meta['primary_keyword']],$meta['secondary_keywords']);$post[$field]['queries']=$post[$field]['queries']??[];}
         $post['search']['image_alt']=$meta['image_alt'];[$post['search']['image_width'],$post['search']['image_height']]=cms_article_image_dimensions($record);

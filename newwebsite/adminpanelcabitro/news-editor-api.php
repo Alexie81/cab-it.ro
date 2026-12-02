@@ -1,0 +1,56 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../cabit-cms/bootstrap.php';
+require_once __DIR__.'/../cabit-cms/remember-login.php';
+require_once __DIR__.'/../cabit-cms/news.php';
+cms_start_session();$db=cms_db();cms_resume_device($db);
+header('Content-Type: application/json; charset=utf-8');header('Cache-Control: private, no-store');header('X-Content-Type-Options: nosniff');header('X-Robots-Tag: noindex, nofollow');
+if(!cms_is_admin()){http_response_code(401);echo json_encode(['error'=>'Autentifică-te din nou.']);exit;}
+$db=cms_news_db();
+try{
+    $method=$_SERVER['REQUEST_METHOD']??'GET';
+    if($method==='GET'){
+        if(isset($_GET['check_slug'])){
+            if(!is_string($_GET['check_slug'])||!is_string($_GET['original']??''))throw new InvalidArgumentException('Adresă invalidă.');
+            echo json_encode(['available'=>cms_writer_slug_available($db,$_GET['check_slug'],$_GET['original']??'',CABIT_NEWS_DIR,'stiri')]);exit;
+        }
+        $slug=$_GET['slug']??'';if(!is_string($slug))throw new InvalidArgumentException('Știre invalidă.');
+        if(isset($_GET['stats'])){
+            $item=cms_writer_get($db,$slug,CABIT_NEWS_DIR);require_once __DIR__.'/../cabit-cms/article-statistics.php';
+            echo json_encode(['title'=>$item['title'],'slug'=>$slug,'report'=>cms_article_stats_report(cms_article_stats_db(),'news--'.$slug,$_GET)],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);exit;
+        }
+        if(isset($_GET['preview'])){
+            $item=cms_writer_get($db,$slug,CABIT_NEWS_DIR);header('Content-Type: text/html; charset=utf-8');
+            $html=cms_article_page(cabit_article_category_cover($item,$db));$html=preg_replace('~<script\b[^>]*>.*?</script>~is','',$html);
+            echo str_replace('<head>','<head><base href="/stiri/'.cms_e($slug).'/"><meta name="robots" content="noindex, nofollow">',$html);exit;
+        }
+        $response=['categories'=>cms_writer_categories($db)];
+        if($slug!=='')$response['item']=cms_writer_get($db,$slug,CABIT_NEWS_DIR);
+        elseif(isset($_GET['id'])){$q=$db->prepare('SELECT slug FROM articles WHERE id=?');$q->execute([(int)$_GET['id']]);$found=$q->fetchColumn();if(!$found)throw new OutOfBoundsException('Știrea nu există.');$response['item']=cms_writer_get($db,$found,CABIT_NEWS_DIR);}
+        echo json_encode($response,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);exit;
+    }
+    if($method!=='POST'){http_response_code(405);header('Allow: GET, POST');exit;}
+    if(!hash_equals(cms_csrf(),(string)($_SERVER['HTTP_X_CSRF_TOKEN']??''))){http_response_code(403);echo json_encode(['error'=>'Sesiunea formularului a expirat. Reîncarcă pagina.']);exit;}
+    if(isset($_FILES['image'])){
+        $path=cms_upload($_FILES['image'],'news');echo json_encode(['ok'=>true,'url'=>$path],JSON_UNESCAPED_UNICODE);exit;
+    }
+    $raw=file_get_contents('php://input',false,null,0,750001);if(strlen($raw)>750000)throw new InvalidArgumentException('Știrea depășește dimensiunea acceptată.');
+    $input=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($input))throw new InvalidArgumentException('Date invalide.');
+    foreach($input as $key=>$value)if(!is_scalar($value)&&$value!==null)throw new InvalidArgumentException('Câmp invalid.');
+    $action=$input['action']??'save';
+    if(str_starts_with($action,'category_'))$result=['categories'=>cms_writer_category_change($db,$input)];
+    elseif($action==='delete'){cms_writer_delete($db,(string)($input['slug']??''),(string)($input['revision']??''),CABIT_NEWS_DIR);$result=[];}
+    elseif($action==='preview'){
+        $old=empty($input['original_slug'])?null:cms_writer_get($db,(string)$input['original_slug'],CABIT_NEWS_DIR);
+        $item=cms_news_enrich(cms_writer_normalize(array_replace($input,['state'=>'draft']),$old),$input);
+        $html=cms_article_page(cabit_article_category_cover($item,$db));$html=preg_replace('~<script\b[^>]*>.*?</script>~is','',$html);
+        $result=['html'=>str_replace('<head>','<head><base href="/stiri/'.cms_e($item['slug']).'/"><meta name="robots" content="noindex, nofollow">',$html)];
+    }
+    elseif($action==='save')$result=['item'=>cms_writer_save($db,$input,CABIT_NEWS_DIR,'stiri')];
+    else throw new InvalidArgumentException('Acțiune necunoscută.');
+    if(isset($result['item']))$result['readiness']=cms_news_readiness($result['item']);
+    echo json_encode(['ok'=>true]+$result,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+}catch(OutOfBoundsException $e){http_response_code(404);echo json_encode(['error'=>$e->getMessage()]);}
+catch(UnexpectedValueException $e){http_response_code(409);echo json_encode(['error'=>$e->getMessage()]);}
+catch(InvalidArgumentException|JsonException $e){http_response_code(400);echo json_encode(['error'=>$e->getMessage()]);}
+catch(Throwable $e){error_log('News writer: '.$e->getMessage());http_response_code(500);echo json_encode(['error'=>'Salvarea nu a putut fi finalizată. Conținutul rămâne în editor.']);}

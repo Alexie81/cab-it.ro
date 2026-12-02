@@ -27,7 +27,7 @@ function cms_article_stats_public(string $slug): bool
 function cms_article_stats_record(PDO $db,array $input,string $address,string $agent,?int $now=null): bool
 {
     $now??=time();$event=$input['event']??'';$slug=$input['slug']??'';$id=$input['id']??'';
-    if(!is_string($event)||!in_array($event,['views','opens','links','phone','whatsapp','shares','copies'],true)||!is_string($slug)||!preg_match('/^[a-z0-9-]{1,180}$/D',$slug)||!is_string($id)||!preg_match('/^[a-zA-Z0-9-]{16,80}$/D',$id))throw new InvalidArgumentException('Eveniment invalid.');
+    if(!is_string($event)||!in_array($event,['views','opens','links','phone','whatsapp','shares','copies'],true)||!is_string($slug)||!preg_match('/^[a-z0-9-]{1,200}$/D',$slug)||!is_string($id)||!preg_match('/^[a-zA-Z0-9-]{16,80}$/D',$id))throw new InvalidArgumentException('Eveniment invalid.');
     $secret=$db->query('SELECT secret FROM article_metric_settings WHERE id=1')->fetchColumn();
     $actor=hash_hmac('sha256',$address."\0".$agent,$secret);$receipt=hash('sha256',$actor.'|'.$slug.'|'.$event.'|'.$id);$minute=intdiv($now,60);
     $day=(new DateTimeImmutable('@'.$now))->setTimezone(new DateTimeZone('Europe/Bucharest'))->format('Y-m-d');

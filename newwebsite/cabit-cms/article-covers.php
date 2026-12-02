@@ -78,6 +78,7 @@ function cabit_editorial_cover(string $root, string $slug, string $title): ?arra
 
 function cabit_article_with_editorial_cover(array $article, string $root): array
 {
+    if((json_decode((string)($article['seo_metadata']??'{}'),true)['kind']??'')==='news'){require_once __DIR__.'/news.php';return cabit_article_category_cover($article,cms_news_db());}
     $article=cabit_article_category_cover($article);
     if (trim((string) ($article['cover_image'] ?? '')) !== '') {
         return $article;

@@ -36,6 +36,8 @@ function cabit_home_news_rows(string $root, int $now): string
             }
         }
     }
+    require_once $root.'/cabit-cms/news.php';
+    foreach(cms_news_posts($now) as $slug=>$post)$entries['news--'.$slug]=['title'=>$post['search']['title'],'excerpt'=>$post['search']['excerpt'],'url'=>'/stiri/'.$slug.'/','published'=>(int)$post['publish_at'],'image'=>$post['search']['image'],'kind'=>'news'];
     uasort($entries, static fn(array $a, array $b): int => $b['published'] <=> $a['published']);
     $escape = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $zone = new DateTimeZone('Europe/Bucharest');
@@ -49,15 +51,15 @@ function cabit_home_news_rows(string $root, int $now): string
             }
         }
         $image = preg_replace('~^https://cab-it\.ro/~', '/', $image);
-        if ($image === '') {
+        if ($image === '' && ($entry['kind']??'article')!=='news') {
             $cover = cabit_editorial_cover($root, $slug, $entry['title']);
             $image = $cover['image'] ?? '';
         }
         $thumb = preg_match('~^/(?:assets|uploads|img)/~', $image)
             ? '<img src="' . $escape($image) . '" alt="" width="224" height="148" loading="lazy" decoding="async">' : '';
         $date = (new DateTimeImmutable('@' . $entry['published']))->setTimezone($zone);
-        $cards[] = '<article class="news-row"><a href="' . $escape($entry['url']) . '"><div><time datetime="' . $date->format(DATE_ATOM) . '">' . $date->format('d.m.Y') . '</time>'
-            . '<h3>' . $escape($entry['title']) . '</h3><p>' . $escape($entry['excerpt']) . '</p><span class="news-read">Citește articolul <i aria-hidden="true"></i></span></div>'
+        $cards[] = '<article class="news-row"><a href="' . $escape($entry['url']) . '"><div><span class="home-news-kind">'.(($entry['kind']??'article')==='news'?'Știre':'Articol').'</span><time datetime="' . $date->format(DATE_ATOM) . '">' . $date->format('d.m.Y') . '</time>'
+            . '<h3>' . $escape($entry['title']) . '</h3><p>' . $escape($entry['excerpt']) . '</p><span class="news-read">Citește mai mult <i aria-hidden="true"></i></span></div>'
             . $thumb . '</a></article>';
     }
     if (!$cards) {
@@ -88,6 +90,9 @@ if (PHP_SAPI !== 'cli') {
             error_log('Homepage news: ' . $e->getMessage());
         }
     }
+    $page=str_replace('<a href="/blog/">Toate articolele <i aria-hidden="true"></i></a>','<a href="/blog/" data-news-destination>Toate articolele <i aria-hidden="true"></i></a>',$page);
+    $page=str_replace('</head>','<link rel="stylesheet" href="/assets/css/news-home.css?v=20261202-1"></head>',$page);
+    $page=str_replace('</body>','<script defer src="/assets/js/news-home.js?v=20261202-1"></script></body>',$page);
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: public, max-age=0, must-revalidate');
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {

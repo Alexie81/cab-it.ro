@@ -89,7 +89,7 @@ try {
         $index=json_decode((string)file_get_contents($root.'/blog-search-index.json'),true,512,JSON_THROW_ON_ERROR);
         echo cabit_article_runtime(cabit_blog_archive_map($baseline,cabit_editorial_blog_entries($index['articles'],$posts,$schedule)));
     } else {
-        echo cabit_editorial_project($path,$baseline,$posts,$schedule);
+        require_once $root.'/cabit-cms/news.php';echo cms_news_discovery($path,cabit_editorial_project($path,$baseline,$posts,$schedule));
     }
 } catch (Throwable $error) {
     error_log('CAB-IT editorial publication: ' . $error->getMessage());

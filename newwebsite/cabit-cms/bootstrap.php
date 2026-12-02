@@ -946,6 +946,7 @@ function cms_article_page(array $article): string
 {
     $article = cabit_article_with_editorial_cover($article, CABIT_PUBLIC_ROOT);
     $metadata = cms_article_metadata($article);
+    $isNews=($metadata['kind']??'')==='news';$namespace=$isNews?'stiri':'blog';$collection=$isNews?'Știri':'Blog';
     $title = cms_e($article['title']);
     $seoTitle = cms_e($article['seo_title']);
     $description = cms_e($article['meta_description']);
@@ -955,8 +956,9 @@ function cms_article_page(array $article): string
     [$imageWidth, $imageHeight] = cms_article_image_dimensions($article);
     $imageAlt = (string) ($metadata['image_alt'] ?? $article['title']);
     $cluster = trim((string) ($metadata['cluster'] ?? 'Ghid CAB-IT Expert'));
-    $articleUrl = CABIT_SITE_URL . '/blog/' . $article['slug'] . '/';
+    $articleUrl = CABIT_SITE_URL . '/'.$namespace.'/' . $article['slug'] . '/';
     $publishedDate = cms_article_date_label((string) $article['date_published']);
+    if($isNews)$publishedDate=(new DateTimeImmutable($article['date_published']))->setTimezone(new DateTimeZone('Europe/Bucharest'))->format('d.m.Y · H:i');
     $modifiedIso = substr((string) $article['updated_at'], 0, 10) >= CABIT_SEO_RELEASE_DATE
         ? (string) $article['updated_at']
         : CABIT_SEO_RELEASE_DATE;
@@ -970,19 +972,20 @@ function cms_article_page(array $article): string
     $authorName = $hasNamedAuthor ? trim((string) $authorMetadata['name']) : 'Echipa CAB-IT Expert';
     $authorRole = trim((string) ($authorMetadata['role'] ?? 'Coordonator editorial CAB-IT Expert'));
     $authorBio = trim((string) ($authorMetadata['bio'] ?? 'Documentează ghiduri despre website-uri, SEO, promovare online și măsurarea rezultatelor pentru firme.'));
-    $authorUrl = CABIT_SITE_URL . '/despre-noi/' . ($hasNamedAuthor ? '#alexie-popescu' : '');
+    $authorUrl = $hasNamedAuthor && $authorName !== 'Alexie Popescu' ? $articleUrl . '#autor' : CABIT_SITE_URL . '/despre-noi/' . ($hasNamedAuthor ? '#alexie-popescu' : '');
+    $authorInitials=implode('',array_map(static fn($part)=>mb_substr($part,0,1),array_slice(preg_split('/\s+/u',$authorName),0,2)));
     $authorSchema = $hasNamedAuthor
-        ? ['@type' => 'Person', '@id' => CABIT_SITE_URL . '/despre-noi/#alexie-popescu', 'name' => $authorName, 'url' => $authorUrl, 'jobTitle' => $authorRole, 'worksFor' => ['@id' => CABIT_SITE_URL . '/#organization']]
+        ? ['@type' => 'Person', '@id' => $authorUrl, 'name' => $authorName, 'url' => $authorUrl, 'jobTitle' => $authorRole]
         : ['@type' => 'Organization', '@id' => CABIT_SITE_URL . '/#organization', 'name' => $authorName, 'url' => CABIT_SITE_URL . '/despre-noi/'];
     preg_match_all('/\p{L}[\p{L}\p{N}’-]*/u', strip_tags((string) $article['content']), $wordMatches);
     $articleSchema = [
-        '@type' => 'BlogPosting', '@id' => $articleUrl . '#article', 'headline' => $article['title'],
+        '@type' => $isNews?'NewsArticle':'BlogPosting', '@id' => $articleUrl . '#article', 'headline' => $article['title'],
         'description' => $article['meta_description'], 'url' => $articleUrl,
         'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $articleUrl],
         'datePublished' => $article['date_published'], 'dateModified' => $modifiedIso,
         'author' => $authorSchema,
         'publisher' => ['@type' => 'Organization', '@id' => CABIT_SITE_URL . '/#organization', 'name' => 'CAB-IT Expert', 'url' => CABIT_SITE_URL . '/', 'logo' => ['@type' => 'ImageObject', 'url' => CABIT_SITE_URL . '/assets/img/brand/cab-it-c-symbol-app-v7.png', 'width' => 192, 'height' => 192]],
-        'isPartOf' => ['@type' => 'Blog', '@id' => CABIT_SITE_URL . '/blog/'],
+        'isPartOf' => ['@type' => $isNews?'CollectionPage':'Blog', '@id' => CABIT_SITE_URL . '/'.$namespace.'/'],
         'articleSection' => $cluster,
         'wordCount' => count($wordMatches[0]),
         'inLanguage' => 'ro-RO',
@@ -1006,7 +1009,7 @@ function cms_article_page(array $article): string
             '@type' => 'BreadcrumbList', '@id' => $articleUrl . '#breadcrumb',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Acasă', 'item' => CABIT_SITE_URL . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => CABIT_SITE_URL . '/blog/'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $collection, 'item' => CABIT_SITE_URL . '/'.$namespace.'/'],
                 ['@type' => 'ListItem', 'position' => 3, 'name' => $article['title'], 'item' => $articleUrl],
             ],
         ],
@@ -1024,18 +1027,21 @@ function cms_article_page(array $article): string
     }
     $schema = cms_json(['@context' => 'https://schema.org', '@graph' => $schemaGraph]);
     $authorCard = $hasNamedAuthor
-        ? '<section class="cabit-author-card" id="autor"><span class="cabit-author-card__avatar" aria-hidden="true">AP</span><div><span>Autor și revizie editorială</span><h2>' . cms_e($authorName) . '</h2><p><strong>' . cms_e($authorRole) . '.</strong> ' . cms_e($authorBio) . '</p><a href="/despre-noi/#alexie-popescu">Despre autor și metodologia editorială →</a></div></section>'
+        ? '<section class="cabit-author-card" id="autor"><span class="cabit-author-card__avatar" aria-hidden="true">'.cms_e($authorInitials).'</span><div><span>Autor și revizie editorială</span><h2>' . cms_e($authorName) . '</h2><p><strong>' . cms_e($authorRole) . '.</strong> ' . cms_e($authorBio) . '</p><a href="'.($isNews?'/stiri/politica-editoriala/':'/despre-noi/').'">Despre publicație și metodologia editorială →</a></div></section>'
         : '';
-    $related = cms_smart_article_recommendations($article, $metadata);
+    $related = $isNews?'':cms_smart_article_recommendations($article, $metadata);
+    $sources='';if($isNews){$sources='<section class="cabit-content-card news-sources"><h2>Surse și transparență</h2>';if(!empty($metadata['sources'])){$sources.='<ul>';foreach($metadata['sources'] as $source)$sources.='<li><a href="'.cms_e($source).'" target="_blank" rel="noopener noreferrer">'.cms_e(parse_url($source,PHP_URL_HOST)?:$source).'</a></li>';$sources.='</ul>';}$sources.='<p>Publicat de CAB-IT Expert. Pentru corecturi sau clarificări, <a href="/contact/">contactează redacția</a>.</p><a href="/stiri/politica-editoriala/">Politica editorială</a></section>';}
+    if($isNews&&!empty($metadata['sources']))$articleSchema['citation']=$metadata['sources'];
+    if($isNews){$schemaGraph[0]=$articleSchema;$schema=cms_json(['@context'=>'https://schema.org','@graph'=>$schemaGraph]);}
     $socialImageMeta = $hasImage
         ? '<meta property="og:image" content="' . cms_e($imageUrl) . '"><meta property="og:image:width" content="' . $imageWidth . '"><meta property="og:image:height" content="' . $imageHeight . '"><meta property="og:image:alt" content="' . cms_e($imageAlt) . '"><meta name="twitter:card" content="summary_large_image">'
         : '<meta name="twitter:card" content="summary">';
     return '<!doctype html><html lang="ro-RO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' .
         '<title>' . $seoTitle . '</title><meta name="description" content="' . $description . '"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">' .
-        '<link rel="canonical" href="' . $articleUrl . '"><link rel="alternate" type="application/rss+xml" title="Blog CAB-IT Expert" href="' . CABIT_SITE_URL . '/feed.xml">' . cms_agent_discovery_head() . '<meta property="og:type" content="article"><meta property="og:title" content="' . $seoTitle . '"><meta property="og:description" content="' . $description . '"><meta property="og:url" content="' . $articleUrl . '">' . $socialImageMeta . '<meta property="article:published_time" content="' . cms_e($article['date_published']) . '"><meta property="article:modified_time" content="' . cms_e($modifiedIso) . '">' .
-        '<link rel="shortcut icon" type="image/png" href="../../assets/img/brand/cab-it-c-symbol-tab-v7.png"><link rel="icon" type="image/png" sizes="48x48" href="../../assets/img/brand/cab-it-c-symbol-tab-v7.png"><link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/brand/cab-it-c-symbol-app-v7.png"><link rel="apple-touch-icon" sizes="192x192" href="../../assets/img/brand/cab-it-c-symbol-app-v7.png"><link rel="manifest" href="../../site.webmanifest"><link rel="stylesheet" href="../../assets/css/site.min.css?v=20260819-4"><link rel="stylesheet" href="../../assets/css/cabit-next.min.css?v=20260820-1"><link rel="stylesheet" href="../../assets/css/cabit-article.css?v=20261129-author-1" data-cabit-article-style><script type="application/ld+json">' . $schema . '</script>' . cms_google_tag_head() . '</head><body class="cabit-theme-2026 cabit-page-article cabit-inner-page">' . cms_google_tag_body() .
-        '<main><article><nav class="cabit-article-breadcrumb" aria-label="Breadcrumb"><a href="/">Acasă</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>' . $title . '</span></nav><header class="cabit-page-header cabit-editorial-hero"><div class="container"><div><span class="cabit-eyebrow">' . cms_e($cluster) . '</span><h1>' . $title . '</h1><p>' . cms_e($article['excerpt']) . '</p><p class="cabit-article-date">Publicat la <time datetime="' . cms_e($article['date_published']) . '">' . cms_e($publishedDate) . '</time> · actualizat la <time datetime="' . cms_e($modifiedIso) . '">' . cms_e($modifiedDate) . '</time> · scris și revizuit de <a href="' . cms_e(parse_url($authorUrl, PHP_URL_PATH) . (parse_url($authorUrl, PHP_URL_FRAGMENT) ? '#' . parse_url($authorUrl, PHP_URL_FRAGMENT) : '')) . '">' . cms_e($authorName) . '</a></p></div><figure class="' . ($hasImage ? 'has-cover-image' : 'has-fallback-visual') . '">' . cms_article_visual_markup($article, $metadata, 2, 'hero') . '</figure></div></header>' .
-        '<section class="cabit-content-section"><div class="container cabit-case-layout"><div><div class="cabit-content-card cabit-article-content">' . $article['content'] . '</div>' . $authorCard . '</div><aside class="cabit-sticky-aside"><div class="cabit-note"><strong>Ai nevoie de o strategie aplicată?</strong><p>Analizăm obiectivul, website-ul și canalele potrivite afacerii tale.</p><a class="button button-primary" href="/contact/">Hai să discutăm</a></div><a class="cabit-text-link" href="/blog/">← Toate articolele</a></aside></div></section>' . cms_article_contact() . $related . '</article></main>' .
+        '<link rel="canonical" href="' . $articleUrl . '"><link rel="alternate" type="application/rss+xml" title="'.($isNews?'Știri':'Blog').' CAB-IT Expert" href="' . CABIT_SITE_URL . ($isNews?'/stiri/feed.xml':'/feed.xml').'">' . cms_agent_discovery_head() . '<meta property="og:type" content="article"><meta property="og:title" content="' . $seoTitle . '"><meta property="og:description" content="' . $description . '"><meta property="og:url" content="' . $articleUrl . '">' . $socialImageMeta . '<meta property="article:published_time" content="' . cms_e($article['date_published']) . '"><meta property="article:modified_time" content="' . cms_e($modifiedIso) . '">' .
+        '<link rel="shortcut icon" type="image/png" href="../../assets/img/brand/cab-it-c-symbol-tab-v7.png"><link rel="icon" type="image/png" sizes="48x48" href="../../assets/img/brand/cab-it-c-symbol-tab-v7.png"><link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/brand/cab-it-c-symbol-app-v7.png"><link rel="apple-touch-icon" sizes="192x192" href="../../assets/img/brand/cab-it-c-symbol-app-v7.png"><link rel="manifest" href="../../site.webmanifest"><link rel="stylesheet" href="../../assets/css/site.min.css?v=20260819-4"><link rel="stylesheet" href="../../assets/css/cabit-next.min.css?v=20260820-1"><link rel="stylesheet" href="../../assets/css/cabit-article.css?v=20261129-author-1" data-cabit-article-style>' . ($isNews?'<link rel="stylesheet" href="/assets/css/news.css?v=20261202-1">':'') . '<script type="application/ld+json">' . $schema . '</script>' . ($isNews?'':cms_google_tag_head()) . '</head><body class="cabit-theme-2026 cabit-page-article cabit-inner-page">' . cms_google_tag_body() .
+        '<main><article><nav class="cabit-article-breadcrumb" aria-label="Breadcrumb"><a href="/">Acasă</a><span aria-hidden="true">/</span><a href="/' . $namespace . '/">' . $collection . '</a><span aria-hidden="true">/</span><span>' . $title . '</span></nav><header class="cabit-page-header cabit-editorial-hero"><div class="container"><div><span class="cabit-eyebrow">' . cms_e($cluster) . '</span><h1>' . $title . '</h1><p>' . cms_e($article['excerpt']) . '</p><p class="cabit-article-date">Publicat la <time datetime="' . cms_e($article['date_published']) . '">' . cms_e($publishedDate) . '</time> · actualizat la <time datetime="' . cms_e($modifiedIso) . '">' . cms_e($modifiedDate) . '</time> · scris și revizuit de <a href="' . cms_e(parse_url($authorUrl, PHP_URL_PATH) . (parse_url($authorUrl, PHP_URL_FRAGMENT) ? '#' . parse_url($authorUrl, PHP_URL_FRAGMENT) : '')) . '">' . cms_e($authorName) . '</a></p></div><figure class="' . ($hasImage ? 'has-cover-image' : 'has-fallback-visual') . '">' . cms_article_visual_markup($article, $metadata, 2, 'hero') . '</figure></div></header>' .
+        '<section class="cabit-content-section"><div class="container cabit-case-layout"><div><div class="cabit-content-card cabit-article-content">' . $article['content'] . '</div>' . $authorCard . $sources . '</div><aside class="cabit-sticky-aside"><div class="cabit-note"><strong>Ai nevoie de o strategie aplicată?</strong><p>Analizăm obiectivul, website-ul și canalele potrivite afacerii tale.</p><a class="button button-primary" href="/contact/">Hai să discutăm</a></div><a class="cabit-text-link" href="/' . $namespace . '/">← ' . ($isNews?'Toate știrile':'Toate articolele') . '</a></aside></div></section>' . cms_article_contact() . $related . '</article></main>' .
         '<script src="../../assets/js/site-enhancements.js?v=20261128-office-1"></script><script defer src="../../assets/js/cabit-next.min.js?v=20261128-office-1"></script></body></html>';
 }
 

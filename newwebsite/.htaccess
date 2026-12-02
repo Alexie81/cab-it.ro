@@ -33,6 +33,8 @@ ErrorDocument 404 /404/index.html
     # Nu modifica accesul la panoul de administrare.
     RewriteRule ^adminpanelcabitro(?:/.*)?$ - [L]
 
+    RewriteRule ^(?:stiri(?:/[a-z0-9-]+)?/?|stiri/feed\.xml|sitemap-(?:news|stiri)\.xml|news-search-index\.json)$ stiri/publication.php [END]
+
     RewriteRule ^portofoliu(?:/[a-z0-9-]+)?/?$ portofoliu/publication.php [END]
 
     # Blogul și indexurile includ numai articolele a căror oră de publicare a trecut.
