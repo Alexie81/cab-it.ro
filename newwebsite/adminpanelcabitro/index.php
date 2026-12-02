@@ -140,7 +140,7 @@ if (!cms_is_admin()) {
       <link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>">
       <link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>">
       <link rel="stylesheet" href="styles.css?v=20261201-login"><link rel="manifest" href="app.webmanifest">
-    <script defer src="/assets/js/display-mode.js?v=20261202-flags2"></script>
+    <script defer src="/assets/js/display-mode.js?v=20261202-call3"></script>
 </head>
     <body class="admin-login-page">
       <main class="admin-login-shell">
@@ -559,7 +559,7 @@ $csrf = cms_csrf();
 <?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="content-pins.css?v=20261202-1"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
-<script defer src="/assets/js/display-mode.js?v=20261202-flags2"></script>
+<script defer src="/assets/js/display-mode.js?v=20261202-call3"></script>
 </head>
 <body class="admin-app" data-admin-section="<?= cms_e($section) ?>">
   <aside class="cms-sidebar" id="cms-menu" aria-label="Meniu de administrare">

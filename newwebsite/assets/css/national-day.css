@@ -92,3 +92,17 @@ html[data-display-mode="national-day"] .next-logo .national-logo-flag .national-
 @media(prefers-reduced-motion:reduce){.national-cloth{animation:none!important}}
 html[data-season-motion="off"] .national-cloth{animation:none!important}
 @media print{.national-hero-flag{display:none!important}}
+
+/* A soft tricolor for call actions, with dark text across all three colors. */
+html[data-display-mode="national-day"] body a[href^="tel:"]:is(.button,.seo-button,.web-primary-call,.web-sticky-call,.studio-call,.pricing-button,.project-button,.about-button--call,.cabit-sticky-contact__call){
+  color:#203b62!important;border-color:#cdd8ea!important;
+  background:linear-gradient(105deg,#dbe8ff 0%,#e5edfc 27%,#fff2c5 48%,#fff0c8 59%,#f8dce2 80%,#f5d4dd 100%)!important;
+  box-shadow:inset 0 1px 0 #ffffffc7,0 3px 12px #29466c13!important;
+  text-shadow:none;transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease;
+}
+html[data-display-mode="national-day"] body a[href^="tel:"]:is(.button,.seo-button,.web-primary-call,.web-sticky-call,.studio-call,.pricing-button,.project-button,.about-button--call,.cabit-sticky-contact__call):hover{
+  color:#173356!important;border-color:#aabedc!important;
+  background:linear-gradient(105deg,#d1e2ff 0%,#dce7fb 27%,#ffedb4 48%,#ffebbb 59%,#f5d1da 80%,#efc8d3 100%)!important;
+  box-shadow:inset 0 1px 0 #ffffffc7,0 5px 16px #29466c20!important;
+}
+html[data-display-mode="national-day"] body a[href^="tel:"]:is(.button,.seo-button,.web-primary-call,.web-sticky-call,.studio-call,.pricing-button,.project-button,.about-button--call,.cabit-sticky-contact__call) svg{color:inherit}

@@ -9,7 +9,7 @@
   try { paused = localStorage.getItem('cabit-season-motion') === 'off'; } catch (_) {}
   root.dataset.seasonMotion = paused ? 'off' : 'on';
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = new URL('assets/css/national-day.css?v=20261202-flags2', base).href;
+  style.rel = 'stylesheet'; style.href = new URL('assets/css/national-day.css?v=20261202-call3', base).href;
   document.head.append(style);
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
   const cross = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
