@@ -22,6 +22,9 @@ ErrorDocument 404 /404/index.html
     RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
 
     RewriteRule ^$ home-news.php [END]
+    RewriteRule ^service-prices\.json$ offers-catalog.php [END]
+    # Render current campaigns from source bindings on every commercial-page request.
+    RewriteRule ^(?:preturi/|servicii/|servicii/(?:creare-site-web|creare-magazin-online|seo|seo-local|reclame-platite|social-media|integrari-digitale|optimizare-conversii|analiza-digitala)/)$ offers-page.php [END]
 
     # Păstrează semnalele acumulate de articolele mutate în iulie 2026.
     RewriteRule ^blog/cat-costa-website-profesional-2026/?$ /blog/cat-costa-un-site-web-profesional/ [R=301,L,NE]

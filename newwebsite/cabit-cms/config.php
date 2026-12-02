@@ -14,3 +14,4 @@ const CABIT_SMTP_PORT = 465;
 const CABIT_SMTP_USERNAME = 'site@cab-it.ro';
 const CABIT_SMTP_PASSWORD = 'Alexie1981*#';
 const CABIT_CONTACT_EMAIL = 'contact@cab-it.ro';
+const CABIT_CONTACT_PHONE = '+40771532949';

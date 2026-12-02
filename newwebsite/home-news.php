@@ -104,8 +104,10 @@ if (PHP_SAPI !== 'cli') {
     $page=str_replace('</head>','<link rel="stylesheet" href="/assets/css/news-home.css?v=20261202-1"></head>',$page);
     $page=str_replace('</body>','<script defer src="/assets/js/news-home.js?v=20261202-1"></script></body>',$page);
     header('Content-Type: text/html; charset=UTF-8');
-    header('Cache-Control: public, max-age=0, must-revalidate');
+    header('Cache-Control: no-store, max-age=0');
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
-        require_once __DIR__.'/cabit-cms/article-public-view.php'; echo cabit_article_runtime($page);
+        require_once __DIR__.'/cabit-cms/article-public-view.php';
+        require_once __DIR__.'/cabit-cms/offers-public.php';
+        echo cabit_offer_render_page(cabit_article_runtime($page),'/');
     }
 }

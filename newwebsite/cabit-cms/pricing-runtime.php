@@ -11,7 +11,13 @@ function cabit_public_prices():array
 }
 function cabit_resolve_price_tokens($value)
 {
-    if(is_string($value)&&str_contains($value,'{{price:'))return cms_price_tokens($value,cabit_public_prices(),false);
+    if(is_string($value)&&str_contains($value,'{{price:')){
+        require_once __DIR__.'/offers-public.php';
+        try{$catalog=cabit_offer_effective_prices()['prices'];}catch(Throwable $e){$catalog=cabit_public_prices();}
+        $text=cms_price_tokens($value,$catalog,false);
+        if(preg_match('/\{\{price:([a-z_0-9]+):/',$value,$m)&&isset($catalog[$m[1]]['_offer'])){$o=$catalog[$m[1]]['_offer'];$text.=' Tarif promoțional orientativ. '.($o['cap_ron']!==null?'Plafon total '.$o['cap_ron'].' lei pe proiect. ':'').($catalog[$m[1]]['period']!==''?'Primele '.$o['periods'].' perioade de facturare. ':'').($o['ends_at']!==''?'Până la '.$o['ends_at'].' (ora României).':'Valabil până la dezactivarea ofertei.');}
+        return $text;
+    }
     if(is_array($value))foreach($value as $key=>$item)$value[$key]=cabit_resolve_price_tokens($item);
     return $value;
 }

@@ -72,7 +72,7 @@ function cms_price_schema_values($node,array $catalog)
     if(!is_array($node))return $node;
     if(isset($node['_cmsPrice'])){
         $p=$catalog[$node['_cmsPrice']];unset($node['_cmsPrice'],$node['priceSpecification']);
-        if($p['mode']!=='quote'){$spec=['@type'=>'UnitPriceSpecification',($p['mode']==='from'?'minPrice':'price')=>$p['amount'],'priceCurrency'=>$p['currency']];if($p['period']!=='')$spec['unitText']=trim($p['period'],'/ ');if($p['tax']!=='none')$spec['valueAddedTaxIncluded']=$p['tax']==='included';$node['priceSpecification']=$spec;}
+        if($p['mode']!=='quote'){$spec=['@type'=>'UnitPriceSpecification',($p['mode']==='from'?'minPrice':'price')=>$p['amount'],'priceCurrency'=>$p['currency']];if($p['period']!=='')$spec['unitText']=trim($p['period'],'/ ');if($p['tax']!=='none')$spec['valueAddedTaxIncluded']=$p['tax']==='included';if(isset($p['_offer'])){if($p['_offer']['ends_at']!=='')$spec['validThrough']=(new DateTimeImmutable($p['_offer']['ends_at'],new DateTimeZone('Europe/Bucharest')))->format(DATE_ATOM);$spec['description']='Tarif orientativ; plafon o singură dată pe proiect. '.($p['period']!==''?'Primele '.$p['_offer']['periods'].' perioade de facturare.':'');}$node['priceSpecification']=$spec;}
     }
     foreach($node as $key=>$value)$node[$key]=cms_price_schema_values($value,$catalog);return $node;
 }
@@ -82,6 +82,16 @@ function cms_price_render_block(array $block,array $catalog): string
     if($block['kind']==='schema')return '<script type="application/ld+json">'.json_encode(cms_price_schema_values($block['template'],$catalog),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP).'</script>';
     $html=cms_price_display_tokens($block['template'],$catalog);
     if(preg_match('/\{\{price:([a-z_0-9]+):/',$block['template'],$match)&&preg_match('/^<(p|h3|div)\b/',$html))$html=preg_replace('/^(<[a-z0-9]+)/','$1 data-cms-price-mode="'.$catalog[$match[1]]['mode'].'"',$html,1);
+    if(str_contains($html,'data-offer-note=')){
+        $dom=new DOMDocument('1.0','UTF-8');$previous=libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="UTF-8"><div id="offer-render-root">'.$html.'</div>',LIBXML_HTML_NOIMPLIED|LIBXML_HTML_NODEFDTD|LIBXML_NONET);
+        libxml_clear_errors();libxml_use_internal_errors($previous);$xpath=new DOMXPath($dom);
+        foreach($xpath->query('//*[@data-offer-note]') as $amount){
+            $container=$amount->parentNode;while($container->parentNode&&$container->parentNode instanceof DOMElement&&$container->parentNode->getAttribute('id')!=='offer-render-root'&&!in_array(strtolower($container->nodeName),['p','h3','div'],true))$container=$container->parentNode;
+            $note=$dom->createElement('small');$note->setAttribute('class','cabit-offer-note');$note->appendChild($dom->createTextNode($amount->getAttribute('data-offer-note')));$container->appendChild($note);$amount->removeAttribute('data-offer-note');
+        }
+        $html='';foreach($dom->getElementById('offer-render-root')->childNodes as $child)$html.=$dom->saveHTML($child);
+    }
     return $html;
 }
 
@@ -101,7 +111,15 @@ function cms_price_display_tokens(string $template,array $catalog): string
             if($p['mode']==='quote')return $text;
             $attrs=['id'=>$p['id'],'field'=>$m[2],'amount'=>(string)$p['amount'],'currency'=>$p['currency'],'label'=>$p['label'],'period'=>$p['period']];$html='<cabit-money';
             foreach($attrs as $key=>$value)$html.=' data-price-'.$key.'="'.htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'"';
-            return $html.'>'.$text.'</cabit-money>';
+            $money=$html.'>'.$text.'</cabit-money>';
+            if(isset($p['_offer'])&&$m[2]!=='currency'){
+                $old=$p;$old['amount']=$p['_offer']['old_amount'];unset($old['_offer']);
+                $oldHtml=cms_price_display_tokens($m[0],[$p['id']=>$old]);
+                $note='Reducere plafonată o singură dată pe proiect'.($p['_offer']['cap_ron']!==null?' la '.cms_price_number($p['_offer']['cap_ron']).' lei':'').'.';
+                if($p['period']!=='')$note.=' Tarif lunar echivalent pentru primele '.$p['_offer']['periods'].' perioade; apoi tariful de bază. Rotunjirea se regularizează în oferta finală.';
+                $money='<span class="cabit-offer-price" data-offer-note="'.htmlspecialchars($note.' Tarife orientative, nu total contractual.',ENT_QUOTES,'UTF-8').'"><del aria-label="Tarif anterior">'.$oldHtml.'</del><ins>'.$money.'</ins></span>';
+            }
+            return $money;
         },$part);
         $part=cms_price_tokens($part,$catalog);
     }unset($part);

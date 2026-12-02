@@ -2,8 +2,10 @@
 (function(){
  if(window.cabitServicePrice)return;
  var prices={};
- window.cabitServicePrice=function(id){var p=prices[id];if(!p)return 'Vezi tariful actual';if(p.mode==='quote')return p.label;return [p.label,new Intl.NumberFormat('ro-RO',{maximumFractionDigits:2}).format(p.amount),p.currency==='RON'?'lei':'EUR',p.period].filter(Boolean).join(' ');};
+ document.addEventListener('cabit:prices-catalog',function(e){prices=e.detail||{};});
+ window.cabitServicePrice=function(id){var p=prices[id];if(!p)return 'Vezi tariful actual';if(p.mode==='quote')return p.label;return [p.label,new Intl.NumberFormat('ro-RO',{maximumFractionDigits:2}).format(p.amount),p.currency==='RON'?'lei':'€',p.period].filter(Boolean).join(' ')+(p._offer?' · promoție orientativă'+(p._offer.cap_ron!==null?', maximum '+p._offer.cap_ron+' lei reducere pe proiect':'')+(p.period?', primele '+p._offer.periods+' perioade':''):'');};
  window.cabitPriceText=function(text){return String(text||'').replace(/\{\{price:([a-z_0-9]+):full\}\}/g,function(_,id){return window.cabitServicePrice(id);});};
+ if(window.__CABIT_OFFER_PREVIEW__){prices=window.__CABIT_OFFER_PREVIEW__.prices||{};return;}
  fetch('/service-prices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(data){prices=data.prices||{};}).catch(function(){});
 })();
 /* CAB-IT contact measurement: use the existing Google tag and its consent state. */
@@ -2823,7 +2825,10 @@
 /* Load article entry tracking on other public pages too; article routes also include it directly. */
 (()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-news1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();
 
-(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261202-newyear1';s.defer=true;document.head.append(s);})();
+(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261202-offers1';s.defer=true;document.head.append(s);})();
 
 /* Stable service card entrance, independent of seasonal presentation. */
 (()=>{if(!document.querySelector('.service-rail .mini-service'))return;const s=document.createElement('link');s.rel='stylesheet';s.href='/assets/css/service-cards.css?v=20261202-1';document.head.append(s);})();
+
+/* Campaign placement is independent of the global seasonal theme. */
+(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=1';s.defer=true;document.head.append(s);})();

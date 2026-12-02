@@ -11,13 +11,13 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { initialCurrency, convert, number }; return;
   }
-  const nodes = [...document.querySelectorAll('cabit-money')];
+  let nodes = [...document.querySelectorAll('cabit-money')];
   if (!nodes.length) return;
   let saved = null, zone = '', quote = null, preference;
   try { saved = localStorage.getItem(key); } catch (_) {}
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (_) {}
   preference = initialCurrency(saved, zone, navigator.language);
-  const sources = nodes.map(node => ({ node, text: node.textContent, ...node.dataset }));
+  let sources = nodes.map(node => ({ node, text: node.textContent, ...node.dataset }));
   const controls = [];
   const svg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>';
   const createControl = host => {
@@ -70,6 +70,7 @@
     }
     document.dispatchEvent(new CustomEvent('cabit:currency-change', { detail: { currency: preference } }));
   }
+  document.addEventListener('cabit:prices-updated', () => { nodes = [...document.querySelectorAll('cabit-money')]; sources = nodes.map(node => ({ node, text: node.textContent, ...node.dataset })); apply(); });
   const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 8000);
   fetch('/exchange-rate.php', { signal: controller.signal, credentials: 'omit', cache: 'no-store' })
     .then(response => { if (!response.ok) throw new Error('Rate unavailable'); return response.json(); })

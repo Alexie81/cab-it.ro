@@ -224,6 +224,8 @@
     const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',year:'numeric',month:'numeric'}).formatToParts(new Date((value.server_time || Date.now()/1000)*1000)).map(p=>[p.type,p.value]));
     return Number(parts.year)+(Number(parts.month)>3?1:0);
   }
+  // Shared illustrations, usable by a campaign without enabling a site-wide theme.
+  window.CabitSeasonalArtwork = {champagne, newYear};
   function updateNewYear(value) {
     const year = String(newYear(value));
     document.querySelectorAll('[data-new-year-number]').forEach(el => { if(el.textContent !== year) el.textContent = year; });

@@ -1,7 +1,8 @@
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('[data-shop-package]').forEach(picker => {
+  function bind() { document.querySelectorAll('[data-shop-package]').forEach(picker => {
+    if(picker.dataset.bound) return; picker.dataset.bound='true';
     let animation;
     const card = picker.closest('article');
     picker.addEventListener('change', event => {
@@ -21,5 +22,6 @@
         link.href = url.href;
       });
     });
-  });
+  }); }
+  bind(); document.addEventListener('cabit:prices-updated',bind);
 })();
