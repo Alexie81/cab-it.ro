@@ -211,6 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         cms_check_csrf(admin_post('csrf'));
         $action = admin_post('action');
+        if(in_array($action,['save_article','save_editorial','delete_article','delete_editorial'],true)) throw new RuntimeException('Editorul articolelor a fost actualizat. Reîncarcă pagina și folosește noul editor.');
 
         if ($action === 'logout') {
             cms_push_revoke_current_device((int)$_SESSION['admin_id']);
@@ -550,7 +551,7 @@ $csrf = cms_csrf();
   <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
 <?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-2"><?php endif; ?>
-<?php if ($section === 'articles'): ?><link rel="stylesheet" href="articles.css?v=20261202-4"><?php endif; ?>
+<?php if ($section === 'articles'): ?><link rel="stylesheet" href="articles.css?v=20261202-writer1"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 </head>
@@ -604,20 +605,8 @@ $csrf = cms_csrf();
           if(isset($_GET['edit_editorial'])&&is_string($_GET['edit_editorial']))$editArticle=cms_editorial_record($_GET['edit_editorial']);
           $draftFields=null; if(isset($_GET['draft'])&&is_string($_GET['draft'])){$dq=cms_notice_db()->prepare('SELECT fields FROM article_drafts WHERE draft_key=? AND admin_id=?');$dq->execute([$_GET['draft'],(int)$_SESSION['admin_id']]);$df=$dq->fetchColumn();if($df)$draftFields=json_decode($df,true);}
           $articleList=cms_articles_list($articleLibrary,$_GET); ?>
-        <header class="article-heading"><div><span class="article-app-icon" aria-hidden="true"><?= admin_icon('articles') ?></span><div><h1><?= $editArticle ? 'Editează articolul' : 'Articole<span>.</span>' ?></h1><p>Idei publicate. Conținut pregătit pentru mâine.</p></div></div><a href="?section=articles&new=1" aria-label="Articol nou" title="Articol nou"><?= admin_icon('plus') ?><span>Articol nou</span></a></header>
-        <?php if ($editArticle || isset($_GET['new']) || $draftFields): $article = $editArticle ?: ['id'=>'','title'=>'','seo_title'=>'','meta_description'=>'','slug'=>'','excerpt'=>'','content'=>'','cover_image'=>'','date_published'=>date('Y-m-d')]; if($draftFields)$article=array_replace($article,$draftFields); if (in_array($formRecovery['action'] ?? '', ['save_article','save_editorial'], true)) { $article = array_replace($article, $formRecovery['values']); } ?>
-          <form class="admin-panel admin-form" method="post" enctype="multipart/form-data"><input type="hidden" name="action" value="<?= isset($article['editorial_slug'])?'save_editorial':'save_article' ?>"><?php if(isset($article['editorial_slug'])): ?><input type="hidden" name="editorial_slug" value="<?= cms_e($article['editorial_slug']) ?>"><input type="hidden" name="editorial_revision" value="<?= cms_e($article['editorial_revision']) ?>"><?php endif; ?><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id" value="<?= (int) $article['id'] ?>">
-            <div class="admin-form-grid"><label>Titlul articolului<input name="title" value="<?= cms_e($article['title']) ?>" required></label><label>Data publicării<input type="<?= isset($article['editorial_slug'])?'datetime-local':'date' ?>" name="date_published" value="<?= cms_e((new DateTimeImmutable($article['date_published']))->setTimezone(new DateTimeZone('Europe/Bucharest'))->format(isset($article['editorial_slug'])?'Y-m-d\TH:i':'Y-m-d')) ?>" required></label></div>
-            <label>SEO Title <small>recomandat maximum 60 caractere</small><input name="seo_title" maxlength="80" value="<?= cms_e($article['seo_title']) ?>" required></label>
-            <label>Meta description <small>recomandat 140–160 caractere</small><textarea name="meta_description" rows="3" maxlength="190" required><?= cms_e($article['meta_description']) ?></textarea></label>
-            <label>Slug URL<input name="slug" <?= isset($article['editorial_slug'])?'readonly':'' ?> pattern="[a-z0-9-]+" value="<?= cms_e($article['slug']) ?>" placeholder="titlul-articolului"></label>
-            <label>Rezumat pentru card<textarea name="excerpt" rows="3" required><?= cms_e($article['excerpt']) ?></textarea></label>
-            <div class="admin-field"><label for="article-content">Conținut <small>Editor vizual avansat, cod HTML, previzualizare, tabele, imagini și blocuri reutilizabile</small></label><textarea id="article-content" class="admin-editor" name="content" rows="18" data-rich-editor data-editor-title="Conținut articol" required><?= cms_e($article['content']) ?></textarea></div>
-            <label>Imagine principală<input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp"></label>
-            <?php if ($article['cover_image']): ?><img class="admin-preview" src="<?= cms_e($base . $article['cover_image']) ?>" alt="Imagine articol"><?php endif; ?>
-            <div class="admin-form-actions"><button type="submit">Salvează articolul</button><a href="?section=articles">Anulează</a></div>
-          </form>
-        <?php endif; ?>
+        <header class="article-heading"><div><span class="article-app-icon" aria-hidden="true"><?= admin_icon('articles') ?></span><div><h1><?= $editArticle ? 'Editează articolul' : 'Articole<span>.</span>' ?></h1><p>Idei publicate. Conținut pregătit pentru mâine.</p></div></div><div class="writer-list-actions"><button type="button" data-writer-categories aria-label="Gestionează categoriile articolelor" title="Categorii articole"><?= admin_icon('categories') ?></button><a href="?section=articles&new=1" data-writer-new aria-label="Articol nou" title="Articol nou"><?= admin_icon('plus') ?></a></div></header>
+        <?php require __DIR__.'/../cabit-cms/article-editor-view.php'; ?>
         <?php require __DIR__.'/../cabit-cms/articles-view.php'; ?>
       <?php endif; ?>
 
@@ -697,7 +686,7 @@ $csrf = cms_csrf();
   <script src="cms-dialogs.js?v=20261201-audits3"></script>
   <script src="admin.js?v=20261202-articles1"></script>
   <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-2"></script><?php endif; ?>
-  <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-2"></script><?php endif; ?>
+  <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-2"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
   <script src="notifications.js?v=20261201-device-auth"></script>

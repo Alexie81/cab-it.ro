@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/_common.php';
+require_once __DIR__ . '/../../cabit-cms/article-assistant.php';
 
 /**
  * @return array<string, string>
@@ -1807,13 +1808,10 @@ function cabit_ai_retrieval_fragments(array $intentRow, string $answer, array $m
  */
 function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
 {
-    if ($tokens === []
-        || !cabit_ai_attach_schema($pdo, 'site')
-        || !cabit_ai_schema_has_table($pdo, 'site', 'docs_fts')
-        || !cabit_ai_schema_has_table($pdo, 'site', 'documents')
-    ) {
-        return [];
-    }
+    if ($tokens === []) return [];
+    $hasStatic = cabit_ai_attach_schema($pdo, 'site')
+        && cabit_ai_schema_has_table($pdo, 'site', 'docs_fts')
+        && cabit_ai_schema_has_table($pdo, 'site', 'documents');
 
     $parts = [];
     foreach (array_slice($tokens, 0, 12) as $token) {
@@ -1827,6 +1825,8 @@ function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
         return [];
     }
 
+    $rows = [];
+    if ($hasStatic) {
     $statement = $pdo->prepare(
         'SELECT documents.title, documents.title AS heading, documents.description AS content, '
         . 'documents.url, documents.source_type, documents.priority, '
@@ -1839,6 +1839,8 @@ function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
     );
     $statement->execute(['query' => implode(' OR ', array_values(array_unique($parts)))]);
     $rows = $statement->fetchAll();
+    }
+    $rows = cabit_article_assistant_rows($rows, cabit_editorial_schedule());
 
     $rankedRows = [];
     foreach ($rows as $row) {
@@ -1926,6 +1928,16 @@ function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
  */
 function cabit_ai_site_article_fragment(PDO $pdo, string $url): ?array
 {
+    $schedule = cabit_editorial_schedule();
+    $managed = false;
+    foreach ($schedule as $post) if ($url === 'https://cab-it.ro/blog/'.$post['slug'].'/') {$managed = true; break;}
+    if ($managed) {
+        foreach (cabit_article_assistant_rows([], $schedule) as $row) if ($row['url'] === $url) {
+            return ['priority'=>95,'source_type'=>'cab_it_article','source_url'=>$url,'title'=>$row['title'],'heading'=>$row['heading'],'text'=>mb_substr($row['content'],0,760),'editorial_recommendation'=>true];
+        }
+        return null;
+    }
+
     if ($url === ''
         || !cabit_ai_attach_schema($pdo, 'site')
         || !cabit_ai_schema_has_table($pdo, 'site', 'documents')

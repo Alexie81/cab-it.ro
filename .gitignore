@@ -42,3 +42,5 @@
 
 # Private CMS editorial revisions and writer lock.
 /newwebsite/storage/editorial-december-2026/.cms-*
+
+/newwebsite/scripts/article-editor/node_modules/

@@ -25,12 +25,13 @@ function cms_article_library(PDO $pdo, ?array $schedule = null, ?int $now = null
     foreach($schedule as $post){
         $slug=(string)($post['slug']??'');
         if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))continue;
+        if(($post['state']??'')==='deleted'){unset($rows[$slug]);continue;}
         $s=$post['search'];
         $rows[$slug]=['id'=>null,'slug'=>$slug,'title'=>$s['title'],'seo_title'=>$s['title'],
             'excerpt'=>$s['excerpt']??$s['description'],'meta_description'=>$s['description'],
             'cover_image'=>$s['image']??'','date_published'=>$s['date'],'timestamp'=>(int)$post['publish_at'],
             'topic'=>$s['cluster']??'General','keywords'=>implode(' ',(array)($s['keywords']??[])),
-            'source'=>'calendar','revision'=>cms_editorial_revision($post),'status'=>(int)$post['publish_at']>$now?'scheduled':'published'];
+            'source'=>'calendar','revision'=>cms_editorial_revision($post),'status'=>($post['state']??'')==='draft'?'draft':((int)$post['publish_at']>$now?'scheduled':'published')];
     }
     return array_values($rows);
 }
@@ -38,7 +39,7 @@ function cms_article_library(PDO $pdo, ?array $schedule = null, ?int $now = null
 function cms_article_search_plan(string $query): array
 {
     $query=cms_audit_normalize($query);$status=null;
-    $query=preg_replace_callback('/\b(programate|programat|nepublicate|nepublicat|publicate|publicat)\b/u',static function($m)use(&$status){$status=in_array($m[1],['publicate','publicat'],true)?'published':'scheduled';return ' ';},$query);
+    $query=preg_replace_callback('/\b(ciorne|ciorna|draft|programate|programat|nepublicate|nepublicat|publicate|publicat)\b/u',static function($m)use(&$status){$status=in_array($m[1],['ciorne','ciorna','draft'],true)?'draft':(in_array($m[1],['publicate','publicat'],true)?'published':'scheduled');return ' ';},$query);
     $query=str_replace(['inteligenta artificiala','magazine online','magazin online','retele sociale','site-uri','site-ului'],['ai','ecommerce','ecommerce','social','site','site'],$query);
     $query=preg_replace('/\b(arata|arata-mi|afiseaza|gaseste|cauta|vreau|articole|articolele|articol|despre|pentru|care|sunt|toate|de|din|cu|la|pe|si|in|un|o)\b/u',' ',$query);
     return ['status'=>$status,'terms'=>array_slice(preg_split('/[^a-z0-9\-]+/u',trim($query),-1,PREG_SPLIT_NO_EMPTY),0,12)];
@@ -72,7 +73,7 @@ function cms_articles_list(array $library,array $input,?int $now=null): array
 {
     $now??=time();$text=static fn($k,$default='')=>is_string($input[$k]??null)?mb_substr(trim($input[$k]),0,160):$default;
     $q=$text('q');$plan=cms_article_search_plan($q);
-    $status=$text('status','all');if(!in_array($status,['all','published','scheduled'],true))$status='all';
+    $status=$text('status','all');if(!in_array($status,['all','published','scheduled','draft'],true))$status='all';
     $status=$plan['status']??$status;$topic=$text('topic');
     $period=$text('period','all');if(!in_array($period,['all','today','7','30','next7','custom'],true))$period='all';
     $sort=$text('sort','newest');if(!in_array($sort,['newest','oldest','relevance','title'],true))$sort='newest';
@@ -83,7 +84,7 @@ function cms_articles_list(array $library,array $input,?int $now=null): array
     if($period==='next7'){$from=$now+1;$until=$today->modify('+8 days')->getTimestamp()-1;}
     $date=static function(string $value):?int{$d=DateTimeImmutable::createFromFormat('!Y-m-d',$value,new DateTimeZone('Europe/Bucharest'));return $d&&$d->format('Y-m-d')===$value?$d->getTimestamp():null;};
     if($period==='custom'){$from=$date($text('from'));$until=$date($text('until'));if($until!==null)$until+=86399;}
-    $counts=['all'=>count($library),'published'=>0,'scheduled'=>0];$topics=[];$rows=[];
+    $counts=['all'=>count($library),'published'=>0,'scheduled'=>0,'draft'=>0];$topics=[];$rows=[];
     foreach($library as $row){
         $counts[$row['status']]++;$topics[$row['topic']]=true;
         if($status!=='all'&&$row['status']!==$status)continue;

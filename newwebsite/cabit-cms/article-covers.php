@@ -78,6 +78,7 @@ function cabit_editorial_cover(string $root, string $slug, string $title): ?arra
 
 function cabit_article_with_editorial_cover(array $article, string $root): array
 {
+    $article=cabit_article_category_cover($article);
     if (trim((string) ($article['cover_image'] ?? '')) !== '') {
         return $article;
     }
@@ -88,5 +89,29 @@ function cabit_article_with_editorial_cover(array $article, string $root): array
         $meta['image_alt'] = $cover['alt'];
         $article['seo_metadata'] = json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     }
+    return $article;
+}
+
+/** An explicit article cover always takes precedence over its category default. */
+function cabit_article_category_cover(array $article,?PDO $db=null): array
+{
+    if(trim((string)($article['cover_image']??''))!=='')return $article;
+    $meta=json_decode((string)($article['seo_metadata']??'{}'),true)?:[];$name=$meta['cluster']??'';
+    if($name==='')return $article;
+    try{
+        if(!$db){
+            if(!defined('CABIT_DATABASE_PATH'))require_once __DIR__.'/config.php';
+            if(!is_file(CABIT_DATABASE_PATH))return $article;
+            static $defaults=null;
+            if($defaults===null){
+                $reader=new PDO('sqlite:'.CABIT_DATABASE_PATH,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+                $defaults=$reader->query("SELECT name,default_image FROM article_categories WHERE default_image<>''")->fetchAll(PDO::FETCH_KEY_PAIR);
+            }
+            if(isset($defaults[$name]))$article['cover_image']=$defaults[$name];
+            return $article;
+        }
+        $q=$db->prepare('SELECT default_image FROM article_categories WHERE name=?');$q->execute([$name]);$image=$q->fetchColumn();
+        if(is_string($image)&&$image!=='')$article['cover_image']=$image;
+    }catch(PDOException $e){/* Existing installations may not have opened the new category manager yet. */}
     return $article;
 }

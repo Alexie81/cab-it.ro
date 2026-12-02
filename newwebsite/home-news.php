@@ -26,6 +26,7 @@ function cabit_home_news_rows(string $root, int $now): string
     $publisher = $root . '/cabit-cms/editorial-publication.php';
     if (is_file($publisher)) {
         require_once $publisher;
+        foreach (cabit_editorial_schedule() as $managed) unset($entries[$managed['slug']]);
         foreach (cabit_editorial_posts($now) as $slug => $post) {
             if (preg_match('~^[a-z0-9-]+$~D', $slug)) {
                 $entries[$slug] = ['title' => $post['search']['title'], 'excerpt' => $post['search']['excerpt'],
@@ -88,6 +89,6 @@ if (PHP_SAPI !== 'cli') {
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: public, max-age=0, must-revalidate');
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
-        echo $page;
+        require_once __DIR__.'/cabit-cms/article-public-view.php'; echo cabit_article_runtime($page);
     }
 }

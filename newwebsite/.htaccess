@@ -9,6 +9,9 @@ ErrorDocument 404 /404/index.html
     RewriteEngine On
     RewriteBase /
 
+    # Arhivă istorică de implementare; copia de siguranță este păstrată privat.
+    RewriteRule ^cab-it-creare-site-web-apelare-2026-07-26\.zip$ - [F,L]
+
     # Un singur domeniu canonic: HTTPS fără www.
     RewriteCond %{HTTPS} !=on [OR]
     RewriteCond %{HTTP_HOST} !^cab-it\.ro$ [NC]
@@ -30,8 +33,10 @@ ErrorDocument 404 /404/index.html
     # Nu modifica accesul la panoul de administrare.
     RewriteRule ^adminpanelcabitro(?:/.*)?$ - [L]
 
+    # Blogul și indexurile includ numai articolele a căror oră de publicare a trecut.
     RewriteRule ^blog/$ blog/archive.php [END]
-    RewriteRule ^(?:blog/arhiva/|blog-search-index\.json)$ blog/publication.php [END]
+    RewriteRule ^(?:blog/arhiva/|blog-search-index\.json|ai-knowledge-base\.json|sitemap-(?:articles|index)\.xml|sitemap\.xml|feed\.xml|llms(?:-full)?\.txt|AGENTS\.md)$ blog/publication.php [END]
+    RewriteRule ^blog/[a-z0-9][a-z0-9-]*/?$ blog/publication.php [END]
 
     # Nu rescrie fișierele și directoarele existente.
     RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -92,10 +97,6 @@ ErrorDocument 404 /404/index.html
     ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
-# Permite execuția endpointurilor PHP publice.
-<FilesMatch "\.php$">
-    Require all granted
-</FilesMatch>
 
 # Protejează fișierele de configurare și dezvoltare.
 <FilesMatch "^(\.env|composer\.(json|lock)|package(-lock)?\.json|README.*|\.git.*)$">

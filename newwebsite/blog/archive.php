@@ -45,7 +45,7 @@ try {
         header('X-Robots-Tag: noindex, follow');
     }
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
-        echo $html;
+        require_once dirname(__DIR__).'/cabit-cms/article-public-view.php'; echo cabit_article_runtime($html);
     }
 } catch (OutOfRangeException $error) {
     http_response_code(404);

@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+function cabit_article_runtime(string $html): string
+{
+    return str_contains($html,'article-engagement.js')?$html:str_replace('</body>','<script defer src="/assets/js/article-engagement.js?v=20261202-2"></script></body>',$html);
+}
+function cabit_article_public_html(string $html,?array $record=null,string $slug=''): string
+{
+    // Category covers are resolved at request time, so changing a default updates inherited covers too.
+    $legacy=$record===null;
+    if($legacy&&$slug!==''){
+        require_once __DIR__.'/config.php';
+        try{
+            if(!is_file(CABIT_DATABASE_PATH))return cabit_article_runtime($html);
+            $db=new PDO('sqlite:'.CABIT_DATABASE_PATH,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+            $q=$db->prepare("SELECT * FROM articles WHERE slug=? AND COALESCE(cover_image,'')='' LIMIT 1");$q->execute([$slug]);$record=$q->fetch(PDO::FETCH_ASSOC)?:null;
+        }catch(PDOException $e){$record=null;}
+    }
+    if($record!==null&&empty($record['cover_image'])){
+        require_once __DIR__.'/bootstrap.php';
+        $effective=cabit_article_category_cover($record);
+        if($legacy&&empty($effective['cover_image']))return cabit_article_runtime($html);
+        $html=cms_article_page($effective);
+        if(($record['indexable']??true)===false)$html=str_replace('content="index, follow, max-snippet:-1, max-image-preview:large"','content="noindex, follow"',$html);
+    }
+    return cabit_article_runtime($html);
+}

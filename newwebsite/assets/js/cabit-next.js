@@ -2797,3 +2797,6 @@
     window.setTimeout(function () { notice.remove(); }, 7000);
   }
 })();
+
+/* Load article entry tracking on other public pages too; article routes also include it directly. */
+(()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-2',document.currentScript.src).href;s.defer=true;document.head.append(s);})();

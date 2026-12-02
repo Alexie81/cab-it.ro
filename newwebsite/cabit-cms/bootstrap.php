@@ -430,6 +430,18 @@ function cms_sanitize_html(string $html): string
             $allowedAttribute = false;
             if ($name === 'id' && (($tag === 'div' && $value === 'cms-root') || (in_array($tag, ['h2', 'h3', 'section'], true) && preg_match('/^[a-z0-9][a-z0-9-]*$/', $value)))) {
                 $allowedAttribute = true;
+            } elseif ($name === 'style') {
+                $styles=[];
+                foreach(explode(';',$value) as $declaration){
+                    $parts=explode(':',$declaration,2);if(count($parts)!==2)continue;
+                    $property=strtolower(trim($parts[0]));$styleValue=strtolower(trim($parts[1]));
+                    if(in_array($property,['color','background-color'],true)&&preg_match('/^(?:#[a-f0-9]{3}(?:[a-f0-9]{3})?|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/D',$styleValue))$styles[]=$property.':'.$styleValue;
+                    if($property==='text-align'&&in_array($styleValue,['left','center','right','justify'],true))$styles[]='text-align:'.$styleValue;
+                    if($tag==='img'&&$property==='width'&&preg_match('/^(?:[2-9][0-9]|100)%$/D',$styleValue))$styles[]='width:'.$styleValue;
+                }
+                if($styles){$node->setAttribute('style',implode(';',$styles));$allowedAttribute=true;}
+            } elseif ($tag === 'img' && $name === 'data-size' && preg_match('/^(?:[2-9][0-9]|100)$/D',$value)) {
+                $allowedAttribute=true;
             } elseif ($name === 'class') {
                 $classes = array_values(array_intersect(preg_split('/\s+/', $value) ?: [], $allowedClasses));
                 if ($classes) {
@@ -441,6 +453,8 @@ function cms_sanitize_html(string $html): string
             } elseif ($tag === 'img' && in_array($name, ['src', 'alt', 'title', 'width', 'height', 'loading', 'decoding', 'fetchpriority'], true)) {
                 $allowedAttribute = $name !== 'src' || (bool) preg_match('~^(?:https?://|/)~i', $value);
             } elseif ($tag === 'time' && $name === 'datetime') {
+                $allowedAttribute = true;
+            } elseif (in_array($tag,['td','th'],true) && $name==='colwidth' && preg_match('/^[1-9][0-9]{0,3}(?:,[1-9][0-9]{0,3}){0,19}$/D',$value)) {
                 $allowedAttribute = true;
             } elseif (in_array($tag, ['nav', 'section'], true) && $name === 'aria-label') {
                 $allowedAttribute = true;

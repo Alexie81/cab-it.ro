@@ -14,5 +14,6 @@ form.elements.q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeo
 form.addEventListener('change',e=>{if(e.target.name==='q')return;if(e.target.name==='period'){dates();if(e.target.value==='next7')form.elements.status.value='scheduled';if(e.target.value==='custom')return;}load(urlForForm());});
 root.addEventListener('click',e=>{const link=e.target.closest('[data-article-nav]');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();if(link.getAttribute('aria-disabled')==='true')return;load(link.getAttribute('href'));});
 root.addEventListener('change',e=>{if(!e.target.matches('[data-article-page-size]'))return;form.elements.per_page.value=e.target.value;load(urlForForm());});
+document.addEventListener('cabit-article-saved',()=>{const u=new URL(location.href);['new','edit','edit_editorial','draft'].forEach(k=>u.searchParams.delete(k));load(u.href,false);});
 window.addEventListener('popstate',()=>load(location.href,false));dates();
 })();
