@@ -13,7 +13,10 @@ html[data-display-mode="christmas"] body{background:radial-gradient(ellipse at 2
 @keyframes christmas-sway{to{transform:translateY(-13px) rotate(5deg)}}
 @keyframes christmas-glint{50%{opacity:.6;transform:rotate(12deg) scale(.86)}}
 html[data-display-mode="christmas"] :is(.next-header,.cms-toolbar){border-color:#d6e5db!important;background:linear-gradient(115deg,#f5faf7f5,#fffdf5f5 65%,#fff5f3f5)!important;box-shadow:inset 0 1px 0 #fff,0 5px 24px #234d3910!important}
-html[data-display-mode="christmas"] :is(.next-header,.cms-toolbar)::after{content:"";position:absolute;bottom:0;left:22px;right:22px;height:2px;pointer-events:none;border-radius:4px;background:linear-gradient(90deg,#17694f,#cda94e 48%,#be3449)}
+html[data-display-mode="christmas"] :is(.next-header,.cms-toolbar)::after{content:none}
+/* Candy-cane underlines grow from the centre; the current page stays marked. */
+html[data-display-mode="christmas"] :is(.next-nav>a,.next-nav-dropdown>button)::after{height:3px;bottom:1px;border-radius:4px;background:repeating-linear-gradient(125deg,#bd2943 0 5px,#fff9ed 5px 10px);box-shadow:0 1px 2px #92263a20;transform-origin:center;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+html[data-display-mode="christmas"] :is(.next-nav>a:focus-visible,.next-nav-dropdown>button:focus-visible,.next-nav-dropdown>button[aria-expanded="true"])::after{transform:scaleX(1)}
 html[data-display-mode="christmas"] :is(.next-logo,.next-mobile-menu__brand,.cms-toolbar-brand,.cms-brand,.admin-login-brand){position:relative}
 .christmas-logo-hat{position:absolute;pointer-events:none;z-index:2;left:2px;top:-5px;width:49px;aspect-ratio:4/3;background:url('../img/seasonal/santa-hat-realistic-v2.webp') center/contain no-repeat;transform:rotate(-13deg);filter:drop-shadow(0 2px 2px #4c23171c)}
 .next-mobile-menu__brand .christmas-logo-hat{width:32px;left:-4px;top:-8px}
@@ -77,14 +80,19 @@ html[data-display-mode="christmas"] .next-logo .seasonal-christmas-logo{width:76
 .christmas-footer-logo::before{content:"";position:absolute;left:-9px;top:-19px;width:76px;height:83px;background:url('../img/seasonal/cab-it-christmas-logo-v2.webp') center/contain no-repeat;pointer-events:none}
 .christmas-hat-icon{display:inline-block;flex:none;width:32px;height:27px;background:url('../img/seasonal/santa-hat-realistic-v2.webp') center/contain no-repeat;transform:rotate(-9deg)}
 .christmas-edition{gap:9px;padding:6px 13px 6px 7px}
-/* Small warm bulbs sit outside the navigation's touch targets. */
-.christmas-navbar-lights{position:absolute;left:24px;right:24px;bottom:-6px;height:13px;border-top:1px solid #718a6199;display:flex;justify-content:space-around;pointer-events:none;z-index:1;border-radius:40%}
-.christmas-navbar-lights i{--bulb:#d7ac3f;--light:#e9c66477;position:relative;width:5px;height:8px;top:0;border-radius:3px 3px 5px 5px;background:radial-gradient(at 40% 25%,#fffad3,var(--bulb) 75%);box-shadow:0 1px 7px 2px var(--light);animation:christmas-bulb-glow 5s ease-in-out var(--bulb-delay) infinite alternate}
-.christmas-navbar-lights i:nth-child(3n){--bulb:#ce4b5a;--light:#df647a55}.christmas-navbar-lights i:nth-child(3n+1){--bulb:#3d916c;--light:#73ba8666}
-.christmas-navbar-lights i::before{content:"";position:absolute;top:-2px;left:1px;right:1px;height:3px;border-radius:1px;background:#62735a}
-@keyframes christmas-bulb-glow{from{opacity:.65;box-shadow:0 1px 5px 1px var(--light)}to{opacity:1;box-shadow:0 1px 9px 3px var(--light)}}
+/* Draped insulated cable, ribbed sockets and softly illuminated glass bulbs. */
+.christmas-navbar-lights{position:absolute;left:24px;right:24px;bottom:-13px;height:29px;display:flex;pointer-events:none;z-index:1}
+.christmas-navbar-lights i{--bulb:#e6b23d;--bulb-deep:#ac6b1b;--light:#f3c35c;position:relative;flex:1;min-width:0;height:29px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16' preserveAspectRatio='none'%3E%3Cpath d='M0 3Q50 19 100 3' fill='none' stroke='%2317352b' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 2Q50 18 100 2' fill='none' stroke='%23748c79' stroke-opacity='.75' stroke-width='.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") top center/100% 16px no-repeat}
+.christmas-navbar-lights i:nth-child(3n){--bulb:#ef5269;--bulb-deep:#a7213e;--light:#ff5269}.christmas-navbar-lights i:nth-child(3n+1){--bulb:#6ac68a;--bulb-deep:#23764b;--light:#7bd49b}
+.christmas-navbar-lights i::before{content:"";position:absolute;top:10px;left:calc(50% - 3px);width:6px;height:6px;border-radius:2px 2px 1px 1px;background:repeating-linear-gradient(0deg,#294b3b 0 1px,#56705a 1px 2px);box-shadow:inset 1px 0 1px #ffffff40,1px 1px 1px #17382b20;z-index:1}
+.christmas-light-bulb{position:absolute;left:calc(50% - 4.5px);top:15px;width:9px;height:12px;border-radius:35% 35% 48% 48%;background:radial-gradient(ellipse at 38% 30%,#fffbe6 0 9%,#fff4c285 18%,transparent 50%),linear-gradient(100deg,var(--bulb-deep),var(--bulb) 40%,var(--bulb) 60%,var(--bulb-deep));box-shadow:inset 0 0 0 .6px #ffffff75,inset -1px -1px 2px #14271a40,0 1px 2px #20382930;transform:rotate(-5deg);transform-origin:50% -3px}
+.christmas-navbar-lights i:nth-child(even) .christmas-light-bulb{transform:rotate(6deg)}
+.christmas-light-bulb::before{content:"";position:absolute;left:2px;top:2px;width:2px;height:5px;border-radius:50%;background:#ffffffb8;filter:blur(.2px)}
+.christmas-light-bulb::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(ellipse,var(--light),transparent 68%);opacity:.28;z-index:-1;animation:christmas-bulb-glow 4.5s ease-in-out var(--bulb-delay) infinite alternate}
+@keyframes christmas-bulb-glow{from{opacity:.22;transform:scale(.85)}to{opacity:.48;transform:scale(1.12)}}
 .christmas-flake.is-crystal{border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23779f93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 2v28M4 9l24 14M4 23L28 9M12 5l4 4 4-4M12 27l4-4 4 4M5 14l5-2-1-5M23 25l-1-5 5-2M5 18l5 2-1 5M23 7l-1 5 5 2'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px #fff)}
-@media(max-width:620px){html[data-display-mode="christmas"] .next-logo .seasonal-christmas-logo{width:58px;height:58px}.christmas-navbar-lights{left:18px;right:18px;bottom:-5px;height:11px}.christmas-navbar-lights i:nth-child(n+13){display:none}.christmas-hat-icon{width:29px;height:26px}}
-@media(prefers-reduced-motion:reduce){.christmas-navbar-lights i{animation:none!important}}
-html[data-season-motion="off"] .christmas-navbar-lights i{animation:none!important}
+@media(max-width:620px){html[data-display-mode="christmas"] .next-logo .seasonal-christmas-logo{width:58px;height:58px}.christmas-navbar-lights{left:18px;right:18px;bottom:-12px}.christmas-navbar-lights i:nth-child(n+10){display:none}.christmas-hat-icon{width:29px;height:26px}}
+@media(prefers-reduced-motion:reduce){.christmas-light-bulb::after{animation:none!important}html[data-display-mode="christmas"] :is(.next-nav>a,.next-nav-dropdown>button)::after{transition:none}}
+html[data-season-motion="off"] .christmas-light-bulb::after{animation:none!important}
+html[data-display-mode="christmas"][data-season-motion="off"] :is(.next-nav>a,.next-nav-dropdown>button)::after{transition:none}
 @media print{.christmas-navbar-lights{display:none!important}}

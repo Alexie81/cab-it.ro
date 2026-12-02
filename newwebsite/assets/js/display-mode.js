@@ -12,7 +12,7 @@
   root.dataset.seasonMotion = paused ? 'off' : 'on';
   ['national-day', 'christmas'].forEach(name => {
     const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-christmas5', base).href;
+    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-christmas6', base).href;
     document.head.append(style);
   });
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
@@ -146,7 +146,7 @@
     const footerLogo = document.querySelector('.footer-brand > img:not(.footer-partner-badge)');
     if (footerLogo) { const wrap = node('span','christmas-footer-logo'); footerLogo.before(wrap); wrap.append(footerLogo); }
     document.querySelectorAll('.next-header,.cms-toolbar').forEach(header => {
-      const lights=node('span','christmas-navbar-lights',Array.from({length:18},(_,i)=>'<i style="--bulb-delay:-'+(i%5*1.1)+'s"></i>').join('')); lights.setAttribute('aria-hidden','true'); header.append(lights);
+      const lights=node('span','christmas-navbar-lights',Array.from({length:18},(_,i)=>'<i style="--bulb-delay:-'+(i%5*1.1)+'s"><span class="christmas-light-bulb"></span></i>').join('')); lights.setAttribute('aria-hidden','true'); header.append(lights);
     });
     const hero = document.querySelector('.hero.section-shell');
     if (hero) { const art=node('div','christmas-hero-art','<span class="christmas-hero-orbit"></span><span class="christmas-hero-cane"></span><span class="christmas-bauble christmas-bauble--red"></span><span class="christmas-bauble christmas-bauble--gold"></span>'+star); art.setAttribute('aria-hidden','true'); hero.prepend(art); }
