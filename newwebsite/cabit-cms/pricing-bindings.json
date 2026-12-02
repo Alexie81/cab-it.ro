@@ -102,6 +102,46 @@
                   "description": "Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu. Serviciile online sunt disponibile la nivel național. Întâlniri online, la sediul nostru sau la client, cu programare. Primim clienți la Intrarea Humulești 6A, București."
                 }
               ]
+            },
+            {
+              "@type": "OfferCatalog",
+              "@id": "https://cab-it.ro/preturi/#magazin-online-oferte",
+              "name": "Pachete magazin online",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "_cmsPrice": "shop",
+                  "name": "Magazin online · Până la 100 de produse",
+                  "description": "Pentru un catalog de până la 100 de produse. Catalog, coș, checkout și administrare; integrările speciale se evaluează separat.",
+                  "url": "https://cab-it.ro/servicii/creare-magazin-online/#oferta",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Creare magazin online · Până la 100 de produse"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "_cmsPrice": "shop500",
+                  "name": "Magazin online · 101–500 de produse",
+                  "description": "Pentru un catalog între 101 și 500 de produse. Catalog, coș, checkout și administrare; integrările speciale se evaluează separat.",
+                  "url": "https://cab-it.ro/servicii/creare-magazin-online/#oferta",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Creare magazin online · 101–500 de produse"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "_cmsPrice": "shoplarge",
+                  "name": "Magazin online · Peste 500 de produse",
+                  "description": "Pentru un catalog cu peste 500 de produse. Catalog, coș, checkout și administrare; integrările speciale se evaluează separat.",
+                  "url": "https://cab-it.ro/servicii/creare-magazin-online/#oferta",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Creare magazin online · Peste 500 de produse"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -114,7 +154,7 @@
       {
         "id": "p5",
         "kind": "html",
-        "template": "<p class=\"pricing-amount\"><small>{{price:shop:label}}</small> <strong>{{price:shop:amount}}</strong> <span>{{price:shop:currency}} {{price:shop:period}}</span> <small class=\"cms-price-tax\">{{price:shop:tax}}</small></p>"
+        "template": "<div class=\"shop-package\" data-shop-package><fieldset class=\"shop-package-options\"><legend>Numărul de produse</legend><div class=\"shop-package-switch\"><label><input type=\"radio\" name=\"pricing-products\" value=\"shop\" aria-label=\"Până la 100 de produse\" checked><span>100</span></label><label><input type=\"radio\" name=\"pricing-products\" value=\"shop500\" aria-label=\"101–500 de produse\"><span>101–500</span></label><label><input type=\"radio\" name=\"pricing-products\" value=\"shoplarge\" aria-label=\"Peste 500 de produse\"><span>500+</span></label></div></fieldset><div class=\"shop-package-values\"><div class=\"shop-package-panel\" data-shop-tier=\"shop\"><p class=\"shop-package-price\"><small>{{price:shop:label}}</small><strong>{{price:shop:amount}}</strong><span>{{price:shop:currency}} {{price:shop:period}}</span></p><p class=\"shop-package-tax\">{{price:shop:tax}}</p><p class=\"shop-package-description\">Pentru un catalog de până la 100 de produse.</p></div><div class=\"shop-package-panel\" data-shop-tier=\"shop500\"><p class=\"shop-package-price\"><small>{{price:shop500:label}}</small><strong>{{price:shop500:amount}}</strong><span>{{price:shop500:currency}} {{price:shop500:period}}</span></p><p class=\"shop-package-tax\">{{price:shop500:tax}}</p><p class=\"shop-package-description\">Pentru un catalog între 101 și 500 de produse.</p></div><div class=\"shop-package-panel\" data-shop-tier=\"shoplarge\"><p class=\"shop-package-price\"><small>{{price:shoplarge:label}}</small><strong>{{price:shoplarge:amount}}</strong><span>{{price:shoplarge:currency}} {{price:shoplarge:period}}</span></p><p class=\"shop-package-tax\">{{price:shoplarge:tax}}</p><p class=\"shop-package-description\">Pentru un catalog cu peste 500 de produse.</p></div></div><span class=\"shop-package-announcement\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></span></div>"
       },
       {
         "id": "p6",
@@ -388,7 +428,46 @@
                   "name": "România"
                 }
               ],
-              "telephone": "+40771532949"
+              "telephone": "+40771532949",
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Pachete creare magazin online",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "_cmsPrice": "shop",
+                    "name": "Magazin online · Până la 100 de produse",
+                    "description": "Pentru un catalog de până la 100 de produse. Catalog, coș, checkout și administrare; integrările speciale se evaluează separat.",
+                    "url": "https://cab-it.ro/servicii/creare-magazin-online/#oferta",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Creare magazin online · Până la 100 de produse"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "_cmsPrice": "shop500",
+                    "name": "Magazin online · 101–500 de produse",
+                    "description": "Pentru un catalog între 101 și 500 de produse. Catalog, coș, checkout și administrare; integrările speciale se evaluează separat.",
+                    "url": "https://cab-it.ro/servicii/creare-magazin-online/#oferta",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Creare magazin online · 101–500 de produse"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "_cmsPrice": "shoplarge",
+                    "name": "Magazin online · Peste 500 de produse",
+                    "description": "Pentru un catalog cu peste 500 de produse. Catalog, coș, checkout și administrare; integrările speciale se evaluează separat.",
+                    "url": "https://cab-it.ro/servicii/creare-magazin-online/#oferta",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Creare magazin online · Peste 500 de produse"
+                    }
+                  }
+                ]
+              }
             },
             {
               "@type": "BreadcrumbList",
@@ -457,12 +536,12 @@
       {
         "id": "p7",
         "kind": "html",
-        "template": "<p class=\"web-offer-price\"><strong>{{price:shop:full}}</strong><span>{{price:shop:tax}} · până la 100 de produse</span></p>"
+        "template": "<div class=\"shop-package\" data-shop-package><fieldset class=\"shop-package-options\"><legend>Numărul de produse</legend><div class=\"shop-package-switch\"><label><input type=\"radio\" name=\"shop-products\" value=\"shop\" aria-label=\"Până la 100 de produse\" checked><span>100</span></label><label><input type=\"radio\" name=\"shop-products\" value=\"shop500\" aria-label=\"101–500 de produse\"><span>101–500</span></label><label><input type=\"radio\" name=\"shop-products\" value=\"shoplarge\" aria-label=\"Peste 500 de produse\"><span>500+</span></label></div></fieldset><div class=\"shop-package-values\"><div class=\"shop-package-panel\" data-shop-tier=\"shop\"><p class=\"shop-package-price\"><small>{{price:shop:label}}</small><strong>{{price:shop:amount}}</strong><span>{{price:shop:currency}} {{price:shop:period}}</span></p><p class=\"shop-package-tax\">{{price:shop:tax}}</p><p class=\"shop-package-description\">Pentru un catalog de până la 100 de produse.</p></div><div class=\"shop-package-panel\" data-shop-tier=\"shop500\"><p class=\"shop-package-price\"><small>{{price:shop500:label}}</small><strong>{{price:shop500:amount}}</strong><span>{{price:shop500:currency}} {{price:shop500:period}}</span></p><p class=\"shop-package-tax\">{{price:shop500:tax}}</p><p class=\"shop-package-description\">Pentru un catalog între 101 și 500 de produse.</p></div><div class=\"shop-package-panel\" data-shop-tier=\"shoplarge\"><p class=\"shop-package-price\"><small>{{price:shoplarge:label}}</small><strong>{{price:shoplarge:amount}}</strong><span>{{price:shoplarge:currency}} {{price:shoplarge:period}}</span></p><p class=\"shop-package-tax\">{{price:shoplarge:tax}}</p><p class=\"shop-package-description\">Pentru un catalog cu peste 500 de produse.</p></div></div><span class=\"shop-package-announcement\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></span></div>"
       },
       {
         "id": "p8",
         "kind": "html",
-        "template": "<p>Prețul este {{price:shop:full}} {{price:shop:tax}} pentru o structură standard cu până la 100 de produse. Oferta include catalog, coș, checkout, administrare și bază SEO, cu plata și livrarea convenite în ofertă. Integrările speciale, migrarea și serviciile terțe se evaluează separat.</p>"
+        "template": "<p>Până la 100 de produse: {{price:shop:full}} {{price:shop:tax}}. Pentru 101–500 de produse: {{price:shop500:full}} {{price:shop500:tax}}. Pentru peste 500 de produse: {{price:shoplarge:full}} {{price:shoplarge:tax}}. Toate variantele includ catalog, coș, checkout, administrare și bază SEO, cu plata și livrarea convenite în ofertă. Integrările speciale, migrarea și serviciile terțe se evaluează separat.</p>"
       },
       {
         "id": "p9",
@@ -476,7 +555,7 @@
               "name": "Cât costă crearea unui magazin online?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Prețul este {{price:shop:full}} {{price:shop:tax}} pentru o structură standard cu până la 100 de produse. Oferta include catalog, coș, checkout, administrare și bază SEO, cu plata și livrarea convenite în ofertă. Integrările speciale, migrarea și serviciile terțe se evaluează separat."
+                "text": "Până la 100 de produse: {{price:shop:full}} {{price:shop:tax}}. Pentru 101–500 de produse: {{price:shop500:full}} {{price:shop500:tax}}. Pentru peste 500 de produse: {{price:shoplarge:full}} {{price:shoplarge:tax}}. Toate variantele includ catalog, coș, checkout, administrare și bază SEO, cu plata și livrarea convenite în ofertă. Integrările speciale, migrarea și serviciile terțe se evaluează separat."
               }
             },
             {

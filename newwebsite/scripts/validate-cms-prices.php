@@ -21,13 +21,26 @@ try{
  preg_match_all('~<script type="application/ld\+json">(.*?)</script>~s',$html,$matches);foreach($matches[1] as $json){$data=json_decode($json,true,512,JSON_THROW_ON_ERROR);foreach($data['@graph']??[] as $node)if(($node['@type']??'')==='Service')verify_price(!isset($node['hasOfferCatalog']['itemListElement'][0]['priceSpecification']),'Quote schema retained amount');}
  $input['id']='ai_visibility';$input['label']='Ofertă AI & integrare';cms_price_save($db,$input,$root);verify_price(str_contains(file_get_contents($root.'/servicii/seo/index.html'),'Ofertă AI &amp; integrare'),'AI package binding missing');
  $input['id']='social';$input['mode']='custom';$input['label']='Pachet „Start”';$input['amount']='1800';cms_price_save($db,$input,$root);verify_price(str_contains(file_get_contents($root.'/servicii/social-media/index.html'),'1.800'),'Quote to numeric not working');
+ // Larger shop packages must update both visible selectors and their structured offers.
+ foreach(['shop500'=>'2600','shoplarge'=>'3600'] as $tier=>$amount){
+  $tierInput=['id'=>$tier,'revision'=>1,'mode'=>'from','label'=>'de la','amount'=>$amount,'currency'=>'RON','period'=>'','tax'=>'without'];cms_price_save($db,$tierInput,$root);
+  foreach(['preturi/index.html','servicii/creare-magazin-online/index.html'] as $path){
+   $html=file_get_contents($root.'/'.$path);$dom=new DOMDocument();$previous=libxml_use_internal_errors(true);$dom->loadHTML('<?xml encoding="UTF-8">'.$html);libxml_clear_errors();libxml_use_internal_errors($previous);$xp=new DOMXPath($dom);
+   verify_price($xp->evaluate('string(//*[@data-shop-tier="'.$tier.'"]//strong)')===cms_price_number($amount),'Shop selector not synchronized: '.$tier.' in '.$path);
+   verify_price($xp->evaluate('string(//*[@data-shop-tier="shop"]//strong)')==='999','Larger shop package changed the starter price');
+   verify_price(str_contains($html,'"minPrice":'.$amount),'Shop structured offer not synchronized');
+   verify_price(gzdecode(file_get_contents($root.'/'.$path.'.gz'))===$html,'Shop selector gzip differs');
+  }
+ }
+ $tierInput['revision']=2;$tierInput['mode']='quote';$tierInput['label']='Catalog complex · cere ofertă';$tierInput['amount']='';cms_price_save($db,$tierInput,$root);
+ $html=file_get_contents($root.'/servicii/creare-magazin-online/index.html');verify_price(str_contains($html,'Catalog complex · cere ofertă')&&!str_contains($html,'"minPrice":3600'),'Shop quotation mode retained its numeric price');
  $before=file_get_contents($root.'/index.html');file_put_contents($root.'/servicii/seo-local/index.html','Broken binding');$input['id']='website';$input['revision']=3;$input['amount']='8888';
  try{cms_price_save($db,$input,$root);throw new LogicException('Broken binding accepted');}catch(RuntimeException $e){if($e instanceof LogicException)throw $e;}
  verify_price(file_get_contents($root.'/index.html')===$before&&cms_price_catalog($db)['website']['revision']===3,'Failed save partially published');
  foreach(['-5','1e4','100000000','1.234.50'] as $bad){$input['amount']=$bad;try{cms_price_validate($input);throw new LogicException('Bad amount accepted');}catch(InvalidArgumentException $e){}}
  $input['amount']='15';$input['label']='<img src=x>';$input['mode']='custom';try{cms_price_validate($input);throw new LogicException('HTML label accepted');}catch(InvalidArgumentException $e){}
  foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS)) as $p)verify_price(!str_contains($p->getFilename(),'.price-'),'Temporary staged file leaked');
- echo "PASS: price validation, public HTML, gzip, schema, quotes, custom labels, equal amounts, revisions and rollback.\n";
+ echo "PASS: price validation, public HTML, three shop tiers, gzip, schema, quotes, custom labels, equal amounts, revisions and rollback.\n";
 }finally{
  $resolved=realpath($root);if(!$resolved||!str_starts_with(str_replace('\\','/',$resolved),str_replace('\\','/',realpath(sys_get_temp_dir())).'/cabit-prices-test-'))throw new RuntimeException('Unsafe fixture cleanup');
  foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($resolved,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($resolved);
