@@ -422,7 +422,7 @@
       : '<div class="cabit-article-visual cabit-article-visual--card is-fallback is-theme-' + escapeHtml(topic) + '" role="img" aria-label="Reprezentare vizuală CAB-IT pentru ' + escapeHtml(article.title) + '"><span>Ghid CAB-IT</span>' + topicIcon(topic) + '<strong>' + escapeHtml(topicLabels[topic] || topicLabels.strategy) + '</strong><i aria-hidden="true"></i><b aria-hidden="true"></b></div>';
     return '<article class="cabit-blog-card">' +
       '<a class="cabit-blog-card__link" href="' + escapeHtml(article.url) + '">' + media +
-      '<div class="cabit-blog-card__body"><div class="cabit-blog-card__meta"><span>' + escapeHtml(cardLabel) + '</span><time datetime="' + escapeHtml(article.date) + '">' + escapeHtml(article.date_label) + '</time></div>' +
+      '<div class="cabit-blog-card__body">' + (article.pinned ? '<span class="content-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-4 2-2 5-3 1-4-4 1-3 5-2 2-4ZM8 16l-5 5"/></svg>Fixat</span>' : '') + '<div class="cabit-blog-card__meta"><span>' + escapeHtml(cardLabel) + '</span><time datetime="' + escapeHtml(article.date) + '">' + escapeHtml(article.date_label) + '</time></div>' +
       '<h3>' + escapeHtml(article.title) + '</h3><p>' + escapeHtml(String(article.excerpt || "").replace(/\*{2,3}/g, "")) + '</p>' +
       '<span class="cabit-text-link">Citește articolul <span aria-hidden="true">→</span></span></div></a></article>';
   }

@@ -101,6 +101,7 @@ function admin_icon(string $name): string
         'portfolio' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
         'search' => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
         'globe' => '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+        'display-modes' => '<rect x="3" y="4" width="18" height="15" rx="3"/><path d="M3 9h18M8 22h8m-4-3v3"/>',
         'prices' => '<path d="M3 4h8l10 10-7 7L3 10V4Z"/><circle cx="7.5" cy="8" r="1"/>',
         'categories' => '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M17 14v6M14 17h6"/>',
         'subscribers' => '<path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/><path d="M18 3v4M16 5h4"/>',
@@ -528,7 +529,7 @@ if (isset($_GET['preview_editorial'])) {
     $previewHtml=preg_replace('~<head>~','<head><base href="'.cms_e($base.'/blog/'.$previewSlug.'/').'">',$previewHtml,1);
     echo $previewHtml;exit;
 }
-$sectionNames = ['dashboard' => 'Dashboard', 'notifications'=>'Notificări', 'audits' => 'Audituri', 'articles' => 'Articole', 'news'=>'Știri', 'portfolio' => 'Portofoliu', 'categories' => 'Categorii', 'prices' => 'Prețuri', 'subscribers' => 'Abonați', 'settings' => 'Securitate'];
+$sectionNames = ['dashboard' => 'Dashboard', 'notifications'=>'Notificări', 'audits' => 'Audituri', 'articles' => 'Articole', 'news'=>'Știri', 'portfolio' => 'Portofoliu', 'categories' => 'Categorii', 'prices' => 'Prețuri', 'display-modes'=>'Modul de afișare', 'subscribers' => 'Abonați', 'settings' => 'Securitate'];
 if (!isset($sectionNames[$section])) {
     $section = 'dashboard';
 }
@@ -551,9 +552,10 @@ $csrf = cms_csrf();
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
   <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
+<?php if ($section === 'display-modes'): ?><link rel="stylesheet" href="display-modes.css?v=20261202-annual2"><?php endif; ?>
 <?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-2"><?php endif; ?>
 <?php if ($section === 'portfolio'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="portfolio.css?v=20261202-2"><?php endif; ?>
-<?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><?php endif; ?>
+<?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="content-pins.css?v=20261202-1"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 </head>
@@ -620,6 +622,7 @@ $csrf = cms_csrf();
         <?php require __DIR__.'/../cabit-cms/portfolio-editor-view.php';require __DIR__.'/../cabit-cms/portfolio-view.php'; ?>
       <?php endif; ?>
 
+      <?php if ($section === 'display-modes') require __DIR__.'/../cabit-cms/display-modes-view.php'; ?>
       <?php if ($section === 'prices') require __DIR__ . '/../cabit-cms/prices-view.php'; ?>
       <?php if ($section === 'categories') require __DIR__ . '/../cabit-cms/categories-view.php'; ?>
 
@@ -671,10 +674,12 @@ $csrf = cms_csrf();
   <?php endif; ?>
   <script src="cms-dialogs.js?v=20261201-audits3"></script>
   <script src="admin.js?v=20261202-articles1"></script>
+  <?php if ($section === 'display-modes'): ?><script src="display-modes.js?v=20261202-annual2"></script><?php endif; ?>
   <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'portfolio'): ?><script src="portfolio.js?v=20261202-1"></script><script defer src="portfolio-editor.js?v=20261202-1"></script><script defer src="portfolio-statistics.js?v=20261202-1"></script><?php endif; ?>
-  <?php if ($section === 'news'): ?><script src="articles.js?v=20261202-news1"></script><script defer src="news-editor.js?v=20261202-news1"></script><script defer src="news-statistics.js?v=20261202-news1"></script><?php endif; ?>
-  <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-2"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261202-2"></script><?php endif; ?>
+  <?php if (in_array($section,['articles','news'],true)): require __DIR__.'/../cabit-cms/content-pins-view.php'; ?><script defer src="content-pins.js?v=20261202-1"></script><?php endif; ?>
+  <?php if ($section === 'news'): ?><script src="articles.js?v=20261202-pins1"></script><script defer src="news-editor.js?v=20261202-news1"></script><script defer src="news-statistics.js?v=20261202-news1"></script><?php endif; ?>
+  <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-pins1"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
   <script src="notifications.js?v=20261202-performance"></script><?php if($section==='notifications'): ?><link rel="stylesheet" href="performance.css?v=20261202-1"><script src="performance.js?v=20261202-1"></script><?php endif; ?>

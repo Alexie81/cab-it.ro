@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+require_once __DIR__.'/content-pins.php';
 $list=$articleList;$filters=$list['filters'];
 $articleDate=static fn(int $at,string $format)=>(new DateTimeImmutable('@'.$at))->setTimezone(new DateTimeZone('Europe/Bucharest'))->format($format);
 ?>
@@ -29,6 +30,7 @@ $articleDate=static fn(int $at,string $format)=>(new DateTimeImmutable('@'.$at))
             <td class="article-state-cell"><span class="article-state <?= $draft?'is-draft':($scheduled?'is-scheduled':'') ?>"><?= admin_icon($draft?'edit':($scheduled?'calendar':'globe')) ?><?= $draft?'Ciornă':($scheduled?'Programat':'Publicat') ?></span></td>
             <td class="article-date"><time datetime="<?= cms_e($row['date_published']) ?>"><?= $articleDate($row['timestamp'],'d.m.Y') ?></time><small><?= $articleDate($row['timestamp'],'H:i') ?></small></td>
             <td class="article-actions"><div class="article-action-group">
+              <button type="button" data-content-pin="<?= cms_e($row['slug']) ?>" data-pin-title="<?= cms_e($row['title']) ?>" aria-label="<?= cms_e('Gestionează fixarea: '.$row['title']) ?>" title="Fixează sau programează fixarea"><?= str_replace('Fixat</span>','</span>',cms_pin_badge()) ?></button>
               <button type="button" data-article-stats="<?= cms_e($row['slug']) ?>" aria-label="<?= cms_e('Statistici: '.$row['title']) ?>" title="Statisticile articolului"><?= admin_icon('chart') ?></button>
               <a href="<?= cms_e($url) ?>" target="_blank" rel="noopener" aria-label="<?= cms_e(($scheduled?'Previzualizează: ':'Vezi pe site: ').$row['title']) ?>" title="<?= $scheduled?'Previzualizează':'Vezi pe site' ?>"><?= admin_icon($scheduled?'eye':'external') ?></a>
               <a href="?section=articles&amp;edit_editorial=<?= cms_e($row['slug']) ?>" data-writer-edit="<?= cms_e($row['slug']) ?>" aria-label="<?= cms_e('Editează: '.$row['title']) ?>" title="Editează articolul"><?= admin_icon('edit') ?></a>

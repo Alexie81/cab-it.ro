@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/blog-archive-view.php';
+require_once __DIR__ . '/content-pins.php';
 
 // Pure HTML rendering for the public archive. Do not include the CMS bootstrap here.
 const CABIT_BLOG_PAGE_SIZE = 10;
@@ -63,7 +64,7 @@ function cabit_blog_archive_card(array $article): string
         $media = '<div class="cabit-article-visual cabit-article-visual--card is-fallback is-theme-' . $topic . '" role="img" aria-label="' . cabit_blog_escape('Ghid CAB-IT: ' . $title) . '"><span>Ghid CAB-IT</span><svg viewBox="0 0 96 72" aria-hidden="true"><rect x="12" y="12" width="72" height="48" rx="8"/><path d="M24 28h48M24 39h36M24 50h24"/></svg><strong>' . cabit_blog_escape($labels[$topic]) . '</strong><i aria-hidden="true"></i><b aria-hidden="true"></b></div>';
     }
     $excerpt = str_replace(['***', '**'], '', (string) ($article['excerpt'] ?? ''));
-    return '<article class="cabit-blog-card"><a class="cabit-blog-card__link" href="' . cabit_blog_escape((string) $article['url']) . '">' . $media . '<div class="cabit-blog-card__body"><div class="cabit-blog-card__meta"><span>' . cabit_blog_escape($label) . '</span><time datetime="' . cabit_blog_escape((string) ($article['date'] ?? '')) . '">' . cabit_blog_escape((string) ($article['date_label'] ?? '')) . '</time></div><h3>' . cabit_blog_escape($title) . '</h3><p>' . cabit_blog_escape($excerpt) . '</p><span class="cabit-text-link">Citește articolul <span aria-hidden="true">→</span></span></div></a></article>';
+    return '<article class="cabit-blog-card"><a class="cabit-blog-card__link" href="' . cabit_blog_escape((string) $article['url']) . '">' . $media . '<div class="cabit-blog-card__body">' . (!empty($article['pinned'])?cms_pin_badge():'') . '<div class="cabit-blog-card__meta"><span>' . cabit_blog_escape($label) . '</span><time datetime="' . cabit_blog_escape((string) ($article['date'] ?? '')) . '">' . cabit_blog_escape((string) ($article['date_label'] ?? '')) . '</time></div><h3>' . cabit_blog_escape($title) . '</h3><p>' . cabit_blog_escape($excerpt) . '</p><span class="cabit-text-link">Citește articolul <span aria-hidden="true">→</span></span></div></a></article>';
 }
 
 function cabit_blog_replace_marker(string $html, string $name, string $content): string
@@ -147,7 +148,7 @@ function cabit_blog_render_page(string $template, array $articles, int $page = 1
     $navigation = '<nav class="cabit-blog-pagination" aria-label="Paginarea articolelor" data-blog-pagination>' . cabit_blog_pager($page, $totalPages, $perPage) . '</nav>';
     $html = preg_replace_callback('~<nav class="cabit-blog-pagination"[^>]*>.*?</nav>(?:\s*<p\b[^>]*data-blog-archive-link[^>]*>.*?</p>)?~s', static fn(): string => $navigation . $archiveLink, $html, 1) ?? $html;
     $html = preg_replace('~<noscript>.*?</noscript>~s', '<noscript><p>Poți parcurge toate articolele folosind paginarea. Activează JavaScript pentru căutarea în bibliotecă.</p></noscript>', $html, 1) ?? $html;
-    $html = preg_replace('~(assets/js/blog-explorer\.min\.js)(?:\?v=[^"]*)?(?=")~', '$1?v=20261201-perf', $html, 1) ?? $html;
+    $html = preg_replace('~(assets/js/blog-explorer\.min\.js)(?:\?v=[^"]*)?(?=")~', '$1?v=20261202-pins1', $html, 1) ?? $html;
     $archiveStyle = '/assets/css/cabit-blog-archive.css?v=3';
     if (str_contains($html, '/assets/css/cabit-blog-archive.css')) {
         $html = preg_replace('~/assets/css/cabit-blog-archive\.css(?:\?v=[^"]*)?(?=")~', $archiveStyle, $html, 1) ?? $html;

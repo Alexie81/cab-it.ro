@@ -99,6 +99,7 @@ function cms_articles_list(array $library,array $input,?int $now=null): array
         $direction=$sort==='oldest'||($sort==='newest'&&$status==='scheduled')?1:-1;
         return ($a['timestamp']<=>$b['timestamp'])*$direction ?: strcmp($a['slug'],$b['slug']);
     });
+    if(!empty($input['public_pin'])&&is_string($input['public_pin'])){require_once __DIR__.'/content-pins.php';$rows=cms_pin_order($rows,$input['public_pin']);}
     $total=count($rows);$limit=in_array((int)($input['per_page']??10),[10,25,50],true)?(int)($input['per_page']??10):10;
     $pages=max(1,(int)ceil($total/$limit));$page=min($pages,max(1,(int)($input['page']??1)));$topics=array_keys($topics);sort($topics,SORT_NATURAL|SORT_FLAG_CASE);
     return ['rows'=>array_slice($rows,($page-1)*$limit,$limit),'total'=>$total,'counts'=>$counts,'topics'=>$topics,'page'=>$page,'pages'=>$pages,'per_page'=>$limit,

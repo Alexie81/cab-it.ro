@@ -155,7 +155,7 @@
       '<div class="section-shell next-footer-main">' +
         '<div class="footer-brand"><img src="/img/logo_home.png" alt="CAB-IT Expert SRL" width="560" height="195"><p>Construim soluții digitale pe care oamenii le înțeleg și afacerile le pot măsura.</p><strong>Future is Online.</strong><img class="footer-partner-badge" src="/assets/img/partners/google-partner.png" alt="Google Partner" width="550" height="550" loading="lazy" decoding="async"></div>' +
         '<div><h2>Servicii</h2><a href="/servicii/creare-site-web/">Creare website</a><a href="/servicii/seo/">Optimizare SEO</a><a href="/servicii/reclame-platite/">Google &amp; Social Ads</a><a href="/servicii/integrari-digitale/">Automatizări AI</a></div>' +
-        '<div><h2>Companie</h2><a href="/despre-noi/">Despre noi</a><a href="/portofoliu/">Proiecte</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/contact/">Contact</a><a href="/termeni-si-conditii/">Termeni și condiții</a><a href="/politica-de-confidentialitate/">Confidențialitate și cookie-uri</a></div>' +
+        '<div><h2>Companie</h2><a href="/despre-noi/">Despre noi</a><a href="/portofoliu/">Proiecte</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/contact/">Contact</a><a href="/stiri/politica-editoriala/">Politica editorială</a><a href="/termeni-si-conditii/">Termeni și condiții</a><a href="/politica-de-confidentialitate/">Confidențialitate și cookie-uri</a></div>' +
         '<div class="footer-newsletter"><h2>Resurse utile, fără spam</h2><p>Primește ghiduri practice despre SEO, promovare online și website-uri.</p><form action="/newsletter-subscribe.php" method="post"><label class="sr-only" for="next-footer-email">Adresa ta de email</label><div><input id="next-footer-email" type="email" name="email" autocomplete="email" placeholder="nume@companie.ro" required><button type="submit" aria-label="Abonează-te"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><input type="hidden" name="source" value="footer-global"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>' +
       '</div>' +
       '<section class="section-shell cabit-footer-contact" aria-labelledby="footer-contact-title"><div class="cabit-footer-contact__copy"><h2 id="footer-contact-title">Contact direct</h2><p>Disponibili telefonic și online, 24/7.</p></div><a class="cabit-footer-contact__link" href="tel:+40771532949"><span>Sună-ne</span><strong>+40 771 532 949</strong></a><a class="cabit-footer-contact__link" href="mailto:contact@cab-it.ro"><span>Scrie-ne</span><strong>contact@cab-it.ro</strong></a></section>' +
@@ -178,12 +178,24 @@
       contactStyle.href = contactStyleUrl;
     }
     body.classList.add("cabit-next-shell");
-    if (!doc.querySelector(".next-header")) body.insertAdjacentHTML("afterbegin", headerMarkup());
+    var existingHeader=doc.querySelector('.next-header');
+    if(existingHeader)existingHeader.outerHTML=headerMarkup();
+    else body.insertAdjacentHTML('afterbegin',headerMarkup());
     if (!doc.querySelector(".next-footer")) body.insertAdjacentHTML("beforeend", footerMarkup());
     if (!doc.querySelector(".mobile-contact")) body.insertAdjacentHTML("beforeend", '<a class="mobile-contact" href="https://wa.me/40771532949?text=Bun%C4%83%2C%20a%C8%99%20dori%20mai%20multe%20detalii" target="_blank" rel="noopener" aria-label="Hai să discutăm pe WhatsApp"><span class="mobile-contact__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16.1 4.2A11.5 11.5 0 0 0 6.2 21.6L4.7 27l5.5-1.4a11.5 11.5 0 1 0 5.9-21.4Zm0 20.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.2.8.9-3.1-.2-.4a9.2 9.2 0 1 1 7.9 4.3Zm5.1-6.8c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.4 8.4 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .6.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg></span><span class="mobile-contact__tooltip" role="tooltip"><span class="mobile-contact__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Hai să discutăm</span></span></a>');
   }
 
   ensureShell();
+  // Older static pages retain their footer; keep company destinations in sync.
+  doc.querySelectorAll('.next-footer h2').forEach(function(heading){
+    if(heading.textContent.trim()!=='Companie')return;
+    var column=heading.parentElement;
+    [['/stiri/','Știri'],['/stiri/politica-editoriala/','Politica editorială'],['/politica-de-confidentialitate/','Confidențialitate și cookie-uri']].forEach(function(item){
+      if(Array.from(column.querySelectorAll('a')).some(function(a){return normalizedPath(a.href)===item[0];}))return;
+      var link=doc.createElement('a');link.href=item[0];link.textContent=item[1];column.appendChild(link);
+    });
+  });
+
 
   function enhanceArticle() {
     var article = doc.querySelector("body.cabit-page-article main > article");
@@ -2017,6 +2029,11 @@
   observeHeaderThreshold(header, "is-scrolled", 24);
 
   if (menuToggle && mobileMenu) {
+    if (!Array.from(mobileMenu.querySelectorAll('a')).some(function(a){return normalizedPath(a.href)==='/stiri/';})) {
+      var newsMobileLink=doc.createElement('a');newsMobileLink.href='/stiri/';newsMobileLink.textContent='Știri';
+      var blogMobileLink=Array.from(mobileMenu.querySelectorAll('a')).find(function(a){return normalizedPath(a.href)==='/blog/';});
+      if(blogMobileLink)blogMobileLink.after(newsMobileLink);else mobileMenu.appendChild(newsMobileLink);
+    }
     mobileMenu.insertAdjacentHTML("afterbegin", '<div class="next-mobile-menu__grab" aria-hidden="true"></div><div class="next-mobile-menu__head"><a class="next-mobile-menu__brand" href="/" aria-label="CAB-IT Expert — Acasă"><img src="/assets/img/brand/cab-it-header-symbol-clean.webp" alt="" width="192" height="192"><span><strong>Meniu</strong><small>CAB-IT Expert</small></span></a><button class="next-mobile-menu__close" type="button" aria-label="Închide meniul"><span></span><span></span></button></div>');
     var menuGrabber = mobileMenu.querySelector(".next-mobile-menu__grab");
     localizeRootPaths(mobileMenu);
@@ -2026,6 +2043,7 @@
       "/portofoliu/": ["is-violet", "Studii de caz", '<rect x="3" y="7.5" width="18" height="13" rx="2.5"/><path d="M8 7.5v-2A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5v2M3 13h18m-10 0h2v2h-2z"/>'],
       "/despre-noi/": ["", "Echipa CAB-IT", '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m1 2a4.5 4.5 0 0 1 4 4.5V20"/>'],
       "/blog/": ["is-amber", "Articole și ghiduri", '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/>'],
+      "/stiri/": ["is-blue", "Tehnologie și actualitate", '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h4v4H7zM14 8h3m-3 4h3M7 16h10"/>'],
       "/glosar-seo/": ["is-blue", "Termeni explicați", '<path d="M12 5.5C9.5 3.7 6.5 3.4 3.5 4.5v14c3-1.1 6-.8 8.5 1 2.5-1.8 5.5-2.1 8.5-1v-14c-3-1.1-6-.8-8.5 1Zm0 0v14"/>'],
       "/preturi/": ["is-rose", "Pachete și tarife", '<path d="m3 12 9-9h7l2 2v7l-9 9Z"/><circle cx="16.5" cy="7.5" r="1.5"/>'],
       "/contact/": ["", "Telefon și email", '<path d="M7 3h3l1.5 4-2 1.7a15 15 0 0 0 5.8 5.8l1.7-2 4 1.5v3c0 2-1.6 3.6-3.6 3.4A16.5 16.5 0 0 1 3.6 6.6C3.4 4.6 5 3 7 3Z"/>']
@@ -2804,3 +2822,5 @@
 
 /* Load article entry tracking on other public pages too; article routes also include it directly. */
 (()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-news1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();
+
+(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261202-1';s.defer=true;document.head.append(s);})();

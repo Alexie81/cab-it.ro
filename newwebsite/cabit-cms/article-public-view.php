@@ -2,6 +2,7 @@
 declare(strict_types=1);
 function cabit_article_runtime(string $html): string
 {
+    if(!str_contains($html,'/assets/css/content-pins.css'))$html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/content-pins.css?v=20261202-3"></head>',$html);
     return str_contains($html,'article-engagement.js')?$html:str_replace('</body>','<script defer src="/assets/js/article-engagement.js?v=20261202-news1"></script></body>',$html);
 }
 function cabit_article_public_html(string $html,?array $record=null,string $slug=''): string

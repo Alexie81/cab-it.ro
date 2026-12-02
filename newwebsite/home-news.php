@@ -39,6 +39,16 @@ function cabit_home_news_rows(string $root, int $now): string
     require_once $root.'/cabit-cms/news.php';
     foreach(cms_news_posts($now) as $slug=>$post)$entries['news--'.$slug]=['title'=>$post['search']['title'],'excerpt'=>$post['search']['excerpt'],'url'=>'/stiri/'.$slug.'/','published'=>(int)$post['publish_at'],'image'=>$post['search']['image'],'kind'=>'news'];
     uasort($entries, static fn(array $a, array $b): int => $b['published'] <=> $a['published']);
+    require_once $root.'/cabit-cms/content-pins.php';
+    $pins=['news'=>cms_public_pin('news',$now),'article'=>cms_public_pin('articles',$now)];
+    if($pins['article']&&!isset($entries[$pins['article']])){
+        $baseline=json_decode((string)file_get_contents($root.'/blog-search-index.json'),true,512,JSON_THROW_ON_ERROR);
+        foreach(cabit_editorial_blog_entries($baseline['articles'],cabit_editorial_posts($now),cabit_editorial_schedule()) as $entry){if($entry['slug']!==$pins['article'])continue;
+            $stamp=strtotime($entry['date']);if($stamp!==false&&$stamp<=$now)$entries[$entry['slug']]=['title'=>$entry['title'],'excerpt'=>$entry['excerpt']??'','url'=>$entry['url'],'published'=>$stamp,'image'=>$entry['image']??''];
+        }
+    }
+    foreach($entries as &$entry){$kind=$entry['kind']??'article';$slug=basename(trim($entry['url'],'/'));$entry['pinned']=$slug===$pins[$kind];$entry['pin_rank']=$entry['pinned']?($kind==='news'?2:1):0;}unset($entry);
+    uasort($entries,static fn($a,$b)=>($b['pin_rank']<=>$a['pin_rank'])?:($b['published']<=>$a['published']));
     $escape = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $zone = new DateTimeZone('Europe/Bucharest');
     $cards = [];
@@ -58,7 +68,7 @@ function cabit_home_news_rows(string $root, int $now): string
         $thumb = preg_match('~^/(?:assets|uploads|img)/~', $image)
             ? '<img src="' . $escape($image) . '" alt="" width="224" height="148" loading="lazy" decoding="async">' : '';
         $date = (new DateTimeImmutable('@' . $entry['published']))->setTimezone($zone);
-        $cards[] = '<article class="news-row"><a href="' . $escape($entry['url']) . '"><div><span class="home-news-kind">'.(($entry['kind']??'article')==='news'?'Știre':'Articol').'</span><time datetime="' . $date->format(DATE_ATOM) . '">' . $date->format('d.m.Y') . '</time>'
+        $cards[] = '<article class="news-row"><a href="' . $escape($entry['url']) . '"><div>'.(!empty($entry['pinned'])?cms_pin_badge():'').'<span class="home-news-kind">'.(($entry['kind']??'article')==='news'?'Știre':'Articol').'</span><time datetime="' . $date->format(DATE_ATOM) . '">' . $date->format('d.m.Y') . '</time>'
             . '<h3>' . $escape($entry['title']) . '</h3><p>' . $escape($entry['excerpt']) . '</p><span class="news-read">Citește mai mult <i aria-hidden="true"></i></span></div>'
             . $thumb . '</a></article>';
     }
