@@ -1,0 +1,7 @@
+/* One entry transition. No keyframe/opacity collision or focus-triggered replay. */
+.cabit-home .service-rail .mini-service.reveal{animation:none!important;translate:none;will-change:auto;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.72,.24,1),border-color .2s,box-shadow .2s}
+.cabit-home .service-rail .mini-service.reveal.is-visible{opacity:1;transform:none}
+.cabit-home .service-rail .mini-service .icon-box{animation:none;transition:transform .25s ease}
+@media(hover:hover) and (pointer:fine){.cabit-home .service-rail .mini-service.is-visible:hover{transform:translateY(-3px)}.cabit-home .service-rail .mini-service:hover .icon-box{transform:translateY(-2px)}}
+.cabit-home .service-rail .mini-service:focus-visible{outline:3px solid #4d83cb;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cabit-home .service-rail .mini-service.reveal{opacity:1;transform:none;transition:none}.cabit-home .service-rail .mini-service:hover .icon-box{transform:none}}

@@ -5,18 +5,21 @@
   window.__cabitDisplayMode = true;
   const root = document.documentElement, base = new URL('../../', document.currentScript.src);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let timer, last, dialog, origin, closing = false, animation, request = 0, paused = false;
+  let timer, last, dialog, origin, closing = false, animation, request = 0, paused = false, mountedMode, logoObserver;
+  const googleLogos = new Map();
   try { paused = localStorage.getItem('cabit-season-motion') === 'off'; } catch (_) {}
   root.dataset.seasonMotion = paused ? 'off' : 'on';
-  const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = new URL('assets/css/national-day.css?v=20261202-call3', base).href;
-  document.head.append(style);
+  ['national-day', 'christmas'].forEach(name => {
+    const style = document.createElement('link');
+    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-festive4', base).href;
+    document.head.append(style);
+  });
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
   const cross = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
   function node(tag, name, html) { const el = document.createElement(tag); el.className = name; el.dataset.nationalUi = ''; if (html) el.innerHTML = html; return el; }
   function trigger(name, html) {
     const button = node('button', name, html); button.type = 'button';
-    button.setAttribute('aria-label', '1 Decembrie · Despre Ziua Națională'); button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-label', root.dataset.displayMode === 'christmas' ? 'Crăciun · Despre ediția de sărbători' : '1 Decembrie · Despre Ziua Națională'); button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', 'national-day-info'); button.setAttribute('aria-expanded', 'false');
     button.dataset.nationalTrigger = ''; button.addEventListener('click', open); return button;
   }
@@ -30,6 +33,7 @@
     closing = true;
     const target = dialog;
     const finish = () => {
+      if (dialog !== target) return;
       animation?.cancel(); target.close(); target.style.transform = ''; closing = false;
       root.classList.remove('national-dialog-open');
       document.querySelectorAll('[data-national-trigger]').forEach(el => el.setAttribute('aria-expanded', 'false'));
@@ -47,6 +51,37 @@
     motion.finished.catch(() => {}).then(() => { if (!closing) motion.cancel(); });
     dialog.querySelector('h2').focus({preventScroll: true});
   }
+  function syncGoogleLogos() {
+    if (mountedMode !== 'national-day') return;
+    document.querySelectorAll('img[src*="google-wordmark-official.png"]').forEach(img => {
+      if (!googleLogos.has(img)) googleLogos.set(img, {src:img.getAttribute('src'), srcset:img.getAttribute('srcset'), alt:img.getAttribute('alt'), title:img.getAttribute('title')});
+    });
+    googleLogos.forEach((original, img) => {
+      const active = !paused && !reduce.matches;
+      const src = active ? new URL('assets/img/seasonal/google-romania-national-day-2025.gif', base).href : original.src;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      img.classList.toggle('seasonal-google-doodle', active);
+      if (active) {
+        img.removeAttribute('srcset');
+        img.alt = 'Google · Ziua Națională a României';
+        img.title = 'Doodle oficial Google · Ziua Națională 2025';
+      } else restoreLogoAttributes(img, original, false);
+    });
+  }
+  function restoreLogoAttributes(img, original, restoreSource = true) {
+    if (restoreSource) img.setAttribute('src', original.src);
+    ['srcset','alt','title'].forEach(name => { if (original[name] === null) img.removeAttribute(name); else img.setAttribute(name, original[name]); });
+    img.classList.remove('seasonal-google-doodle');
+  }
+  function cleanup() {
+    logoObserver?.disconnect(); logoObserver = null;
+    animation?.cancel(); animation = null;
+    if (dialog?.open) dialog.close();
+    closing = false; root.classList.remove('national-dialog-open');
+    googleLogos.forEach((original,img) => restoreLogoAttributes(img, original)); googleLogos.clear();
+    document.querySelectorAll('.national-footer-logo,.christmas-footer-logo').forEach(wrap => { const logo = wrap.querySelector('img'); if (logo) wrap.before(logo); });
+    document.querySelectorAll('[data-national-ui]').forEach(el => el.remove()); dialog = null;
+  }
   function mount() {
     if (document.querySelector('.national-ambient')) return;
     const ambient = node('div', 'national-ambient', '<span class="national-glow national-glow--blue"></span><span class="national-glow national-glow--gold"></span><span class="national-glow national-glow--red"></span>'+['one','two','three','four','five'].map(name => '<span class="national-floating-flag national-floating-flag--'+name+'"><span class="national-cloth"></span></span>').join(''));
@@ -63,6 +98,9 @@
     if (heading && !document.body.matches('.admin-app,.admin-login-page')) heading.before(trigger('national-edition', flag+'<span>1 Decembrie <b>·</b> Ziua Națională</span>'));
     const menuHead = document.querySelector('.next-mobile-menu__head, .cms-sheet-head');
     if (menuHead) menuHead.after(trigger('national-menu-edition', flag+'<span>La mulți ani, România!<small>Împreună, în trei culori.</small></span>'));
+    syncGoogleLogos();
+    logoObserver = new MutationObserver(syncGoogleLogos);
+    logoObserver.observe(document.body, {childList:true, subtree:true});
     dialog = node('dialog', 'national-dialog'); dialog.id = 'national-day-info'; dialog.setAttribute('aria-labelledby', 'national-title');
     dialog.innerHTML = '<div class="national-dialog-grip" aria-hidden="true"><span></span></div><button class="national-close" type="button" aria-label="Închide informațiile">'+cross+'</button>'+
       '<div class="national-dialog-art" aria-hidden="true"><span class="national-art-ring"></span><span class="national-art-date">01<small>DECEMBRIE</small></span><div class="national-art-flag">'+flag+'</div><span class="national-art-spark">✦</span></div>'+
@@ -72,6 +110,9 @@
       '<p class="national-wish">La mulți ani, România! <span>Cu drag, echipa CAB-IT.</span></p>'+
       '<a class="national-history" href="https://www.politiadefrontiera.ro/ro/main/i-1-decembrie--ziua-nationala-a-romaniei-39022.html" target="_blank" rel="noopener noreferrer">Descoperă povestea zilei <span>· Sursă oficială</span></a>'+
       '<div class="national-motion"><span>Animațiile temei<small>Poți păstra doar culorile.</small></span><button type="button" role="switch" aria-label="Animațiile temei" aria-checked="'+(!paused)+'"><i></i></button></div></div>';
+    bindDialog();
+  }
+  function bindDialog() {
     document.body.append(dialog);
     dialog.querySelector('.national-close').addEventListener('click', () => close());
     dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
@@ -84,16 +125,38 @@
     grip.addEventListener('pointermove', e => { if (start === null) return; delta = Math.max(0, e.clientY - start); dialog.style.transform = 'translateY('+delta+'px)'; });
     const release = () => { if (start === null) return; start = null; if (delta > 75) close(); else { const motion = animate([{transform:'translateY('+delta+'px)'},{transform:'translateY(0)'}], 250); motion.finished.catch(() => {}).then(() => { motion.cancel(); if (dialog) dialog.style.transform = ''; }); } };
     grip.addEventListener('pointerup', release); grip.addEventListener('pointercancel', release);
-    dialog.querySelector('[role=switch]').addEventListener('click', e => { paused = !paused; root.dataset.seasonMotion = paused ? 'off' : 'on'; e.currentTarget.setAttribute('aria-checked', String(!paused)); try { localStorage.setItem('cabit-season-motion', paused ? 'off' : 'on'); } catch (_) {} });
+    dialog.querySelector('[role=switch]').addEventListener('click', e => { paused = !paused; root.dataset.seasonMotion = paused ? 'off' : 'on'; e.currentTarget.setAttribute('aria-checked', String(!paused)); syncGoogleLogos(); try { localStorage.setItem('cabit-season-motion', paused ? 'off' : 'on'); } catch (_) {} });
+  }
+  function mountChristmas() {
+    const star = '<span class="christmas-star" aria-hidden="true">✦</span>';
+    const flakes = Array.from({length:18}, (_, i) => '<span class="christmas-flake" style="--x:'+((i*37+7)%100)+'%;--size:'+(10+i%4*4)+'px;--duration:'+(16+i%7*3)+'s;--delay:-'+(i*2.7)+'s;--sway:'+(i%2?-36:36)+'px">'+(i%3===0?'❄':'✧')+'</span>').join('');
+    const ambient = node('div', 'national-ambient christmas-ambient', '<span class="christmas-glow christmas-glow--green"></span><span class="christmas-glow christmas-glow--gold"></span><span class="christmas-cane christmas-cane--left"></span><span class="christmas-cane christmas-cane--right"></span>');
+    ambient.setAttribute('aria-hidden','true'); document.body.prepend(ambient);
+    const snow = node('div','christmas-snow',flakes); snow.setAttribute('aria-hidden','true'); document.body.append(snow);
+    document.querySelectorAll('.next-logo,.next-mobile-menu__brand,.cms-toolbar-brand,.cms-brand,.admin-login-brand').forEach(brand => {
+      const hat = node('span','christmas-logo-hat'); hat.setAttribute('aria-hidden','true'); brand.append(hat);
+    });
+    const footerLogo = document.querySelector('.footer-brand > img:not(.footer-partner-badge)');
+    if (footerLogo) { const wrap = node('span','christmas-footer-logo'); footerLogo.before(wrap); const hat=node('span','christmas-logo-hat'); hat.setAttribute('aria-hidden','true'); wrap.append(footerLogo,hat); }
+    const hero = document.querySelector('.hero.section-shell');
+    if (hero) { const art=node('div','christmas-hero-art','<span class="christmas-hero-orbit"></span><span class="christmas-hero-cane"></span><span class="christmas-bauble christmas-bauble--red"></span><span class="christmas-bauble christmas-bauble--gold"></span>'+star); art.setAttribute('aria-hidden','true'); hero.prepend(art); }
+    const heading=document.querySelector('main h1');
+    if (heading && !document.body.matches('.admin-app,.admin-login-page')) heading.before(trigger('national-edition christmas-edition',star+'<span>Ediția de Crăciun <b>·</b> Magia e în detalii</span>'));
+    const menuHead=document.querySelector('.next-mobile-menu__head,.cms-sheet-head');
+    if (menuHead) menuHead.after(trigger('national-menu-edition christmas-menu-edition',star+'<span>Sărbători cu bucurie.<small>Un strop de magie, de la CAB-IT.</small></span>'));
+    dialog=node('dialog','national-dialog christmas-dialog'); dialog.id='national-day-info'; dialog.setAttribute('aria-labelledby','christmas-title');
+    dialog.innerHTML='<div class="national-dialog-grip" aria-hidden="true"><span></span></div><button class="national-close" type="button" aria-label="Închide informațiile">'+cross+'</button>'+
+      '<div class="national-dialog-art christmas-dialog-art" aria-hidden="true"><span class="christmas-art-number">25<small>DECEMBRIE</small></span><span class="christmas-art-cane"></span><span class="christmas-art-spark">✦</span></div>'+
+      '<div class="national-dialog-copy"><span class="national-eyebrow">EDIȚIA CAB-IT DE CRĂCIUN</span><h2 id="christmas-title" tabindex="-1">Un strop de magie.<br><em>Mai aproape de oameni.</em></h2><p>Am îmbrăcat website-ul în culori de sărbătoare: verde de brad, roșu cald și lumină aurie. Cu fulgi, acadele și o căciuliță pentru C-ul nostru.</p><div class="christmas-wish"><span aria-hidden="true">✦</span><p>Sărbători cu bucurie!<small>Cu drag, echipa CAB-IT.</small></p></div><div class="national-motion"><span>Animațiile temei<small>Poți păstra doar decorul și culorile.</small></span><button type="button" role="switch" aria-label="Animațiile temei" aria-checked="'+(!paused)+'"><i></i></button></div></div>';
+    bindDialog();
   }
   function apply(value) {
     if (!['standard', 'national-day', 'christmas', 'new-year'].includes(value?.mode)) return;
-    last = value; root.dataset.displayMode = value.mode;
-    if (value.mode === 'national-day') mount();
-    else {
-      close(true);
-      document.querySelectorAll('.national-footer-logo').forEach(wrap => { const logo = wrap.querySelector('img'); if (logo) wrap.before(logo); });
-      document.querySelectorAll('[data-national-ui]').forEach(el => el.remove()); dialog = null;
+    last = value;
+    if (mountedMode !== value.mode) {
+      cleanup(); mountedMode = value.mode; root.dataset.displayMode = value.mode;
+      if (value.mode === 'national-day') mount();
+      else if (value.mode === 'christmas') mountChristmas();
     }
     window.dispatchEvent(new CustomEvent('cabit:display-mode', {detail: {mode: value.mode, label: value.label}}));
   }
@@ -110,6 +173,7 @@
     finally { clearTimeout(timeout); if (version === request) arm(); }
   }
   window.addEventListener('cabit:display-mode-saved', e => { ++request; apply(e.detail); arm(); });
+  reduce.addEventListener('change', syncGoogleLogos);
   document.addEventListener('visibilitychange', update);
   update();
 })();

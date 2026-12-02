@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" fill="none">
+  <defs>
+    <linearGradient id="red" x1="24" y1="15" x2="94" y2="67" gradientUnits="userSpaceOnUse"><stop stop-color="#ef5262"/><stop offset=".48" stop-color="#c72c47"/><stop offset="1" stop-color="#8d1835"/></linearGradient>
+    <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4eced"/></linearGradient>
+  </defs>
+  <path d="M16 66C21 40 30 12 56 10c17-2 37 15 43 37l-13 8c-3-13-8-19-16-22 8 11 11 24 11 38Z" fill="url(#red)"/>
+  <path d="M29 56c3-17 11-33 25-38" stroke="#ffb5af" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <path d="M55 27c8 7 11 19 13 32" stroke="#81142f" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+  <path d="M13 60c20-5 47-3 69 5 7 2 7 19-1 20-23-8-46-10-69-5-7 0-7-17 1-20Z" fill="url(#fur)" stroke="#d5e0e5"/>
+  <path d="M15 66c19-4 44-1 64 5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M101 43c9 0 15 8 12 17-2 7-11 11-18 7-9-3-12-12-7-18 3-5 8-7 13-6Z" fill="url(#fur)" stroke="#d5e0e5"/>
+  <circle cx="98" cy="51" r="5" fill="#fff"/>
+</svg>
