@@ -12,7 +12,7 @@
   root.dataset.seasonMotion = paused ? 'off' : 'on';
   ['national-day', 'christmas'].forEach(name => {
     const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-christmas6', base).href;
+    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-christmas7', base).href;
     document.head.append(style);
   });
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
