@@ -7,11 +7,12 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let timer, last, dialog, origin, closing = false, animation, request = 0, paused = false, mountedMode, logoObserver;
   const googleLogos = new Map();
+  const christmasLogos = new Map();
   try { paused = localStorage.getItem('cabit-season-motion') === 'off'; } catch (_) {}
   root.dataset.seasonMotion = paused ? 'off' : 'on';
   ['national-day', 'christmas'].forEach(name => {
     const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-festive4', base).href;
+    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-christmas5', base).href;
     document.head.append(style);
   });
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
@@ -79,6 +80,7 @@
     if (dialog?.open) dialog.close();
     closing = false; root.classList.remove('national-dialog-open');
     googleLogos.forEach((original,img) => restoreLogoAttributes(img, original)); googleLogos.clear();
+    christmasLogos.forEach((original,img) => { restoreLogoAttributes(img, original); img.classList.remove('seasonal-christmas-logo'); }); christmasLogos.clear();
     document.querySelectorAll('.national-footer-logo,.christmas-footer-logo').forEach(wrap => { const logo = wrap.querySelector('img'); if (logo) wrap.before(logo); });
     document.querySelectorAll('[data-national-ui]').forEach(el => el.remove()); dialog = null;
   }
@@ -129,21 +131,29 @@
   }
   function mountChristmas() {
     const star = '<span class="christmas-star" aria-hidden="true">✦</span>';
-    const flakes = Array.from({length:18}, (_, i) => '<span class="christmas-flake" style="--x:'+((i*37+7)%100)+'%;--size:'+(10+i%4*4)+'px;--duration:'+(16+i%7*3)+'s;--delay:-'+(i*2.7)+'s;--sway:'+(i%2?-36:36)+'px">'+(i%3===0?'❄':'✧')+'</span>').join('');
+    const hatIcon = '<span class="christmas-hat-icon" aria-hidden="true"></span>';
+    const flakes = Array.from({length:38}, (_, i) => '<span class="christmas-flake'+(i%3===0?' is-crystal':'')+'" style="--x:'+((i*37+7)%100)+'%;--size:'+(i%3===0?18+i%4*4:4+i%4)+'px;--duration:'+(13+i%7*2)+'s;--delay:-'+(i*2.7)+'s;--sway:'+(i%2?-38:38)+'px"></span>').join('');
     const ambient = node('div', 'national-ambient christmas-ambient', '<span class="christmas-glow christmas-glow--green"></span><span class="christmas-glow christmas-glow--gold"></span><span class="christmas-cane christmas-cane--left"></span><span class="christmas-cane christmas-cane--right"></span>');
     ambient.setAttribute('aria-hidden','true'); document.body.prepend(ambient);
     const snow = node('div','christmas-snow',flakes); snow.setAttribute('aria-hidden','true'); document.body.append(snow);
-    document.querySelectorAll('.next-logo,.next-mobile-menu__brand,.cms-toolbar-brand,.cms-brand,.admin-login-brand').forEach(brand => {
+    document.querySelectorAll('.next-logo>img,.next-mobile-menu__brand>img,.cms-toolbar-brand>img,.cms-brand>img').forEach(img => {
+      christmasLogos.set(img,{src:img.getAttribute('src'),srcset:img.getAttribute('srcset'),alt:img.getAttribute('alt'),title:img.getAttribute('title')});
+      img.src=new URL('assets/img/seasonal/cab-it-christmas-logo-v2.webp',base).href; img.removeAttribute('srcset'); img.classList.add('seasonal-christmas-logo');
+    });
+    document.querySelectorAll('.admin-login-brand').forEach(brand => {
       const hat = node('span','christmas-logo-hat'); hat.setAttribute('aria-hidden','true'); brand.append(hat);
     });
     const footerLogo = document.querySelector('.footer-brand > img:not(.footer-partner-badge)');
-    if (footerLogo) { const wrap = node('span','christmas-footer-logo'); footerLogo.before(wrap); const hat=node('span','christmas-logo-hat'); hat.setAttribute('aria-hidden','true'); wrap.append(footerLogo,hat); }
+    if (footerLogo) { const wrap = node('span','christmas-footer-logo'); footerLogo.before(wrap); wrap.append(footerLogo); }
+    document.querySelectorAll('.next-header,.cms-toolbar').forEach(header => {
+      const lights=node('span','christmas-navbar-lights',Array.from({length:18},(_,i)=>'<i style="--bulb-delay:-'+(i%5*1.1)+'s"></i>').join('')); lights.setAttribute('aria-hidden','true'); header.append(lights);
+    });
     const hero = document.querySelector('.hero.section-shell');
     if (hero) { const art=node('div','christmas-hero-art','<span class="christmas-hero-orbit"></span><span class="christmas-hero-cane"></span><span class="christmas-bauble christmas-bauble--red"></span><span class="christmas-bauble christmas-bauble--gold"></span>'+star); art.setAttribute('aria-hidden','true'); hero.prepend(art); }
     const heading=document.querySelector('main h1');
-    if (heading && !document.body.matches('.admin-app,.admin-login-page')) heading.before(trigger('national-edition christmas-edition',star+'<span>Ediția de Crăciun <b>·</b> Magia e în detalii</span>'));
+    if (heading && !document.body.matches('.admin-app,.admin-login-page')) heading.before(trigger('national-edition christmas-edition',hatIcon+'<span>Ediția de Crăciun <b>·</b> Magia e în detalii</span>'));
     const menuHead=document.querySelector('.next-mobile-menu__head,.cms-sheet-head');
-    if (menuHead) menuHead.after(trigger('national-menu-edition christmas-menu-edition',star+'<span>Sărbători cu bucurie.<small>Un strop de magie, de la CAB-IT.</small></span>'));
+    if (menuHead) menuHead.after(trigger('national-menu-edition christmas-menu-edition',hatIcon+'<span>Sărbători cu bucurie.<small>Un strop de magie, de la CAB-IT.</small></span>'));
     dialog=node('dialog','national-dialog christmas-dialog'); dialog.id='national-day-info'; dialog.setAttribute('aria-labelledby','christmas-title');
     dialog.innerHTML='<div class="national-dialog-grip" aria-hidden="true"><span></span></div><button class="national-close" type="button" aria-label="Închide informațiile">'+cross+'</button>'+
       '<div class="national-dialog-art christmas-dialog-art" aria-hidden="true"><span class="christmas-art-number">25<small>DECEMBRIE</small></span><span class="christmas-art-cane"></span><span class="christmas-art-spark">✦</span></div>'+
