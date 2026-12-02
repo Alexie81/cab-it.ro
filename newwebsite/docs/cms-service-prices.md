@@ -9,3 +9,5 @@ Saving stages all affected HTML and gzip files before replacing them. A missing 
 The same publication updates `service-prices.json`, the commercial knowledge records, current service entries in `llms.txt` and the assistant's commercial facts. Historical editorial articles are not rewritten as a side effect of changing a commercial offer. Templates in the assistant use service tokens rather than numerical search-and-replace, so equal service amounts cannot collide.
 
 Validation: `php scripts/validate-cms-prices.php` uses an isolated fixture and tests public HTML, gzip, structured offers, custom wording, quotation mode, equal-price isolation, revision conflicts, input rejection and rollback. It never writes to the website database.
+
+Visual and end-to-end verification (2 December 2026): cards checked at 390 px, 768 px and desktop width. The mobile editor fits the viewport with a visible save action. An amount of 1,234.50 lei was saved through the local CMS, observed in the public service hero and offer, then restored to 999 lei and verified again. Discarding an unsaved change leaves the published tariff intact.

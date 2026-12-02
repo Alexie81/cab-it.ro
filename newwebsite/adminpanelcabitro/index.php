@@ -515,7 +515,7 @@ $csrf = cms_csrf();
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
   <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
-<?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-1"><?php endif; ?>
+<?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-2"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 </head>
@@ -660,7 +660,7 @@ $csrf = cms_csrf();
   <?php endif; ?>
   <script src="cms-dialogs.js?v=20261201-audits3"></script>
   <script src="admin.js?v=20261201-audits3"></script>
-  <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-1"></script><?php endif; ?>
+  <?php if ($section === 'prices'): ?><script src="prices.js?v=20261202-2"></script><?php endif; ?>
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
   <script src="notifications.js?v=20261201-device-auth"></script>
