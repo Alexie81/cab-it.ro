@@ -59,3 +59,36 @@ html[data-display-mode="national-day"] .seo-page{--seo-teal:#2457b4;--seo-ink:#1
 html[data-display-mode="national-day"] .seo-page :is(.seo-hero h1 span,.seo-heading span){color:#2457b4}
 html[data-display-mode="national-day"] .seo-page .seo-final .seo-button{background:#f3f6ff!important;color:#234d97!important}
 html[data-display-mode="national-day"] .hero-title-accent{color:#2454af!important;background:none!important;-webkit-text-fill-color:#2454af!important}
+
+/* Cloth folds stay crisp at every size; only transform is animated. */
+.national-cloth{display:block;width:100%;height:100%;background:url('../img/seasonal/romania-flag.svg') center/contain no-repeat;transform-origin:5% 50%;animation:national-cloth-wave 8s ease-in-out infinite;filter:drop-shadow(0 10px 12px #203b5a15)}
+.national-floating-flag{width:clamp(110px,13vw,205px);height:auto;aspect-ratio:36/25;opacity:.24}
+.national-floating-flag--one{left:-36px;top:15%;transform:rotate(-17deg)}
+.national-floating-flag--two{right:-40px;top:44%;transform:rotate(13deg)}
+.national-floating-flag--three{left:3%;top:75%;width:clamp(85px,10vw,155px);transform:rotate(12deg);animation-delay:-4s;opacity:.16}
+.national-floating-flag--four{right:7%;top:-2%;width:clamp(90px,11vw,165px);transform:rotate(-11deg);animation-delay:-9s;opacity:.16}
+.national-floating-flag--five{right:1%;top:88%;width:clamp(80px,9vw,140px);transform:rotate(-15deg);animation-delay:-2s;opacity:.19}
+.national-floating-flag:nth-child(even) .national-cloth{animation-delay:-3s}
+html[data-display-mode="national-day"] .hero.section-shell{isolation:isolate}
+.national-hero-flag{position:absolute;z-index:0;pointer-events:none;right:-2%;top:4%;width:55%;aspect-ratio:36/25;opacity:.3;transform:rotate(-10deg)}
+html[data-display-mode="national-day"] .hero.section-shell::before{opacity:.35}
+html[data-display-mode="national-day"] .hero-showcase{z-index:1}
+html[data-display-mode="national-day"] .next-logo .national-logo-flag{z-index:1;right:-3px;bottom:2px;pointer-events:none}
+html[data-display-mode="national-day"] .next-logo .national-logo-flag .national-flag{width:36px;height:24px;border:1.5px solid #fff;border-radius:4px;box-shadow:0 2px 6px #17345122,inset 0 1px 0 #ffffff66}
+.national-logo-flag .national-flag{position:relative}
+.national-logo-flag .national-flag::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#fff5,transparent 30%,#0002 55%,#fff4 80%,transparent);pointer-events:none}
+.national-footer-logo{position:relative;display:block;width:188px;max-width:100%;line-height:0}
+.national-footer-logo>img{display:block;width:100%;height:auto}
+.national-footer-logo .national-logo-flag{z-index:1;left:29px;right:auto;bottom:2px;pointer-events:none}
+.national-footer-logo .national-logo-flag .national-flag{width:32px;height:21px;border:1.5px solid #fff;border-radius:4px}
+@keyframes national-cloth-wave{0%,100%{transform:perspective(650px) rotateY(-7deg) skewY(-1deg)}50%{transform:perspective(650px) rotateY(5deg) skewY(1.5deg)}}
+@media(max-width:1060px){.national-hero-flag{width:68%;top:15%;right:-6%;opacity:.22}}
+@media(max-width:620px){
+  html[data-display-mode="national-day"] .next-logo .national-logo-flag{right:-4px;bottom:1px}
+  html[data-display-mode="national-day"] .next-logo .national-logo-flag .national-flag{width:29px;height:19px}
+  .national-floating-flag{width:105px;opacity:.17}.national-floating-flag--one{left:-47px;top:19%}.national-floating-flag--two{right:-47px;top:62%}.national-floating-flag--three{left:-26px;top:88%;width:85px;opacity:.12}.national-floating-flag--four,.national-floating-flag--five{display:none}
+  .national-hero-flag{width:90%;right:-14%;top:24%;opacity:.18}
+}
+@media(prefers-reduced-motion:reduce){.national-cloth{animation:none!important}}
+html[data-season-motion="off"] .national-cloth{animation:none!important}
+@media print{.national-hero-flag{display:none!important}}

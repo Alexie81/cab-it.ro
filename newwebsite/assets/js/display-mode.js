@@ -9,7 +9,7 @@
   try { paused = localStorage.getItem('cabit-season-motion') === 'off'; } catch (_) {}
   root.dataset.seasonMotion = paused ? 'off' : 'on';
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = new URL('assets/css/national-day.css?v=20261202-1', base).href;
+  style.rel = 'stylesheet'; style.href = new URL('assets/css/national-day.css?v=20261202-flags2', base).href;
   document.head.append(style);
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
   const cross = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
@@ -49,9 +49,16 @@
   }
   function mount() {
     if (document.querySelector('.national-ambient')) return;
-    const ambient = node('div', 'national-ambient', '<span class="national-glow national-glow--blue"></span><span class="national-glow national-glow--gold"></span><span class="national-glow national-glow--red"></span><span class="national-floating-flag national-floating-flag--one">'+flag+'</span><span class="national-floating-flag national-floating-flag--two">'+flag+'</span>');
+    const ambient = node('div', 'national-ambient', '<span class="national-glow national-glow--blue"></span><span class="national-glow national-glow--gold"></span><span class="national-glow national-glow--red"></span>'+['one','two','three','four','five'].map(name => '<span class="national-floating-flag national-floating-flag--'+name+'"><span class="national-cloth"></span></span>').join(''));
     ambient.setAttribute('aria-hidden', 'true'); document.body.prepend(ambient);
     document.querySelector('.next-logo, .cms-toolbar-brand, .admin-login-brand')?.append(node('span', 'national-logo-flag', flag));
+    const footerLogo = document.querySelector('.footer-brand > img:not(.footer-partner-badge)');
+    if (footerLogo) {
+      // Keep the original logo node and dimensions; unwrap it when the theme ends.
+      const wrap = node('span', 'national-footer-logo'); footerLogo.before(wrap); wrap.append(footerLogo, node('span', 'national-logo-flag', flag));
+    }
+    const hero = document.querySelector('.hero.section-shell');
+    if (hero) { const art = node('span', 'national-hero-flag', '<span class="national-cloth"></span>'); art.setAttribute('aria-hidden', 'true'); hero.prepend(art); }
     const heading = document.querySelector('main h1');
     if (heading && !document.body.matches('.admin-app,.admin-login-page')) heading.before(trigger('national-edition', flag+'<span>1 Decembrie <b>·</b> Ziua Națională</span>'));
     const menuHead = document.querySelector('.next-mobile-menu__head, .cms-sheet-head');
@@ -83,7 +90,11 @@
     if (!['standard', 'national-day', 'christmas', 'new-year'].includes(value?.mode)) return;
     last = value; root.dataset.displayMode = value.mode;
     if (value.mode === 'national-day') mount();
-    else { close(true); document.querySelectorAll('[data-national-ui]').forEach(el => el.remove()); dialog = null; }
+    else {
+      close(true);
+      document.querySelectorAll('.national-footer-logo').forEach(wrap => { const logo = wrap.querySelector('img'); if (logo) wrap.before(logo); });
+      document.querySelectorAll('[data-national-ui]').forEach(el => el.remove()); dialog = null;
+    }
     window.dispatchEvent(new CustomEvent('cabit:display-mode', {detail: {mode: value.mode, label: value.label}}));
   }
   function arm() {

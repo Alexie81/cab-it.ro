@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" fill="none">
+  <defs>
+    <path id="cloth" d="M14 37C70 7 110 17 174 38S286 63 346 28V210C286 245 233 241 174 220S70 189 14 219Z"/>
+    <clipPath id="edge"><use href="#cloth"/></clipPath>
+    <linearGradient id="fold" x1="14" y1="70" x2="346" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10203c" stop-opacity=".27"/><stop offset=".13" stop-color="#fff" stop-opacity=".3"/>
+      <stop offset=".29" stop-color="#fff" stop-opacity=".04"/><stop offset=".46" stop-color="#07172e" stop-opacity=".28"/>
+      <stop offset=".65" stop-color="#fff" stop-opacity=".29"/><stop offset=".82" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#101b2f" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".17"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#10203c" stop-opacity=".12"/></linearGradient>
+    <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H3M.5 0V3" stroke="#fff" stroke-opacity=".075" stroke-width=".45"/></pattern>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="#123eaa" d="M0 0H125V250H0Z"/><path fill="#f7cb38" d="M125 0H236V250H125Z"/><path fill="#ce273b" d="M236 0H360V250H236Z"/>
+    <path fill="url(#fold)" d="M0 0H360V250H0Z"/><path fill="url(#light)" d="M0 0H360V250H0Z"/><path fill="url(#weave)" d="M0 0H360V250H0Z"/>
+    <path d="M18 40C70 13 110 22 174 43S286 68 342 35M18 213C70 185 110 204 174 215S286 241 342 206" stroke="#fff" stroke-opacity=".26" stroke-width="1" stroke-dasharray="2 2"/>
+  </g>
+  <use href="#cloth" stroke="#173459" stroke-opacity=".1"/>
+</svg>
