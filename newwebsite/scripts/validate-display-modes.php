@@ -37,3 +37,11 @@ $r=$save('schedule','christmas',['start'=>'2027-03-27T12:00','end'=>'2027-03-29T
 mode_check($reject(['action'=>'schedule','mode'=>'christmas','start'=>'2027-03-28T03:30','end'=>'2027-03-29T12:00','yearly'=>true]),'Nonexistent daylight-saving time is rejected');
 mode_check($reject(['action'=>'schedule','mode'=>'christmas','start'=>'2027-02-30T12:00','end'=>'2027-03-02T12:00']),'Invalid calendar date is rejected');
 $r=$save('cancel','christmas');$save('deactivate','christmas');cms_modes_schema($db);mode_check(cms_modes_current(cms_modes_read($db),$now)['mode']==='standard','Schema reinitialization does not replace saved preferences');
+foreach(['2026-12-02T12:00'=>2027,'2026-12-31T23:59'=>2027,'2027-01-01T00:00'=>2027,'2027-03-31T23:59'=>2027,'2027-04-01T00:00'=>2028,'2028-02-29T12:00'=>2028] as $at=>$year){
+    mode_check(cms_modes_new_year(cms_modes_datetime($at))===$year,'New Year label at '.$at.' is '.$year);
+}
+$yearState=['manual'=>['mode'=>'new-year','until'=>null],'schedules'=>[]];
+$yearResult=cms_modes_current($yearState,cms_modes_datetime('2027-01-01T00:00'));
+mode_check($yearResult['celebration_year']===2027&&$yearResult['label']==='Anul Nou · 2027','API and CMS share the celebration year');
+mode_check(cms_modes_new_year(strtotime('2027-03-31T21:00:00Z'))===2028,'Year season switches at Romanian midnight, not UTC midnight');
+mode_check(cms_modes_current($state,$now)['celebration_year']===null,'Other themes do not acquire a New Year label');

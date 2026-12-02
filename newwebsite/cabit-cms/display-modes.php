@@ -35,6 +35,11 @@ function cms_modes_periods(array $state,int $now):array {
     $periods=[];foreach($state['schedules'] as $key=>$period)if($resolved=cms_modes_period($period,$now))$periods[$key]=$resolved;
     return $periods;
 }
+/** A celebration started before New Year keeps the same year throughout January–March. */
+function cms_modes_new_year(int $now):int {
+    $date=(new DateTimeImmutable('@'.$now))->setTimezone(new DateTimeZone('Europe/Bucharest'));
+    return (int)$date->format('Y')+((int)$date->format('n')>3?1:0);
+}
 function cms_modes_current(array $state,?int $now=null):array {
     $now??=time();$mode='standard';$source='standard';$until=null;$next=[];
     foreach(cms_modes_periods($state,$now) as $key=>$period){
@@ -46,7 +51,8 @@ function cms_modes_current(array $state,?int $now=null):array {
     if($source==='standard'&&$manual&&($manual['until']===null||$now<$manual['until'])){
         $mode=$manual['mode'];$source='manual';$until=$manual['until'];if($until)$next[]=$until;
     }
-    return ['mode'=>$mode,'label'=>CMS_DISPLAY_MODES[$mode]??'Standard','source'=>$source,'until'=>$until,'next_change'=>$next?min($next):null,'server_time'=>$now];
+    $year=$mode==='new-year'?cms_modes_new_year($now):null;
+    return ['mode'=>$mode,'label'=>$year?'Anul Nou · '.$year:(CMS_DISPLAY_MODES[$mode]??'Standard'),'source'=>$source,'until'=>$until,'next_change'=>$next?min($next):null,'server_time'=>$now,'celebration_year'=>$year];
 }
 function cms_modes_response(array $state,?int $now=null):array {
     $now??=time();return ['state'=>$state,'current'=>cms_modes_current($state,$now),'periods'=>cms_modes_periods($state,$now)];

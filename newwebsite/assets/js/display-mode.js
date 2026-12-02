@@ -13,9 +13,9 @@
   const googleSelector = 'img[src*="google-wordmark-official.png"]:not(.hero-google-wordmark)';
   try { paused = localStorage.getItem('cabit-season-motion') === 'off'; } catch (_) {}
   root.dataset.seasonMotion = paused ? 'off' : 'on';
-  ['national-day', 'christmas'].forEach(name => {
+  ['national-day', 'christmas', 'new-year'].forEach(name => {
     const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-christmas8', base).href;
+    style.rel = 'stylesheet'; style.href = new URL('assets/css/'+name+'.css?v=20261202-newyear1', base).href;
     document.head.append(style);
   });
   const flag = '<span class="national-flag" aria-hidden="true"><i></i><i></i><i></i></span>';
@@ -23,7 +23,7 @@
   function node(tag, name, html) { const el = document.createElement(tag); el.className = name; el.dataset.nationalUi = ''; if (html) el.innerHTML = html; return el; }
   function trigger(name, html) {
     const button = node('button', name, html); button.type = 'button';
-    button.setAttribute('aria-label', root.dataset.displayMode === 'christmas' ? 'Crăciun · Despre ediția de sărbători' : '1 Decembrie · Despre Ziua Națională'); button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-label', root.dataset.displayMode === 'new-year' ? 'Revelion · Despre ediția de Anul Nou' : root.dataset.displayMode === 'christmas' ? 'Crăciun · Despre ediția de sărbători' : '1 Decembrie · Despre Ziua Națională'); button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', 'national-day-info'); button.setAttribute('aria-expanded', 'false');
     button.dataset.nationalTrigger = ''; button.addEventListener('click', open); return button;
   }
@@ -204,6 +204,55 @@
       const cap=node('cabit-snow-cap','christmas-snow-cap'); cap.setAttribute('aria-hidden','true'); target.append(cap);
     });
   }
+  let glassId = 0;
+  function champagne() {
+    // Independent SVG groups let the glasses meet naturally at their rims.
+    const id = 'ny-glass-'+(++glassId);
+    const glass = x => '<path d="M'+(x-18)+' 25 Q'+(x-20)+' 77 '+(x-13)+' 96 Q'+x+' 118 '+(x+13)+' 96 Q'+(x+20)+' 77 '+(x+18)+' 25Z" fill="url(#'+id+'-glass)" stroke="#b9c9d4" stroke-width="1.6"/>'+
+      '<path d="M'+(x-17)+' 57 Q'+(x-17)+' 85 '+(x-11)+' 98 Q'+x+' 112 '+(x+11)+' 98 Q'+(x+17)+' 85 '+(x+17)+' 57Z" fill="url(#'+id+'-wine)"/>'+
+      '<ellipse cx="'+x+'" cy="57" rx="17" ry="3.5" fill="#fff0ad" fill-opacity=".85"/><ellipse cx="'+x+'" cy="25" rx="18" ry="4" fill="#ffffff44" stroke="#c5d2db" stroke-width="1.5"/>'+
+      '<path d="M'+x+' 110V179M'+(x-18)+' 185Q'+x+' 175 '+(x+18)+' 185Q'+x+' 191 '+(x-18)+' 185Z" fill="#ffffff55" stroke="#aebdc9" stroke-width="2.5" stroke-linecap="round"/>'+
+      '<path d="M'+(x-12)+' 32Q'+(x-15)+' 70 '+(x-7)+' 96M'+(x+12)+' 35L'+(x+11)+' 53" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".8"/>'+
+      '<g fill="#fff6d5" class="newyear-bubbles"><circle cx="'+(x-4)+'" cy="86" r="2"/><circle cx="'+(x+5)+'" cy="72" r="1.5"/><circle cx="'+(x+2)+'" cy="95" r="1"/></g>';
+    return '<svg class="newyear-glasses" viewBox="0 0 220 210" aria-hidden="true"><defs><linearGradient id="'+id+'-glass"><stop stop-color="#abc5d44d"/><stop offset=".25" stop-color="#ffffffc7"/><stop offset=".5" stop-color="#fff5"/><stop offset=".8" stop-color="#dae6ec99"/><stop offset="1" stop-color="#8dabb94d"/></linearGradient><linearGradient id="'+id+'-wine" x2="1" y2=".5"><stop stop-color="#a56b1f"/><stop offset=".25" stop-color="#e4b85e"/><stop offset=".55" stop-color="#ffedac"/><stop offset="1" stop-color="#c89035"/></linearGradient></defs><g class="newyear-glass-left">'+glass(65)+'</g><g class="newyear-glass-right">'+glass(155)+'</g><g class="newyear-clink" fill="none" stroke="#d7ac53" stroke-width="2.5" stroke-linecap="round"><path d="M110 8v-6m-12 9-4-5m28 5 4-5"/></g></svg>';
+  }
+  function firework(index) {
+    return '<span class="newyear-firework newyear-firework--'+index+'"><span class="newyear-rocket"></span><span class="newyear-burst">'+Array.from({length:18},(_,i)=>'<i style="--angle:'+(i*20)+'deg;--reach:'+(i%2?66:92)+'px"></i>').join('')+'</span></span>';
+  }
+  function newYear(value) {
+    if (Number.isInteger(value.celebration_year) && value.celebration_year >= 2000 && value.celebration_year <= 9999) return value.celebration_year;
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',year:'numeric',month:'numeric'}).formatToParts(new Date((value.server_time || Date.now()/1000)*1000)).map(p=>[p.type,p.value]));
+    return Number(parts.year)+(Number(parts.month)>3?1:0);
+  }
+  function updateNewYear(value) {
+    const year = String(newYear(value));
+    document.querySelectorAll('[data-new-year-number]').forEach(el => { if(el.textContent !== year) el.textContent = year; });
+  }
+  function mountNewYear() {
+    const number = '<span data-new-year-number></span>';
+    const ambient=node('div','national-ambient newyear-ambient','<span class="newyear-aura newyear-aura--gold"></span><span class="newyear-aura newyear-aura--blue"></span>'+[1,2,3,4].map(firework).join('')+'<span class="newyear-background-glasses">'+champagne()+'</span>');
+    ambient.setAttribute('aria-hidden','true'); document.body.prepend(ambient);
+    document.querySelectorAll('.next-logo,.cms-toolbar-brand,.cms-brand').forEach(brand=>{
+      const seal=node('span','newyear-logo-seal',number);seal.setAttribute('aria-hidden','true');brand.append(seal);
+    });
+    document.querySelectorAll('.next-header,.cms-toolbar').forEach(header=>{
+      const trim=node('span','newyear-header-trim','<i></i><i></i><i></i><i></i><i></i>');trim.setAttribute('aria-hidden','true');header.append(trim);
+    });
+    const hero=document.querySelector('.hero.section-shell');
+    if(hero){const art=node('div','newyear-hero-art','<span class="newyear-hero-year">'+number+'</span><span class="newyear-hero-toast">'+champagne()+'</span>');art.setAttribute('aria-hidden','true');hero.prepend(art);}
+    const heading=document.querySelector('main h1');
+    if(heading&&!document.body.matches('.admin-app,.admin-login-page'))heading.before(trigger('national-edition newyear-edition',champagne()+'<span>La mulți ani, '+number+'! <b>·</b> Un nou început</span>'));
+    const menuHead=document.querySelector('.next-mobile-menu__head,.cms-sheet-head');
+    if(menuHead)menuHead.after(trigger('national-menu-edition newyear-menu-edition',champagne()+'<span>Un an plin de posibilități.<small>Împreună în '+number+'.</small></span>'));
+    document.querySelectorAll('.next-footer').forEach(footer=>{
+      const decor=node('div','newyear-footer-decor','<span class="newyear-footer-toast">'+champagne()+'</span><span class="newyear-footer-year">'+number+'</span>');decor.setAttribute('aria-hidden','true');footer.prepend(decor);
+    });
+    dialog=node('dialog','national-dialog newyear-dialog');dialog.id='national-day-info';dialog.setAttribute('aria-labelledby','newyear-title');
+    dialog.innerHTML='<div class="national-dialog-grip" aria-hidden="true"><span></span></div><button class="national-close" type="button" aria-label="Închide informațiile">'+cross+'</button>'+
+      '<div class="national-dialog-art newyear-dialog-art" aria-hidden="true">'+firework(1)+'<span class="newyear-dialog-year">'+number+'<small>UN NOU ÎNCEPUT</small></span><span class="newyear-dialog-toast">'+champagne()+'</span></div>'+
+      '<div class="national-dialog-copy"><span class="national-eyebrow">EDIȚIA CAB-IT DE ANUL NOU</span><h2 id="newyear-title" tabindex="-1">La mulți ani, '+number+'!<br><em>Idei noi. Posibilități noi.</em></h2><p>Un toast pentru proiectele care prind viață, colaborările frumoase și fiecare pas înainte. Îți dorim un an cu bucurie, inspirație și reușite!</p><div class="newyear-wish"><span aria-hidden="true">✦</span><p>Să construim lucruri frumoase.<small>Cu drag, echipa CAB-IT.</small></p></div><div class="national-motion"><span>Animațiile temei<small>Artificii și pahare care ciocnesc.</small></span><button type="button" role="switch" aria-label="Animațiile temei" aria-checked="'+(!paused)+'"><i></i></button></div></div>';
+    bindDialog();updateNewYear(last);
+  }
   function apply(value) {
     if (!['standard', 'national-day', 'christmas', 'new-year'].includes(value?.mode)) return;
     last = value;
@@ -211,7 +260,9 @@
       cleanup(); mountedMode = value.mode; root.dataset.displayMode = value.mode;
       if (value.mode === 'national-day') mount();
       else if (value.mode === 'christmas') mountChristmas();
+      else if (value.mode === 'new-year') mountNewYear();
     }
+    if (value.mode === 'new-year') updateNewYear(value);
     window.dispatchEvent(new CustomEvent('cabit:display-mode', {detail: {mode: value.mode, label: value.label}}));
   }
   function arm() {
@@ -228,6 +279,6 @@
   }
   window.addEventListener('cabit:display-mode-saved', e => { ++request; apply(e.detail); arm(); });
   reduce.addEventListener('change', syncGoogleLogos);
-  document.addEventListener('visibilitychange', update);
+  document.addEventListener('visibilitychange', () => {root.classList.toggle('season-page-hidden',document.hidden);update();});
   update();
 })();
