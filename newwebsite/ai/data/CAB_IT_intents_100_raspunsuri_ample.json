@@ -17,12 +17,12 @@
     "category": "Website",
     "title": "Preț website",
     "source": "https://cab-it.ro/preturi/",
-    "facts": "De la 999 lei fără TVA; până la 5 pagini.",
+    "facts": "{{price:website:full}} fără TVA; până la 5 pagini.",
     "risk": "high",
     "rule": "Nu transforma prețul de pornire în preț fix.",
     "followup": "Ce funcționalități și câte pagini ai nevoie?",
     "retrieval_strategy": "commercial_core",
-    "long_answer": "Website-ul de prezentare CAB-IT pornește de la 999 lei, fără TVA. Pachetul public de pornire include până la 5 pagini, design responsive, structură SEO de bază, formular și administrare. Oferta finală depinde de funcționalități și complexitate.\n\nLa un website nu mă uit doar la aspect. Trebuie să fie clar ce înțelege vizitatorul, ce acțiune face, cum se comportă pagina pe mobil, cum este măsurată conversia și dacă structura poate fi interpretată corect de Google. Pentru website-urile custom, CAB-IT folosește HTML semantic, CSS custom și Vanilla JavaScript, cu PHP pe Apache pentru funcțiile server-side.\n\nPentru CAB-IT, reperul controlat pentru acest subiect este: De la 999 lei fără TVA; până la 5 pagini.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, ce funcționalități și câte pagini ai nevoie?",
+    "long_answer": "Website-ul de prezentare CAB-IT pornește {{price:website:full}}, fără TVA. Pachetul public de pornire include până la 5 pagini, design responsive, structură SEO de bază, formular și administrare. Oferta finală depinde de funcționalități și complexitate.\n\nLa un website nu mă uit doar la aspect. Trebuie să fie clar ce înțelege vizitatorul, ce acțiune face, cum se comportă pagina pe mobil, cum este măsurată conversia și dacă structura poate fi interpretată corect de Google. Pentru website-urile custom, CAB-IT folosește HTML semantic, CSS custom și Vanilla JavaScript, cu PHP pe Apache pentru funcțiile server-side.\n\nPentru CAB-IT, reperul controlat pentru acest subiect este: {{price:website:full}} fără TVA; până la 5 pagini.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, ce funcționalități și câte pagini ai nevoie?",
     "tags": "website,price,preț"
   },
   {
@@ -225,12 +225,12 @@
     "category": "E-commerce",
     "title": "Preț e-commerce",
     "source": "https://cab-it.ro/preturi/",
-    "facts": "Sub 100 produse: de la 1.799 lei fără TVA; 100–500 produse: de la 2.399 lei fără TVA; peste 500 produse: de la 3.199 lei fără TVA.",
+    "facts": "Sub 100 produse: {{price:shop:full}} fără TVA; 100–500 produse: {{price:shop500:full}} fără TVA; peste 500 produse: {{price:shoplarge:full}} fără TVA.",
     "risk": "high",
     "rule": "Nu transforma prețul de pornire în preț fix.",
     "followup": "Câte produse și ce integrări ai nevoie?",
     "retrieval_strategy": "commercial_core",
-    "long_answer": "Prețul unui magazin online CAB-IT este stabilit și după volumul catalogului: sub 100 de produse pornește de la 1.799 lei fără TVA, între 100 și 500 de produse pornește de la 2.399 lei fără TVA, iar peste 500 de produse pornește de la 3.199 lei fără TVA. Integrările și cerințele speciale pot modifica oferta.\n\nLa e-commerce, catalogul, variantele, stocul, checkout-ul, plățile, livrarea și administrarea trebuie gândite împreună. Un magazin vizual bun, dar cu date sau checkout slab, poate pierde comenzi.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, câte produse și ce integrări ai nevoie?",
+    "long_answer": "Prețul unui magazin online CAB-IT este stabilit și după volumul catalogului: sub 100 de produse pornește {{price:shop:full}} fără TVA, între 100 și 500 de produse pornește {{price:shop500:full}} fără TVA, iar peste 500 de produse pornește {{price:shoplarge:full}} fără TVA. Integrările și cerințele speciale pot modifica oferta.\n\nLa e-commerce, catalogul, variantele, stocul, checkout-ul, plățile, livrarea și administrarea trebuie gândite împreună. Un magazin vizual bun, dar cu date sau checkout slab, poate pierde comenzi.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, câte produse și ce integrări ai nevoie?",
     "tags": "ecommerce,price,e-commerce,preț"
   },
   {
@@ -251,12 +251,12 @@
     "category": "E-commerce",
     "title": "Număr produse",
     "source": "https://cab-it.ro/preturi/",
-    "facts": "Sub 100 produse: de la 1.799 lei fără TVA; 100–500 produse: de la 2.399 lei fără TVA; peste 500 produse: de la 3.199 lei fără TVA.",
+    "facts": "Sub 100 produse: {{price:shop:full}} fără TVA; 100–500 produse: {{price:shop500:full}} fără TVA; peste 500 produse: {{price:shoplarge:full}} fără TVA.",
     "risk": "medium",
     "rule": "Nu prezenta 100 ca limită tehnică absolută.",
     "followup": "Câte produse ai acum?",
     "retrieval_strategy": "commercial_core",
-    "long_answer": "Volumul catalogului influențează pachetul: sub 100 de produse pornește de la 1.799 lei fără TVA, între 100 și 500 de produse pornește de la 2.399 lei fără TVA, iar peste 500 de produse pornește de la 3.199 lei fără TVA. Importul, variantele, imaginile și administrarea trebuie evaluate.\n\nLa e-commerce, catalogul, variantele, stocul, checkout-ul, plățile, livrarea și administrarea trebuie gândite împreună. Un magazin vizual bun, dar cu date sau checkout slab, poate pierde comenzi.\n\nAcolo unde rezultatul depinde de platforme terțe, concurență sau date lipsă, răspunsul trebuie formulat ca evaluare, nu ca garanție.\n\nCa pas următor, câte produse ai acum?",
+    "long_answer": "Volumul catalogului influențează pachetul: sub 100 de produse pornește {{price:shop:full}} fără TVA, între 100 și 500 de produse pornește {{price:shop500:full}} fără TVA, iar peste 500 de produse pornește {{price:shoplarge:full}} fără TVA. Importul, variantele, imaginile și administrarea trebuie evaluate.\n\nLa e-commerce, catalogul, variantele, stocul, checkout-ul, plățile, livrarea și administrarea trebuie gândite împreună. Un magazin vizual bun, dar cu date sau checkout slab, poate pierde comenzi.\n\nAcolo unde rezultatul depinde de platforme terțe, concurență sau date lipsă, răspunsul trebuie formulat ca evaluare, nu ca garanție.\n\nCa pas următor, câte produse ai acum?",
     "tags": "ecommerce,products,e-commerce,număr,produse"
   },
   {
@@ -511,12 +511,12 @@
     "category": "Ads",
     "title": "Preț Ads",
     "source": "https://cab-it.ro/preturi/",
-    "facts": "649 lei/lună fără TVA; media separat.",
+    "facts": "{{price:ads:full}} fără TVA; media separat.",
     "risk": "high",
     "rule": "Nu include bugetul media în taxa de administrare.",
     "followup": "Pe ce platformă vrei promovare?",
     "retrieval_strategy": "commercial_core",
-    "long_answer": "Administrarea Google / Meta / TikTok Ads pornește de la 649 lei pe lună, fără TVA. Bugetul media și serviciile terțe sunt separate.\n\nÎn Ads, clickul este doar o etapă. Termenii sau audiența, anunțul, landing page-ul, trackingul și conversia trebuie să fie aliniate.\n\nPentru CAB-IT, reperul controlat pentru acest subiect este: 649 lei/lună fără TVA; media separat.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, pe ce platformă vrei promovare?",
+    "long_answer": "Administrarea Google / Meta / TikTok Ads pornește {{price:ads:full}}, fără TVA. Bugetul media și serviciile terțe sunt separate.\n\nÎn Ads, clickul este doar o etapă. Termenii sau audiența, anunțul, landing page-ul, trackingul și conversia trebuie să fie aliniate.\n\nPentru CAB-IT, reperul controlat pentru acest subiect este: {{price:ads:full}} fără TVA; media separat.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, pe ce platformă vrei promovare?",
     "tags": "ads,price,preț"
   },
   {
@@ -763,7 +763,7 @@
     "rule": "Nu inventa prețuri pentru servicii fără tarif public.",
     "followup": "Pentru ce serviciu vrei estimarea?",
     "retrieval_strategy": "commercial_core",
-    "long_answer": "Prețurile publice de pornire sunt: website de la 999 lei; magazin online sub 100 de produse de la 1.799 lei, între 100 și 500 de produse de la 2.399 lei, iar peste 500 de produse de la 3.199 lei; Ads de la 649 lei/lună. Toate sunt fără TVA, iar oferta finală depinde de obiective și complexitate.\n\nPentru prețuri, termene și contact, chatbotul folosește o sursă comercială controlată CAB-IT, cu prioritate față de articole și surse externe.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, pentru ce serviciu vrei estimarea?",
+    "long_answer": "Prețurile publice de pornire sunt: website {{price:website:full}}; magazin online sub 100 de produse {{price:shop:full}}, între 100 și 500 de produse {{price:shop500:full}}, iar peste 500 de produse {{price:shoplarge:full}}; Ads {{price:ads:full}}. Toate sunt fără TVA, iar oferta finală depinde de obiective și complexitate.\n\nPentru prețuri, termene și contact, chatbotul folosește o sursă comercială controlată CAB-IT, cu prioritate față de articole și surse externe.\n\nPrețul public este un punct de pornire; funcționalitățile, integrările și volumul pot modifica oferta finală.\n\nCa pas următor, pentru ce serviciu vrei estimarea?",
     "tags": "pricing,general,comercial,prețuri,generale"
   },
   {

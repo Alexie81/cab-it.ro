@@ -1,0 +1,1600 @@
+{
+  "version": 1,
+  "files": {
+    "index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<strong>{{price:website:full}}</strong>"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<strong>{{price:shop:full}}</strong>"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<strong>{{price:ads:full}}</strong>"
+      }
+    ],
+    "preturi/index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<meta name=\"description\" content=\"Preț creare site web {{price:website:full}} și magazin online {{price:shop:full}}. Compară paginile, produsele, livrabilele și costurile separate.\">"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<meta property=\"og:description\" content=\"Preț creare site web {{price:website:full}} și magazin online {{price:shop:full}}. Compară paginile, produsele, livrabilele și costurile separate.\">"
+      },
+      {
+        "id": "p3",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": "https://cab-it.ro/preturi/#webpage",
+              "url": "https://cab-it.ro/preturi/",
+              "name": "Prețuri CAB-IT Expert",
+              "description": "Preț creare site web {{price:website:full}} și magazin online {{price:shop:full}}. Compară paginile, produsele, livrabilele și costurile separate.",
+              "isPartOf": {
+                "@id": "https://cab-it.ro/#website"
+              },
+              "about": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://cab-it.ro/preturi/#breadcrumb"
+              },
+              "inLanguage": "ro-RO"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://cab-it.ro/preturi/#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Prețuri CAB-IT Expert",
+                  "item": "https://cab-it.ro/preturi/"
+                }
+              ]
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://cab-it.ro/#organization",
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "@id": "https://cab-it.ro/#contact-nonstop",
+                  "contactType": "customer service",
+                  "telephone": "+40771532949",
+                  "email": "contact@cab-it.ro",
+                  "availableLanguage": [
+                    "ro",
+                    "en"
+                  ],
+                  "areaServed": "RO",
+                  "hoursAvailable": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                      "https://schema.org/Monday",
+                      "https://schema.org/Tuesday",
+                      "https://schema.org/Wednesday",
+                      "https://schema.org/Thursday",
+                      "https://schema.org/Friday",
+                      "https://schema.org/Saturday",
+                      "https://schema.org/Sunday"
+                    ],
+                    "opens": "00:00",
+                    "closes": "23:59"
+                  },
+                  "description": "Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu. Serviciile online sunt disponibile la nivel național. Întâlniri online, la sediul nostru sau la client, cu programare. Primim clienți la Intrarea Humulești 6A, București."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p4",
+        "kind": "html",
+        "template": "<p class=\"pricing-amount\"><small>{{price:website:label}}</small> <strong>{{price:website:amount}}</strong> <span>{{price:website:currency}} {{price:website:period}}</span> <small class=\"cms-price-tax\">{{price:website:tax}}</small></p>"
+      },
+      {
+        "id": "p5",
+        "kind": "html",
+        "template": "<p class=\"pricing-amount\"><small>{{price:shop:label}}</small> <strong>{{price:shop:amount}}</strong> <span>{{price:shop:currency}} {{price:shop:period}}</span> <small class=\"cms-price-tax\">{{price:shop:tax}}</small></p>"
+      },
+      {
+        "id": "p6",
+        "kind": "html",
+        "template": "<p class=\"pricing-amount\"><small>{{price:ads:label}}</small> <strong>{{price:ads:amount}}</strong> <span>{{price:ads:currency}} {{price:ads:period}}</span> <small class=\"cms-price-tax\">{{price:ads:tax}}</small></p>"
+      }
+    ],
+    "servicii/index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:website:full}}</strong><small>{{price:website:tax}} · lansare posibilă în 24 de ore</small></div>"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:shop:full}}</strong><small>{{price:shop:tax}} · termen orientativ 3–7 zile</small></div>"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:seo_once:full}}</strong><small>Sau abonament {{price:seo_monthly:full}}</small></div>"
+      },
+      {
+        "id": "p4",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:seo_local:full}}</strong><small>În funcție de locații și intervenții</small></div>"
+      },
+      {
+        "id": "p5",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:ads:full}}</strong><small>Administrare {{price:ads:tax}} · buget media separat</small></div>"
+      },
+      {
+        "id": "p6",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:social:full}}</strong><small>După canale și volum editorial</small></div>"
+      },
+      {
+        "id": "p7",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:cro:full}}</strong><small>După traseu și implementare</small></div>"
+      },
+      {
+        "id": "p8",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>Audit inițial gratuit</strong><small>Analiză aprofundată: {{price:analysis:full}}</small></div>"
+      },
+      {
+        "id": "p9",
+        "kind": "html",
+        "template": "<div class=\"directory-price\"><strong>{{price:automation:full}}</strong><small>După proces și integrări</small></div>"
+      }
+    ],
+    "servicii/creare-site-web/index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<meta name=\"description\" content=\"Creare site web pentru firme din România. Site de prezentare {{price:website:full}} {{price:website:tax}}, până la 5 pagini. Vezi ce include oferta și proiectele CAB-IT.\">"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<meta property=\"og:description\" content=\"Website de prezentare {{price:website:full}} {{price:website:tax}} și dezvoltare custom la ofertă. Design responsive, administrare și structură SEO de bază.\">"
+      },
+      {
+        "id": "p3",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/creare-site-web/#service",
+              "name": "Creare site web pentru firme din România",
+              "serviceType": "Creare site de prezentare și dezvoltare website custom",
+              "description": "Website de prezentare {{price:website:full}} {{price:website:tax}}, cu până la 5 pagini, design responsive, formular, administrare și structură SEO de bază. Proiectele custom se estimează separat.",
+              "url": "https://cab-it.ro/servicii/creare-site-web/",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "City",
+                  "name": "București"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Ilfov"
+                },
+                {
+                  "@type": "Country",
+                  "name": "România"
+                }
+              ],
+              "telephone": "+40771532949"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Creare site web",
+                  "item": "https://cab-it.ro/servicii/creare-site-web/"
+                }
+              ]
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://cab-it.ro/#organization",
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "@id": "https://cab-it.ro/#contact-nonstop",
+                  "contactType": "customer service",
+                  "telephone": "+40771532949",
+                  "email": "contact@cab-it.ro",
+                  "availableLanguage": [
+                    "ro",
+                    "en"
+                  ],
+                  "areaServed": "RO",
+                  "hoursAvailable": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                      "https://schema.org/Monday",
+                      "https://schema.org/Tuesday",
+                      "https://schema.org/Wednesday",
+                      "https://schema.org/Thursday",
+                      "https://schema.org/Friday",
+                      "https://schema.org/Saturday",
+                      "https://schema.org/Sunday"
+                    ],
+                    "opens": "00:00",
+                    "closes": "23:59"
+                  },
+                  "description": "Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu. Serviciile online sunt disponibile la nivel național. Întâlniri online, la sediul nostru sau la client, cu programare. Primim clienți la Intrarea Humulești 6A, București."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p4",
+        "kind": "html",
+        "template": "<span><strong>{{price:website:full}}</strong> {{price:website:tax}}</span>"
+      },
+      {
+        "id": "p5",
+        "kind": "html",
+        "template": "<p class=\"web-offer-price\"><strong>{{price:website:full}}</strong><span>{{price:website:tax}} · până la 5 pagini</span></p>"
+      },
+      {
+        "id": "p6",
+        "kind": "html",
+        "template": "<p>Prețul este {{price:website:full}} {{price:website:tax}} pentru până la 5 pagini, cu design responsive, formular, administrare și structură SEO de bază. Numărul de pagini, funcționalitățile, conținutul și integrările pot schimba oferta finală. <a href=\"/preturi/#website\">Vezi prețurile și condițiile.</a></p>"
+      },
+      {
+        "id": "p7",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Cât costă un site de prezentare?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Prețul este {{price:website:full}} {{price:website:tax}} pentru până la 5 pagini, cu design responsive, formular, administrare și structură SEO de bază. Numărul de pagini, funcționalitățile, conținutul și integrările pot schimba oferta finală. Vezi prețurile și condițiile."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "În cât timp poate fi gata un site de prezentare?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Un website de prezentare poate fi finalizat chiar în 24 de ore pentru o structură standard, dacă textele, imaginile și accesurile necesare sunt pregătite. Termenul exact se confirmă după evaluarea cerințelor. Un website custom se estimează separat."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Putem colabora dacă firma mea este în alt oraș?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Da. Lucrăm online cu firme din toată România. Discutăm cerințele prin telefon sau online, schimbăm materialele digital și verificăm împreună versiunea de lansare."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Ce pregătesc înainte de ofertă?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ne ajută lista serviciilor, paginile dorite, sigla, textele și imaginile disponibile, plus exemple de funcționalități. Dacă ai deja un website sau un design Figma, trimite linkul și precizează ce vrei să păstrezi."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Website-ul va fi optimizat pentru Google și mobil?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Da. Implementăm structură semantică, metadate, sitemap, robots, canonical, imagini optimizate și layout responsive. Pozițiile în Google depind ulterior și de concurență, conținut și autoritate."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "servicii/creare-magazin-online/index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<title>Creare magazin online {{price:shop:full}} | CAB-IT</title>"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<meta name=\"description\" content=\"Creare magazin online {{price:shop:full}} {{price:shop:tax}}, până la 100 de produse. Catalog, coș, checkout și administrare. Vezi oferta și proiecte CAB-IT.\">"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<meta property=\"og:title\" content=\"Creare magazin online {{price:shop:full}} | CAB-IT\">"
+      },
+      {
+        "id": "p4",
+        "kind": "html",
+        "template": "<meta property=\"og:description\" content=\"Magazin online pentru firme din România: catalog, coș, checkout și administrare. {{price:shop:full}} {{price:shop:tax}}, pentru până la 100 de produse.\">"
+      },
+      {
+        "id": "p5",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/creare-magazin-online/#service",
+              "name": "Creare magazin online pentru firme din România",
+              "serviceType": "Creare magazin online și dezvoltare e-commerce",
+              "description": "Magazin online {{price:shop:full}} {{price:shop:tax}} pentru până la 100 de produse, cu catalog, coș, checkout, administrare și bază SEO. Integrările speciale se estimează separat.",
+              "url": "https://cab-it.ro/servicii/creare-magazin-online/",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "City",
+                  "name": "București"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Ilfov"
+                },
+                {
+                  "@type": "Country",
+                  "name": "România"
+                }
+              ],
+              "telephone": "+40771532949"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Creare magazin online",
+                  "item": "https://cab-it.ro/servicii/creare-magazin-online/"
+                }
+              ]
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://cab-it.ro/#organization",
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "@id": "https://cab-it.ro/#contact-nonstop",
+                  "contactType": "customer service",
+                  "telephone": "+40771532949",
+                  "email": "contact@cab-it.ro",
+                  "availableLanguage": [
+                    "ro",
+                    "en"
+                  ],
+                  "areaServed": "RO",
+                  "hoursAvailable": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                      "https://schema.org/Monday",
+                      "https://schema.org/Tuesday",
+                      "https://schema.org/Wednesday",
+                      "https://schema.org/Thursday",
+                      "https://schema.org/Friday",
+                      "https://schema.org/Saturday",
+                      "https://schema.org/Sunday"
+                    ],
+                    "opens": "00:00",
+                    "closes": "23:59"
+                  },
+                  "description": "Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu. Serviciile online sunt disponibile la nivel național. Întâlniri online, la sediul nostru sau la client, cu programare. Primim clienți la Intrarea Humulești 6A, București."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p6",
+        "kind": "html",
+        "template": "<span><strong>{{price:shop:full}}</strong> {{price:shop:tax}}</span>"
+      },
+      {
+        "id": "p7",
+        "kind": "html",
+        "template": "<p class=\"web-offer-price\"><strong>{{price:shop:full}}</strong><span>{{price:shop:tax}} · până la 100 de produse</span></p>"
+      },
+      {
+        "id": "p8",
+        "kind": "html",
+        "template": "<p>Prețul este {{price:shop:full}} {{price:shop:tax}} pentru o structură standard cu până la 100 de produse. Oferta include catalog, coș, checkout, administrare și bază SEO, cu plata și livrarea convenite în ofertă. Integrările speciale, migrarea și serviciile terțe se evaluează separat.</p>"
+      },
+      {
+        "id": "p9",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Cât costă crearea unui magazin online?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Prețul este {{price:shop:full}} {{price:shop:tax}} pentru o structură standard cu până la 100 de produse. Oferta include catalog, coș, checkout, administrare și bază SEO, cu plata și livrarea convenite în ofertă. Integrările speciale, migrarea și serviciile terțe se evaluează separat."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Cât durează realizarea magazinului?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Termenul orientativ este de 3–7 zile pentru un magazin standard, cu materialele și accesurile pregătite. Numărul de variante, importul de date, integrările și funcționalitățile custom pot modifica durata. Termenul final se confirmă în ofertă."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Ce materiale trebuie să pregătesc?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lista produselor și categoriilor, prețurile, imaginile, descrierile, variantele și regulile de stoc. Clarificăm și metodele de plată, condițiile de livrare, textele comerciale și accesurile la serviciile pe care dorești să le conectăm."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Sunt incluse ERP-ul, facturarea și curierii?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Configurarea plății și livrării se definește în oferta magazinului. Conectarea unui ERP, a facturării sau a unor fluxuri speciale de curierat necesită evaluarea sistemelor, API-urilor și regulilor de date; nu este inclusă automat în prețul de pornire. Vezi și serviciul de integrări digitale."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Pot cere doar un catalog fără cumpărare online?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Da. Dacă produsele se vând prin cerere de ofertă și nu ai nevoie de coș sau plată online, discutăm o structură de website potrivită acestui proces. Vezi serviciul de creare website."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "servicii/seo/index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<meta name=\"description\" content=\"Servicii SEO în toată România. Optimizare tehnică {{price:seo_once:full}} sau abonament {{price:seo_monthly:full}}. Vezi opțiunile pentru site și magazin online.\">"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<meta property=\"og:description\" content=\"Servicii SEO în toată România. Optimizare tehnică {{price:seo_once:full}} sau abonament {{price:seo_monthly:full}}. Vezi opțiunile pentru site și magazin online.\">"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<meta name=\"twitter:description\" content=\"Servicii SEO în toată România. Optimizare tehnică {{price:seo_once:full}} sau abonament {{price:seo_monthly:full}}. Vezi opțiunile pentru site și magazin online.\">"
+      },
+      {
+        "id": "p4",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/seo/#service",
+              "name": "Servicii SEO pentru site-uri și magazine online",
+              "serviceType": "Optimizare pentru motoarele de căutare",
+              "description": "Servicii SEO în toată România. Optimizare tehnică {{price:seo_once:full}} sau abonament {{price:seo_monthly:full}}. Vezi opțiunile pentru site și magazin online.",
+              "url": "https://cab-it.ro/servicii/seo/",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Servicii SEO CAB-IT",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "name": "Optimizare SEO punctuală",
+                    "url": "https://cab-it.ro/servicii/seo/#tarife",
+                    "priceSpecification": {
+                      "@type": "UnitPriceSpecification",
+                      "minPrice": 850,
+                      "priceCurrency": "RON",
+                      "valueAddedTaxIncluded": false
+                    },
+                    "description": "Intervenție unică de SEO tehnic, cu ajustări on-page limitate pe paginile agreate.",
+                    "_cmsPrice": "seo_once"
+                  },
+                  {
+                    "@type": "Offer",
+                    "name": "Abonament SEO lunar",
+                    "url": "https://cab-it.ro/servicii/seo/#tarife",
+                    "priceSpecification": {
+                      "@type": "UnitPriceSpecification",
+                      "minPrice": 1399,
+                      "priceCurrency": "RON",
+                      "valueAddedTaxIncluded": false,
+                      "billingDuration": "P1M",
+                      "unitText": "lună"
+                    },
+                    "description": "SEO tehnic, on-page și off-page, strategie personalizată de backlink-uri și raport lunar.",
+                    "_cmsPrice": "seo_monthly"
+                  },
+                  {
+                    "@type": "Offer",
+                    "name": "Optimizare pentru căutarea cu AI",
+                    "description": "Optimizarea pentru căutarea cu AI este inclusă în pachetele SEO extinse și disponibilă separat, la cerere.",
+                    "url": "https://cab-it.ro/servicii/seo/#vizibilitate-ai",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Vizibilitate în răspunsurile asistenților AI"
+                    },
+                    "_cmsPrice": "ai_visibility"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Servicii SEO",
+                  "item": "https://cab-it.ro/servicii/seo/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://cab-it.ro/servicii/seo/#seo-faq-title",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Cât costă optimizarea SEO?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Optimizarea punctuală este {{price:seo_once:full}}, o singură dată. Abonamentul SEO este {{price:seo_monthly:full}}. Condițiile de TVA sunt precizate la fiecare pachet. Pentru un catalog mare, mai multe limbi sau o migrare, stabilim prețul printr-o ofertă personalizată."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce primesc după optimizarea punctuală?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Primești lista paginilor verificate, problemele tehnice găsite și intervențiile efectuate în bugetul agreat. Arătăm ce am retestat și ce depinde în continuare de dezvoltator sau de recitirea paginilor de către Google. Intervenția include doar câteva ajustări on-page."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce primesc în prima lună de abonament?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Stabilim situația inițială în Search Console, prioritățile tehnice și paginile comerciale pe care lucrăm. Analizăm profilul de backlink-uri și alegem sursele relevante pentru domeniul tău. Raportul arată ce am implementat, ce efecte putem măsura și ce urmează."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce înseamnă o strategie personalizată de backlink-uri?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Un backlink este un link de pe alt site către al tău. Analizăm sursele care te menționează deja și identificăm publicații, asociații sau parteneri relevanți pentru clienții tăi. În abonamentul lunar stabilim ce pagini merită susținute și urmărim linkurile obținute. Publicarea depinde de decizia editorială a fiecărei surse."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Pot comanda separat optimizarea pentru ChatGPT, Claude și Gemini?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Pachetul pentru vizibilitate în căutarea cu AI se poate contracta separat și este inclus în pachetele SEO extinse. Primești verificări de acces, recomandări pentru paginile-sursă și exemple de întrebări pe care le urmărim. Prețul se stabilește prin ofertă. Platforma decide ce surse citează și ce firme recomandă."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Puteți optimiza un magazin online existent?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Analizăm platforma, categoriile, produsele, variantele și filtrele. Verificăm ce poate găsi Google prin legături interne și ce pagini merită să apară în căutare. Stabilim împreună schimbările care cer intervenția dezvoltatorului."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "În cât timp pot evalua rezultatele?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Corecțiile tehnice se pot verifica imediat după publicare. Pentru schimbări de vizibilitate urmărim când Google recitește paginile și comparăm perioade similare în Search Console. Ritmul depinde de istoricul site-ului, concurență și implementare."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Lucrați cu firme din toată România?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Lucrăm de la distanță cu firme din orice județ. Ne poți suna sau ne poți trimite adresa site-ului și obiectivul proiectului prin formularul de ofertă."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p5",
+        "kind": "html",
+        "template": "<p class=\"seo-amount\"><small>{{price:seo_once:label}}</small> <strong>{{price:seo_once:amount}}</strong> <span>{{price:seo_once:currency}} {{price:seo_once:period}}</span> <small class=\"cms-price-tax\">{{price:seo_once:tax}}</small></p>"
+      },
+      {
+        "id": "p6",
+        "kind": "html",
+        "template": "<p class=\"seo-amount\"><small>{{price:seo_monthly:label}}</small> <strong>{{price:seo_monthly:amount}}</strong> <span>{{price:seo_monthly:currency}} {{price:seo_monthly:period}}</span> <small class=\"cms-price-tax\">{{price:seo_monthly:tax}}</small></p>"
+      },
+      {
+        "id": "p7",
+        "kind": "html",
+        "template": "<strong>Inclus în pachetele SEO extinse. Disponibil și separat: <span class=\"cms-ai-price\">{{price:ai_visibility:full}}</span>.</strong>"
+      },
+      {
+        "id": "p8",
+        "kind": "html",
+        "template": "<p>Optimizarea punctuală este {{price:seo_once:full}}, o singură dată. Abonamentul SEO este {{price:seo_monthly:full}}. Condițiile de TVA sunt precizate la fiecare pachet. Pentru un catalog mare, mai multe limbi sau o migrare, stabilim prețul printr-o ofertă personalizată.</p>"
+      }
+    ],
+    "servicii/seo-local/index.html": [
+      {
+        "id": "p1",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/seo-local/#service",
+              "url": "https://cab-it.ro/servicii/seo-local/",
+              "name": "SEO local și optimizare Google Maps",
+              "serviceType": "Optimizare SEO locală și Google Business Profile",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "description": "Optimizăm Profilul Companiei Google și paginile locale pentru firme din România. Vezi cum lucrăm cu afacerile cu sediu sau cu deplasare și cere o ofertă.",
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Servicii SEO locale la cerere",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/seo-local/#oferta",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Optimizare locală punctuală"
+                    },
+                    "_cmsPrice": "seo_local"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/seo-local/#oferta",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Administrare SEO locală periodică"
+                    },
+                    "_cmsPrice": "seo_local"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "SEO local",
+                  "item": "https://cab-it.ro/servicii/seo-local/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://cab-it.ro/servicii/seo-local/#local-faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Ce este SEO local?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "SEO local ajută oamenii care caută un serviciu într-un anumit loc să găsească firma, să verifice dacă îi poate ajuta și să o contacteze. Lucrăm atât la Profilul Companiei Google, cât și la paginile de pe site."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce adresă afișez dacă merg doar la client?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Dacă lucrezi exclusiv la adresa clientului, ascunzi adresa sediului în profilul public și configurezi localitățile sau zonele în care te deplasezi. Dacă primești clienți și la un sediu eligibil, poți afișa atât adresa, cât și zona de servicii."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce fac dacă am mai multe puncte de lucru?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Verificăm eligibilitatea fiecărei locații. Pentru fiecare punct confirmăm adresa, telefonul, programul și pagina corespunzătoare de pe site. Dacă o locație s-a mutat, verificăm mai întâi profilul existent și eventualele dubluri."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cât costă optimizarea pentru Google Maps?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Prețul se stabilește prin ofertă. Contează câte profiluri și pagini ai, starea lor și dacă dorești optimizare punctuală sau administrare periodică. Trimite-ne profilul și site-ul pentru o estimare."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Lucrați și cu firme din afara Bucureștiului?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Colaborăm cu firme din toată România. Pentru fiecare client lucrăm pe adresele și localitățile unde își primește clienții, livrează sau se deplasează efectiv."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cum aflu dacă optimizarea aduce clienți?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Comparăm interacțiunile din profil și vizitele pe site cu solicitările primite. Un clic pe telefon arată intenția de apel. Apelurile preluate, formularele trimise și comenzile se verifică separat, acolo unde există măsurare."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<p class=\"studio-tariff\">{{price:seo_local:full}}</p>"
+      }
+    ],
+    "servicii/reclame-platite/index.html": [
+      {
+        "id": "p1",
+        "kind": "html",
+        "template": "<meta name=\"description\" content=\"Administrare Google, Meta și TikTok Ads pentru firme din România, {{price:ads:full}}, {{price:ads:tax}}. Buget media separat. Vezi ce include oferta și cum măsurăm cererile.\">"
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<meta property=\"og:description\" content=\"Administrare Google, Meta și TikTok Ads pentru firme din România, {{price:ads:full}}, {{price:ads:tax}}. Buget media separat. Vezi ce include oferta și cum măsurăm cererile.\">"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<meta name=\"twitter:description\" content=\"Administrare Google, Meta și TikTok Ads pentru firme din România, {{price:ads:full}}, {{price:ads:tax}}. Buget media separat. Vezi ce include oferta și cum măsurăm cererile.\">"
+      },
+      {
+        "id": "p4",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/reclame-platite/#service",
+              "url": "https://cab-it.ro/servicii/reclame-platite/",
+              "name": "Administrare Google și Social Ads",
+              "serviceType": "Google și Social Ads",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "description": "Administrare Google, Meta și TikTok Ads pentru firme din România, {{price:ads:full}}, {{price:ads:tax}}. Buget media separat. Vezi ce include oferta și cum măsurăm cererile.",
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Administrare Google și Social Ads",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/reclame-platite/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Administrarea campaniilor publicitare"
+                    },
+                    "priceSpecification": {
+                      "@type": "UnitPriceSpecification",
+                      "minPrice": 649,
+                      "priceCurrency": "RON",
+                      "unitText": "lună",
+                      "valueAddedTaxIncluded": false
+                    },
+                    "description": "Tarif de administrare {{price:ads:tax}}. Bugetul pentru difuzarea reclamelor se plătește separat platformelor.",
+                    "_cmsPrice": "ads"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/reclame-platite/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Administrare multicanal la ofertă personalizată"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Google și Social Ads",
+                  "item": "https://cab-it.ro/servicii/reclame-platite/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://cab-it.ro/servicii/reclame-platite/#intrebari",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Ce include tariful de {{price:ads:full}}?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Este tariful de pornire pentru administrare, {{price:ads:tax}}. Acoperă strategie și configurare, obiective și tracking, optimizare și raportare. Canalele, volumul de lucru și materialele se precizează în ofertă."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Bugetul de reclame intră în tariful lunar?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Bugetul media este separat de onorariul de administrare. Stabilim cât investești în difuzare pe fiecare platformă și cum evaluăm rezultatele."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Puteți prelua un cont care rulează deja?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Verificăm accesul, istoricul, conversiile și paginile de destinație. Discutăm cu tine ce merită continuat și ce ajustăm înainte de următoarea investiție."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Trebuie să promovez pe toate trei platformele?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Poți începe cu un singur canal. Alegerea depinde de cum cumpără publicul tău, de buget și de materialele disponibile. Extinderea pe alte canale se discută prin ofertă."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cum știu dacă reclamele aduc clienți?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Comparăm conversiile din platformă cu cererile, rezervările sau comenzile înregistrate de firmă. Când există datele necesare, raportăm și costul pe cerere calificată."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Lucrați și cu firme din afara Bucureștiului?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Administrăm campanii pentru firme din toată România. Alegem zonele de promovare după locurile unde poți livra produse sau presta servicii."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p5",
+        "kind": "html",
+        "template": "<p class=\"ads-rate-amount\"><small>{{price:ads:label}}</small> <strong>{{price:ads:amount}}</strong> <span>{{price:ads:currency}} {{price:ads:period}}</span> <small class=\"cms-price-tax\">{{price:ads:tax}}</small></p>"
+      },
+      {
+        "id": "p6",
+        "kind": "html",
+        "template": "<p class=\"ads-rate-note\">{{price:ads:tax}}. Bugetul pentru reclame se plătește separat.</p>"
+      },
+      {
+        "id": "p7",
+        "kind": "html",
+        "template": "<h3 class=\"studio-tariff\">{{price:ads:full}}</h3>"
+      },
+      {
+        "id": "p8",
+        "kind": "html",
+        "template": "<p>Tarif de administrare {{price:ads:tax}}. Bugetul pentru difuzarea reclamelor se plătește separat platformelor.</p>"
+      },
+      {
+        "id": "p9",
+        "kind": "html",
+        "template": "<summary>Ce include tariful de {{price:ads:full}}?<svg class=\"seo-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg></summary>"
+      },
+      {
+        "id": "p10",
+        "kind": "html",
+        "template": "<p>Este tariful de pornire pentru administrare, {{price:ads:tax}}. Acoperă strategie și configurare, obiective și tracking, optimizare și raportare. Canalele, volumul de lucru și materialele se precizează în ofertă.</p>"
+      }
+    ],
+    "servicii/social-media/index.html": [
+      {
+        "id": "p1",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/social-media/#service",
+              "url": "https://cab-it.ro/servicii/social-media/",
+              "name": "Administrare social media",
+              "description": "Administrare Facebook, Instagram și TikTok pentru firme din România. Vezi un calendar editorial, cum aprobi materialele și ce stabilim în oferta lunară personalizată.",
+              "serviceType": "Administrare social media",
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Administrare social media",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/social-media/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Administrare organică la ofertă personalizată"
+                    },
+                    "_cmsPrice": "social"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Administrare social media",
+                  "item": "https://cab-it.ro/servicii/social-media/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Cine furnizează fotografiile și clipurile?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Putem porni de la materialele tale. Stabilim din ofertă dacă sunt necesare fotografie, filmare sau editare suplimentară."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Pot să modific o postare înainte de publicare?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Primești materialul și data planificată, trimiți observațiile și publicăm după aprobare."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Trebuie să fiu pe toate trei platformele?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Alegem Facebook, Instagram sau TikTok în funcție de public, resurse și obiectiv. Poți începe cu un singur canal."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Bugetul de reclame este inclus în administrarea organică?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Administrarea organică are ofertă proprie. Pentru promovare plătită stabilim separat administrarea campaniei și bugetul de difuzare."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<p class=\"studio-price\"><strong>{{price:social:full}}</strong><small>În funcție de canale, formate și frecvență</small></p>"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<h3 class=\"studio-tariff\">{{price:social:full}}</h3>"
+      }
+    ],
+    "servicii/integrari-digitale/index.html": [
+      {
+        "id": "p1",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/integrari-digitale/#service",
+              "url": "https://cab-it.ro/servicii/integrari-digitale/",
+              "name": "Automatizări AI și integrări pentru firme",
+              "serviceType": "Automatizări AI",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "description": "Construim automatizări în Excel, platforme MLM și servere pentru modele AI locale. Integrări .NET și Python, fluxuri CRM și documente, pe bază de ofertă.",
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Automatizări AI și integrări pentru firme",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/integrari-digitale/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Automatizări de procese și integrări API la ofertă personalizată"
+                    },
+                    "_cmsPrice": "automation"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/integrari-digitale/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Asistenți și agenți AI la ofertă personalizată"
+                    },
+                    "_cmsPrice": "automation"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/integrari-digitale/#automatizari-locale",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Fișiere și sisteme Excel pentru automatizări independente"
+                    },
+                    "description": "Ofertă personalizată pe proiect.",
+                    "_cmsPrice": "automation"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/integrari-digitale/#automatizari-locale",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Dezvoltare platforme MLM"
+                    },
+                    "description": "Ofertă personalizată pe proiect.",
+                    "_cmsPrice": "automation"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/integrari-digitale/#automatizari-locale",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Construcție de servere AI și configurare de modele lingvistice locale"
+                    },
+                    "description": "Ofertă personalizată pe proiect.",
+                    "_cmsPrice": "automation"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Automatizări AI",
+                  "item": "https://cab-it.ro/servicii/integrari-digitale/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://cab-it.ro/servicii/integrari-digitale/#intrebari",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Cât costă o automatizare AI?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Pregătim o ofertă personalizată după ce vedem procesul, aplicațiile și exemplele de lucru. Detaliem implementarea, testarea și eventualele cheltuieli recurente de utilizare sau mentenanță."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Putem începe cu un singur proces?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Alegem o sarcină frecventă cu un început și un rezultat clar, apoi verificăm un prototip cu echipa care îl va folosi. Extinderea se estimează separat."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce trebuie să pregătesc pentru estimare?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Sunt suficiente descrierea pașilor, numele aplicațiilor, volumul aproximativ și un exemplu anonimizat. Menționează și ce se întâmplă acum când lipsesc informații."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Putem folosi CRM-ul sau ERP-ul existent?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Verificăm ce API-uri, webhookuri sau exporturi oferă produsul și ce acces ai. Dacă integrarea este limitată, precizăm în ofertă ce pași se pot automatiza și unde rămâne validarea manuală."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce se întâmplă dacă AI-ul interpretează greșit un document?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Stabilim reguli pentru câmpuri obligatorii și excepții. Datele neclare ajung la o persoană pentru corectare. Aprobările comerciale și operațiunile sensibile pot fi păstrate explicit la echipă."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cum urmărim dacă automatizarea este utilă?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Comparăm timpul de procesare și volumul înainte și după implementare. Urmărim cazurile finalizate, excepțiile, erorile și costul de operare pentru același tip de activitate."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<p class=\"studio-price\"><strong>{{price:automation:full}}</strong><small>În funcție de proces și integrări</small></p>"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<h3 class=\"studio-tariff\">{{price:automation:full}}</h3>"
+      }
+    ],
+    "servicii/optimizare-conversii/index.html": [
+      {
+        "id": "p1",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/optimizare-conversii/#service",
+              "url": "https://cab-it.ro/servicii/optimizare-conversii/",
+              "name": "Optimizarea conversiilor (CRO)",
+              "description": "Optimizăm formulare, pagini și checkout: audit CRO, implementare, teste și măsurarea cererilor sau comenzilor. Cere o ofertă personalizată CAB-IT.",
+              "serviceType": "Optimizarea conversiilor",
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Optimizarea conversiilor",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/optimizare-conversii/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Audit CRO și implementare la ofertă personalizată"
+                    },
+                    "_cmsPrice": "cro"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Optimizarea conversiilor",
+                  "item": "https://cab-it.ro/servicii/optimizare-conversii/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Ce înseamnă optimizarea ratei de conversie (CRO)?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "CRO înseamnă îmbunătățirea traseului prin care un vizitator devine o cerere validă, o programare sau o comandă. Analizăm blocajele, formulăm o ipoteză, implementăm o variantă și verificăm rezultatul folosind indicatorii stabiliți înainte de test."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce include oferta pentru optimizarea conversiilor?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Oferta stabilește paginile și dispozitivele analizate, verificarea măsurării, recomandările, variantele de design și modificările pe care le implementăm. Durata testului și raportarea sunt precizate separat. Prețul este personalizat după complexitatea formularului, checkoutului și platformei."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Pot începe dacă am puțini vizitatori?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Putem remedia erori reproductibile, probleme de afișare și obstacole de utilizare. Pentru un test A/B concludent este nevoie de trafic suficient; la volum mic folosim verificări de utilizare și observații documentate, fără să prezentăm diferențele întâmplătoare ca rezultate demonstrate."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cum calculați rata de conversie?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Stabilim mai întâi unitatea: de exemplu, sesiuni cu cel puțin o cerere validă împărțite la toate sesiunile eligibile din aceeași perioadă, înmulțit cu 100. Pentru checkout putem măsura separat comenzile confirmate raportate la sesiunile care au început checkoutul. Păstrăm aceeași definiție între variante."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Un clic pe telefon sau WhatsApp este o conversie finală?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Clicul indică intenția de contact, nu dovedește o convorbire sau o vânzare. Îl raportăm separat de formularul salvat, leadul calificat sau comanda confirmată. Unde sistemele permit și accesul este agreat, corelăm solicitările cu rezultatele din CRM."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cum decideți dacă păstrați modificarea?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Definim înainte indicatorul principal, pragul de îmbunătățire relevant, volumul și perioada testului. Verificăm incertitudinea rezultatului și indicatorii de protecție, precum calitatea cererilor, valoarea comenzilor și erorile. Păstrăm, ajustăm sau revenim la varianta anterioară; un rezultat neconcludent nu este declarat câștigător."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://cab-it.ro/servicii/optimizare-conversii/#webpage",
+              "url": "https://cab-it.ro/servicii/optimizare-conversii/",
+              "name": "Optimizare conversii (CRO) pentru site și magazin | CAB-IT",
+              "description": "Optimizăm formulare, pagini și checkout: audit CRO, implementare, teste și măsurarea cererilor sau comenzilor. Cere o ofertă personalizată CAB-IT.",
+              "inLanguage": "ro-RO",
+              "about": {
+                "@id": "https://cab-it.ro/servicii/optimizare-conversii/#service"
+              },
+              "isPartOf": {
+                "@id": "https://cab-it.ro/#website"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<strong>{{price:cro:full}}</strong>"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<h3>{{price:cro:full}}</h3>"
+      }
+    ],
+    "servicii/analiza-digitala/index.html": [
+      {
+        "id": "p1",
+        "kind": "schema",
+        "template": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/analiza-digitala/#service",
+              "url": "https://cab-it.ro/servicii/analiza-digitala/",
+              "name": "Analiză digitală și audit website",
+              "description": "Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.",
+              "serviceType": "Audit website și analiză digitală",
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Audit website și analiză digitală",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/#audit",
+                    "price": 0,
+                    "priceCurrency": "RON",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Audit inițial al website-ului"
+                    },
+                    "_cmsPrice": "analysis"
+                  },
+                  {
+                    "@type": "Offer",
+                    "url": "https://cab-it.ro/servicii/analiza-digitala/#tarife",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Analiză digitală aprofundată la ofertă personalizată"
+                    },
+                    "_cmsPrice": "analysis"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Acasă",
+                  "item": "https://cab-it.ro/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Servicii",
+                  "item": "https://cab-it.ro/servicii/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Audit website și analiză digitală",
+                  "item": "https://cab-it.ro/servicii/analiza-digitala/"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Care este diferența dintre auditul gratuit și analiza digitală?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Auditul gratuit este o evaluare inițială a website-ului accesibil public. Analiza digitală aprofundată poate include GA4, Google Search Console, măsurarea conversiilor, campanii și trasee de utilizare. Stabilim sursele, perioada și livrabilele printr-o ofertă personalizată."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Ce primesc la finalul analizei?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Primești un rezumat pentru decizie, constatările cu pagini și dovezi, lista de priorități și recomandările de implementare. Pentru fiecare acțiune stabilim motivul, responsabilul propus, efortul estimat și modul de verificare. Formatul raportului și eventualul dashboard sunt convenite în ofertă."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Aveți nevoie de acces la GA4 sau Search Console?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Pentru analiza traficului și a căutărilor sunt utile accesuri de citire la proprietățile relevante. Solicităm doar accesul necesar și perioada agreată. Dacă datele lipsesc sau măsurarea este incompletă, explicăm limitele și propunem întâi configurarea și validarea ei."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Cum alegeți ce trebuie reparat mai întâi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Începem cu blocajele care împiedică trimiterea unei solicitări sau finalizarea unei comenzi. Apoi comparăm impactul probabil, numărul de utilizatori afectați, certitudinea dovezilor, efortul și dependențele. Scorurile ajută discuția; o eroare critică nu este amânată doar pentru că are un scor mai mic."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Implementarea este inclusă în raport?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Analiza și implementarea sunt livrabile distincte. Putem realiza și corecțiile, dar stabilim separat ce modificăm, costul, responsabilitățile și verificările de după lansare. Poți folosi raportul și cu echipa ta de dezvoltare."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Analiza digitală este disponibilă în toată România?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Da. Lucrăm online cu site-uri de servicii, magazine online și echipe din toată România, inclusiv firme care se adresează piețelor externe. Aria de analiză și piețele urmărite se stabilesc la început."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://cab-it.ro/servicii/analiza-digitala/#webpage",
+              "url": "https://cab-it.ro/servicii/analiza-digitala/",
+              "name": "Analiză digitală și audit website, GA4 și SEO | CAB-IT",
+              "description": "Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.",
+              "inLanguage": "ro-RO",
+              "about": {
+                "@id": "https://cab-it.ro/servicii/analiza-digitala/#service"
+              },
+              "isPartOf": {
+                "@id": "https://cab-it.ro/#website"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "kind": "html",
+        "template": "<strong>{{price:analysis:full}}</strong>"
+      },
+      {
+        "id": "p3",
+        "kind": "html",
+        "template": "<h3>{{price:analysis:full}}</h3>"
+      }
+    ]
+  }
+}

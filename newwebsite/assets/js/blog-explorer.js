@@ -1,3 +1,11 @@
+/* Current service prices are published by the CMS. */
+(function(){
+ if(window.cabitServicePrice)return;
+ var prices={};
+ window.cabitServicePrice=function(id){var p=prices[id];if(!p)return 'Vezi tariful actual';if(p.mode==='quote')return p.label;return [p.label,new Intl.NumberFormat('ro-RO',{maximumFractionDigits:2}).format(p.amount),p.currency==='RON'?'lei':'EUR',p.period].filter(Boolean).join(' ');};
+ window.cabitPriceText=function(text){return String(text||'').replace(/\{\{price:([a-z_0-9]+):full\}\}/g,function(_,id){return window.cabitServicePrice(id);});};
+ fetch('/service-prices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(data){prices=data.prices||{};}).catch(function(){});
+})();
 (function () {
   "use strict";
 
@@ -41,9 +49,6 @@
   var rankCache = Object.create(null);
   var rankCacheKeys = [];
   var locationNames = [];
-  var hasAnimatedArticleTotal = false;
-  var pendingArticleTotal = null;
-  var resultCountObserver = null;
   var indexReady = false;
   var loadingIndex = null;
   var pendingRender = null;
@@ -145,21 +150,21 @@
     if (/(^| )(magazin|ecommerce|comert|shop)( |$)/.test(normalized)) {
       return {
         label: "Magazin online CAB-IT",
-        price: "de la 1.799 lei",
+        price: window.cabitServicePrice("shop"),
         detail: "Platformă administrabilă, plăți și livrare, bază SEO și configurare pentru măsurare. Integrările speciale se estimează separat."
       };
     }
     if (/(^| )(promovare|promovarea|marketing|marketingul|reclame|reclamele|ads|publicitate|publicitatea|google|meta|facebook|instagram|tiktok)( |$)/.test(normalized)) {
       return {
         label: "Promovare online CAB-IT",
-        price: "de la 649 lei/lună",
+        price: window.cabitServicePrice("ads"),
         detail: "Administrare pentru Google, Meta sau TikTok Ads. Bugetul media și serviciile terțe nu sunt incluse."
       };
     }
     if (/(^| )(site|siteul|siteuri|website|websiteul|websiteuri|web|prezentare)( |$)/.test(normalized)) {
       return {
         label: "Site de prezentare CAB-IT",
-        price: "de la 999 lei",
+        price: window.cabitServicePrice("website"),
         detail: "Design responsive, până la 5 pagini, structură SEO de bază, formular și administrare."
       };
     }
@@ -172,61 +177,9 @@
     return '<a class="cabit-blog-price-result' + (compact ? ' is-compact' : '') + '" href="/preturi/"><span><small>Preț de pornire CAB-IT</small><strong>' + escapeHtml(offer.label) + '</strong></span><b>' + escapeHtml(offer.price) + '</b><p>' + escapeHtml(offer.detail) + '</p><em>Tarife accesibile și transparente · peste 200 de proiecte · soluții orientate spre conversii măsurabile</em><i aria-hidden="true">→</i></a>';
   }
 
-  function finalCountMarkup(total) {
-    return String(total).split("").map(function (digit, index) {
-      return '<span class="cabit-count-digit" style="--digit-delay:' + (index * 70) + 'ms">' + digit + '</span>';
-    }).join("");
-  }
-
-  function animateResultCount(total, label) {
-    hasAnimatedArticleTotal = true;
-    pendingArticleTotal = null;
-    if (resultCountObserver) {
-      resultCountObserver.disconnect();
-      resultCountObserver = null;
-    }
-    resultCount.innerHTML = '<strong class="cabit-count-up" aria-label="' + total + '">0</strong> ' + label;
-    var number = resultCount.querySelector("strong");
-    var startedAt = 0;
-    var duration = 1800;
-    function step(timestamp) {
-      if (!startedAt) startedAt = timestamp;
-      var progress = Math.min(1, (timestamp - startedAt) / duration);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      number.textContent = String(Math.round(total * eased));
-      if (progress < 1) window.requestAnimationFrame(step);
-      else {
-        number.classList.remove("cabit-count-up");
-        number.innerHTML = finalCountMarkup(total);
-      }
-    }
-    window.requestAnimationFrame(step);
-  }
-
-  function updateResultCount(total, label, animate) {
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!animate || reducedMotion || !("IntersectionObserver" in window)) {
-      if (resultCountObserver) {
-        resultCountObserver.disconnect();
-        resultCountObserver = null;
-      }
-      pendingArticleTotal = null;
-      if (animate && !reducedMotion && !("IntersectionObserver" in window)) {
-        animateResultCount(total, label);
-      } else {
-        resultCount.innerHTML = '<strong aria-label="' + total + '">' + finalCountMarkup(total) + '</strong> ' + label;
-      }
-      return;
-    }
-    pendingArticleTotal = { total: total, label: label };
-    resultCount.innerHTML = '<strong class="cabit-count-up" aria-label="' + total + '">0</strong> ' + label;
-    if (!resultCountObserver) {
-      resultCountObserver = new IntersectionObserver(function (entries) {
-        if (!pendingArticleTotal || !entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.25; })) return;
-        animateResultCount(pendingArticleTotal.total, pendingArticleTotal.label);
-      }, { threshold: [0.25, 0.6] });
-      resultCountObserver.observe(resultCount);
-    }
+  function updateResultCount(total, label) {
+    // Result data must stay accurate even when observers or animation frames never run.
+    resultCount.innerHTML = '<strong aria-label="' + total + '">' + total + '</strong> ' + label;
   }
 
   function prepareArticle(article, index) {
@@ -539,7 +492,7 @@
       results.innerHTML = '<div class="cabit-blog-empty"><h3>Nu am găsit un articol exact pentru această căutare.</h3><p>Încearcă o formulare mai scurtă, de exemplu „cost site”, „SEO local”, „Google Ads” sau „automatizare AI”.</p></div>';
     }
 
-    updateResultCount(filtered.length, filtered.length === 1 ? "articol relevant" : "articole relevante", !state.query && !hasAnimatedArticleTotal);
+    updateResultCount(filtered.length, filtered.length === 1 ? "articol relevant" : "articole relevante");
     resultContext.textContent = state.query ? 'pentru „' + state.query.trim() + '”' : "ordonate de la cele mai recente";
     if (priceAnswer) {
       var pricingMarkup = pricingAnswerHtml(state.query, false);
@@ -567,7 +520,15 @@
 
   function setUrl(query, page, requestedSize, replace) {
     var url = pageHref(page, query, requestedSize);
+    // Canonical browsing uses a normal document request so HTML, metadata and
+    // keyboard navigation remain consistent with the persistent PHP archive.
+    if (!normalize(query) && requestedSize === "10") {
+      window.location.assign(url);
+      return;
+    }
     window.history[replace ? "replaceState" : "pushState"]({}, "", url);
+    var robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", "noindex, follow");
   }
 
   function closeSuggestions() {
@@ -788,6 +749,8 @@
   pagination.addEventListener("click", function (event) {
     var link = event.target.closest("[data-blog-page]");
     if (!link) return;
+    if (!normalize(appliedQuery) && pageSize.value === "10") return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setUrl(appliedQuery, Number(link.getAttribute("data-blog-page")), pageSize.value, false);
     render({ scroll: true });
@@ -798,6 +761,11 @@
     if (eventPath.indexOf(form) === -1 && !form.contains(event.target)) closeSuggestions();
   });
   window.addEventListener("popstate", function () {
+    var parameters = new URLSearchParams(window.location.search);
+    if (!normalize(parameters.get("q") || "") && (!parameters.get("per_page") || parameters.get("per_page") === "10")) {
+      window.location.reload();
+      return;
+    }
     appliedQuery = new URLSearchParams(window.location.search).get("q") || "";
     input.value = appliedQuery;
     render();

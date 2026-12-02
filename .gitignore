@@ -33,3 +33,6 @@
 /newwebsite/storage/cms-notifications.sqlite*
 /newwebsite/storage/cms-push.lock
 /newwebsite/cabit-cms/push/vendor/
+
+/newwebsite/storage/service-prices.lock
+/newwebsite/**/*.price-*

@@ -1,3 +1,11 @@
+/* Current service prices are published by the CMS. */
+(function(){
+ if(window.cabitServicePrice)return;
+ var prices={};
+ window.cabitServicePrice=function(id){var p=prices[id];if(!p)return 'Vezi tariful actual';if(p.mode==='quote')return p.label;return [p.label,new Intl.NumberFormat('ro-RO',{maximumFractionDigits:2}).format(p.amount),p.currency==='RON'?'lei':'EUR',p.period].filter(Boolean).join(' ');};
+ window.cabitPriceText=function(text){return String(text||'').replace(/\{\{price:([a-z_0-9]+):full\}\}/g,function(_,id){return window.cabitServicePrice(id);});};
+ fetch('/service-prices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(data){prices=data.prices||{};}).catch(function(){});
+})();
 /* CAB-IT contact measurement: use the existing Google tag and its consent state. */
 (function () {
   "use strict";
@@ -916,6 +924,7 @@
     }
 
     function createMessageNode(message) {
+      if(message.role !== "user") { message.text=window.cabitPriceText(message.text); if(message.followup)message.followup=window.cabitPriceText(message.followup); }
       if (message.role === "user") {
         var userMessage = doc.createElement("article");
         userMessage.className = "cabi-ai-message cabi-ai-message--user";
@@ -1204,7 +1213,7 @@
           intent: "website_general"
         },
         website_price: {
-          text: "Prețurile publice CAB-IT pentru crearea website-urilor sunt:\n\n• Website de prezentare: de la 999 lei, fără TVA — până la 5 pagini, design responsive, structură SEO de bază, formular și administrare.\n• Magazin online cu până la 100 de produse inclusiv: de la 1.799 lei, fără TVA.\n• Magazin online cu 101–500 de produse: de la 2.399 lei, fără TVA.\n• Magazin online cu peste 500 de produse: de la 3.199 lei, fără TVA.\n• Website sau aplicație custom: ofertă după funcționalități și integrări.\n\nAcestea sunt praguri de pornire; conținutul, importurile, variantele și complexitatea pot modifica oferta finală.",
+          text: "Prețurile publice CAB-IT pentru crearea website-urilor sunt:\n\n• Website de prezentare: {{price:website:full}}, fără TVA — până la 5 pagini, design responsive, structură SEO de bază, formular și administrare.\n• Magazin online cu până la 100 de produse inclusiv: {{price:shop:full}}, fără TVA.\n• Magazin online cu 101–500 de produse: {{price:shop500:full}}, fără TVA.\n• Magazin online cu peste 500 de produse: {{price:shoplarge:full}}, fără TVA.\n• Website sau aplicație custom: ofertă după funcționalități și integrări.\n\nAcestea sunt praguri de pornire; conținutul, importurile, variantele și complexitatea pot modifica oferta finală.",
           followup: "Ai nevoie de un site de prezentare sau de un magazin online și, dacă este magazin, câte produse va avea?",
           source: "https://cab-it.ro/preturi/",
           actions: [{ label: "Vezi prețurile", href: "/preturi/", kind: "link" }],
@@ -1225,7 +1234,7 @@
           intent: "ads_general"
         },
         ads_price: {
-          text: "Administrarea campaniilor Google Ads pornește de la 649 lei pe lună, fără TVA. Bugetul plătit către Google și eventualele servicii terțe sunt separate. Oferta finală depinde de numărul campaniilor, piețele vizate, tracking și complexitatea contului.",
+          text: "Administrarea campaniilor Google Ads pornește {{price:ads:full}}, fără TVA. Bugetul plătit către Google și eventualele servicii terțe sunt separate. Oferta finală depinde de numărul campaniilor, piețele vizate, tracking și complexitatea contului.",
           followup: "Ce serviciu sau produs vrei să promovezi și în ce localitate?",
           source: "https://cab-it.ro/preturi/",
           actions: [{ label: "Vezi prețurile", href: "/preturi/", kind: "link" }],

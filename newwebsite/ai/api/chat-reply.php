@@ -220,6 +220,24 @@ function cabit_ai_intent_json_map(): array
         'local_relevance' => '',
         'compliance_note' => '',
     ];
+    $map['latest_project'] = [
+        'intent' => 'latest_project',
+        'category' => 'Portofoliu',
+        'title' => 'Cel mai recent proiect CAB-IT',
+        'canonical_answer_long' => 'Cel mai recent proiect publicat de CAB-IT este G-Shop – Reparații Trotinete București: un website custom pentru service de trotinete electrice în București și Ilfov. Am realizat designul responsive, arhitectura SEO locală, organizarea serviciilor și simptomelor, procesul de reparație, zonele, mărcile compatibile, întrebările frecvente și datele structurate. Clientul a optat pentru integrarea cu WhatsApp, iar formularul de diagnostic pregătește un mesaj cu marca, modelul, zona și problema observată, astfel încât solicitarea să continue direct într-o conversație utilă.',
+        'follow_up' => 'Poți deschide studiul de caz sau website-ul live din butoanele de mai jos.',
+        'facts' => 'G-Shop – Reparații Trotinete București este cel mai recent proiect publicat; web design custom; SEO tehnic și local; București și Ilfov; servicii și simptome; proces de reparație; mărci compatibile; FAQ; date structurate; formular de diagnostic; integrare WhatsApp aleasă de client.',
+        'response_rule' => 'Răspunde direct cu G-Shop – Reparații Trotinete București și pune în evidență web designul, SEO local și integrarea WhatsApp aleasă de client. Explică faptul că formularul pregătește un mesaj structurat, fără să inventezi rezultate comerciale sau poziții în motoarele de căutare.',
+        'risk' => 'low',
+        'retrieval_strategy' => 'cab_it_official',
+        'source_url' => 'https://cab-it.ro/portofoliu/gshop-reparatii-trotinete-bucuresti/',
+        'tags' => 'ultimul proiect,cel mai recent proiect,proiect nou,g-shop,gshop,reparatii trotinete bucuresti,service trotinete,seo local,integrare whatsapp,formular whatsapp,portofoliu,studiu de caz',
+        'industry_id' => '',
+        'industry' => 'Service și reparații trotinete electrice',
+        'topic' => 'Web design, SEO local și integrare WhatsApp',
+        'local_relevance' => 'București și Ilfov',
+        'compliance_note' => '',
+    ];
     return $map;
 }
 
@@ -604,6 +622,12 @@ function cabit_ai_rule_intent(string $message, array $history): ?string
 {
     $current = cabit_ai_searchable_text($message);
     $previousAssistant = cabit_ai_searchable_text(cabit_ai_previous_assistant_message($history));
+    $asksForLatestProject = preg_match('/\b(?:care|ce)\b.{0,50}\b(?:cel mai recent|ultimul|cel mai nou)\b.{0,30}\b(?:proiect|proiectul|studiu de caz)\b/u', $current) === 1
+        || preg_match('/\b(?:cel mai recent|ultimul|cel mai nou)\s+(?:proiect|proiectul|studiu de caz)\b/u', $current) === 1
+        || preg_match('/\b(?:proiect|proiectul|studiu de caz|studiul de caz)\b.{0,50}\b(?:cel mai recent|ultimul|cel mai nou)\b/u', $current) === 1;
+    if ($asksForLatestProject) {
+        return 'latest_project';
+    }
     $asksAboutCabit = preg_match('/\b(?:cine|ce)\s+(?:mai\s+)?(?:este|e)\s+(?:compania\s+)?(?:cab it|cabit)\b/u', $current) === 1
         || preg_match('/\b(?:despre|prezinta|descrie)\s+(?:compania\s+)?(?:cab it|cabit)\b/u', $current) === 1
         || preg_match('/\bcu\s+ce\s+se\s+ocupa\s+(?:cab it|cabit)\b/u', $current) === 1;
@@ -1936,6 +1960,54 @@ function cabit_ai_preferred_article_url(string $intent, string $activeSubject, s
     if ($isIndexingProblem) {
         return 'https://cab-it.ro/blog/url-is-not-on-google-in-search-console-cum-afli-motivul-fara-sa-ceri-indexare-la-intamplare/';
     }
+
+    // Route explicit editorial searches to the narrowest matching guide before
+    // applying the generic subject fallback below. This keeps recently published
+    // specialist articles discoverable through the assistant, not only through
+    // the visual blog search.
+    $editorialRoutes = [
+        [
+            '/\b(?:redesign|refacere)\b/u',
+            '/\b(?:trafic|pierder|seo|migrar|poziti|ranking)/u',
+            'https://cab-it.ro/blog/redesign-pentru-un-site-vechi-care-inca-aduce-trafic-redesign-site-cu-trafic/',
+        ],
+        [
+            '/\b(?:redesign|refacere)\b/u',
+            '/\b(?:mobil|telefon|smartphone)/u',
+            'https://cab-it.ro/blog/redesign-pentru-mobil-redesign-site-mobil/',
+        ],
+        [
+            '/\b(?:redesign|refacere)\b/u',
+            '/\b(?:checkout|cos|finalizar)/u',
+            'https://cab-it.ro/blog/redesign-checkout-magazin-online-redesign-checkout-magazin-online/',
+        ],
+        [
+            '/\b(?:redesign|refacere|mutare)\b/u',
+            '/\b(?:hosting|downtime|server)/u',
+            'https://cab-it.ro/blog/redesign-website-cu-schimbare-de-hosting-redesign-website-schimbare-hosting/',
+        ],
+        [
+            '/\b(?:redesign|refacere)\b/u',
+            '/\b(?:rezerv|program|booking|calendar)/u',
+            'https://cab-it.ro/blog/redesign-pentru-un-site-cu-rezervari-sau-programari-redesign-site-rezervari/',
+        ],
+        [
+            '/\b(?:audit)\b/u',
+            '/\b(?:continut|redesign|pagin)/u',
+            'https://cab-it.ro/blog/audit-de-continut-inainte-de-redesign-audit-continut-redesign/',
+        ],
+        [
+            '/\b(?:website|site)\b/u',
+            '/\b(?:abonament|recurent)/u',
+            'https://cab-it.ro/blog/website-cu-abonamente-si-plati-recurente-website-abonamente-plati-recurente/',
+        ],
+    ];
+    foreach ($editorialRoutes as [$subjectPattern, $detailPattern, $url]) {
+        if (preg_match($subjectPattern, $searchable) === 1 && preg_match($detailPattern, $searchable) === 1) {
+            return $url;
+        }
+    }
+
     if (str_contains($intent, 'website') || $activeSubject === 'website') {
         return 'https://cab-it.ro/blog/creare-site-web-pentru-firme/';
     }
@@ -2004,12 +2076,12 @@ function cabit_ai_product_count(string $message, array $history): ?int
 function cabit_ai_ecommerce_tier(?int $productCount): array
 {
     if ($productCount !== null && $productCount > 500) {
-        return ['label' => 'peste 500 de produse', 'price' => '3.199 lei, fără TVA', 'range' => 'over_500'];
+        return ['label' => 'peste 500 de produse', 'price' => '{{price:shoplarge:full}}, fără TVA', 'range' => 'over_500'];
     }
-    if ($productCount !== null && $productCount >= 100) {
-        return ['label' => 'între 100 și 500 de produse', 'price' => '2.399 lei, fără TVA', 'range' => '100_500'];
+    if ($productCount !== null && $productCount > 100) {
+        return ['label' => 'între 101 și 500 de produse', 'price' => '{{price:shop500:full}}, fără TVA', 'range' => '100_500'];
     }
-    return ['label' => 'sub 100 de produse', 'price' => '1.799 lei, fără TVA', 'range' => 'under_100'];
+    return ['label' => 'până la 100 de produse', 'price' => '{{price:shop:full}}, fără TVA', 'range' => 'under_100'];
 }
 
 /**
@@ -2053,6 +2125,11 @@ function cabit_ai_reply_actions(string $intent): array
     }
     if ($intent === 'website_portfolio') {
         return [
+            ['type' => 'link', 'label' => 'G-Shop – Reparații Trotinete', 'href' => 'https://gshop-trotinete.ro/'],
+            ['type' => 'link', 'label' => 'Reparații Calculatoare București', 'href' => 'https://reparatiicalculatoare-bucuresti.ro/'],
+            ['type' => 'link', 'label' => 'AlinBughius.ro', 'href' => 'https://alinbughius.ro'],
+            ['type' => 'link', 'label' => 'ARRA Events', 'href' => 'https://arraeventsbymonicatrif.ro'],
+            ['type' => 'link', 'label' => 'UncleShu.ro', 'href' => 'https://uncleshu.ro'],
             ['type' => 'link', 'label' => 'IFY.ro', 'href' => 'https://ify.ro'],
             ['type' => 'link', 'label' => 'Maison Bébé', 'href' => 'https://maison-bebe.ro'],
             ['type' => 'link', 'label' => 'Auto La Domiciliu', 'href' => 'https://autoladomiciliu.ro'],
@@ -2062,6 +2139,12 @@ function cabit_ai_reply_actions(string $intent): array
             ['type' => 'link', 'label' => 'Lael Fashion', 'href' => 'https://laelfashion.ro'],
             ['type' => 'link', 'label' => 'Bilka Sistem', 'href' => 'https://bilka-sistem.ro'],
             ['type' => 'source', 'label' => 'Toate studiile de caz', 'href' => 'https://cab-it.ro/portofoliu/'],
+        ];
+    }
+    if ($intent === 'latest_project') {
+        return [
+            ['type' => 'source', 'label' => 'Vezi studiul de caz', 'href' => 'https://cab-it.ro/portofoliu/gshop-reparatii-trotinete-bucuresti/'],
+            ['type' => 'link', 'label' => 'Deschide website-ul', 'href' => 'https://gshop-trotinete.ro/'],
         ];
     }
     return [];
@@ -2242,6 +2325,36 @@ $intentHint = $payload['intent_hint'] ?? null;
 if ($intentHint !== null) {
     if (!is_string($intentHint) || !preg_match('/^[a-z0-9_]{2,64}$/', $intentHint)) {
         cabit_ai_error(422, 'invalid_intent_hint', 'Sugestia de intenție nu este validă.');
+    }
+}
+
+// Explicit questions about visiting CAB-IT must outrank unrelated conversation history.
+$businessQuestion = cabit_ai_searchable_text($message);
+$asksOffice = preg_match('/\b(?:adresa|sediu|sediul|locatie|locatia)\b.*\b(?:cab it|cabit|vostru|voastra)\b|\b(?:cab it|cabit)\b.*\b(?:adresa|sediu|sediul|locatie)\b|\b(?:pot|putem|vreau sa)\s+(?:veni|venim|vin)\b.*\b(?:sediu|sediul|voi)\b|\bunde\s+(?:va gasesc|sunteti|primiti clienti)\b/u', $businessQuestion) === 1;
+$asksHours = preg_match('/^(?:care (?:este|e) |ce |aveti |cum este )?(?:program(?:ul)? (?:de lucru|vostru)|orar(?:ul)? vostru)\b|\b(?:cab it|cabit)\b.*\b(?:program|orar|nonstop)\b|\b(?:sunteti|lucrati|raspundeti)\s+(?:nonstop|24 7|in weekend|sambata|duminica)\b/u', $businessQuestion) === 1;
+$asksOwnImplementation = preg_match('/\b(?:site ul meu|website ul meu|firma mea|afacerea mea|afisez|integrez|automatizez|implementez|schema|google maps)\b/u', $businessQuestion) === 1;
+if (($asksOffice || $asksHours) && !$asksOwnImplementation && !$explicitArticleRequest) {
+    $factsByKey = [];
+    foreach (cabit_ai_commercial_facts() as $fact) {
+        $factsByKey[$fact['key']] = $fact;
+    }
+    $keys = $asksOffice ? ['service_delivery', 'working_hours'] : ['working_hours', 'service_delivery'];
+    if (!empty($factsByKey['service_delivery']['value']) && !empty($factsByKey['working_hours']['value'])) {
+        $text = implode("\n\n", array_map(static fn (string $key): string => $factsByKey[$key]['value'], $keys));
+        $source = $factsByKey['service_delivery']['source_url'];
+        $reply = [
+            'text' => $text, 'answer' => $text, 'intent' => 'contact', 'title' => 'Întâlniri și program CAB-IT',
+            'source' => ['label' => 'Contact CAB-IT', 'url' => $source], 'source_url' => $source,
+            'confidence' => 1, 'followup' => 'Stabilește întâlnirea cu echipa înainte de vizită.',
+            'use_local_model' => false, 'match_type' => 'verified_business_facts',
+            'context' => ['canonical_answer' => $text, 'retrieval_fragments' => array_map(static fn (string $key): array => [
+                'priority' => 100, 'source_type' => 'commercial_core', 'source_url' => $factsByKey[$key]['source_url'],
+                'title' => 'Contact CAB-IT', 'heading' => $key, 'text' => $factsByKey[$key]['value'],
+            ], $keys)],
+            'actions' => [['type' => 'link', 'kind' => 'link', 'label' => 'Vezi datele de contact', 'href' => $source]],
+        ];
+        cabit_ai_json_response(200, trim((string) ($_SERVER['HTTP_X_CABIT_COMPACT'] ?? '')) === '1'
+            ? ['ok' => true, 'reply' => $reply] : array_merge(['ok' => true, 'reply' => $reply], $reply));
     }
 }
 
@@ -2729,10 +2842,10 @@ if (($reply['intent'] ?? '') === 'contact') {
 
 if (($reply['intent'] ?? '') === 'website_price') {
     $reply['text'] = $reply['answer'] = "Prețurile publice CAB-IT pentru crearea website-urilor sunt:\n\n"
-        . "• Website de prezentare: de la 999 lei, fără TVA — până la 5 pagini, design responsive, structură SEO de bază, formular și administrare.\n"
-        . "• Magazin online cu mai puțin de 100 de produse: de la 1.799 lei, fără TVA.\n"
-        . "• Magazin online cu 100–500 de produse: de la 2.399 lei, fără TVA.\n"
-        . "• Magazin online cu peste 500 de produse: de la 3.199 lei, fără TVA.\n\n"
+        . "• Website de prezentare: {{price:website:full}}, fără TVA — până la 5 pagini, design responsive, structură SEO de bază, formular și administrare.\n"
+        . "• Magazin online cu până la 100 de produse: {{price:shop:full}}, fără TVA.\n"
+        . "• Magazin online cu 101–500 de produse: {{price:shop500:full}}, fără TVA.\n"
+        . "• Magazin online cu peste 500 de produse: {{price:shoplarge:full}}, fără TVA.\n\n"
         . 'Acestea sunt praguri de pornire; integrările, importul de produse, variantele, funcționalitățile speciale și complexitatea pot modifica oferta finală.';
     $reply['followup'] = 'Ai nevoie de un site de prezentare sau de un magazin online și, dacă este magazin, câte produse va avea?';
     $reply['actions'] = [['type' => 'source', 'label' => 'Vezi toate prețurile', 'href' => 'https://cab-it.ro/preturi/']];
@@ -2898,7 +3011,7 @@ if (($reply['intent'] ?? '') === 'ecommerce_general' && ($reply['match_type'] ??
 
 if (in_array((string) ($reply['intent'] ?? ''), ['ecommerce_price', 'ecommerce_products'], true)) {
     if ($productCount === null) {
-        $reply['text'] = $reply['answer'] = 'Pentru un magazin online, prețul pornește de la 1.799 lei fără TVA pentru un catalog sub 100 de produse, de la 2.399 lei fără TVA pentru 100–500 de produse și de la 3.199 lei fără TVA pentru peste 500 de produse. Integrările, importul, variantele și funcționalitățile speciale pot modifica oferta finală.';
+        $reply['text'] = $reply['answer'] = 'Pentru un magazin online, prețul pornește {{price:shop:full}} fără TVA pentru un catalog până la 100 de produse, {{price:shop500:full}} fără TVA pentru 101–500 de produse și {{price:shoplarge:full}} fără TVA pentru peste 500 de produse. Integrările, importul, variantele și funcționalitățile speciale pot modifica oferta finală.';
     } else {
         $reply['text'] = $reply['answer'] = 'Pentru catalogul indicat, de ' . $productCount . ' de produse, pachetul CAB-IT pornește de la ' . $ecommerceTier['price'] . '. Acest prag corespunde intervalului „' . $ecommerceTier['label'] . '”; integrările, importul, variantele și funcționalitățile speciale pot modifica oferta finală.';
     }
@@ -2945,6 +3058,11 @@ if ($asksWebsiteProblemsForDomain) {
 
 if (($reply['intent'] ?? '') === 'website_portfolio') {
     $portfolioProjects = [
+        ['name' => 'G-Shop – Reparații Trotinete București', 'description' => 'website custom pentru service de trotinete electrice, cu SEO local, formular de diagnostic și integrare WhatsApp', 'groups' => ['presentation', 'marketing']],
+        ['name' => 'Reparații Calculatoare București', 'description' => 'website custom pentru service IT, cu SEO local și structură pentru motoare de căutare și sisteme AI', 'groups' => ['presentation', 'marketing']],
+        ['name' => 'AlinBughius.ro', 'description' => 'website cu programări online, calendar, CRM personalizat, evidență financiară și automatizări Excel', 'groups' => ['presentation']],
+        ['name' => 'ARRA Events', 'description' => 'website premium pentru organizare de evenimente, cu galerii, videoclipuri autoplay și contact prin WhatsApp', 'groups' => ['presentation']],
+        ['name' => 'UncleShu.ro', 'description' => 'website de prezentare, SEO și panou de administrare pentru meniu, galerie și datele restaurantului', 'groups' => ['presentation', 'marketing']],
         ['name' => 'IFY.ro', 'description' => 'magazin online pentru produse printate 3D', 'groups' => ['ecommerce']],
         ['name' => 'Maison Bébé', 'description' => 'magazin online pentru un boutique premium', 'groups' => ['ecommerce']],
         ['name' => 'Auto La Domiciliu', 'description' => 'website de servicii, SEO și campanii plătite', 'groups' => ['presentation', 'marketing']],
@@ -3089,8 +3207,8 @@ if ($asksAboutShopify) {
     $reply['title'] = 'Website pe Shopify';
     $reply['text'] = $reply['answer'] = 'Da, CAB-IT poate realiza un website pe Shopify. Platforma este potrivită în special pentru un magazin online în care vrei să administrezi simplu produsele, comenzile, plățile și livrarea. Înainte de implementare stabilim catalogul, variantele de produs, metodele de plată, curierii și integrările necesare, apoi alegem dacă este suficientă o temă configurată corect sau proiectul are nevoie de personalizare.';
     $reply['followup'] = 'Este un magazin online nou sau ai deja un cont Shopify și aproximativ câte produse vei avea?';
-    $reply['source'] = ['label' => 'Creare website CAB-IT', 'url' => 'https://cab-it.ro/servicii/creare-site-web/'];
-    $reply['source_url'] = 'https://cab-it.ro/servicii/creare-site-web/';
+    $reply['source'] = ['label' => 'Creare magazin online CAB-IT', 'url' => 'https://cab-it.ro/servicii/creare-magazin-online/'];
+    $reply['source_url'] = 'https://cab-it.ro/servicii/creare-magazin-online/';
     $reply['actions'] = [];
     $reply['confidence'] = 0.99;
     $reply['match_type'] = 'platform_capability';
@@ -3206,7 +3324,7 @@ if ($needsSpecialistBecauseUnclear) {
 $siteFragments = [];
 $preferredArticleFragment = null;
 $includeOfficialReference = false;
-$siteSearchExcludedIntents = ['contact', 'website_price', 'pricing_general', 'ads_price', 'ecommerce_price', 'ecommerce_brief_ready', 'conversation_repair', 'not_sure'];
+$siteSearchExcludedIntents = ['contact', 'latest_project', 'website_portfolio', 'website_price', 'pricing_general', 'ads_price', 'ecommerce_price', 'ecommerce_brief_ready', 'conversation_repair', 'not_sure'];
 $skipSiteSearch = in_array((string) ($reply['intent'] ?? ''), $siteSearchExcludedIntents, true)
     || ($reply['match_type'] ?? '') === 'specialist_handoff_unclear';
 if ($pdo instanceof PDO && !$skipSiteSearch) {

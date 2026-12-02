@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/cabit-cms/config.php';
+require_once dirname(__DIR__, 2) . '/cabit-cms/pricing-runtime.php';
 
 const CABIT_AI_API_MAX_JSON_BYTES = 524288;
 const CABIT_AI_CONVERSATION_MAX_BYTES = 393216;
@@ -27,7 +28,7 @@ function cabit_ai_json_response(int $status, array $payload): never
     http_response_code($status);
     try {
         echo json_encode(
-            $payload,
+            cabit_resolve_price_tokens($payload),
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR
         );
     } catch (JsonException) {
