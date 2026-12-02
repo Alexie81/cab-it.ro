@@ -1,0 +1,41 @@
+Creează un afiș publicitar final pentru CAB-IT Expert, în română, destinat rețelelor sociale și unei știri de pe cab-it.ro. Nu livra doar o descriere sau un mockup de afiș pe perete; vreau imaginea finală, exportabilă.
+
+CONCEPT: „Rezervă acum. Începe 2027 cu un avantaj.”
+O campanie de Ziua Națională pentru antreprenori și firme: reducere de 10%, avans acum și implementare în ianuarie 2027. Aspect luminos, premium, inspirat de claritatea Apple și de suprafețele Google Material, păstrând identitatea CAB-IT. Fără sigle Apple sau Google, fără interfețe copiate.
+
+REFERINȚE
+Website: https://cab-it.ro/
+Logo original: https://cab-it.ro/img/logo_home.png
+Folosește logo-ul original intact: nu redesena literele, nu schimba proporțiile sau culorile. Dacă nu poți accesa imaginea, cere încărcarea fișierului; nu inventa o siglă. Folosește site-ul pentru paletă și textură, nu ca fotografie de fundal.
+
+DIRECȚIE VIZUALĂ
+Fundal alb cald, cu o textură fină, satinată, aproape imperceptibilă; degradeuri foarte discrete verde petrol și albastru rece, precum website-ul CAB-IT. Carduri translucide cu contur fin, colțuri generoase, umbre mici și mult spațiu liber. Text bleumarin închis, foarte lizibil.
+Adaugă o singură panglică realistă, elegantă, tricoloră, în ordinea albastru-galben-roșu. Sărbătorește Ziua Națională fără să aglomerezi afișul. Fără căciulițe, fulgi, brazi sau artificii: aceasta este oferta de Ziua Națională.
+„−10%” este punctul vizual dominant, cu minus real și cifre mari. Poate avea un volum subtil, dar fără luciu exagerat. Plafonul trebuie să se vadă imediat sub procent, nu ascuns în subsol.
+O ilustrație secundară discretă poate reuni o fereastră de website și un telefon cu un magazin online stilizat. Fără texte fictive în ecrane, grafice cu rezultate inventate sau promisiuni de vânzări. Elementele digitale susțin mesajul, nu concurează cu reducerea.
+
+TEXT EXACT ȘI IERARHIE
+1. Logo CAB-IT Expert, sus, cu margini suficiente.
+2. Etichetă mică: „OFERTA DE ZIUA NAȚIONALĂ”
+3. Mesaj dominant: „−10%”
+4. Imediat sub procent: „Până la 500 lei reducere / proiect”
+5. Titlu: „Rezervă acum. Începe 2027 cu un avantaj.”
+6. Mesaj de rezervare: „Plătești avansul acum. Implementăm în ianuarie 2027.”
+7. Trei beneficii scurte, în carduri cu iconițe fine:
+   „Prezintă-ți afacerea online”
+   „Pregătește magazinul pentru comenzi”
+   „Simplifică munca prin automatizări”
+8. Linie discretă de servicii: „Website • Magazin online • SEO • Reclame • Automatizări”
+9. CTA vizual: „Sună și rezervă oferta”
+10. Contact: „0771 532 949” și „cab-it.ro”
+11. Condiții, cu font mic dar lizibil: „Maximum 500 lei reducere pe proiect. Pentru abonamente: prima perioadă de facturare. Bugetele media și costurile terțe sunt excluse. Avansul și calendarul se confirmă înainte de plată. Condiții pe cab-it.ro.”
+
+ADAPTĂRI
+Livrează aceeași identitate în trei compoziții, refăcând așezarea, nu doar decupând:
+• 1080 × 1350 px: postare Facebook / Instagram, varianta principală.
+• 1080 × 1920 px: Story; păstrează logo-ul, oferta, CTA și condițiile departe de zonele acoperite de interfața aplicației.
+• 1600 × 900 px: imagine pentru știrea CAB-IT; textul în stânga, ilustrația în dreapta. Poți comprima beneficiile într-o linie, păstrând procentul, plafonul, mesajul despre avans și ianuarie, contactul și condițiile.
+
+REGULI DE CALITATE
+Diacritice românești corecte, contrast bun, fără text deformat și fără paragrafe lungi. Afisul trebuie să se înțeleagă în câteva secunde, inclusiv micșorat pe telefon. Nu adăuga termene-limită, „ultimele locuri”, procent al avansului, comenzi garantate, „numărul 1”, „gratuit” sau alte promisiuni care nu apar în brief. Nu transforma 500 lei în valoare de proiect: reprezintă reducerea maximă. Anul implementării este 2027.
+Exportă PNG de calitate și WebP optimizat, plus fișierul editabil dacă aplicația îl permite. Verifică textele înainte de export.

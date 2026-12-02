@@ -45,7 +45,8 @@ function cabit_offer_payload(string $path,?array $offers=null,?int $now=null):ar
     $now??=time();$offers??=cabit_offer_public_rows($now);$base=cabit_public_prices();$effective=cabit_offer_effective_prices($offers);$catalog=$effective['prices'];$blocks=cabit_offer_manifest()[cabit_offer_page_file($path)]??[];$fragments=[];$baseFragments=[];
     foreach($blocks as $block){$fragments[$block['id']]=cms_price_render_block($block,$catalog);$baseFragments[$block['id']]=cms_price_render_block($block,$base);}
     $deadlines=array_values(array_filter(array_map(static fn($o)=>cabit_offer_time($o['ends_at']),$offers),static fn($v)=>$v!==null));
-    return ['now'=>$now,'expires'=>$deadlines?min($deadlines):null,'offers'=>array_map('cabit_offer_projection',$offers),'fragments'=>$fragments,'base_fragments'=>$baseFragments,'prices'=>$catalog,'base_prices'=>$base,'conversion_unavailable'=>$effective['unavailable']];
+    require_once __DIR__.'/offers-discovery.php';
+    return ['now'=>$now,'expires'=>$deadlines?min($deadlines):null,'offers'=>array_map('cabit_offer_projection',$offers),'fragments'=>$fragments,'base_fragments'=>$baseFragments,'prices'=>$catalog,'base_prices'=>$base,'conversion_unavailable'=>$effective['unavailable'],'structured_data'=>cabit_offer_structured_data($path,$offers,$catalog,$now)];
 }
 function cabit_offer_replace_blocks(string $html,array $fragments):string
 {
@@ -58,7 +59,8 @@ function cabit_offer_render_page(string $html,string $path):string
     $html=preg_replace('~(/assets/js/(?:price-currency|shop-package-picker)\.js)(?:\?[^"\']*)?~','$1?v=20261202-offers1',$html);
     try{$payload=cabit_offer_payload($path);$html=cabit_offer_replace_blocks($html,$payload['fragments']);
         $json=json_encode($payload,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_THROW_ON_ERROR);
-        $html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/offers.css?v=1"><script type="application/json" id="cabit-offers-state">'.$json.'</script></head>',$html);
+        $schema=$payload['structured_data']?'<script type="application/ld+json" id="cabit-offers-schema">'.json_encode($payload['structured_data'],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_THROW_ON_ERROR).'</script>':'';
+        $html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/offers.css?v=20261202-price2"><script type="application/json" id="cabit-offers-state">'.$json.'</script>'.$schema.'</head>',$html);
     }catch(Throwable $e){error_log('Offer rendering unavailable: '.$e->getMessage());}
     return $html;
 }

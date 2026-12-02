@@ -60,11 +60,12 @@
     saved.forEach(([name,value])=>document.querySelectorAll('[data-shop-package] input').forEach(n=>{if(n.name===name&&n.value===value)n.checked=true;}));
     document.dispatchEvent(new CustomEvent('cabit:prices-updated'));
   }
-  function clear(){observer?.disconnect();resize?.disconnect();pieces.splice(0).forEach(n=>n.remove());document.querySelector('.next-header')?.classList.remove('co-bar-visible','co-bar-static');closeModal();}
+  function clear(){observer?.disconnect();resize?.disconnect();pieces.splice(0).forEach(n=>n.remove());document.querySelector('#cabit-offers-schema')?.remove();document.querySelector('.next-header')?.classList.remove('co-bar-visible','co-bar-static');closeModal();}
   function render(payload,{preview=false,path=location.pathname}={}){
     if(payload!==state)clockOffset=payload.now*1000-Date.now();state=payload;clearTimeout(timer);
-    const next=JSON.stringify([payload.offers,payload.fragments,payload.prices,document.documentElement.dataset.displayMode,!!window.CabitSeasonalArtwork,path]);
+    const next=JSON.stringify([payload.offers,payload.fragments,payload.prices,payload.structured_data,document.documentElement.dataset.displayMode,!!window.CabitSeasonalArtwork,path]);
     if(signature!==next){clear();signature=next;applyFragments(payload.fragments);
+      if(!preview&&payload.structured_data?.['@graph']?.length){const schema=document.createElement('script');schema.type='application/ld+json';schema.id='cabit-offers-schema';schema.textContent=JSON.stringify(payload.structured_data);document.head.append(schema);}
       document.dispatchEvent(new CustomEvent('cabit:prices-catalog',{detail:payload.prices}));
       const header=document.querySelector('.next-header');const footer=document.querySelector('.next-footer,footer');
       payload.offers.forEach(o=>{
@@ -92,7 +93,7 @@
   window.CabitOffers={render,showModal,closeModal,resolveTheme:theme};
   window.addEventListener('cabit:display-mode',()=>{if(state)render(state,{preview:!!window.__CABIT_OFFER_PREVIEW__,path:window.__CABIT_OFFER_PREVIEW_PATH__||location.pathname});});
   if(window.__CABIT_OFFER_PREVIEW__){render(window.__CABIT_OFFER_PREVIEW__,{preview:true,path:window.__CABIT_OFFER_PREVIEW_PATH__||'/'});return;}
-  if(!document.querySelector('link[href*="/offers.css"]')){const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/offers.css?v=1';document.head.append(style);}
+  const offerStyles=document.querySelector('link[href*="/offers.css"]');if(offerStyles){offerStyles.href='/assets/css/offers.css?v=20261202-price2';}else{const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/offers.css?v=20261202-price2';document.head.append(style);}
   const initial=document.querySelector('#cabit-offers-state');if(initial){try{render(JSON.parse(initial.textContent));}catch(_){}}
   refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);
   if('BroadcastChannel' in window){const changes=new BroadcastChannel('cabit-offers');changes.onmessage=resume;}

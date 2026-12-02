@@ -3549,6 +3549,8 @@ $reply['context']['conversation_understanding'] = $conversationUnderstanding;
 $reply['context']['conversation_history'] = $history;
 $reply['use_local_model'] = false;
 $compactResponse = trim((string) ($_SERVER['HTTP_X_CABIT_COMPACT'] ?? '')) === '1';
+require_once __DIR__.'/../../cabit-cms/offers-discovery.php';
+$reply = cabit_offer_assistant_reply($reply, $message);
 cabit_ai_json_response(200, $compactResponse
     ? ['ok' => true, 'reply' => $reply]
     : array_merge(['ok' => true, 'reply' => $reply], $reply));
