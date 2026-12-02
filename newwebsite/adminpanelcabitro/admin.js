@@ -390,7 +390,7 @@
     var action = value(form, "action");
     var checks = [];
 
-    if (action === "save_article") {
+    if (action === "save_article" || action === "save_editorial") {
       checks = [
         ["title", 3, "Titlul articolului trebuie să aibă cel puțin 3 caractere."],
         ["seo_title", 10, "SEO Title trebuie să aibă cel puțin 10 caractere."],

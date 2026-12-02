@@ -5,10 +5,10 @@ require_once __DIR__ . '/blog-chronology.php';
 
 const CABIT_EDITORIAL_DIR = __DIR__ . '/../storage/editorial-december-2026';
 
-function cabit_editorial_posts(?int $at = null): array
+function cabit_editorial_posts(?int $at = null, string $directory = CABIT_EDITORIAL_DIR): array
 {
     $at ??= time();
-    $path = CABIT_EDITORIAL_DIR . '/schedule.json';
+    $path = $directory . '/schedule.json';
     if (!is_file($path)) {
         return [];
     }
@@ -19,7 +19,8 @@ function cabit_editorial_posts(?int $at = null): array
             $published[$post['slug']] = $post;
         }
     }
-    return array_reverse($published, true);
+    uasort($published, static fn(array $a, array $b): int => (int)$b['publish_at'] <=> (int)$a['publish_at']);
+    return $published;
 }
 
 function cabit_editorial_blog_entries(array $existing, array $posts): array

@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../cabit-cms/articles-list.php';
+function verify(bool $pass,string $message):void{if(!$pass)throw new RuntimeException($message);echo "PASS: $message\n";}
+$pdo=new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+$pdo->exec('CREATE TABLE articles(id INTEGER,title TEXT,seo_title TEXT,slug TEXT,excerpt TEXT,meta_description TEXT,cover_image TEXT,date_published TEXT,seo_metadata TEXT)');
+$insert=$pdo->prepare('INSERT INTO articles VALUES(?,?,?,?,?,?,?,?,?)');
+$insert->execute([1,'Magazin online cu produse','Magazin','magazin','Configurare checkout și vânzări','','','2026-09-29','{"cluster":"Creare website"}']);
+$insert->execute([2,'Versiune veche','Vechi','recent','','','','2026-09-01','{}']);
+$schedule=[];foreach([['recent','2026-12-02T09:15:00+02:00'],['viitor','2026-12-02T13:40:00+02:00']] as [$slug,$date])$schedule[]=['slug'=>$slug,'publish_at'=>strtotime($date),'search'=>['title'=>'ChatGPT pentru firme','description'=>'Inteligență artificială și servicii','excerpt'=>'Recomandări AI','date'=>$date,'cluster'=>'AI Search','keywords'=>['ChatGPT']]];
+$now=strtotime('2026-12-02T11:00:00+02:00');$library=cms_article_library($pdo,$schedule,$now);
+verify(count($library)===3,'Calendar and database are deduplicated by slug');
+$list=cms_articles_list($library,['status'=>'published'],$now);
+verify($list['total']===2&&$list['rows'][0]['slug']==='recent','Newest published editorial article is first');
+verify($list['counts']['scheduled']===1,'Future article remains scheduled');
+$scheduled=cms_articles_list($library,['q'=>'articole programate despre inteligența artificială'],$now);
+verify($scheduled['total']===1&&$scheduled['rows'][0]['slug']==='viitor','Natural-language status and AI synonym search');
+verify(cms_articles_list($library,['q'=>'ecommerce'],$now)['total']===1,'Topic synonym matches without exact title');
+verify(cms_articles_list($library,['q'=>'magazn'],$now)['total']===1,'Small typing error is tolerated');
+verify(cms_articles_list($library,['q'=>'zzzxxy inexistente'],$now)['total']===0,'Unmatched query produces honest empty state');
+verify(cms_articles_list($library,[],$now)['total']===3,'Default list contains all published and scheduled articles');
+verify(cms_articles_list($library,['period'=>'today','status'=>'published'],$now)['total']===1,'Today filter uses publication date');
+verify(cms_articles_list($library,['period'=>'custom','from'=>'2026-09-29','until'=>'2026-09-29'],$now)['total']===1,'Custom date boundaries are inclusive');
+verify(cms_articles_list($library,['topic'=>'AI Search','status'=>'published'],$now)['total']===1,'Topic filter composes with status');
+verify(cms_articles_list($library,['page'=>999,'per_page'=>999],$now)['page']===1,'Pagination is bounded');
+verify(cms_articles_list(cms_article_library($pdo,$schedule,strtotime('2026-12-02T14:00:00+02:00')),[],strtotime('2026-12-02T14:00:00+02:00'))['counts']['scheduled']===0,'Due articles move automatically into published list');
+verify((int)$pdo->query('SELECT COUNT(*) FROM articles')->fetchColumn()===2,'List never mutates CMS content or publication schedule');
+$real=new PDO('sqlite:'.__DIR__.'/../storage/cabit-cms.sqlite',null,null,[PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+$realList=cms_articles_list(cms_article_library($real),[]);
+echo 'Local library: '.json_encode($realList['counts'])."; newest: ".$realList['rows'][0]['slug']."\n";
