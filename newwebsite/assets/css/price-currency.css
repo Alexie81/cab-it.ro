@@ -1,0 +1,21 @@
+cabit-money{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
+.cabit-currency{--currency-ink:#17423f;--currency-muted:#526b70;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;width:100%;margin:22px 0 28px;padding:12px 16px;border:1px solid #d5e5e5;border-radius:22px;background:linear-gradient(125deg,#fff 5%,#f1f8f8 100%);box-shadow:0 3px 12px #163f4805;color:var(--currency-ink);font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:relative;text-align:left}
+.cabit-currency-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.cabit-currency-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:11px;background:#e4f2ee;color:#087e6f}
+.cabit-currency-label{font-size:13px;font-weight:600;white-space:nowrap}
+.cabit-currency-switch{display:flex;padding:4px;gap:3px;border-radius:15px;background:#e5efee;isolation:isolate}
+.cabit-currency .cabit-currency-switch button{appearance:none;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:11px;padding:9px 13px;min-height:44px;min-width:52px;background:transparent;box-shadow:none;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#526b70;cursor:pointer;transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .18s ease;touch-action:manipulation;white-space:nowrap}
+.cabit-currency .cabit-currency-switch button small{font-size:10px;font-weight:500;opacity:.75}
+.cabit-currency .cabit-currency-switch button[aria-pressed=true]{background:#fff;color:#006e61;box-shadow:0 2px 6px #245e5320;border-color:#fff}
+.cabit-currency .cabit-currency-switch button:not(:disabled):hover{color:#006e61}
+.cabit-currency .cabit-currency-switch button:not(:disabled):active{transform:scale(.96)}
+.cabit-currency .cabit-currency-switch button:disabled{cursor:wait;opacity:.6}
+.cabit-currency button:focus-visible,.cabit-currency summary:focus-visible{outline:2px solid #178bdf;outline-offset:3px}
+.cabit-currency-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cabit-currency.is-compact{width:fit-content;max-width:100%;padding:8px 12px;border-radius:19px;margin:12px 0 18px;gap:5px 16px}
+.cabit-currency.is-compact .cabit-currency-label{display:none}
+@media(max-width:600px){.cabit-currency{padding:10px 12px;border-radius:20px;gap:2px;margin:18px 0 22px}.cabit-currency-main{width:100%;gap:8px;display:grid;grid-template-columns:minmax(0,1fr) auto}.cabit-currency-label{font-size:12px}.cabit-currency-icon{display:none}.cabit-currency-switch{margin-left:auto}.cabit-currency .cabit-currency-switch button{padding:9px 11px}.cabit-currency.is-compact{width:100%;max-width:390px}.cabit-currency.is-compact .cabit-currency-icon{display:grid}}
+@media(max-width:360px){.cabit-currency-icon{display:none}.cabit-currency .cabit-currency-switch button{padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){.cabit-currency *{transition:none!important}}
+
+.cabit-currency.has-currency-error .cabit-currency-status{position:static;width:auto;height:auto;clip-path:none;flex-basis:100%;font-size:12px;color:#686060}

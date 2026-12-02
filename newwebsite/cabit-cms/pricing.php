@@ -80,9 +80,32 @@ function cms_price_schema_values($node,array $catalog)
 function cms_price_render_block(array $block,array $catalog): string
 {
     if($block['kind']==='schema')return '<script type="application/ld+json">'.json_encode(cms_price_schema_values($block['template'],$catalog),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP).'</script>';
-    $html=cms_price_tokens($block['template'],$catalog);
+    $html=cms_price_display_tokens($block['template'],$catalog);
     if(preg_match('/\{\{price:([a-z_0-9]+):/',$block['template'],$match)&&preg_match('/^<(p|h3|div)\b/',$html))$html=preg_replace('/^(<[a-z0-9]+)/','$1 data-cms-price-mode="'.$catalog[$match[1]]['mode'].'"',$html,1);
     return $html;
+}
+
+/** Annotate only visible amounts. Metadata, attributes and structured data retain the CMS base price. */
+function cms_price_display_tokens(string $template,array $catalog): string
+{
+    $parts=preg_split('/(<[^>]*>)/s',$template,-1,PREG_SPLIT_DELIM_CAPTURE);$raw=false;
+    foreach($parts as &$part){
+        if(str_starts_with($part,'<')){
+            if(preg_match('~^<(title|script|style|textarea)\b~i',$part))$raw=true;
+            elseif(preg_match('~^</(title|script|style|textarea)\b~i',$part))$raw=false;
+            $part=cms_price_tokens($part,$catalog);continue;
+        }
+        if($raw){$part=cms_price_tokens($part,$catalog);continue;}
+        $part=preg_replace_callback('/\{\{price:([a-z_0-9]+):(full|amount|currency)\}\}/',static function($m)use($catalog){
+            $p=$catalog[$m[1]];$text=cms_price_tokens($m[0],$catalog);
+            if($p['mode']==='quote')return $text;
+            $attrs=['id'=>$p['id'],'field'=>$m[2],'amount'=>(string)$p['amount'],'currency'=>$p['currency'],'label'=>$p['label'],'period'=>$p['period']];$html='<cabit-money';
+            foreach($attrs as $key=>$value)$html.=' data-price-'.$key.'="'.htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'"';
+            return $html.'>'.$text.'</cabit-money>';
+        },$part);
+        $part=cms_price_tokens($part,$catalog);
+    }unset($part);
+    return implode('',$parts);
 }
 
 function cms_price_save(PDO $db,array $input,string $root): array

@@ -223,8 +223,8 @@ body.cabit-web-call-page .web-sticky-actions {
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
-body.cabit-web-call-page :is(.web-sticky-call,.web-sticky-whatsapp) { min-width: 0; min-height: 56px; border-radius: 999px; transition: background .2s,box-shadow .2s,transform .2s; }
-body.cabit-web-call-page .web-sticky-call { grid-template-columns: 30px minmax(0,1fr); gap: 10px; padding: 9px 20px; background: linear-gradient(160deg,#00877e,#006f68); box-shadow: 0 3px 8px rgba(0,100,93,.13), inset 0 1px 0 rgba(255,255,255,.16); }
+body.cabit-web-call-page :is(.web-sticky-call,.web-sticky-whatsapp) { min-width: 0; min-height: 56px; border-radius: 999px; transition: background-color .2s,box-shadow .2s,transform .2s,filter .2s; }
+body.cabit-web-call-page .web-sticky-call { grid-template-columns: 30px minmax(0,1fr); gap: 10px; padding: 9px 20px; background: linear-gradient(160deg,#00877e,#006f68) #006f68; box-shadow: 0 3px 8px rgba(0,100,93,.13), inset 0 1px 0 rgba(255,255,255,.16); }
 body.cabit-web-call-page .web-sticky-call__icon { width: 30px; height: 30px; background: none; }
 body.cabit-web-call-page .web-sticky-call__copy { gap: 4px; }
 body.cabit-web-call-page .web-sticky-call__copy strong { font-size: 14px; font-weight: 650; }
@@ -235,6 +235,8 @@ body.cabit-web-call-page :is(.web-call-hero a,.web-sticky-actions a,.web-partner
 @media (hover:hover) {
   body.cabit-web-call-page .web-benefit:hover { transform: translateY(-4px); border-color: #dcdfe2; box-shadow: 0 20px 40px -20px rgba(29,29,31,.18); }
   body.cabit-web-call-page :is(.web-call-hero .web-primary-call,.web-sticky-call):hover { color: #fff; background: #006c65; transform: translateY(-1px); }
+  /* Keep the same gradient and an opaque base throughout hover; no transparent flash. */
+  body.cabit-web-call-page .web-sticky-actions .web-sticky-call:hover { background: linear-gradient(160deg,#00877e,#006f68) #006f68; filter: brightness(.94); }
   body.cabit-web-call-page :is(.web-call-hero .web-whatsapp-action,.web-sticky-whatsapp):hover { color: #145d35; background: #edf6f0; transform: translateY(-1px); }
 }
 @media (max-width:1100px) {

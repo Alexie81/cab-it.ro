@@ -36,3 +36,9 @@
 
 /newwebsite/storage/service-prices.lock
 /newwebsite/**/*.price-*
+
+# Cached official BNR rates and refresh lock.
+/newwebsite/storage/bnr-rates/
+
+# Private CMS editorial revisions and writer lock.
+/newwebsite/storage/editorial-december-2026/.cms-*

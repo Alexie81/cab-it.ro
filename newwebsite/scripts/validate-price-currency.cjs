@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const { initialCurrency, convert, number } = require('../assets/js/price-currency.js');
+assert.equal(initialCurrency(null, 'Europe/Bucharest', 'en-US'), 'RON');
+assert.equal(initialCurrency(null, 'Europe/Berlin', 'ro-RO'), 'EUR');
+assert.equal(initialCurrency('RON', 'America/New_York', 'en-US'), 'RON');
+assert.equal(initialCurrency('EUR', 'Europe/Bucharest', 'ro-RO'), 'EUR');
+assert.equal(initialCurrency(null, '', 'ro-RO'), 'RON');
+assert.equal(initialCurrency(null, '', 'fr-FR'), 'EUR');
+assert.equal(convert(525, 'RON', 'EUR', 5.25), 100);
+assert.equal(convert(100, 'EUR', 'RON', 5.25), 525);
+assert.equal(convert(999, 'RON', 'RON', 5.25), 999);
+assert.equal(number(convert(1799, 'RON', 'EUR', 5.25), true), '342,67');
+assert.equal(number(1234.5, false), '1.234,50');
+console.log('PASS: browser defaults, manual overrides, RON/EUR conversion and decimal formatting.');
