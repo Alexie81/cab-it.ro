@@ -30,5 +30,25 @@
  form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const input={...values(),id:current.id,revision:current.revision};setBusy(true);dialog.querySelector('[data-price-error]').hidden=true;try{const data=await api(input);items=items.map(p=>p.id===data.item.id?data.item:p);snapshot=signature();setBusy(false);await CmsDialogs.close(dialog);render();message('Preț salvat. Paginile serviciului au fost actualizate.');}catch(error){setBusy(false);const n=dialog.querySelector('[data-price-error]');n.textContent=error.message;n.hidden=false;n.scrollIntoView({block:'nearest',behavior:'smooth'});}});
  $('input[type=search]').addEventListener('input',render);root.querySelectorAll('[data-price-group]').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.priceGroup;render();}));
  window.addEventListener('beforeunload',e=>{if(dialog.open&&signature()!==snapshot){e.preventDefault();e.returnValue='';}});
+ const exportDialog=document.getElementById('price-export'),exportForm=exportDialog.querySelector('form'),exportError=exportDialog.querySelector('[data-price-export-error]');let exporting=false;
+ const exportLabel=()=>{exportForm.querySelector('.rates-save span').textContent=exporting?'Se pregătește…':'Descarcă '+(exportForm.elements.format.value==='pdf'?'PDF':'Excel');};
+ $('[data-price-export]').addEventListener('click',()=>{exportForm.elements.group.value=group;exportError.hidden=true;exportLabel();CmsDialogs.open(exportDialog);});
+ exportDialog.beforeClose=()=>!exporting;
+ exportForm.addEventListener('change',exportLabel);
+ exportForm.addEventListener('submit',async e=>{
+  e.preventDefault();if(exporting)return;
+  const format=exportForm.elements.format.value,params=new URLSearchParams({format,group:exportForm.elements.group.value});
+  exporting=true;$('[data-price-export]').disabled=true;exportError.hidden=true;exportLabel();exportForm.setAttribute('aria-busy','true');exportDialog.querySelectorAll('button,input,select').forEach(n=>n.disabled=true);
+  try{
+   const response=await fetch('prices-export.php?'+params,{credentials:'same-origin',cache:'no-store'});
+   const expected=format==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+   if(!response.ok||!response.headers.get('Content-Type')?.includes(expected))throw Error(response.status===401?'Sesiunea a expirat. Autentifică-te din nou pentru export.':'Raportul nu a putut fi generat. Încearcă din nou.');
+   const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1]||'CAB-IT-Preturi.'+format;
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   exporting=false;await CmsDialogs.close(exportDialog);message('Raportul '+(format==='pdf'?'PDF':'Excel')+' este pregătit pentru descărcare.');
+  }catch(error){exportError.textContent=error.message;exportError.hidden=false;}
+  finally{exporting=false;$('[data-price-export]').disabled=false;exportForm.setAttribute('aria-busy','false');exportDialog.querySelectorAll('button,input,select').forEach(n=>n.disabled=false);exportLabel();}
+ });
  api().then(data=>{items=data.items;render();}).catch(e=>message(e.message,true)).finally(()=>list.setAttribute('aria-busy','false'));
 })();

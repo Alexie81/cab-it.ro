@@ -16,3 +16,9 @@ Use case: precise-object-edit. Project asset: CAB-IT Expert Christmas navbar log
 ### Hat prompt
 
 Use case: product-mockup. A single isolated realistic miniature Santa hat for a premium Christmas website icon and overlay on a logo. Rich crimson red velvet, soft convincing fabric folds, fluffy textured ivory-white faux-fur brim and large white pom-pom. Front three-quarter view with a gentle tilt: broad curved horizontal brim, crown leaning right and tip drooping down on the right, with natural soft studio illumination. Clear simple silhouette that remains legible at 32 px but close-up realistic material detail. Single hat alone, no head, no logo, no text, no decorations, no floor or backdrop. Transparent background with genuine alpha, tight composition without cropping, centered. Not flat vector, not cartoon, no outline. Landscape canvas approximately 4:3.
+
+## Snow and report refinement — 2 December 2026
+
+- `snow-ice-edge.webp`: generated with ImageGen as a transparent, realistic powder-snow edge with slender translucent icicles. Delivery crop: 2172 × 175 px, WebP quality 90. Repeated as a non-interactive overlay on public cards and pictures, including fallback illustrations, Google Partner frames and the footer. The original generation is retained in the local generated-images archive.
+- `tree-topper-star.svg`: original faceted golden five-point tree-topper illustration for the Christmas greeting.
+- The Google wordmark in the homepage subtitle stays original during National Day. Christmas adds a separate Santa-hat overlay; the CAB-IT logo is unchanged by this update.

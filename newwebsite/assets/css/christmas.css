@@ -96,3 +96,37 @@ html[data-display-mode="christmas"] .next-logo .seasonal-christmas-logo{width:76
 html[data-season-motion="off"] .christmas-light-bulb::after{animation:none!important}
 html[data-display-mode="christmas"][data-season-motion="off"] :is(.next-nav>a,.next-nav-dropdown>button)::after{transition:none}
 @media print{.christmas-navbar-lights{display:none!important}}
+
+/* Small independent compositor layers keep the same snow and light choreography. */
+.christmas-flake,.christmas-light-bulb::after,.christmas-cane,.christmas-hero-cane{will-change:transform,opacity}
+.christmas-wish>span{display:block;width:40px;height:44px;flex:none;font-size:0;background:url('../img/seasonal/tree-topper-star.svg') center/contain no-repeat;filter:drop-shadow(0 2px 2px #a5792930)}
+.christmas-snow-target{position:relative}
+.christmas-news-image{display:block;position:relative;grid-area:photo;min-width:0;border-radius:clamp(12px,1.3vw,19px)}
+.christmas-news-image>img{width:100%;display:block;border-radius:inherit}
+@media(max-width:760px){html[data-display-mode="christmas"] .news-row a:has(>.christmas-news-image){grid-template-columns:minmax(0,1fr) var(--thumb);grid-template-areas:"date photo" "headline photo" "summary summary" "read read"}html[data-display-mode="christmas"] .news-row:nth-child(even) a:has(>.christmas-news-image){grid-template-columns:var(--thumb) minmax(0,1fr);grid-template-areas:"photo date" "photo headline" "summary summary" "read read"}.christmas-news-image{border-radius:12px}}
+.christmas-snow-target>.christmas-snow-cap{display:block;position:absolute;pointer-events:none;left:0;right:0;top:-5px;height:34px;background:url('../img/seasonal/snow-ice-edge.webp') top center/420px auto repeat-x;z-index:3;border-radius:inherit;contain:paint}
+.proof-row .christmas-snow-cap{left:7px;right:7px;height:23px;top:-5px;background-size:310px auto}
+.christmas-partner-frame{display:block;position:relative;width:112px;max-width:100%;margin-top:18px}
+.christmas-partner-frame>.footer-partner-badge{display:block;margin:0!important;width:100%!important;height:auto!important;max-width:100%!important}
+.christmas-partner-frame .christmas-snow-cap{height:22px;top:-4px;background-size:240px auto}
+.christmas-partner-frame.is-trust{width:160px;margin:0;flex:none}
+.christmas-partner-frame.is-trust>img{display:block;width:100%;height:auto;border-radius:19px}
+.christmas-inline-google{position:relative;display:inline-block;white-space:nowrap;line-height:1}
+.christmas-inline-google .christmas-google-hat{left:-.3em;top:-.5em;width:1.2em;height:1em}
+@media(max-width:760px){.christmas-partner-frame.is-trust{width:75px}.footer-brand .christmas-partner-frame{margin-inline:auto}}
+html[data-display-mode="christmas"] .search-mast{position:relative}
+.christmas-google-hat{position:absolute;left:-9px;top:-14px;width:33px;height:27px;background:url('../img/seasonal/santa-hat-realistic-v2.webp') center/contain no-repeat;rotate:-18deg;pointer-events:none;z-index:2}
+.christmas-hero-snowbank{position:absolute;left:0;right:0;bottom:-1px;height:39px;background:url('../img/seasonal/snow-ice-edge.webp') center top/100% auto no-repeat;opacity:.96;filter:drop-shadow(0 -2px 3px #7f9a8818)}
+.christmas-footer-decor{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0;contain:strict}
+html[data-display-mode="christmas"] .next-footer-main,html[data-display-mode="christmas"] .next-footer-bottom{position:relative;z-index:1}
+.christmas-footer-snow{position:absolute;inset:0 0 auto;height:25px;background:url('../img/seasonal/snow-ice-edge.webp') center top/640px auto repeat-x;filter:drop-shadow(0 2px 1px #658f7924)}
+.christmas-footer-cane{position:absolute;left:-15px;bottom:15px;width:77px;height:130px;background:url('../img/seasonal/candy-cane.svg') center/contain no-repeat;rotate:-22deg;opacity:.6}
+.christmas-footer-cane.is-right{left:auto;right:3%;bottom:16px;rotate:26deg;width:52px;height:90px;opacity:.5}
+.christmas-footer-bauble{position:absolute;top:24px;right:5%;width:30px;height:34px;border-radius:50%;box-shadow:inset -4px -4px 7px #0002,0 3px 4px #48442c10;background:radial-gradient(at 30% 25%,#fba9ad,#b53248 70%);opacity:.65}
+.christmas-footer-bauble::before{content:"";position:absolute;left:calc(50% - .5px);bottom:100%;height:28px;width:1px;background:#a59159}
+.christmas-footer-bauble::after{content:"";position:absolute;top:-4px;left:calc(50% - 5px);width:10px;height:5px;border-radius:2px;background:linear-gradient(90deg,#ac8948,#f5dea2,#ac8948)}
+.christmas-footer-bauble.is-gold{right:8%;top:45px;width:22px;height:25px;background:radial-gradient(at 30% 25%,#fff5b9,#c79a39 70%)}
+@media(max-width:620px){.christmas-hero-snowbank{height:24px;background-size:600px auto}.christmas-footer-cane{width:51px;height:86px;left:-15px}.christmas-footer-cane.is-right{width:40px;height:68px;right:2%}.christmas-footer-bauble{right:8%;top:27px}.christmas-footer-bauble.is-gold{right:20%;top:45px}.christmas-snow-target>.christmas-snow-cap{height:30px;background-size:380px auto}.proof-row .christmas-snow-cap{height:22px;background-size:300px auto}.christmas-google-hat{left:-6px;top:-12px;width:29px;height:23px}}
+html[data-season-motion="off"] :is(.christmas-flake,.christmas-light-bulb::after,.christmas-cane,.christmas-hero-cane){will-change:auto}
+@media(prefers-reduced-motion:reduce){.christmas-flake,.christmas-light-bulb::after,.christmas-cane,.christmas-hero-cane{will-change:auto}}
+@media print{.christmas-snow-cap,.christmas-footer-decor,.christmas-google-hat{display:none!important}}
