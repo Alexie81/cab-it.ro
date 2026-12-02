@@ -78,3 +78,11 @@ Nu au fost găsite tarife comerciale din inventarul acestor pagini rămase în a
 ## Rafinări pentru publicare
 
 Bara este lipită de navbar (spațiu măsurat 0 px la 320, 390 și 1280 px). Procentul rămâne vizibil în bară, cu căciuliță pe prima cifră de Crăciun și accentele temei pentru Ziua Națională/Revelion. Fundalurile decorative sunt izolate în banner și respectă mișcarea redusă. Rezumatul campaniei are dată lizibilă, iconițe și etichete distincte.
+
+## Publicare verificată · 2 decembrie 2026
+
+Modul publicat pe `https://cab-it.ro/`, din commitul `5f584d7ca24990a345df2da4d0c45c7208f1a69b`. Au fost transferate 37 de fișiere prin FTPS cu certificat validat, pregătire într-un director privat, copie de siguranță locală și verificarea fiecărui fișier. Configurația serverului a fost păstrată, cu adăugarea numărului public de contact; baza de date locală nu a fost încărcată.
+
+Migrarea serverului confirmă: `christmas-draft`, `enabled=false`, stare `draft`, 10%, plafon 500 lei, toate serviciile. Nu există oferte active. Cele 136 de verificări au trecut pe server într-o bază de date temporară în memorie. Fișierul temporar de verificare a fost eliminat.
+
+Verificate live: cele 12 pagini comerciale de mai sus, Contact, ruta CMS, catalogul și API-ul public. Paginile comerciale sunt `no-store`, datele JSON-LD se parsează, tarifele sunt cele de bază. API-ul CMS fără autentificare răspunde 401, iar previzualizarea fără sesiune/token valid răspunde 403. Verificarea vizuală live a acoperit homepage la 390 px și Prețuri la 1280 px, fără overflow sau promoții afișate. Browserul live cere autentificare pentru CMS; aspectul modulului și previzualizarea au fost verificate local, iar fișierele publicate sunt identice.
