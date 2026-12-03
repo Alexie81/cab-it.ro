@@ -115,5 +115,25 @@ html body .next-header[data-site-header].co-bar-visible{border-top-left-radius:0
 .cabit-offer .co-rich-content p{margin:0 0 14px}.cabit-offer .co-rich-content h2{font-size:23px;margin:22px 0 10px}.cabit-offer .co-rich-content h3{font-size:19px;margin:18px 0 9px}
 .cabit-offer .co-rich-content img{max-width:100%;height:auto;display:block;margin:16px 0;border-radius:14px}.cabit-offer .co-rich-content blockquote{margin:16px 0;padding-left:14px;border-left:3px solid var(--co-accent)}
 .cabit-offer .co-rich-content table{border-collapse:collapse;table-layout:fixed;width:100%;margin:16px 0;font-size:14px}.cabit-offer .co-rich-content td,.cabit-offer .co-rich-content th{border:1px solid var(--co-border);padding:9px;min-width:50px;overflow-wrap:anywhere}.cabit-offer .co-rich-content th{background:var(--co-tint)}.cabit-offer .co-rich-content hr{border:0;border-top:1px solid var(--co-border);margin:20px 0}.cabit-offer .co-rich-content a{color:var(--co-accent);text-decoration:underline}
-.cabit-offer .co-poster{display:block;align-self:start;min-width:0;padding:16px;background:var(--co-tint);text-decoration:none;color:var(--co-accent)}.cabit-offer .co-poster .co-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}.cabit-offer .co-poster>span{display:block;text-align:center;padding:12px 4px 2px;font-size:13px;font-weight:600}.cabit-offer .co-poster:focus-visible{outline:3px solid var(--co-accent);outline-offset:-3px}
-@media(max-width:620px){.cabit-offer .co-poster{padding:18px 18px 10px}.cabit-offer .co-poster .co-image{max-height:300px;object-fit:contain}.cabit-offer .co-poster>span{min-height:44px;padding-top:14px}.cabit-offer .co-rich-content p,.cabit-offer .co-rich-content li{font-size:15px}}
+.cabit-offer .co-poster{position:relative;display:block;align-self:start;min-width:0;width:100%;margin:0;padding:16px;border:0;background:var(--co-tint);color:var(--co-accent);cursor:zoom-in}.cabit-offer .co-poster .co-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}.cabit-offer .co-poster:focus-visible{outline:3px solid var(--co-accent);outline-offset:-3px}
+@media(max-width:620px){.cabit-offer .co-poster{padding:18px 18px 10px}.cabit-offer .co-poster .co-image{max-height:none;object-fit:contain}.cabit-offer .co-rich-content p,.cabit-offer .co-rich-content li{font-size:15px}}
+
+/* Large campaign artwork, with a second native dialog for a closer look. */
+.cabit-offer.co-dialog.co-has-poster{width:min(1160px,calc(100% - 36px))}
+.co-has-poster .co-modal-scroll{grid-template-columns:46% minmax(0,1fr)}
+.cabit-offer .co-poster-expand{position:absolute;right:26px;bottom:26px;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--co-border);border-radius:15px;background:#ffffffed;box-shadow:0 4px 16px #163b4014;transition:transform .2s,box-shadow .2s}
+.co-poster-expand svg{width:24px;height:24px}
+.co-poster:hover .co-poster-expand{transform:scale(1.05);box-shadow:0 6px 20px #163b4024}
+.cabit-offer.co-image-dialog{width:min(1280px,calc(100% - 24px));height:96dvh;max-height:96dvh;max-width:none;margin:auto;padding:0;border:1px solid #dfe8ed;border-radius:24px;overflow:hidden;background:#f4f7fa;box-shadow:0 30px 90px #102e3140;animation:co-enter .22s ease-out}
+.co-image-dialog::backdrop{background:#10232bcc;backdrop-filter:blur(8px)}
+.co-image-toolbar{height:64px;display:flex;align-items:center;gap:8px;padding:10px 14px 10px 22px;border-bottom:1px solid #dfe8ed;background:#fff}
+.co-image-toolbar strong{margin-right:auto;font-size:15px}
+.co-image-toolbar button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #dfe8ed;border-radius:14px;background:#f4f7fa;color:#26404d;cursor:pointer}
+.co-image-toolbar button:hover{background:#e8f0f4}
+.co-image-toolbar button:focus-visible,.co-image-stage:focus-visible{outline:3px solid #7bb7f4;outline-offset:-3px}
+.co-image-toolbar svg{width:22px;height:22px}.co-image-close{font-size:27px;line-height:1}
+.co-image-stage{height:calc(100% - 64px);overflow:auto;padding:16px;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.co-image-stage img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;margin:auto;border-radius:12px}
+.co-image-dialog.is-zoomed .co-image-stage img{width:auto;height:auto;max-width:none;max-height:none}
+@media(min-width:621px){.co-has-poster .co-poster{position:sticky;top:0}.co-has-poster .co-poster .co-image{max-height:calc(90dvh - 136px)}}
+@media(max-width:620px){.cabit-offer.co-dialog.co-has-poster{width:100%}.co-has-poster .co-modal-scroll{display:block}.cabit-offer .co-poster{padding:14px}.cabit-offer .co-poster-expand{right:24px;bottom:24px}.cabit-offer.co-image-dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.co-image-toolbar{height:calc(64px + env(safe-area-inset-top));padding-top:calc(10px + env(safe-area-inset-top))}.co-image-stage{height:calc(100% - 64px - env(safe-area-inset-top));padding:10px 10px calc(10px + env(safe-area-inset-bottom))}}

@@ -213,7 +213,7 @@
     if (!article) return;
 
     var stylesheet = doc.querySelector("[data-cabit-article-style]");
-    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261203-header-offset", siteRootUrl).href;
+    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261203-tables", siteRootUrl).href;
     if (!stylesheet) {
       stylesheet = doc.createElement("link");
       stylesheet.rel = "stylesheet";
@@ -241,14 +241,18 @@
     if (!content) return;
 
     content.querySelectorAll("table").forEach(function (table) {
-      if (table.closest(".cabit-article-table-scroll")) return;
-      var scrollPane = doc.createElement("div");
-      scrollPane.className = "cabit-article-table-scroll";
+      var scrollPane = table.parentElement;
+      if (!scrollPane.matches('.cabit-article-table, .cabit-article-table-scroll, .tableWrapper')) {
+        scrollPane = doc.createElement("div");
+        table.before(scrollPane);
+        scrollPane.appendChild(table);
+      }
+      scrollPane.classList.add("cabit-article-table-scroll");
       scrollPane.tabIndex = 0;
       scrollPane.setAttribute("role", "region");
-      scrollPane.setAttribute("aria-label", table.caption ? table.caption.textContent : "Tabel din articol");
-      table.before(scrollPane);
-      scrollPane.appendChild(table);
+      if (!scrollPane.hasAttribute("aria-label")) {
+        scrollPane.setAttribute("aria-label", table.caption ? table.caption.textContent : "Tabel din articol");
+      }
     });
 
     var aside = layout.querySelector(".cabit-sticky-aside");
@@ -2878,4 +2882,4 @@
 (()=>{if(!document.querySelector('.service-rail .mini-service'))return;const s=document.createElement('link');s.rel='stylesheet';s.href='/assets/css/service-cards.css?v=20261202-1';document.head.append(s);})();
 
 /* Campaign placement is independent of the global seasonal theme. */
-(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=20261203-rich1';s.defer=true;document.head.append(s);})();
+(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=20261203-poster2';s.defer=true;document.head.append(s);})();

@@ -251,8 +251,56 @@ body.cabit-page-article .cabit-article-content li::marker {
 }
 
 body.cabit-page-article .cabit-article-content .cabit-article-table-scroll {
+  width: 100%;
   max-width: 100%;
+  margin: 24px 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid #d7e5e5;
+  border-radius: 16px;
+  background: #fff;
+  scrollbar-width: thin;
+}
+
+body.cabit-page-article .cabit-article-content .cabit-article-table-scroll:focus-visible {
+  outline: 3px solid #80bdb5;
+  outline-offset: 3px;
+}
+
+/* Keep native table layout; horizontal scrolling belongs to its single wrapper. */
+body.cabit-page-article .cabit-content-card.cabit-article-content table {
+  display: table;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.6;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content :is(th, td) {
+  padding: clamp(12px, 1.4vw, 18px);
+  border: 0;
+  border-inline-end: 1px solid #e1eae8;
+  border-bottom: 1px solid #e1eae8;
+  vertical-align: top;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content th {
+  background: #eef5f4;
+  color: #234b45;
+  font-weight: 650;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content tr > :last-child {
+  border-inline-end: 0;
+}
+
+body.cabit-page-article .cabit-content-card.cabit-article-content tbody:last-child tr:last-child > * {
+  border-bottom: 0;
 }
 
 body.cabit-page-article .cabit-author-card {
