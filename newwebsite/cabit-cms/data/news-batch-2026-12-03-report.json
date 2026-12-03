@@ -1,0 +1,159 @@
+{
+  "timezone": "Europe/Bucharest",
+  "source_window": "2026-11-29/2026-12-03",
+  "schedule_rationale": "Five stories per day, alternating domains. Initial test slots; no claim of audience-specific optimal times. No backdated publication.",
+  "checks": {
+    "news_tests_passed": 28,
+    "scheduled_boundary": "hidden at start minus one second, visible at start; verified on server",
+    "public_discovery": "published story in search, both sitemaps, RSS and AI; nine future stories excluded",
+    "cms_actions_widths_checked": [
+      320,
+      1024,
+      1366
+    ]
+  },
+  "stories": [
+    {
+      "slug": "google-ghid-ai-search-seo-decembrie-2026",
+      "state": "published",
+      "at": "2026-12-03T14:21:35+02:00",
+      "visible_now": true,
+      "announcement_date": "2026-12-02",
+      "category": "Google și SEO",
+      "sources": [
+        "https://developers.google.com/search/updates",
+        "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      ],
+      "image": "/uploads/news/decembrie-2026/google-search.jpg",
+      "image_sha256": "af9fed8612dfc0a2d6e57b4b72e1231fd7711591f6ffc6278310f97d9e6caea4",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "next-js-16-5-performanta-website-decembrie-2026",
+      "state": "scheduled",
+      "at": "2026-12-03T15:30:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-02",
+      "category": "Creare website",
+      "sources": [
+        "https://nextjs.org/blog/next-16-5"
+      ],
+      "image": "/uploads/news/decembrie-2026/nextjs.png",
+      "image_sha256": "9bb36f65c9c41b3a74afc7be814cf5f153c364cb30fbbe20dcdd73c1a0c7da4a",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "mastodon-5-0-social-media-firme",
+      "state": "scheduled",
+      "at": "2026-12-03T17:00:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-02",
+      "category": "Social media",
+      "sources": [
+        "https://blog.joinmastodon.org/2026/12/mastodon-5.0/"
+      ],
+      "image": "/uploads/news/decembrie-2026/mastodon.png",
+      "image_sha256": "97b8a4266b4892be6f0c045287e7405d7dc6884bdd68fb7d293479ca7e69e7cb",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "mistral-marcarea-continutului-ai-autenticitate",
+      "state": "scheduled",
+      "at": "2026-12-03T18:30:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-02",
+      "category": "Inteligență artificială",
+      "sources": [
+        "https://mistral.ai/news/content-authenticity/"
+      ],
+      "image": "/uploads/news/decembrie-2026/mistral.webp",
+      "image_sha256": "b9f908e46ae5c579c7f5305f22ea633a5737828fa59e4778e0f2cd7743ddb23b",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "google-reclame-youtube-discover-cerinte-decembrie-2026",
+      "state": "scheduled",
+      "at": "2026-12-03T20:00:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-01",
+      "category": "Publicitate online",
+      "sources": [
+        "https://support.google.com/adspolicy/answer/16415566?hl=en"
+      ],
+      "image": "/uploads/news/decembrie-2026/google-developers.png",
+      "image_sha256": "93db10feea33ab249a7096e9df1571055add6a76a35631c18639e4d754a13704",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "shopify-black-friday-2026-checkout-magazine-online",
+      "state": "scheduled",
+      "at": "2026-12-04T09:00:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-01",
+      "category": "E-commerce",
+      "sources": [
+        "https://www.shopify.com/news/bfcm-data-2026"
+      ],
+      "image": "/uploads/news/decembrie-2026/shopify.gif",
+      "image_sha256": "68ce9e71e0d592ca10ffc28ac885b6ea2687f9590fe988ef83b191076c91a071",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "search-console-clickuri-ai-rapoarte-decembrie-2026",
+      "state": "scheduled",
+      "at": "2026-12-04T11:30:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-01",
+      "category": "Analiză digitală",
+      "sources": [
+        "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+      ],
+      "image": "/uploads/news/decembrie-2026/search-console.png",
+      "image_sha256": "cb2e8810ed7099d7cf0a8d7dc48329701f269f9c718e393337da5746d9b7641c",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "google-ai-mode-carusel-furnizori-europa",
+      "state": "scheduled",
+      "at": "2026-12-04T14:00:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-03",
+      "category": "Google și SEO",
+      "sources": [
+        "https://developers.google.com/search/updates",
+        "https://developers.google.com/search/docs/appearance/ecosystem-carousel"
+      ],
+      "image": "/uploads/news/decembrie-2026/google-ecosystem.png",
+      "image_sha256": "a9129dd196bab4d7d411cf80988f6afb971ec862d909a7683288879087f040fa",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "node-js-actualizari-securitate-9-decembrie-2026",
+      "state": "scheduled",
+      "at": "2026-12-04T17:00:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-02",
+      "category": "Tehnologie",
+      "sources": [
+        "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+      ],
+      "image": "/uploads/news/decembrie-2026/nodejs-release.png",
+      "image_sha256": "78e6650dc1c7d32c997a830164056840b76c38a8e1af6f33fe68097e0bbf3360",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    },
+    {
+      "slug": "gemini-4-live-asistenti-vocali-firme",
+      "state": "scheduled",
+      "at": "2026-12-04T19:30:00+02:00",
+      "visible_now": false,
+      "announcement_date": "2026-12-02",
+      "category": "Inteligență artificială",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      ],
+      "image": "/uploads/news/decembrie-2026/gemini-live.png",
+      "image_sha256": "e9a53b58d3743c06b7f0c40030be883eefd67dbd95fdc02d097212dec5b93443",
+      "image_credit": "Preserved in article content. Official source image, unmodified; no ownership asserted."
+    }
+  ]
+}

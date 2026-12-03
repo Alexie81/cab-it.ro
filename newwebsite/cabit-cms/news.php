@@ -28,6 +28,7 @@ function cms_news_enrich(array $record,array $input): array
     $sources=trim((string)($input['sources']??implode("\n",$meta['sources']??[])));$urls=[];
     foreach(array_slice(preg_split('/\R/u',$sources)?:[],0,20) as $url){$url=trim($url);if($url==='')continue;if(!filter_var($url,FILTER_VALIDATE_URL)||parse_url($url,PHP_URL_SCHEME)!=='https')throw new InvalidArgumentException('Sursele trebuie să fie adrese HTTPS, câte una pe rând.');$urls[]=$url;}
     $meta['sources']=array_values(array_unique($urls));
+    $meta['show_sources']=($input['show_sources']??$meta['show_sources']??true)===true;
     $record['seo_metadata']=json_encode($meta,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     return $record;
 }

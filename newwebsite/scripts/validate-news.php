@@ -18,6 +18,10 @@ try{
  $html=file_get_contents($directory.'/articles/'.$slug.'.html');preg_match('~<script type="application/ld\+json">(.*?)</script>~s',$html,$m);$schema=json_decode($m[1],true,512,JSON_THROW_ON_ERROR)['@graph'][0];
  news_check($schema['@type']==='NewsArticle'&&$schema['url']===$url&&$schema['isPartOf']['@type']==='CollectionPage','NewsArticle has its own canonical URL and collection');
  news_check($schema['author']['name']==='Autor de test'&&$schema['author']['url']===$url.'#autor'&&$schema['citation']===[$input['sources']],'Author identity and original sources are represented accurately');
+ news_check(str_contains($html,'news-sources'),'Existing news keeps its source section by default');
+ $compact=cms_news_enrich($item,['show_sources'=>false]);$compactHtml=cms_article_page($compact);
+ news_check(!str_contains($compactHtml,'class="cabit-content-card news-sources"')&&str_contains($compactHtml,'"citation"'),'Compact news presentation keeps structured citations without a source appendix');
+ news_check(cms_article_metadata(cms_news_enrich($compact,[]))['show_sources']===false,'Editing news preserves the chosen source presentation');
  news_check(str_contains($html,'max-image-preview:large')&&str_contains($html,'/stiri/politica-editoriala/')&&str_contains($html,'/assets/css/news.css'),'Large image preview and editorial transparency are present');
  news_check(!str_contains($html,'property="og:image"'),'News without a cover does not invent an unrelated photograph');
  $payload=$input+['original_slug'=>$slug,'revision'=>$item['revision']];$payload['state']='scheduled';$payload['date_published']='2031-02-20T14:35';$payload['auto_seo_title']=false;$payload['seo_title']='Titlu SEO manual pentru știre';
