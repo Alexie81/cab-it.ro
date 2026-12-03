@@ -1,0 +1,40 @@
+{
+  "slug": "chatgpt-dot-romania-asistent-proactiv-decembrie-2026",
+  "title": "Dot ajunge în România: ce schimbă asistentul proactiv din ChatGPT pentru firme și utilizatori",
+  "schedule": "2026-12-03T16:15:00+02:00",
+  "timezone": "Europe/Bucharest",
+  "words": 1248,
+  "sources": [
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+    "https://learn.chatgpt.com/docs/enterprise/dots-security"
+  ],
+  "announcement": "2026-12-02",
+  "regional_note": "Romania is in EEA; article distinguishes release-note Pro rollout from current setup documentation and account eligibility.",
+  "image": {
+    "path": "/uploads/news/decembrie-2026-lot2/chatgpt-dot-romania.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "cfc81d4d0f0b00fd8156afc62dba27b13183fbf6f52e63865002c1de62fc18f9",
+    "type": "Original AI editorial illustration, not official OpenAI screenshot",
+    "prompt": "news-dot-image-prompt.txt"
+  },
+  "validation": {
+    "live": [
+      {
+        "slug": "chatgpt-dot-romania-asistent-proactiv-decembrie-2026",
+        "state": "scheduled",
+        "at": "2026-12-03T16:15:00+02:00",
+        "visible_now": false
+      }
+    ],
+    "previous_records_preserved": 11,
+    "http_404_before_schedule": true,
+    "discovery_hidden_before_schedule": true,
+    "visual": [
+      "390px",
+      "1366px"
+    ],
+    "local_internal_ai_link": "Corrected through CMS writer to /servicii/integrari-digitale/"
+  }
+}

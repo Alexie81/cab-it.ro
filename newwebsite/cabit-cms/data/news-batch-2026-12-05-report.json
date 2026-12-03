@@ -1,0 +1,833 @@
+{
+  "prepared_at": "2026-12-03",
+  "timezone": "Europe/Bucharest",
+  "note": "24 știri programate; Dot este a 25-a, în fișier separat, pentru 3 decembrie la 16:15. Ore editoriale propuse, nu ore optime demonstrate prin analytics.",
+  "items": [
+    {
+      "slug": "vercel-mcp-ai-gateway-modele-fluxuri-firme",
+      "title": "Vercel MCP poate apela modele AI: ce se schimbă pentru fluxurile digitale ale firmelor",
+      "schedule": "2026-12-05T09:00+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 459,
+      "sources": [
+        "https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models"
+      ],
+      "image": {
+        "key": "vercel-mcp",
+        "url": "https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models",
+        "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/1mV0SGMYzgYFHVhjDXUB6E/e90c2254c7e1524f75869498fb6a1a4a/vercel-mcp-ai-gateway-models.png",
+        "path": "/uploads/news/decembrie-2026-lot2/vercel-mcp.png",
+        "width": 2400,
+        "height": 1256,
+        "sha256": "21e879e5a545a8e7fd77cd57eeeadb230795a29d2fcc3d753db83f5ffffd60c0",
+        "bytes": 104484
+      },
+      "credit": "Vercel"
+    },
+    {
+      "slug": "shopify-puncte-ridicare-dhl-chronopost-germania-franta",
+      "title": "Shopify adaugă puncte de ridicare DHL și Chronopost: ce înseamnă pentru magazinele care vând în Europa",
+      "schedule": "2026-12-05T11:30+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 457,
+      "sources": [
+        "https://changelog.shopify.com/posts/offer-dhl-and-chronopost-pickup-points-in-germany-and-france"
+      ],
+      "image": {
+        "key": "shopify-delivery",
+        "url": "https://changelog.shopify.com/posts/offer-dhl-and-chronopost-pickup-points-in-germany-and-france",
+        "image": "https://shopify-assets.shopifycdn.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-primary-logo-456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f.svg",
+        "path": "/uploads/news/decembrie-2026-lot2/shopify-brand.svg",
+        "width": null,
+        "height": null,
+        "sha256": "456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f",
+        "bytes": 3005
+      },
+      "credit": "Shopify"
+    },
+    {
+      "slug": "threads-comunitati-noi-optiuni-branduri-decembrie-2026",
+      "title": "Threads dezvoltă comunitățile: o oportunitate pentru conversații utile, nu pentru încă un flux de reclame",
+      "schedule": "2026-12-05T14:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 455,
+      "sources": [
+        "https://about.fb.com/news/2026/12/new-ways-to-find-start-and-join-communities-on-threads/"
+      ],
+      "image": {
+        "key": "threads",
+        "url": "https://about.fb.com/news/2026/12/new-ways-to-find-start-and-join-communities-on-threads/",
+        "image": "https://about.fb.com/wp-content/uploads/2026/12/Threads-is-Built-For-Communities_Header.jpg?w=1200",
+        "path": "/uploads/news/decembrie-2026-lot2/threads.jpg",
+        "width": 1200,
+        "height": 675,
+        "sha256": "d4a70f5001229a19d1832c942347161003cc35dfe636c15a99d053c07035e809",
+        "bytes": 96662
+      },
+      "credit": "Meta / Threads"
+    },
+    {
+      "slug": "wordpress-7-2-rc4-testare-website-inainte-actualizare",
+      "title": "WordPress 7.2 RC4 este disponibil pentru testare: ce verifici înainte să actualizezi website-ul firmei",
+      "schedule": "2026-12-05T17:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 434,
+      "sources": [
+        "https://wordpress.org/news/2026/12/wordpress-7-2-release-candidate-4/"
+      ],
+      "image": {
+        "key": "wordpress",
+        "url": "https://wordpress.org/news/2026/12/wordpress-7-2-release-candidate-4/",
+        "image": "https://s.w.org/images/home/wordpress-default-ogimage.png",
+        "path": "/uploads/news/decembrie-2026-lot2/wordpress.png",
+        "width": 2400,
+        "height": 1350,
+        "sha256": "bd4cd568433c1b0d16f614979a4d2d6d9137a4d87c2573f648bef01c647dfcc6",
+        "bytes": 28705
+      },
+      "credit": "WordPress"
+    },
+    {
+      "slug": "woocommerce-square-corectie-securitate-decembrie-2026",
+      "title": "Square pentru WooCommerce primește o corecție importantă pentru validarea plăților",
+      "schedule": "2026-12-05T19:30+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 411,
+      "sources": [
+        "https://developer.woocommerce.com/2026/12/02/security-fix-square/"
+      ],
+      "image": {
+        "key": "woo-square",
+        "url": "https://developer.woocommerce.com/2026/12/02/security-fix-square/",
+        "image": "https://developer.woocommerce.com/wp-content/uploads/sites/2/2026/12/Square-for-WooCommerce-Security-Fix-thumbnail-1796244241.png",
+        "path": "/uploads/news/decembrie-2026-lot2/woo-square.png",
+        "width": 1920,
+        "height": 1080,
+        "sha256": "9857678f3c84e3009df9f49276862f6632d8a60ce32ab8f5d5b97c513c70dce7",
+        "bytes": 219496
+      },
+      "credit": "WooCommerce"
+    },
+    {
+      "slug": "adobe-cyber-monday-2026-trafic-ai-magazine-online",
+      "title": "Adobe: Cyber Monday depășește 15 miliarde de dolari în SUA. Ce merită urmărit din traficul venit prin AI",
+      "schedule": "2026-12-06T09:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 448,
+      "sources": [
+        "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"
+      ],
+      "image": {
+        "key": "adobe",
+        "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+        "image": "https://news.adobe.com/news/2026/12/media_1a4d2694f06ba73fce66aba48bd55f67849dde587.png?width=1200&format=pjpg&optimize=medium",
+        "path": "/uploads/news/decembrie-2026-lot2/adobe.jpg",
+        "width": 1200,
+        "height": 1200,
+        "sha256": "63e87b3823d9759308606aae35a3a2bc0a60fc3b391597a3987d235efd117cb4",
+        "bytes": 53533
+      },
+      "credit": "Adobe"
+    },
+    {
+      "slug": "fish-audio-ai-gateway-voce-transcriere-gratuit-decembrie",
+      "title": "Fish Audio ajunge gratuit în AI Gateway până la final de decembrie: cum testezi vocea AI fără promisiuni premature",
+      "schedule": "2026-12-06T11:30+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 461,
+      "sources": [
+        "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free"
+      ],
+      "image": {
+        "key": "fish-audio",
+        "url": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free",
+        "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/3jtwXa5RD3dFsSl3TvFr1w/3366d1f5f6b27b7057298e953317195c/image__87_.png",
+        "path": "/uploads/news/decembrie-2026-lot2/fish-audio.png",
+        "width": 2400,
+        "height": 1256,
+        "sha256": "b6acdf8fd9025bb2a4011f1432d88483f657af000233ab64986a7323a2b588e7",
+        "bytes": 1102750
+      },
+      "credit": "Vercel / Fish Audio"
+    },
+    {
+      "slug": "shopify-payments-alaturi-procesator-tert-checkout",
+      "title": "Shopify Payments poate completa un procesator existent: ce verifici înainte să schimbi checkout-ul",
+      "schedule": "2026-12-06T14:00+02:00",
+      "announcement_date": "2026-11-30",
+      "words": 416,
+      "sources": [
+        "https://changelog.shopify.com/posts/add-shopify-payments-alongside-your-third-party-payment-provider"
+      ],
+      "image": {
+        "key": "shopify-payments",
+        "url": "https://changelog.shopify.com/posts/add-shopify-payments-alongside-your-third-party-payment-provider",
+        "image": "https://shopify-assets.shopifycdn.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-primary-logo-456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f.svg",
+        "path": "/uploads/news/decembrie-2026-lot2/shopify-brand.svg",
+        "width": null,
+        "height": null,
+        "sha256": "456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f",
+        "bytes": 3005
+      },
+      "credit": "Shopify"
+    },
+    {
+      "slug": "vercel-ci-repozitoare-publice-github-testare-website",
+      "title": "Vercel CI acceptă proiecte publice GitHub: de ce un website are nevoie de teste pentru ceea ce aduce clienți",
+      "schedule": "2026-12-06T17:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 424,
+      "sources": [
+        "https://vercel.com/changelog/vercel-ci-now-supports-public-github-repositories"
+      ],
+      "image": {
+        "key": "vercel-ci",
+        "url": "https://vercel.com/changelog/vercel-ci-now-supports-public-github-repositories",
+        "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/7CuHhn1VRLZMSM2GzxKKY2/b705fe12ec8ae2e36c5b281f706f6607/vercel_ci_gh.png",
+        "path": "/uploads/news/decembrie-2026-lot2/vercel-ci.png",
+        "width": 2400,
+        "height": 1256,
+        "sha256": "aa066c8beb82ea10ed2b8a50818357ff32e00e34b1bd227b48fa7a9157f13106",
+        "bytes": 214014
+      },
+      "credit": "Vercel"
+    },
+    {
+      "slug": "varlock-cloudflare-chei-api-automatizari-ai",
+      "title": "Varlock se alătură Cloudflare: de ce cheile API devin o problemă centrală în proiectele cu AI",
+      "schedule": "2026-12-06T19:30+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 438,
+      "sources": [
+        "https://blog.cloudflare.com/varlock-joins-cloudflare/"
+      ],
+      "image": {
+        "key": "varlock",
+        "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+        "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M8T07DWH5T6W4G7HMS5S9RVM.png",
+        "path": "/uploads/news/decembrie-2026-lot2/varlock.png",
+        "width": 1200,
+        "height": 630,
+        "sha256": "a0546bf468c0d434b73c633f8698a0106c2faf709952f09f7a3739fc25b25b0b",
+        "bytes": 100679
+      },
+      "credit": "Cloudflare / Varlock"
+    },
+    {
+      "slug": "salesforce-plugin-chatgpt-crm-vanzari-marketing",
+      "title": "Salesforce în ChatGPT: ce poate aduce pluginul pentru vânzări și marketing și ce trebuie aprobat de echipă",
+      "schedule": "2026-12-07T09:00+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 433,
+      "sources": [
+        "https://help.openai.com/en/articles/20001727-salesforce-plugin-in-chatgpt",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ],
+      "image": {
+        "key": "salesforce",
+        "url": "https://help.openai.com/en/articles/20001727-salesforce-plugin-in-chatgpt",
+        "image": "https://help.openai.com/og-image.png",
+        "path": "/uploads/news/decembrie-2026-lot2/salesforce.png",
+        "width": 400,
+        "height": 400,
+        "sha256": "757e85a7d9dfaa36c5d7abb2888b6727de7667548c8156940fa723d5f311bf40",
+        "bytes": 10073
+      },
+      "credit": "OpenAI"
+    },
+    {
+      "slug": "woocommerce-11-4-mpn-produse-date-structurate",
+      "title": "WooCommerce pregătește câmpul MPN pentru produse: ce trebuie să știe magazinele despre identificatori",
+      "schedule": "2026-12-07T11:30+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 407,
+      "sources": [
+        "https://developer.woocommerce.com/2026/12/01/mpn-in-woocommerce-11-4/"
+      ],
+      "image": {
+        "key": "woo-mpn",
+        "url": "https://developer.woocommerce.com/2026/12/01/mpn-in-woocommerce-11-4/",
+        "image": "https://developer.woocommerce.com/wp-content/uploads/sites/2/2026/11/MPN-support-in-WooCommerce-11.4-thumbnail-1794942491.png",
+        "path": "/uploads/news/decembrie-2026-lot2/woo-mpn.png",
+        "width": 1920,
+        "height": 1080,
+        "sha256": "c117c4c34c2a7c355080f34fafde409106d41a8e20d54a8b65fbc4bd1d13305b",
+        "bytes": 206482
+      },
+      "credit": "WooCommerce"
+    },
+    {
+      "slug": "aws-ops-agent-analiza-schimbari-cod-website",
+      "title": "AWS Ops Agent analizează schimbările de cod: cum poate ajuta înaintea unei lansări importante",
+      "schedule": "2026-12-07T14:00+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 409,
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/"
+      ],
+      "image": {
+        "key": "aws-ops",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/",
+        "image": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/images/AWS_Ops_Agent_Simplified_Web.3f9036c5fa3ca59c3f972ad048c4f9510e08e12d.jpg",
+        "path": "/uploads/news/decembrie-2026-lot2/aws-ops.jpg",
+        "width": 1280,
+        "height": 587,
+        "sha256": "e16e854e8db090a4553d7f6f4d0c472ae9ec6ab0f00993e423b0f2106cf46047",
+        "bytes": 97630
+      },
+      "credit": "Amazon Web Services"
+    },
+    {
+      "slug": "vercel-pagini-domenii-dns-trafic-website",
+      "title": "Vercel reface administrarea domeniilor: configurare, DNS și trafic într-un loc mai clar",
+      "schedule": "2026-12-07T17:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 417,
+      "sources": [
+        "https://vercel.com/changelog/new-domain-pages-for-setup-traffic-and-dns"
+      ],
+      "image": {
+        "key": "vercel-domains",
+        "url": "https://vercel.com/changelog/new-domain-pages-for-setup-traffic-and-dns",
+        "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/57AVAJw7VTv69hSoBXjo6o/67caa430c12f8eea03ff9f9ea90a6e7c/image__81_.png",
+        "path": "/uploads/news/decembrie-2026-lot2/vercel-domains.png",
+        "width": 2400,
+        "height": 1256,
+        "sha256": "fc42d51de5f7f91e5ee69406520e4bca08b22f20126f3046f82241f652318512",
+        "bytes": 215200
+      },
+      "credit": "Vercel"
+    },
+    {
+      "slug": "tiktok-mariah-carey-craciun-campanii-live-branduri",
+      "title": "TikTok mizează pe experiențe de Crăciun: ce pot învăța firmele din campania Mariah Carey",
+      "schedule": "2026-12-07T19:30+02:00",
+      "announcement_date": "2026-11-30",
+      "words": 443,
+      "sources": [
+        "https://newsroom.tiktok.com/its-tiiiime-mariah-carey-brings-the-magic-of-christmas-to-tiktok-with-mariah-careys-christmastime-live?lang=en"
+      ],
+      "image": {
+        "key": "tiktok",
+        "url": "https://newsroom.tiktok.com/its-tiiiime-mariah-carey-brings-the-magic-of-christmas-to-tiktok-with-mariah-careys-christmastime-live?lang=en",
+        "image": "https://p16-headlessx-image-no.tiktokcdn-eu.com/tos-no1a-i-tmgzy48pwj-no/23496c2c0f96b1c520fb79f758c1bc63.png~tplv-tmgzy48pwj-default:0:0:q75.image",
+        "path": "/uploads/news/decembrie-2026-lot2/tiktok.png",
+        "width": 8000,
+        "height": 4500,
+        "sha256": "178319e716483f333ed54fa9e6ca1e7a856ff22a7fe9fa4b4effa79fc14e27ed",
+        "bytes": 247497
+      },
+      "credit": "TikTok"
+    },
+    {
+      "slug": "aws-context-date-afacere-agenti-ai-raportare",
+      "title": "AWS Context aduce sensul datelor mai aproape de agenții AI: de ce rapoartele au nevoie de definiții comune",
+      "schedule": "2026-12-08T09:00+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 434,
+      "sources": [
+        "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"
+      ],
+      "image": {
+        "key": "aws-data",
+        "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+        "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/12/02/Blog.png",
+        "path": "/uploads/news/decembrie-2026-lot2/aws-data.png",
+        "width": 800,
+        "height": 400,
+        "sha256": "13673b3876ab506f0df0e2cf7e37853b5709c0a4d91b6c1592db0628ad9c1e1c",
+        "bytes": 115209
+      },
+      "credit": "Amazon Web Services"
+    },
+    {
+      "slug": "cloudflare-project-quantum-leap-securitate-2027",
+      "title": "Cloudflare accelerează planul postcuantic pentru 2027: ce înseamnă pentru website-uri",
+      "schedule": "2026-12-08T11:30+02:00",
+      "announcement_date": "2026-12-03",
+      "words": 398,
+      "sources": [
+        "https://blog.cloudflare.com/project-quantum-leap/"
+      ],
+      "image": {
+        "key": "quantum",
+        "url": "https://blog.cloudflare.com/project-quantum-leap/",
+        "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M8XW4A9XHK978VWC1J7FZFR2.01M8XW4AMK5YM74353F3PXW3B8.png",
+        "path": "/uploads/news/decembrie-2026-lot2/quantum.png",
+        "width": 1200,
+        "height": 628,
+        "sha256": "fe09410c7f90637d2e16dc771999f3ab50a4fca7f6f7e44a8e8cafcafa7d2eee",
+        "bytes": 161172
+      },
+      "credit": "Cloudflare"
+    },
+    {
+      "slug": "woocommerce-11-4-integrari-blocuri-compatibilitate",
+      "title": "WooCommerce schimbă momentul încărcării integrărilor pentru blocuri: ce trebuie testat la magazin",
+      "schedule": "2026-12-08T14:00+02:00",
+      "announcement_date": "2026-12-03",
+      "words": 408,
+      "sources": [
+        "https://developer.woocommerce.com/2026/12/03/block-integration-hook-timing-11-4/"
+      ],
+      "image": {
+        "key": "woo-blocks",
+        "url": "https://developer.woocommerce.com/2026/12/03/block-integration-hook-timing-11-4/",
+        "image": "https://developer.woocommerce.com/wp-content/uploads/sites/2/2026/12/Changes-to-block-integration-hook-timing-in-WooCommerce-11.4-thumbnail-1796244769.png",
+        "path": "/uploads/news/decembrie-2026-lot2/woo-blocks.png",
+        "width": 1920,
+        "height": 1080,
+        "sha256": "4123a6ed11ed0695ad194f3acdb2b1c5f9bc01222f87ecb5dfdcc54696ee31b5",
+        "bytes": 237347
+      },
+      "credit": "WooCommerce"
+    },
+    {
+      "slug": "aws-greenlight-agenti-ai-reguli-aprobari",
+      "title": "AWS prezintă Greenlight în preview: agenții AI au nevoie de reguli aplicate în afara conversației",
+      "schedule": "2026-12-08T17:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 428,
+      "sources": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+      ],
+      "image": {
+        "key": "aws-agents",
+        "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+        "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/11/27/ambitious-agents.png",
+        "path": "/uploads/news/decembrie-2026-lot2/aws-agents.png",
+        "width": 800,
+        "height": 400,
+        "sha256": "75ee765b4f9e158ec109adc554801b38ef447638ca37f3fa5afcfbd9ec2fef56",
+        "bytes": 110743
+      },
+      "credit": "Amazon Web Services"
+    },
+    {
+      "slug": "aws-amplify-aplicatii-web-autentificare-baza-date",
+      "title": "AWS prezintă noul Amplify: hosting, bază de date și autentificare pentru aplicații web",
+      "schedule": "2026-12-08T19:30+02:00",
+      "announcement_date": "2026-11-30",
+      "words": 415,
+      "sources": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/"
+      ],
+      "image": {
+        "key": "aws-apps",
+        "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+        "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/11/27/faster-path.png",
+        "path": "/uploads/news/decembrie-2026-lot2/aws-apps.png",
+        "width": 800,
+        "height": 400,
+        "sha256": "12bd577ea3ea3cec06213e92e77f73604f9a213201f7e3013a091df886d00602",
+        "bytes": 208729
+      },
+      "credit": "Amazon Web Services"
+    },
+    {
+      "slug": "vercel-ai-gateway-chei-proprii-fallback-costuri",
+      "title": "Vercel oferă mai mult control asupra cheilor AI: ce se întâmplă când oprești fallback-ul către furnizor",
+      "schedule": "2026-12-09T09:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 411,
+      "sources": [
+        "https://vercel.com/changelog/byok-teams-on-ai-gateway-can-now-use-their-own-keys-for-fallback"
+      ],
+      "image": {
+        "key": "vercel-byok",
+        "url": "https://vercel.com/changelog/byok-teams-on-ai-gateway-can-now-use-their-own-keys-for-fallback",
+        "image": "https://vercel.com/api/dynamic-og?title=BYOK%20teams%20on%20AI%20Gateway%20can%20now%20use%20their%20own%20keys%20for%20fallback&format=changelog",
+        "path": "/uploads/news/decembrie-2026-lot2/vercel-byok.png",
+        "width": 1200,
+        "height": 628,
+        "sha256": "812a83be05b75c0cae96f975661846b5b6d2d1a9be2e47800a0bd33e47ed163e",
+        "bytes": 38145
+      },
+      "credit": "Vercel"
+    },
+    {
+      "slug": "aws-waf-ai-security-endpointuri-agenti",
+      "title": "AWS extinde protecția pentru endpoint-uri AI: de ce un chatbot public trebuie tratat ca o aplicație",
+      "schedule": "2026-12-09T11:30+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 410,
+      "sources": [
+        "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/"
+      ],
+      "image": {
+        "key": "aws-security",
+        "url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+        "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/11/27/higher-standard.png",
+        "path": "/uploads/news/decembrie-2026-lot2/aws-security.png",
+        "width": 800,
+        "height": 400,
+        "sha256": "b6a0bb29f3cf09b97abc403ebfc7bed6647f0812a0912eb9ec6616975e721d90",
+        "bytes": 20564
+      },
+      "credit": "Amazon Web Services"
+    },
+    {
+      "slug": "chatgpt-cloud-browser-1password-acces-controlat",
+      "title": "ChatGPT și 1Password în browserul cloud: cum separi autentificarea de permisiunea de a acționa",
+      "schedule": "2026-12-09T14:00+02:00",
+      "announcement_date": "2026-12-02",
+      "words": 404,
+      "sources": [
+        "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ],
+      "image": {
+        "key": "password",
+        "url": "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
+        "image": "https://help.openai.com/og-image.png",
+        "path": "/uploads/news/decembrie-2026-lot2/password.png",
+        "width": 400,
+        "height": 400,
+        "sha256": "757e85a7d9dfaa36c5d7abb2888b6727de7667548c8156940fa723d5f311bf40",
+        "bytes": 10073
+      },
+      "credit": "OpenAI"
+    },
+    {
+      "slug": "vercel-mcp-claude-autentificare-echipe-permisiuni",
+      "title": "Vercel MCP primește autentificare administrată prin Claude: ce trebuie să rămână sub controlul firmei",
+      "schedule": "2026-12-09T17:00+02:00",
+      "announcement_date": "2026-12-01",
+      "words": 404,
+      "sources": [
+        "https://vercel.com/changelog/claude-issued-enterprise-managed-auth-for-vercel-mcp"
+      ],
+      "image": {
+        "key": "vercel-auth",
+        "url": "https://vercel.com/changelog/claude-issued-enterprise-managed-auth-for-vercel-mcp",
+        "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/caf79b6dc683d51af7d3d8f2/ff25c34a7a019bd68b3cb8e43771eff9/vercel-mcp-claude-ema-triangle-og.png",
+        "path": "/uploads/news/decembrie-2026-lot2/vercel-auth.png",
+        "width": 2400,
+        "height": 1256,
+        "sha256": "54c33e030ae4eea785172132ebb001845faf3f9876c07c260a8a2b07d3a3fdab",
+        "bytes": 92608
+      },
+      "credit": "Vercel"
+    }
+  ],
+  "validation": {
+    "local_news_suite": "28/28 PASS",
+    "schedule_boundaries": "24/24 hidden one second before, visible at scheduled timestamp",
+    "live_previous_records_preserved": 12,
+    "live_schedule": [
+      {
+        "slug": "vercel-mcp-ai-gateway-modele-fluxuri-firme",
+        "state": "scheduled",
+        "at": "2026-12-05T09:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "shopify-puncte-ridicare-dhl-chronopost-germania-franta",
+        "state": "scheduled",
+        "at": "2026-12-05T11:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "threads-comunitati-noi-optiuni-branduri-decembrie-2026",
+        "state": "scheduled",
+        "at": "2026-12-05T14:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "wordpress-7-2-rc4-testare-website-inainte-actualizare",
+        "state": "scheduled",
+        "at": "2026-12-05T17:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "woocommerce-square-corectie-securitate-decembrie-2026",
+        "state": "scheduled",
+        "at": "2026-12-05T19:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "adobe-cyber-monday-2026-trafic-ai-magazine-online",
+        "state": "scheduled",
+        "at": "2026-12-06T09:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "fish-audio-ai-gateway-voce-transcriere-gratuit-decembrie",
+        "state": "scheduled",
+        "at": "2026-12-06T11:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "shopify-payments-alaturi-procesator-tert-checkout",
+        "state": "scheduled",
+        "at": "2026-12-06T14:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "vercel-ci-repozitoare-publice-github-testare-website",
+        "state": "scheduled",
+        "at": "2026-12-06T17:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "varlock-cloudflare-chei-api-automatizari-ai",
+        "state": "scheduled",
+        "at": "2026-12-06T19:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "salesforce-plugin-chatgpt-crm-vanzari-marketing",
+        "state": "scheduled",
+        "at": "2026-12-07T09:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "woocommerce-11-4-mpn-produse-date-structurate",
+        "state": "scheduled",
+        "at": "2026-12-07T11:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "aws-ops-agent-analiza-schimbari-cod-website",
+        "state": "scheduled",
+        "at": "2026-12-07T14:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "vercel-pagini-domenii-dns-trafic-website",
+        "state": "scheduled",
+        "at": "2026-12-07T17:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "tiktok-mariah-carey-craciun-campanii-live-branduri",
+        "state": "scheduled",
+        "at": "2026-12-07T19:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "aws-context-date-afacere-agenti-ai-raportare",
+        "state": "scheduled",
+        "at": "2026-12-08T09:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "cloudflare-project-quantum-leap-securitate-2027",
+        "state": "scheduled",
+        "at": "2026-12-08T11:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "woocommerce-11-4-integrari-blocuri-compatibilitate",
+        "state": "scheduled",
+        "at": "2026-12-08T14:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "aws-greenlight-agenti-ai-reguli-aprobari",
+        "state": "scheduled",
+        "at": "2026-12-08T17:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "aws-amplify-aplicatii-web-autentificare-baza-date",
+        "state": "scheduled",
+        "at": "2026-12-08T19:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "vercel-ai-gateway-chei-proprii-fallback-costuri",
+        "state": "scheduled",
+        "at": "2026-12-09T09:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "aws-waf-ai-security-endpointuri-agenti",
+        "state": "scheduled",
+        "at": "2026-12-09T11:30:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "chatgpt-cloud-browser-1password-acces-controlat",
+        "state": "scheduled",
+        "at": "2026-12-09T14:00:00+02:00",
+        "visible_now": false
+      },
+      {
+        "slug": "vercel-mcp-claude-autentificare-echipe-permisiuni",
+        "state": "scheduled",
+        "at": "2026-12-09T17:00:00+02:00",
+        "visible_now": false
+      }
+    ],
+    "http": [
+      {
+        "path": "/stiri/vercel-mcp-ai-gateway-modele-fluxuri-firme/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/shopify-puncte-ridicare-dhl-chronopost-germania-franta/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/threads-comunitati-noi-optiuni-branduri-decembrie-2026/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/wordpress-7-2-rc4-testare-website-inainte-actualizare/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/woocommerce-square-corectie-securitate-decembrie-2026/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/adobe-cyber-monday-2026-trafic-ai-magazine-online/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/fish-audio-ai-gateway-voce-transcriere-gratuit-decembrie/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/shopify-payments-alaturi-procesator-tert-checkout/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/vercel-ci-repozitoare-publice-github-testare-website/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/varlock-cloudflare-chei-api-automatizari-ai/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/salesforce-plugin-chatgpt-crm-vanzari-marketing/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/woocommerce-11-4-mpn-produse-date-structurate/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/aws-ops-agent-analiza-schimbari-cod-website/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/vercel-pagini-domenii-dns-trafic-website/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/tiktok-mariah-carey-craciun-campanii-live-branduri/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/aws-context-date-afacere-agenti-ai-raportare/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/cloudflare-project-quantum-leap-securitate-2027/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/woocommerce-11-4-integrari-blocuri-compatibilitate/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/aws-greenlight-agenti-ai-reguli-aprobari/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/aws-amplify-aplicatii-web-autentificare-baza-date/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/vercel-ai-gateway-chei-proprii-fallback-costuri/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/aws-waf-ai-security-endpointuri-agenti/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/chatgpt-cloud-browser-1password-acces-controlat/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/vercel-mcp-claude-autentificare-echipe-permisiuni/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/stiri/chatgpt-dot-romania-asistent-proactiv-decembrie-2026/",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/news-search-index.json",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/sitemap-news.xml",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/sitemap-stiri.xml",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/ai-knowledge-base.json",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/llms.txt",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/stiri/feed.xml",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/stiri/",
+        "status": 200,
+        "passed": true
+      }
+    ],
+    "visual_checks": [
+      "Dot: 390px mobile, 1366px desktop; loaded cover, no horizontal overflow",
+      "Shopify: SVG cover verified at desktop"
+    ],
+    "assets": "Original publisher assets, unmodified, credited in body; Dot is separately labeled AI illustration",
+    "source_recaps": "Original Romanian analysis; factual summaries limited to short recaps; no long copied passages",
+    "production_change": "Only new news records and their covers; no existing CMS source, settings, offer, pin or news overwritten"
+  }
+}
