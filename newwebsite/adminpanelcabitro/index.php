@@ -558,8 +558,8 @@ $csrf = cms_csrf();
 <?php if ($section === 'display-modes'): ?><link rel="stylesheet" href="display-modes.css?v=20261202-annual2"><?php endif; ?>
 <?php if ($section === 'offers'): ?><link rel="stylesheet" href="offers.css?v=20261203-rich1"><link rel="stylesheet" href="offer-editor.css?v=20261203-rich1"><?php endif; ?>
 <?php if ($section === 'prices'): ?><link rel="stylesheet" href="prices.css?v=20261202-export1"><?php endif; ?>
-<?php if ($section === 'portfolio'): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="portfolio.css?v=20261202-2"><?php endif; ?>
-<?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261202-portfolio2"><link rel="stylesheet" href="article-editor.css?v=20261202-4"><link rel="stylesheet" href="content-pins.css?v=20261202-1"><?php endif; ?>
+<?php if ($section === 'portfolio'): ?><link rel="stylesheet" href="articles.css?v=20261203-actions"><link rel="stylesheet" href="article-editor.css?v=20261203-actions"><link rel="stylesheet" href="portfolio.css?v=20261202-2"><?php endif; ?>
+<?php if (in_array($section,['articles','news'],true)): ?><link rel="stylesheet" href="articles.css?v=20261203-actions"><link rel="stylesheet" href="article-editor.css?v=20261203-actions"><link rel="stylesheet" href="content-pins.css?v=20261202-1"><?php endif; ?>
 <?php if ($section === 'categories'): ?><link rel="stylesheet" href="categories.css?v=20261201-cats1"><?php endif; ?>
 <?php if ($section === 'subscribers'): ?><link rel="stylesheet" href="subscribers.css?v=20261201-subs4"><?php endif; ?>
 <script defer src="/assets/js/display-mode.js?v=20261203-dialog-center"></script>

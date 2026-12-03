@@ -13,6 +13,6 @@
 @media(hover:hover){.article-library .article-actions :is(a,button):hover{background:#e8f1ff;border-color:#cfe0fb;transform:translateY(-1px);color:#2778e7}.article-library .article-actions .is-danger:hover{background:#ffedf1;border-color:#efccd5;color:#ac425b}}
 @keyframes article-reveal{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.article-library *{animation:none!important;transition:none!important}}@media(forced-colors:active){.article-search:focus-within{outline:2px solid Highlight}.article-tab.is-active{outline:2px solid Highlight}}
 
-.article-action-group{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;vertical-align:middle}.article-library .article-action-group form{display:flex;margin:0;padding:0}.article-action-group>a{flex-shrink:0}@media(min-width:821px){.article-table th:last-child{width:148px}}
+.article-action-group{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;vertical-align:middle;min-width:0}.article-library .article-action-group form{display:flex;margin:0;padding:0;flex-shrink:0}.article-action-group>:is(a,button){flex-shrink:0}@media(min-width:821px){.article-table th:last-child{width:232px}}
 
 .article-state.is-draft{background:#f0f2f5;color:#68717e;border:1px solid #e1e5eb}
