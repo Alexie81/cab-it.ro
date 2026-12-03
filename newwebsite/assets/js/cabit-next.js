@@ -167,7 +167,16 @@
   }
 
   function ensureShell() {
-    if (body.classList.contains("cabit-home")) return;
+    if (body.classList.contains("cabit-home")) {
+      // Keep the homepage's actions and branding, but share navigation with every page.
+      var homeNav = doc.querySelector('.next-header .next-nav');
+      if (homeNav) {
+        var sharedHeader = doc.createElement('template');
+        sharedHeader.innerHTML = headerMarkup();
+        homeNav.innerHTML = sharedHeader.content.querySelector('.next-nav').innerHTML;
+      }
+      return;
+    }
     var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
     var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261130-contact-4", siteRootUrl).href;
     if (!contactStyle) {
