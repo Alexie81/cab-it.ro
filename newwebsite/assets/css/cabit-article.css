@@ -335,9 +335,9 @@ body.cabit-page-article .cabit-author-card {
 
 body.cabit-page-article .cabit-reading-layout .cabit-article-toc {
   position: sticky;
-  top: 106px;
+  top: var(--cabit-header-clearance, 106px);
   display: block;
-  max-height: calc(100vh - 130px);
+  max-height: calc(100dvh - var(--cabit-header-clearance, 106px) - 24px);
   overflow-y: auto;
   align-self: start;
   margin: 0;

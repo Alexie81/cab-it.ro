@@ -296,7 +296,8 @@ body.cabit-theme-2026.cabit-next-shell {
 }
 
 .next-header .next-nav-menu {
-  top: calc(100% + 10px);
+  top: var(--cabit-menu-top, calc(100% + 26px));
+  z-index: 1;
   width: min(436px, calc(100vw - 32px));
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
@@ -311,9 +312,13 @@ body.cabit-theme-2026.cabit-next-shell {
 
 .next-header .next-nav-menu::before {
   position: absolute;
-  inset: -11px 0 auto;
-  height: 11px;
+  inset: calc(-1 * var(--cabit-menu-bridge, 27px)) 0 auto;
+  height: var(--cabit-menu-bridge, 27px);
   content: "";
+}
+
+html:root:has(body .next-header[data-site-header]) {
+  scroll-padding-top: var(--cabit-header-clearance, 110px);
 }
 
 .next-header .next-nav-menu.is-compact {

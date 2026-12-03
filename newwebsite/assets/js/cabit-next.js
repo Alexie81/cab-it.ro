@@ -167,6 +167,17 @@
   }
 
   function ensureShell() {
+    var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261203-header-offset", siteRootUrl).href;
+    if (!contactStyle) {
+      contactStyle = doc.createElement("link");
+      contactStyle.rel = "stylesheet";
+      contactStyle.href = contactStyleUrl;
+      contactStyle.setAttribute("data-cabit-editorial-contact-style", "");
+      doc.head.appendChild(contactStyle);
+    } else if (contactStyle.href !== contactStyleUrl) {
+      contactStyle.href = contactStyleUrl;
+    }
     if (body.classList.contains("cabit-home")) {
       // Keep the homepage's actions and branding, but share navigation with every page.
       var homeNav = doc.querySelector('.next-header .next-nav');
@@ -176,17 +187,6 @@
         homeNav.innerHTML = sharedHeader.content.querySelector('.next-nav').innerHTML;
       }
       return;
-    }
-    var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
-    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261130-contact-4", siteRootUrl).href;
-    if (!contactStyle) {
-      contactStyle = doc.createElement("link");
-      contactStyle.rel = "stylesheet";
-      contactStyle.href = contactStyleUrl;
-      contactStyle.setAttribute("data-cabit-editorial-contact-style", "");
-      doc.head.appendChild(contactStyle);
-    } else if (contactStyle.href !== contactStyleUrl) {
-      contactStyle.href = contactStyleUrl;
     }
     body.classList.add("cabit-next-shell");
     var existingHeader=doc.querySelector('.next-header');
@@ -213,7 +213,7 @@
     if (!article) return;
 
     var stylesheet = doc.querySelector("[data-cabit-article-style]");
-    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261129-author-1", siteRootUrl).href;
+    var articleStyleUrl = new URL("assets/css/cabit-article.css?v=20261203-header-offset", siteRootUrl).href;
     if (!stylesheet) {
       stylesheet = doc.createElement("link");
       stylesheet.rel = "stylesheet";
@@ -2038,6 +2038,44 @@
   }
 
   observeHeaderThreshold(header, "is-scrolled", 24);
+
+  // Measure only when header geometry/state changes, including the floating offer bar.
+  // Dropdowns are anchored below the full navbar, not below the shorter link button.
+  if (header) {
+    var headerGeometryFrame = 0;
+    var headerDropdowns = Array.from(header.querySelectorAll('.next-nav-dropdown'));
+    function syncHeaderGeometry() {
+      headerGeometryFrame = 0;
+      var bounds = header.getBoundingClientRect();
+      var stickyTop = Math.max(0, parseFloat(getComputedStyle(header).top) || 0);
+      var clearance = Math.ceil(stickyTop + bounds.height + 16);
+      var dropdownGeometry = headerDropdowns.map(function (dropdown) {
+        var rect = dropdown.getBoundingClientRect();
+        return { element: dropdown, top: Math.ceil(bounds.bottom - rect.top + 8), bridge: Math.ceil(bounds.bottom - rect.bottom + 9) };
+      });
+      doc.documentElement.style.setProperty('--cabit-header-clearance', clearance + 'px');
+      dropdownGeometry.forEach(function (item) {
+        item.element.style.setProperty('--cabit-menu-top', item.top + 'px');
+        item.element.style.setProperty('--cabit-menu-bridge', item.bridge + 'px');
+      });
+    }
+    function queueHeaderGeometry() {
+      if (!headerGeometryFrame) headerGeometryFrame = requestAnimationFrame(syncHeaderGeometry);
+    }
+    if ('ResizeObserver' in window) {
+      var headerGeometryObserver = new ResizeObserver(queueHeaderGeometry);
+      headerGeometryObserver.observe(header);
+      headerDropdowns.forEach(function (dropdown) { headerGeometryObserver.observe(dropdown); });
+    }
+    new MutationObserver(queueHeaderGeometry).observe(header, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', queueHeaderGeometry, { passive: true });
+    window.addEventListener('load', queueHeaderGeometry, { once: true });
+    doc.addEventListener('load', function (event) {
+      if (event.target.tagName === 'LINK') queueHeaderGeometry();
+    }, true);
+    if (doc.fonts) doc.fonts.ready.then(queueHeaderGeometry);
+    queueHeaderGeometry();
+  }
 
   if (menuToggle && mobileMenu) {
     if (!Array.from(mobileMenu.querySelectorAll('a')).some(function(a){return normalizedPath(a.href)==='/stiri/';})) {
