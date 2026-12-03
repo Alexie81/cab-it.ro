@@ -2876,7 +2876,7 @@
 /* Load article entry tracking on other public pages too; article routes also include it directly. */
 (()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-news1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();
 
-(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261202-offers1';s.defer=true;document.head.append(s);})();
+(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261203-dialog-center';s.defer=true;document.head.append(s);})();
 
 /* Stable service card entrance, independent of seasonal presentation. */
 (()=>{if(!document.querySelector('.service-rail .mini-service'))return;const s=document.createElement('link');s.rel='stylesheet';s.href='/assets/css/service-cards.css?v=20261202-1';document.head.append(s);})();
