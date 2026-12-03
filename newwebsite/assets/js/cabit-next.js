@@ -2831,4 +2831,4 @@
 (()=>{if(!document.querySelector('.service-rail .mini-service'))return;const s=document.createElement('link');s.rel='stylesheet';s.href='/assets/css/service-cards.css?v=20261202-1';document.head.append(s);})();
 
 /* Campaign placement is independent of the global seasonal theme. */
-(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=20261202-discovery2';s.defer=true;document.head.append(s);})();
+(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=20261203-rich1';s.defer=true;document.head.append(s);})();

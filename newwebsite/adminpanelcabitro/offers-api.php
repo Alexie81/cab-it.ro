@@ -20,7 +20,7 @@ try{
         if(!hash_equals(cms_csrf(),(string)($_SERVER['HTTP_X_CSRF_TOKEN']??''))){http_response_code(403);echo '{"error":"Sesiunea formularului a expirat."}';exit;}
         if(isset($_FILES['image'])){$result=['image'=>cms_upload($_FILES['image'],'offers')];}
         else{
-            $raw=file_get_contents('php://input',false,null,0,50001);if(strlen($raw)>50000)throw new InvalidArgumentException('Solicitare prea mare.');$input=json_decode($raw,true,32,JSON_THROW_ON_ERROR);$action=$input['action']??'save';
+            $raw=file_get_contents('php://input',false,null,0,120001);if(strlen($raw)>120000)throw new InvalidArgumentException('Solicitare prea mare.');$input=json_decode($raw,true,32,JSON_THROW_ON_ERROR);$action=$input['action']??'save';
             if($action==='delete'){cabit_offer_delete($pdo,(string)($input['id']??''),(int)($input['revision']??0));$result=['ok'=>true];}
             elseif($action==='preview'){
                 $data=$input['item'];$data['enabled']=false;$offer=cabit_offer_validate($data);$offer['id']='preview';

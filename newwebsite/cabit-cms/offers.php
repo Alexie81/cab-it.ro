@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/pricing.php';
+require_once __DIR__.'/offers-content.php';
 
 /** Campaigns never change the base tariff catalogue or the global seasonal mode. */
 function cabit_offer_defaults(): array
@@ -12,6 +13,7 @@ function cabit_offer_defaults(): array
         'bar_enabled'=>false,'bar_pages'=>['*'],'bar_text'=>'Descoperă oferta CAB-IT Expert','bar_button'=>'Vezi oferta','bar_button_mobile'=>'Ofertă','bar_animation'=>'marquee','bar_duration'=>28,
         'footer_enabled'=>false,'footer_pages'=>['*'],'footer_text'=>'Ai un proiect în minte? Descoperă oferta.','footer_button'=>'Vezi oferta',
         'title'=>'Un pas înainte pentru afacerea ta','subtitle'=>'O ofertă CAB-IT Expert','description'=>'Alege serviciile potrivite proiectului tău.',
+        'description_html'=>'','terms_html'=>'',
         'terms'=>'Tarife orientative. Reducerea se stabilește în oferta finală, o singură dată pe proiect. Nu se cumulează cu alte promoții.',
         'exclusions'=>'Bugetele media, licențele, găzduirea, domeniile și celelalte costuri ale terților sunt excluse.',
         'image'=>'','image_alt'=>'','primary_text'=>'Sună acum pentru a profita de ofertă','primary_url'=>'',
@@ -62,6 +64,13 @@ function cabit_offer_validate(array $input):array
     $out=cabit_offer_defaults();
     foreach(['name'=>120,'banner_text'=>500,'banner_button'=>60,'bar_text'=>500,'bar_button'=>60,'bar_button_mobile'=>30,'footer_text'=>500,'footer_button'=>60,'title'=>180,'subtitle'=>250,'description'=>6000,'terms'=>6000,'exclusions'=>2000,'image_alt'=>250,'primary_text'=>120,'secondary_text'=>100] as $key=>$max){
         if(!is_string($input[$key]??null)||mb_strlen(trim($input[$key]))>$max||preg_match('/[<>\x00-\x08]/u',$input[$key]))throw new InvalidArgumentException('Verifică textul: '.$key.'.');$out[$key]=trim($input[$key]);
+    }
+    foreach(['description','terms'] as $key){
+        $html=$input[$key.'_html']??'';
+        if(!is_string($html)||strlen($html)>40000)throw new InvalidArgumentException('Textul formatat este prea lung.');
+        $out[$key.'_html']=$html!==''?cabit_offer_content_html($html):'';
+        if($html!=='')$out[$key]=cabit_offer_content_text($out[$key.'_html']);
+        if(mb_strlen($out[$key])>6000)throw new InvalidArgumentException('Folosește maximum 6.000 de caractere în descriere sau condiții.');
     }
     if($out['name']===''||$out['title']==='')throw new InvalidArgumentException('Numele și titlul sunt obligatorii.');
     foreach(['enabled','archived','all_services','banner_enabled','bar_enabled','footer_enabled','secondary_enabled'] as $key){if(!is_bool($input[$key]??null))throw new InvalidArgumentException('Opțiune invalidă: '.$key);$out[$key]=$input[$key];}

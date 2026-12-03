@@ -14,6 +14,7 @@
   "name": "cabit-article-editor",
   "private": true,
   "scripts": {
-    "build": "esbuild editor.js --bundle --minify --target=es2020 --outfile=../../adminpanelcabitro/article-editor.js --legal-comments=linked"
+    "build": "esbuild editor.js --bundle --minify --target=es2020 --outfile=../../adminpanelcabitro/article-editor.js --legal-comments=linked",
+    "build:offers": "esbuild offer-editor.js --bundle --minify --target=es2020 --outfile=../../adminpanelcabitro/offer-editor.js --legal-comments=linked"
   }
 }
