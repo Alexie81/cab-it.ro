@@ -86,7 +86,10 @@ function cabit_editorial_project(string $path,string $baseline,array $posts,arra
         return str_replace('</urlset>',implode("\n",array_column($seo,'sitemap'))."\n</urlset>",$baseline);
     }
     if($path==='/sitemap-index.xml'&&$seo){
-        $updated=max(array_map(static fn($p)=>$p['record']['updated_at']??$p['search']['date'],$seo));
+        // A scheduled item changes this sitemap when it becomes public, even if
+        // its content was last edited days before the publication time.
+        $changedAt=max(array_map(static fn($p)=>max((int)$p['publish_at'],strtotime($p['record']['updated_at']??$p['search']['date'])?:0),$seo));
+        $updated=(new DateTimeImmutable('@'.$changedAt))->setTimezone(new DateTimeZone('Europe/Bucharest'))->format('c');
         return preg_replace_callback('~(<loc>https://cab-it\\.ro/sitemap-articles\\.xml</loc>\\s*<lastmod>)([^<]+)~',static fn($m)=>$m[1].(strtotime($updated)>strtotime($m[2])?$updated:$m[2]),$baseline)??$baseline;
     }
     return $baseline;

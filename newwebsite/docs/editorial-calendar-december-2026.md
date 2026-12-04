@@ -90,3 +90,22 @@ Cinci știri zilnic, la 09:00, 11:30, 14:00, 17:00 și 19:30. Anunțurile sunt d
 ## Regenerare din surse
 
 Sursele editoriale sunt în scripts/build-holiday-articles-2026.py și scripts/build-news-batch-2026-12-10.py. Ilustrațiile se regenerează cu scripts/build-editorial-media-december-2026.py. Importul se validează separat prin scripts/import-editorial-december-2026.php; --apply adaugă materialele fără a înlocui înregistrările anterioare.
+
+## Auditul publicării automate — 4 decembrie 2026, 12:58, Europe/Bucharest
+
+Au fost verificate toate cele 136 de înregistrări din calendarele de producție: 75 de articole și 61 de știri. La verificare, 65 de articole și 52 de știri erau încă programate. Nu există în bazele CMS alte înregistrări viitoare rămase în afara calendarelor de publicare.
+
+Pentru fiecare oră de publicare s-au simulat secunda anterioară, momentul exact și secunda următoare. Căutarea, sursa efectivă a robotului, catalogul AI, llms și sitemap-urile folosesc aceeași eligibilitate. Testele includ eliminarea copiilor vechi din indexuri și respectarea opțiunilor noindex / vizibilitate AI. Știrile rămân în sitemap-stiri.xml după ieșirea din fereastra de 48 de ore a sitemap-news.xml.
+
+Corecții publicate: robotul recunoaște cererile de știri și oferă linkuri directe; o cerere explicită despre un articol nou nu mai este înlocuită de un ghid generic. Data actualizării sitemap-ului de articole avansează și la publicarea programată, nu doar la ultima editare. Conținutul și orele programate nu au fost modificate.
+
+Confirmări HTTP pe producție: 117 adrese viitoare răspund 404 cu no-store, 19 adrese publicate răspund 200; zece indexuri și fluxuri de descoperire cer revalidare la fiecare acces. Verificarea robotului a acoperit știrea Search Console, articolul despre ChatGPT Ads, ghidul de redesign, o căutare fără rezultat și datele de contact. Nu a fost inițiat niciun apel.
+
+Verificări repetabile:
+
+- `php scripts/validate-publication-discovery.php` — calendarele complete, indexuri, sitemap-uri, sursele robotului și fișierele pregătite pentru publicare.
+- `php scripts/validate-editorial-assistant.php` — regăsirea fiecărui titlu programat prin funcția reală de căutare a robotului, înainte și după termen.
+- `php scripts/validate-news.php` și `php scripts/validate-article-writer.php` — publicare, ciorne, retragere și opțiunile de vizibilitate.
+- `python scripts/validate-editorial-assistant-http.py https://cab-it.ro` — răspunsurile reale ale asistentului.
+
+Disponibilitatea în sitemap nu garantează momentul indexării de către Google. Pentru aceste canale de descoperire nu este necesară o regenerare manuală sau o sarcină cron: răspunsul public este calculat la cerere, în funcție de ora programată.

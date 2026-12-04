@@ -32,10 +32,10 @@ function cms_news_enrich(array $record,array $input): array
     $record['seo_metadata']=json_encode($meta,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     return $record;
 }
-function cms_news_posts(?int $now=null): array
+function cms_news_posts(?int $now=null,string $directory=CABIT_NEWS_DIR): array
 {
     $now??=time();$out=[];
-    foreach(cabit_editorial_schedule(CABIT_NEWS_DIR) as $post){
+    foreach(cabit_editorial_schedule($directory) as $post){
         if(!cabit_editorial_visible($post,$now))continue;
         if(isset($post['record'])){$effective=cabit_article_category_cover($post['record'],cms_news_db());$post['search']['image']=$effective['cover_image']??'';}
         $out[$post['slug']]=$post;
@@ -70,10 +70,11 @@ function cms_news_sitemap(bool $recent=true,?array $posts=null,?int $now=null): 
     }
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'.implode('',$items).'</urlset>';
 }
-function cms_news_assistant_rows(array $rows): array
+function cms_news_assistant_rows(array $rows,?array $schedule=null,?int $now=null): array
 {
+    $now??=time();$schedule??=cabit_editorial_schedule(CABIT_NEWS_DIR);
     $rows=array_values(array_filter($rows,static fn($r)=>!str_contains($r['url']??'','/stiri/')));
-    foreach(cms_news_posts() as $post){if(!($post['indexable']??true)||!($post['ai_visible']??true))continue;$k=$post['knowledge'];$rows[]=['title'=>$k['title'],'heading'=>$k['title'],'content'=>mb_substr($k['content'],0,12000),'url'=>$k['url'],'source_type'=>'cab_it_news','priority'=>95,'rank'=>0];}return $rows;
+    foreach($schedule as $post){if(!cabit_editorial_visible($post,$now)||!($post['indexable']??true)||!($post['ai_visible']??true))continue;$k=$post['knowledge'];$rows[]=['title'=>$k['title'],'heading'=>$k['title'],'content'=>mb_substr($k['content'],0,12000),'url'=>$k['url'],'source_type'=>'cab_it_news','priority'=>95,'rank'=>0];}return $rows;
 }
 function cms_news_readiness(array $item): array
 {

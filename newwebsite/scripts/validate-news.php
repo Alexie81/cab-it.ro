@@ -27,6 +27,8 @@ try{
  $payload=$input+['original_slug'=>$slug,'revision'=>$item['revision']];$payload['state']='scheduled';$payload['date_published']='2031-02-20T14:35';$payload['auto_seo_title']=false;$payload['seo_title']='Titlu SEO manual pentru știre';
  $item=cms_writer_save($db,$payload,$directory,'stiri');$at=strtotime('2031-02-20T14:35:00+02:00');
  news_check($visible($at-1)===[]&&count($visible($at))===1,'News becomes public at the exact scheduled Bucharest minute');
+ $calendar=cabit_editorial_schedule($directory);$staleRows=[['url'=>$url,'title'=>'STALE']];
+ news_check(cms_news_assistant_rows($staleRows,$calendar,$at-1)===[]&&count(cms_news_assistant_rows($staleRows,$calendar,$at))===1,'Actual assistant news retrieval switches at publication and replaces the stale copy');
  news_check($item['seo_title']===$payload['seo_title'],'Manual news SEO survives subsequent generation');
  $stale=false;try{cms_writer_save($db,$payload,$directory,'stiri');}catch(UnexpectedValueException $e){$stale=true;}news_check($stale,'Concurrent edits cannot overwrite a newer news revision');
  $posts=$visible($at);$post=$posts[$slug];
@@ -40,9 +42,11 @@ try{
  news_check(str_contains(cms_news_discovery('/sitemap-index.xml','<sitemapindex></sitemapindex>',$posts,$at),'sitemap-news.xml'),'News sitemap is discoverable through the sitemap index');
  $payload['revision']=$item['revision'];$payload['state']='published';$payload['indexable']=false;$item=cms_writer_save($db,$payload,$directory,'stiri');$posts=$visible(time());
  news_check(count($posts)===1&&!str_contains(cms_news_sitemap(false,$posts),$url)&&!str_contains(cms_news_discovery('/ai-knowledge-base.json',$base,$posts),$url),'Noindex news remains public but is excluded from discovery maps and AI');
+ news_check(cms_news_assistant_rows($staleRows,cabit_editorial_schedule($directory))===[],'Assistant removes a stale noindex news result');
  news_check(str_contains(file_get_contents($directory.'/articles/'.$slug.'.html'),'content="noindex, follow"'),'Noindex is included in the rendered news page');
  $payload['revision']=$item['revision'];$payload['indexable']=true;$payload['ai_visible']=false;$item=cms_writer_save($db,$payload,$directory,'stiri');$posts=$visible(time());
  news_check(str_contains(cms_news_sitemap(false,$posts),$url)&&!str_contains(cms_news_discovery('/llms.txt','',$posts),$url),'AI visibility can be disabled while Google indexing stays enabled');
+ news_check(cms_news_assistant_rows($staleRows,cabit_editorial_schedule($directory))===[],'Assistant honors the AI visibility switch independently');
  $library=cms_article_library($db,cabit_editorial_schedule($directory));$list=cms_articles_list($library,['q'=>'știri despre tehnologie']);$list['section']='news';
  news_check($list['total']===1&&str_contains(cms_articles_url($list),'section=news'),'Semantic news search and pagination remain in their own CMS section');
  $metrics=new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);cms_article_stats_schema($metrics);
@@ -52,6 +56,7 @@ try{
  $bad=false;try{cms_news_enrich($item,['sources'=>'javascript:alert(1)']);}catch(InvalidArgumentException $e){$bad=true;}news_check($bad,'Unsafe source links are rejected');
  $payload['revision']=$item['revision'];$payload['state']='draft';$item=cms_writer_save($db,$payload,$directory,'stiri');
  news_check($visible(time())===[]&&!str_contains(cms_news_discovery('/ai-knowledge-base.json',$base,[]),$url),'Returning to draft removes stale public discovery');
+ news_check(cms_news_assistant_rows($staleRows,cabit_editorial_schedule($directory),$at+86400)===[],'Draft news never reappears in the assistant after its old publication date');
  cms_writer_delete($db,$slug,$item['revision'],$directory);news_check(cms_article_library($db,cabit_editorial_schedule($directory))===[],'Deleting news removes it from the library');
 }finally{
  foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $f)$f->isDir()?rmdir($f->getPathname()):unlink($f->getPathname());rmdir($directory);

@@ -1806,7 +1806,7 @@ function cabit_ai_retrieval_fragments(array $intentRow, string $answer, array $m
  * @param list<string> $tokens
  * @return list<array<string, mixed>>
  */
-function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
+function cabit_ai_site_content_fragments(PDO $pdo, array $tokens, ?string $contentType = null, ?int $now = null): array
 {
     if ($tokens === []) return [];
     $hasStatic = cabit_ai_attach_schema($pdo, 'site')
@@ -1840,13 +1840,14 @@ function cabit_ai_site_content_fragments(PDO $pdo, array $tokens): array
     $statement->execute(['query' => implode(' OR ', array_values(array_unique($parts)))]);
     $rows = $statement->fetchAll();
     }
-    $rows = cabit_article_assistant_rows($rows, cabit_editorial_schedule());
+    $rows = cabit_article_assistant_rows($rows, cabit_editorial_schedule(), $now);
     require_once __DIR__.'/../../cabit-cms/bootstrap.php';
     $rows = cms_portfolio_assistant_rows($rows);
-    require_once __DIR__.'/../../cabit-cms/news.php';$rows=cms_news_assistant_rows($rows);
+    require_once __DIR__.'/../../cabit-cms/news.php';$rows=cms_news_assistant_rows($rows,null,$now);
 
     $rankedRows = [];
     foreach ($rows as $row) {
+        if ($contentType !== null && ($row['source_type'] ?? '') !== $contentType) continue;
         $titleSearchable = cabit_ai_searchable_text((string) ($row['title'] ?? ''));
         $headingSearchable = cabit_ai_searchable_text((string) ($row['heading'] ?? ''));
         $contentSearchable = cabit_ai_searchable_text((string) ($row['content'] ?? ''));
@@ -1973,12 +1974,12 @@ function cabit_ai_site_article_fragment(PDO $pdo, string $url): ?array
     ];
 }
 
-function cabit_ai_preferred_article_url(string $intent, string $activeSubject, string $message): string
+function cabit_ai_preferred_article_url(string $intent, string $activeSubject, string $message, bool $specificOnly = false): string
 {
     $searchable = cabit_ai_searchable_text($message);
     $isIndexingProblem = $intent === 'seo_not_google'
         || preg_match('/\b(nu apare|nu (?:este|e) in google|neindexat|indexare|url inspection|search console)\b/u', $searchable) === 1;
-    if ($isIndexingProblem) {
+    if ($isIndexingProblem && !$specificOnly) {
         return 'https://cab-it.ro/blog/url-is-not-on-google-in-search-console-cum-afli-motivul-fara-sa-ceri-indexare-la-intamplare/';
     }
 
@@ -2028,6 +2029,8 @@ function cabit_ai_preferred_article_url(string $intent, string $activeSubject, s
             return $url;
         }
     }
+
+    if ($specificOnly) return '';
 
     if (str_contains($intent, 'website') || $activeSubject === 'website') {
         return 'https://cab-it.ro/blog/creare-site-web-pentru-firme/';
@@ -2314,6 +2317,10 @@ function cabit_ai_semantic_rule_intent(array $understanding): ?string
     };
 }
 
+// Let CLI regression checks exercise the real retrieval functions without
+// dispatching an HTTP request, creating a conversation or consuming rate limits.
+if (PHP_SAPI === 'cli' && defined('CABIT_AI_REPLY_LIBRARY_ONLY') && CABIT_AI_REPLY_LIBRARY_ONLY) return;
+
 $payload = cabit_ai_require_post_json(262144);
 cabit_ai_enforce_rate_limit('chat_reply_minute', 60, 60);
 cabit_ai_enforce_rate_limit('chat_reply_daily', 600, 86400);
@@ -2322,9 +2329,12 @@ $message = cabit_ai_clean_text($payload['message'] ?? null, 'message', 1, 4000);
 $history = cabit_ai_parse_history($payload['history'] ?? null);
 $messageSearchable = cabit_ai_searchable_text($message);
 $explicitArticleRequest = preg_match(
-    '/(?:\b(?:cauta|gaseste|recomanda|arata|trimite|vreau|da mi)\b.{0,40}\b(?:articol|articole|ghid|ghiduri)\b|\b(?:articol|articole|ghid|ghiduri)\b.{0,30}\b(?:despre|pentru|seo|ads|website|ecommerce)\b)/u',
+    '/(?:\b(?:cauta|gaseste|recomanda|arata|trimite|vreau|da mi)\b.{0,40}\b(?:articol(?:ul|e|ele)?|ghid(?:ul|uri|urile)?|stire(?:a)?|stiri(?:le)?)\b|\b(?:articol(?:ul|e|ele)?|ghid(?:ul|uri|urile)?|stire(?:a)?|stiri(?:le)?)\b.{0,30}\b(?:despre|pentru|seo|ads|website|ecommerce)\b)/u',
     $messageSearchable
 ) === 1;
+$requestedContentType = $explicitArticleRequest
+    ? (preg_match('/\b(?:stire(?:a)?|stiri(?:le)?)\b/u', $messageSearchable) === 1 ? 'cab_it_news' : 'cab_it_article')
+    : null;
 $baseUserContextualMessage = cabit_ai_user_context_message($message, $history);
 $semanticUnderstanding = cabit_ai_parse_semantic_understanding(
     $payload['semantic_understanding'] ?? null,
@@ -3346,17 +3356,18 @@ $siteFragments = [];
 $preferredArticleFragment = null;
 $includeOfficialReference = false;
 $siteSearchExcludedIntents = ['contact', 'latest_project', 'website_portfolio', 'website_price', 'pricing_general', 'ads_price', 'ecommerce_price', 'ecommerce_brief_ready', 'conversation_repair', 'not_sure'];
-$skipSiteSearch = in_array((string) ($reply['intent'] ?? ''), $siteSearchExcludedIntents, true)
-    || ($reply['match_type'] ?? '') === 'specialist_handoff_unclear';
+$skipSiteSearch = !$explicitArticleRequest && (in_array((string) ($reply['intent'] ?? ''), $siteSearchExcludedIntents, true)
+    || ($reply['match_type'] ?? '') === 'specialist_handoff_unclear');
 if ($pdo instanceof PDO && !$skipSiteSearch) {
     try {
         $activeSubjectForSearch = (string) ($conversationUnderstanding['active_subject'] ?? '');
         $preferredArticleUrl = cabit_ai_preferred_article_url(
             (string) ($reply['intent'] ?? ''),
             $activeSubjectForSearch,
-            $userContextualMessage
+            $userContextualMessage,
+            $explicitArticleRequest
         );
-        $preferredArticleFragment = cabit_ai_site_article_fragment($pdo, $preferredArticleUrl);
+        $preferredArticleFragment = $requestedContentType === 'cab_it_news' ? null : cabit_ai_site_article_fragment($pdo, $preferredArticleUrl);
         $seoNeedsTechnicalDiagnosis = preg_match(
             '/\b(nu apare|nu (?:este|e) in google|neindexat|indexare|url inspection|search console|crawl|sitemap|robots|canonical)\b/u',
             cabit_ai_searchable_text($userContextualMessage)
@@ -3381,8 +3392,12 @@ if ($pdo instanceof PDO && !$skipSiteSearch) {
                 => 'GA4 Google Tag Manager tracking conversii măsurare',
             default => (string) ($reply['title'] ?? ''),
         };
-        $siteSearchText = $userContextualMessage . ' ' . $siteTopicExpansion;
-        $siteFragments = cabit_ai_site_content_fragments($pdo, cabit_ai_search_tokens($siteSearchText));
+        // An explicit reading request must retain its subject. Commercial topic
+        // expansion previously replaced new ChatGPT/news results with old guides.
+        $siteSearchText = $explicitArticleRequest
+            ? preg_replace('/\b(?:cauta|gaseste|recomanda|arata|trimite|vreau|da|mi|articol(?:ul|e|ele)?|ghid(?:ul|uri|urile)?|stire(?:a)?|stiri(?:le)?)\b/u', ' ', $messageSearchable)
+            : $userContextualMessage . ' ' . $siteTopicExpansion;
+        $siteFragments = cabit_ai_site_content_fragments($pdo, cabit_ai_search_tokens($siteSearchText), $requestedContentType);
         if (is_array($preferredArticleFragment)) {
             $preferredUrl = (string) ($preferredArticleFragment['source_url'] ?? '');
             $siteFragments = array_values(array_filter(
@@ -3500,7 +3515,7 @@ $reply['context']['retrieval_pipeline'] = [
 
 $articleRecommendations = [];
 foreach ($siteFragments as $fragment) {
-    if (($fragment['source_type'] ?? '') !== 'cab_it_article') {
+    if (!in_array($fragment['source_type'] ?? '', ['cab_it_article', 'cab_it_news'], true)) {
         continue;
     }
     $title = trim((string) ($fragment['title'] ?? ''));
@@ -3514,14 +3529,15 @@ foreach ($siteFragments as $fragment) {
     }
 }
 $excludedRecommendationIntents = $siteSearchExcludedIntents;
-if ($articleRecommendations !== [] && !in_array((string) ($reply['intent'] ?? ''), $excludedRecommendationIntents, true)) {
+if ($articleRecommendations !== [] && ($explicitArticleRequest || !in_array((string) ($reply['intent'] ?? ''), $excludedRecommendationIntents, true))) {
     if ($explicitArticleRequest) {
         $articleList = array_values($articleRecommendations);
+        $newsRequested = $requestedContentType === 'cab_it_news';
         $reply['text'] = $reply['answer'] = count($articleList) === 1
-            ? 'Am găsit un articol CAB-IT relevant pentru subiectul cerut: „' . (string) $articleList[0]['title'] . '”.'
-            : 'Am găsit ' . count($articleList) . ' articole CAB-IT relevante pentru subiectul cerut. Le poți deschide direct de mai jos.';
+            ? 'Am găsit ' . ($newsRequested ? 'o știre CAB-IT relevantă' : 'un articol CAB-IT relevant') . ' pentru subiectul cerut: „' . (string) $articleList[0]['title'] . '”.'
+            : 'Am găsit ' . count($articleList) . ($newsRequested ? ' știri' : ' articole') . ' CAB-IT relevante pentru subiectul cerut. Le poți deschide direct de mai jos.';
         $reply['intent'] = 'article_search';
-        $reply['title'] = 'Articole CAB-IT recomandate';
+        $reply['title'] = $newsRequested ? 'Știri CAB-IT recomandate' : 'Articole CAB-IT recomandate';
         $reply['followup'] = '';
         $reply['source'] = ['label' => (string) $articleList[0]['title'], 'url' => (string) $articleList[0]['url']];
         $reply['source_url'] = (string) $articleList[0]['url'];
@@ -3538,6 +3554,21 @@ if ($articleRecommendations !== [] && !in_array((string) ($reply['intent'] ?? ''
         $existingActions[] = ['type' => 'article', 'kind' => 'article', 'label' => $label, 'href' => (string) $article['url']];
     }
     $reply['actions'] = $existingActions;
+}
+
+if ($explicitArticleRequest && $articleRecommendations === []) {
+    $newsRequested = $requestedContentType === 'cab_it_news';
+    $archive = 'https://cab-it.ro/' . ($newsRequested ? 'stiri/' : 'blog/');
+    $reply['text'] = $reply['answer'] = 'Nu am găsit ' . ($newsRequested ? 'o știre publicată' : 'un articol publicat') . ' care să corespundă acestei căutări. Poți încerca un subiect mai precis sau răsfoi biblioteca.';
+    $reply['intent'] = $reply['match_type'] = 'article_search';
+    $reply['title'] = $newsRequested ? 'Caută în știrile CAB-IT' : 'Caută în articolele CAB-IT';
+    $reply['followup'] = '';
+    $reply['source'] = ['label'=>$reply['title'],'url'=>$archive];
+    $reply['source_url'] = $archive;
+    $reply['actions'] = [['type'=>'article','kind'=>'article','label'=>$newsRequested?'Vezi știrile publicate':'Vezi articolele publicate','href'=>$archive]];
+    $reply['context']['recommended_articles'] = [];
+    $reply['context']['canonical_answer'] = $reply['text'];
+    $reply['context']['response_rule'] = 'Nu inventa rezultate și nu expune conținutul nepublicat.';
 }
 
 // Câmpurile de nivel superior păstrează compatibilitatea cu adaptoare simple;
