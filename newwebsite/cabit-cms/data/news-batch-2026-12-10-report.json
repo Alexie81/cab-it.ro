@@ -1,0 +1,427 @@
+[
+  {
+    "key": "ai-sdk",
+    "slug": "vercel-ai-sdk-7-1-agenti-control-procese",
+    "title": "Vercel AI SDK 7.1: agenții AI primesc controale mai bune pentru procese lungi și intervenții umane",
+    "schedule": "2026-12-10T09:00+02:00",
+    "words": 671,
+    "source": "https://vercel.com/blog/ai-sdk-7-1",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "AI SDK 7.1",
+    "steps": [
+      "Cerere",
+      "Verificare",
+      "Aprobare",
+      "Rezultat"
+    ]
+  },
+  {
+    "key": "niq",
+    "slug": "niq-similarweb-masurare-recomandari-ai-vanzari",
+    "title": "NIQ și Similarweb leagă recomandările AI de vânzări: ce ar trebui să măsoare un magazin online",
+    "schedule": "2026-12-10T11:30+02:00",
+    "words": 614,
+    "source": "https://nielseniq.com/global/en/news-center/2026/niq-and-similarweb-advance-agentic-commerce-measurement/",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "AI → magazin → comandă",
+    "steps": [
+      "Întrebare",
+      "Recomandare",
+      "Vizită",
+      "Comandă"
+    ]
+  },
+  {
+    "key": "meltwater",
+    "slug": "meltwater-agenti-ai-selectie-influenceri-rapoarte",
+    "title": "Meltwater adaugă agenți AI pentru influenceri: selecția după criterii devine mai importantă decât numărul de urmăritori",
+    "schedule": "2026-12-10T14:00+02:00",
+    "words": 623,
+    "source": "https://www.meltwater.com/en/press-releases/meltwater-launches-ai-vetting-and-reporting-agents",
+    "announced": "2026-12-03",
+    "animated": false,
+    "visual": "Creatorul potrivit",
+    "steps": [
+      "Criterii",
+      "Conținut",
+      "Dovezi",
+      "Decizie"
+    ]
+  },
+  {
+    "key": "cdn",
+    "slug": "vercel-cache-metadata-boti-previzualizari-seo",
+    "title": "Vercel schimbă regulile de cache pentru boți: de ce contează titlul și imaginea atunci când distribui un link",
+    "schedule": "2026-12-10T17:00+02:00",
+    "words": 590,
+    "source": "https://vercel.com/changelog/vercel-cdn-adds-cache-bypass-rules-for-frameworks",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "Cache și metadate",
+    "steps": [
+      "Pagină",
+      "Metadate",
+      "Cache",
+      "Previzualizare"
+    ]
+  },
+  {
+    "key": "muse",
+    "slug": "meta-muse-charm-dispozitiv-ai-ce-inseamna-firme",
+    "title": "Meta Muse Charm: un dispozitiv pentru agentul AI și o întrebare nouă pentru firmele care primesc rezervări online",
+    "schedule": "2026-12-10T19:30+02:00",
+    "words": 615,
+    "source": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "Asistentul și rezervarea",
+    "steps": [
+      "Solicitare",
+      "Opțiuni",
+      "Confirmare",
+      "Rezervare"
+    ]
+  },
+  {
+    "key": "basis",
+    "slug": "basis-salesforce-hubspot-audiente-crm-publicitate",
+    "title": "Basis conectează Salesforce și HubSpot cu publicitatea: lista de clienți devine utilă doar dacă este corectă",
+    "schedule": "2026-12-11T09:00+02:00",
+    "words": 611,
+    "source": "https://basis.com/news/connects-crm-data-from-salesforce-and-hubspot-to-programmatic-advertising",
+    "announced": "2026-12-02",
+    "animated": true,
+    "visual": "Din CRM în campanie",
+    "steps": [
+      "Client",
+      "Segment",
+      "Campanie",
+      "Rezultat"
+    ]
+  },
+  {
+    "key": "globant",
+    "slug": "globant-comert-agenti-ai-date-produse-livrare",
+    "title": "Raportul Globant despre cumpărăturile prin AI: un catalog corect și o livrare clară pot conta mai mult decât un chatbot nou",
+    "schedule": "2026-12-11T11:30+02:00",
+    "words": 562,
+    "source": "https://www.prnewswire.com/news-releases/globants-retail-2026-report-shopping-ai-agents-will-define-which-retailers-win-this-holiday-season-302955860.html",
+    "announced": "2026-12-02",
+    "animated": false,
+    "visual": "Produs ușor de înțeles",
+    "steps": [
+      "Date",
+      "Stoc",
+      "Livrare",
+      "Încredere"
+    ]
+  },
+  {
+    "key": "android",
+    "slug": "android-decembrie-2026-securitate-telefon-firma",
+    "title": "Android întărește protecția împotriva fraudelor: ce merită verificat pe telefonul de pe care îți administrezi afacerea",
+    "schedule": "2026-12-11T14:00+02:00",
+    "words": 592,
+    "source": "https://blog.google/security/new-android-security-features-dec-2026/",
+    "announced": "2026-12-01",
+    "animated": false,
+    "visual": "Telefonul de lucru",
+    "steps": [
+      "Dispozitiv",
+      "Autentificare",
+      "Permisiuni",
+      "Recuperare"
+    ]
+  },
+  {
+    "key": "builds",
+    "slug": "vercel-initializare-build-mai-rapida-publicare-website",
+    "title": "Vercel reduce timpul de pornire al build-urilor: de ce publicarea rapidă trebuie să păstreze verificările",
+    "schedule": "2026-12-11T17:00+02:00",
+    "words": 570,
+    "source": "https://vercel.com/changelog/builds-now-initialize-up-to-14s-faster",
+    "announced": "2026-12-03",
+    "animated": false,
+    "visual": "Publicare mai eficientă",
+    "steps": [
+      "Modificare",
+      "Build",
+      "Verificare",
+      "Publicare"
+    ]
+  },
+  {
+    "key": "tiktok",
+    "slug": "tiktok-awards-2027-creatori-comunitati-branduri",
+    "title": "TikTok anunță premiile din ianuarie 2027: ce pot învăța firmele din felul în care se construiesc comunitățile",
+    "schedule": "2026-12-11T19:30+02:00",
+    "words": 612,
+    "source": "https://newsroom.tiktok.com/tiktok-awards-us-announcement?lang=en",
+    "announced": "2026-12-03",
+    "animated": false,
+    "visual": "Conținut care adună oameni",
+    "steps": [
+      "Idee",
+      "Explicație",
+      "Dialog",
+      "Revenire"
+    ]
+  },
+  {
+    "key": "salesforce",
+    "slug": "salesforce-agent-identity-memory-permisiuni-crm",
+    "title": "Salesforce introduce identitate și memorie pentru agenți AI: cine are voie să schimbe datele clientului?",
+    "schedule": "2026-12-12T09:00+02:00",
+    "words": 600,
+    "source": "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "AI cu responsabilități clare",
+    "steps": [
+      "Identitate",
+      "Acces",
+      "Context",
+      "Jurnal"
+    ]
+  },
+  {
+    "key": "recap",
+    "slug": "youtube-recap-2026-idei-retrospectiva-firma",
+    "title": "YouTube Recap 2026 este disponibil: cum poate o firmă să facă o retrospectivă pe care oamenii chiar vor să o vadă",
+    "schedule": "2026-12-12T11:30+02:00",
+    "words": 592,
+    "source": "https://blog.google/products-and-platforms/products/youtube/youtube-recap-2026/",
+    "announced": "2026-12-01",
+    "animated": false,
+    "visual": "Un an, o poveste utilă",
+    "steps": [
+      "Proiecte",
+      "Lecții",
+      "Dovezi",
+      "Pașii următori"
+    ]
+  },
+  {
+    "key": "cue",
+    "slug": "similarweb-cue-date-piata-decizii-marketing",
+    "title": "Similarweb lansează Cue: cum transformi datele de piață într-o decizie, fără să copiezi orbește concurența",
+    "schedule": "2026-12-12T14:00+02:00",
+    "words": 581,
+    "source": "https://d1io3yog0oux5.cloudfront.net/_b479a0e4b262f33269f94ce0fd60a664/similarweb/news/2026-12-01_Introducing_Similarweb_Cue_an_Agentic_AI_Platform__164.pdf",
+    "announced": "2026-12-01",
+    "animated": false,
+    "visual": "Din semnal în experiment",
+    "steps": [
+      "Semnal",
+      "Ipoteză",
+      "Test",
+      "Decizie"
+    ]
+  },
+  {
+    "key": "emergent",
+    "slug": "emergent-google-agent-reclame-site-firme",
+    "title": "Emergent și Google propun campanii create cu AI din website: ce trebuie pregătit înainte de primul buget",
+    "schedule": "2026-12-12T17:00+02:00",
+    "words": 583,
+    "source": "https://www.businesswire.com/news/home/20261203546699/en/Emergent-and-Google-Bring-AI-Run-Ad-Campaigns-to-the-Businesses-Built-on-Emergent",
+    "announced": "2026-12-03",
+    "animated": false,
+    "visual": "Website pregătit de campanie",
+    "steps": [
+      "Ofertă",
+      "Pagină",
+      "Aprobare",
+      "Măsurare"
+    ]
+  },
+  {
+    "key": "photos",
+    "slug": "google-photos-video-maker-clipuri-firma-sarbatori",
+    "title": "Google Photos simplifică montajul video: cum transformi materialele firmei în clipuri utile de sărbători",
+    "schedule": "2026-12-12T19:30+02:00",
+    "words": 582,
+    "source": "https://blog.google/products-and-platforms/platforms/android/Android-Drop-December-2026/",
+    "announced": "2026-12-01",
+    "animated": false,
+    "visual": "Din cadre în poveste",
+    "steps": [
+      "Selecție",
+      "Montaj",
+      "Verificare",
+      "Publicare"
+    ]
+  },
+  {
+    "key": "quick",
+    "slug": "aws-quick-docs-documente-ai-revizie-echipa",
+    "title": "AWS Quick Docs intră în preview: documentele cu AI au nevoie de context, revizie și o versiune finală clară",
+    "schedule": "2026-12-13T09:00+02:00",
+    "words": 583,
+    "source": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/",
+    "announced": "2026-11-29",
+    "animated": true,
+    "visual": "Documentul și contextul",
+    "steps": [
+      "Ciornă",
+      "Comentarii",
+      "Revizie",
+      "Aprobare"
+    ]
+  },
+  {
+    "key": "zeta",
+    "slug": "zeta-tealium-acord-achizitie-date-marketing",
+    "title": "Zeta anunță acordul de preluare Tealium: ce întrebări ar trebui să pună firmele despre propriile date de marketing",
+    "schedule": "2026-12-13T11:30+02:00",
+    "words": 560,
+    "source": "https://www.zetaglobal.com/news/zeta-global-to-acquire-tealium-strengthening-intelligent-ai-infrastructure-advancing-enterprise-data-sovereignty/",
+    "announced": "2026-12-02",
+    "animated": false,
+    "visual": "Datele rămân explicabile",
+    "steps": [
+      "Colectare",
+      "Control",
+      "Utilizare",
+      "Export"
+    ]
+  },
+  {
+    "key": "flint",
+    "slug": "flint-v1-1-model-cod-ai-verificare-website",
+    "title": "Flint v1.1 este oferit gratuit prin AI Gateway: de ce un model de cod mai accesibil nu elimină testarea",
+    "schedule": "2026-12-13T14:00+02:00",
+    "words": 559,
+    "source": "https://vercel.com/changelog/flint-v1-1-now-available-on-ai-gateway-for-free",
+    "announced": "2026-12-02",
+    "animated": false,
+    "visual": "Cod verificat înainte de live",
+    "steps": [
+      "Problemă",
+      "Modificare",
+      "Test",
+      "Revizie"
+    ]
+  },
+  {
+    "key": "kargo",
+    "slug": "kargo-os-ai-creatie-campanii-publicitare",
+    "title": "Kargo OS aduce AI în creație și cumpărarea media: cum păstrezi mesajul corect când generezi multe reclame",
+    "schedule": "2026-12-13T17:00+02:00",
+    "words": 536,
+    "source": "https://www.globenewswire.com/news-release/2026/12/02/3413859/0/en/kargo-announces-kargo-os-the-ai-layer-powering-intelligent-creative-and-media.html",
+    "announced": "2026-12-02",
+    "animated": false,
+    "visual": "O ofertă, mai multe formate",
+    "steps": [
+      "Brief",
+      "Variante",
+      "Control",
+      "Distribuție"
+    ]
+  },
+  {
+    "key": "googlebook",
+    "slug": "googlebook-decembrie-organizare-fisiere-echipa",
+    "title": "Googlebook primește instrumente mai bune pentru fișiere și spații de lucru: o lecție simplă despre organizarea echipei",
+    "schedule": "2026-12-13T19:30+02:00",
+    "words": 542,
+    "source": "https://blog.google/products-and-platforms/devices/googlebook/december-2026-update/",
+    "announced": "2026-12-03",
+    "animated": false,
+    "visual": "Materiale ușor de găsit",
+    "steps": [
+      "Folder",
+      "Versiune",
+      "Responsabil",
+      "Predare"
+    ]
+  },
+  {
+    "key": "transcribe",
+    "slug": "mai-transcribe-2-5-ai-gateway-inregistrari-utile",
+    "title": "MAI-Transcribe 2.5 ajunge în AI Gateway: cum transformi o înregistrare într-o informație pe care echipa o poate folosi",
+    "schedule": "2026-12-14T09:00+02:00",
+    "words": 552,
+    "source": "https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "Voce → text → acțiune",
+    "steps": [
+      "Audio",
+      "Transcriere",
+      "Revizie",
+      "Sarcină"
+    ]
+  },
+  {
+    "key": "scamads",
+    "slug": "google-reclame-false-incredere-magazin-online",
+    "title": "Google explică semnele reclamelor înșelătoare: ce poate face un magazin legitim ca să inspire încredere",
+    "schedule": "2026-12-14T11:30+02:00",
+    "words": 533,
+    "source": "https://blog.google/products/ads-commerce/how-to-spot-scam-ads/",
+    "announced": "2026-12-02",
+    "animated": false,
+    "visual": "Încredere verificabilă",
+    "steps": [
+      "Identitate",
+      "Ofertă",
+      "Condiții",
+      "Contact"
+    ]
+  },
+  {
+    "key": "minimax",
+    "slug": "minimax-m4-ai-imagini-agenti-automatizare",
+    "title": "MiniMax M4 ajunge în AI Gateway: ce trebuie verificat când un agent AI citește imagini și operează interfețe",
+    "schedule": "2026-12-14T14:00+02:00",
+    "words": 571,
+    "source": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "Din imagine în acțiune",
+    "steps": [
+      "Imagine",
+      "Interpretare",
+      "Confirmare",
+      "Execuție"
+    ]
+  },
+  {
+    "key": "cool",
+    "slug": "cool-ai-chatgpt-ads-campanii-masurare",
+    "title": "COOL AI integrează ChatGPT Ads: cum evaluezi un canal publicitar nou fără să muți bugetul pe baza entuziasmului",
+    "schedule": "2026-12-14T17:00+02:00",
+    "words": 559,
+    "source": "https://www.businesswire.com/news/home/20261202533600/en/",
+    "announced": "2026-12-02",
+    "animated": false,
+    "visual": "Un canal nou, un test clar",
+    "steps": [
+      "Eligibilitate",
+      "Mesaj",
+      "Buget",
+      "Rezultat"
+    ]
+  },
+  {
+    "key": "zoro",
+    "slug": "zoro-social-ai-calendar-postari-aprobare",
+    "title": "ZORO Social propune săptămâna de conținut cu AI: de ce aprobarea umană rămâne centrul unui calendar bun",
+    "schedule": "2026-12-14T19:30+02:00",
+    "words": 577,
+    "source": "https://www.globenewswire.com/news-release/2026/12/03/3415138/0/en/zoro-marketing-and-technology-officially-launches-zoro-social-the-ai-social-media-platform-that-plans-next-week-s-posts-for-you.html",
+    "announced": "2026-12-03",
+    "animated": true,
+    "visual": "Calendarul care așteaptă aprobarea",
+    "steps": [
+      "Idei",
+      "Ciorne",
+      "Revizie",
+      "Programare"
+    ]
+  }
+]
