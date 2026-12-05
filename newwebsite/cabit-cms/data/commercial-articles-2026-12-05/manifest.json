@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "batch": "commercial-articles-2026-12-05",
+  "articles": [
+    {
+      "slug": "administrare-google-ads-pret-ce-include",
+      "baseline_fields": [
+        "title",
+        "seo_title",
+        "meta_description",
+        "excerpt",
+        "content",
+        "seo_metadata",
+        "cover_image",
+        "date_published",
+        "updated_at"
+      ],
+      "baseline_sha256": "4706bc97834f2ca24e0fc6f5b07412b03dc1b6df78fa107dff44efacc694226a",
+      "baseline_content_sha256": "12b5baac320647b29d0a8190f7b1f65d06836360f7034ecd99b7f5bed0380653",
+      "baseline_updated_at": "2026-11-30T21:35:00+02:00",
+      "baseline_date_published": "2026-09-25T08:50:00+02:00",
+      "title": "Administrare Google Ads: cât costă și ce ar trebui să primești lunar de la agenție",
+      "seo_title": "Administrare Google Ads: preț, servicii și raport | CAB-IT",
+      "meta_description": "Compară prețul administrării Google Ads cu bugetul media. Vezi un calcul în lei, livrabilele lunare și ce să trimiți pentru o ofertă CAB-IT.",
+      "excerpt": "Separă administrarea de bugetul reclamelor și compară aceleași livrabile. Exemplu în lei, model de raport lunar și un brief scurt pentru o ofertă potrivită firmei tale.",
+      "seo_metadata": {
+        "primary_keyword": "administrare campanii Google Ads",
+        "secondary_keywords": [
+          "administrare Google Ads preț",
+          "onorariu Google Ads",
+          "buget media",
+          "cost pe cerere calificată"
+        ],
+        "cluster": "Google Ads și măsurarea conversiilor",
+        "search_intent": "Tranzacțională / evaluare ofertă",
+        "direct_answer": "La CAB-IT Expert, administrarea campaniilor publicitare pornește de la 649 lei pe lună, fără TVA. Bugetul consumat de reclamele Google se stabilește separat. Pentru a compara două oferte, cere trei sume distincte: administrarea lunară, bugetul media și orice lucrare inițială facturată separat.",
+        "queries": [
+          "cât costă administrarea Google Ads",
+          "ce include onorariul Google Ads",
+          "agenție Google Ads buget separat",
+          "raport lunar cereri calificate Google Ads"
+        ],
+        "entities": [
+          "CAB-IT Expert",
+          "Google Ads",
+          "GA4",
+          "Google Tag Manager",
+          "conversii",
+          "leaduri"
+        ],
+        "semantic_terms": [
+          "administrare Google Ads preț",
+          "onorariu Google Ads",
+          "buget media",
+          "cost pe cerere calificată"
+        ],
+        "boost_terms": [
+          "Administrare Google Ads: cât costă și ce ar trebui să primești lunar de la agenție",
+          "administrare Google Ads preț",
+          "onorariu Google Ads",
+          "buget media",
+          "cost pe cerere calificată"
+        ],
+        "image_alt": "Administrarea campaniilor Google Ads și urmărirea conversiilor",
+        "faqs": [
+          {
+            "q": "Cât costă administrarea Google Ads la CAB-IT?",
+            "a": "Tariful de pornire actual este afișat pe pagina serviciului de campanii publicitare și în Prețuri, împreună cu TVA-ul și eventualele reduceri. Confirmăm onorariul după obiectiv, campanii și starea contului. Calculul cu 649 lei din articol este ilustrativ, nu o ofertă contractuală."
+          },
+          {
+            "q": "Bugetul pentru reclame este inclus în onorariu?",
+            "a": "Bugetul media este separat. În exemplul fără promoție, 1.500 lei cheltuiți pe reclame și un onorariu ipotetic de 649 lei însumează 2.149 lei înainte de eventualele taxe și servicii suplimentare."
+          },
+          {
+            "q": "Ce primesc lunar de la agenție?",
+            "a": "Oferta stabilește campaniile administrate, verificarea măsurării, optimizările și raportarea. Raportul ar trebui să separe cheltuiala, conversiile măsurate, cererile validate de firmă și acțiunile propuse pentru perioada următoare."
+          },
+          {
+            "q": "Pot cere administrarea unui cont Google Ads existent?",
+            "a": "Da. Pentru estimare analizăm obiectivul, istoricul disponibil și configurația contului, cu acces acordat prin platformă. Contul și accesul firmei la facturare trebuie păstrate; nu este necesară trimiterea parolei."
+          }
+        ],
+        "related_articles": [
+          {
+            "label": "Ghid conex",
+            "title": "cum alegi o agenție Google Ads",
+            "url": "/blog/cum-alegi-o-agentie-google-ads-criterii-si-livrabile/"
+          },
+          {
+            "label": "Ghid conex",
+            "title": "audit GA4 pentru lead generation",
+            "url": "/blog/audit-ga4-pentru-lead-generation-cum-verifici-traseul-de-la-vizita-la-client-fara-sa-ghicesti/"
+          },
+          {
+            "label": "Ghid conex",
+            "title": "cum alegi o agenție de marketing online",
+            "url": "/blog/cum-alegi-o-agentie-de-marketing-online-criterii-si-intrebari/"
+          }
+        ],
+        "publication_order": 6,
+        "author": {
+          "name": "Alexie Popescu",
+          "role": "Coordonator editorial CAB-IT Expert",
+          "bio": "Documentează și revizuiește ghiduri despre creare website, SEO, promovare online, măsurarea conversiilor și automatizări digitale."
+        },
+        "related_links": [
+          {
+            "url": "/servicii/reclame-platite/",
+            "title": "Administrare Google Ads"
+          },
+          {
+            "url": "/contact/",
+            "title": "Discută proiectul cu CAB-IT"
+          }
+        ],
+        "writer": {
+          "auto_seo_title": false,
+          "auto_meta_description": false,
+          "auto_excerpt": false
+        }
+      },
+      "content_file": "administrare-google-ads-pret-ce-include.html"
+    },
+    {
+      "slug": "cum-instalezi-google-analytics-4-pe-un-website-si-cum-verifici-ca-masoara-utilizatorii-reali",
+      "baseline_fields": [
+        "title",
+        "seo_title",
+        "meta_description",
+        "excerpt",
+        "content",
+        "seo_metadata",
+        "cover_image",
+        "date_published",
+        "updated_at"
+      ],
+      "baseline_sha256": "82d0b3eb351dc54609e8e99f3897487b56932dc26d78b3c23c69cd545c6b5fb7",
+      "baseline_content_sha256": "1d04f65bbc026dc95d2c858aab9b896963efb1ba210ecbc8aef6f91137843d67",
+      "baseline_updated_at": "2026-11-30T21:35:00+02:00",
+      "baseline_date_published": "2026-08-20T21:00:53+03:00",
+      "title": "Cum instalezi Google Analytics 4 pe un site și verifici în practică măsurarea",
+      "seo_title": "Instalare GA4: configurare, teste și conversii | CAB-IT",
+      "meta_description": "Instalează și verifică GA4 fără vizualizări duble. Vezi testele pentru formulare, apeluri și WhatsApp și ce include o implementare CAB-IT.",
+      "excerpt": "De la ID-ul de măsurare la o solicitare verificată: instalare GA4, teste în DebugView, prevenirea dublurilor și livrabilele unei implementări pentru firmă.",
+      "seo_metadata": {
+        "primary_keyword": "instalare GA4 pe site",
+        "secondary_keywords": [
+          "implementare GA4",
+          "verificare Google Analytics",
+          "GA4 DebugView",
+          "instalare Google Tag Manager"
+        ],
+        "semantic_terms": [
+          "implementare GA4",
+          "verificare Google Analytics",
+          "GA4 DebugView",
+          "instalare Google Tag Manager"
+        ],
+        "boost_terms": [
+          "Cum instalezi Google Analytics 4 pe un site și verifici în practică măsurarea",
+          "implementare GA4",
+          "verificare Google Analytics",
+          "GA4 DebugView",
+          "instalare Google Tag Manager"
+        ],
+        "cluster": "Google Analytics 4: configurare pentru website",
+        "pillar": "Google Analytics 4: configurare pentru website",
+        "search_intent": "Implementare și verificare practică",
+        "queries": [
+          "instalare GA4 pe site",
+          "configurare Google Analytics 4 formulare",
+          "măsurare apeluri și WhatsApp GA4",
+          "verificare conversii dublate GA4",
+          "firmă implementare Google Tag Manager"
+        ],
+        "long_tail_queries": [
+          "implementare ga4",
+          "verificare google analytics",
+          "cum testez un formular în DebugView"
+        ],
+        "questions_answered": [
+          "Ce ID folosesc pentru integrarea GA4?",
+          "Cum verific o singură vizită în Google Analytics?",
+          "Cum verific dacă formularul dublează cererile?"
+        ],
+        "direct_answer": "Creezi un flux web în Google Analytics 4, copiezi ID-ul G- și conectezi site-ul o singură dată. Apoi deschizi două pagini diferite cu Tag Assistant și cauți în DebugView câte un eveniment page_view cu adresa fiecărei pagini. Pentru un formular, mai verifici dacă o solicitare confirmată trimite un singur generate_lead.",
+        "entities": [
+          "CAB-IT Expert",
+          "instalare GA4 pe site",
+          "Google Analytics 4: configurare pentru website",
+          "Cum instalezi Google Analytics 4 pe un website și cum verifici că măsoară utilizatorii reali",
+          "configurarea proprietății GA4 și calitatea măsurării de bază"
+        ],
+        "image_alt": "Ilustrație pentru Cum instalezi Google Analytics 4 pe un website și cum verifici că măsoară utilizatorii reali",
+        "faqs": [
+          {
+            "q": "Ce ID folosesc pentru integrarea GA4?",
+            "a": "Copiază ID-ul G- din fluxul web al proprietății care trebuie să primească datele. ID-ul GTM- identifică un container Tag Manager și se introduce doar în câmpurile destinate acelui container."
+          },
+          {
+            "q": "Cum verific o singură vizită în Google Analytics?",
+            "a": "Conectează browserul la Tag Assistant, deschide două pagini și selectează dispozitivul tău în DebugView. Verifică ordinea evenimentelor page_view și adresele din page_location."
+          },
+          {
+            "q": "Cum verific dacă formularul dublează cererile?",
+            "a": "Trimite o solicitare de test acceptată, verifică înregistrarea ei în sistem și numără evenimentele generate. Un singur generate_lead trebuie să corespundă acelei cereri, inclusiv după reîncărcarea paginii de confirmare."
+          }
+        ],
+        "sources": [
+          {
+            "title": "Instalarea Google Analytics pentru un site",
+            "url": "https://support.google.com/analytics/answer/9304153?hl=ro"
+          },
+          {
+            "title": "Configurarea GA4 în Tag Manager",
+            "url": "https://support.google.com/tagmanager/answer/9442095?hl=ro"
+          },
+          {
+            "title": "Evenimente GA4 în Tag Manager",
+            "url": "https://support.google.com/tagmanager/answer/13034206?hl=ro"
+          },
+          {
+            "title": "Testarea dispozitivului în DebugView",
+            "url": "https://support.google.com/analytics/answer/7201382?hl=ro"
+          },
+          {
+            "title": "Verificarea colectării datelor",
+            "url": "https://support.google.com/analytics/answer/9333790?hl=ro"
+          }
+        ],
+        "related_articles": [
+          {
+            "label": "Resursă CAB-IT",
+            "title": "creare website și magazin online",
+            "url": "https://cab-it.ro/servicii/creare-site-web/"
+          },
+          {
+            "label": "Resursă CAB-IT",
+            "title": "promovare online și Google Ads",
+            "url": "https://cab-it.ro/servicii/reclame-platite/"
+          },
+          {
+            "label": "Ghid din același subiect",
+            "title": "Web data stream în GA4: ce setezi înainte să copiezi codul de tracking",
+            "url": "/blog/web-data-stream-in-ga4-ce-setezi-inainte-sa-copiezi-codul-de-tracking/"
+          },
+          {
+            "label": "Ghid din același subiect",
+            "title": "Cum verifici după un redesign dacă Google Analytics 4 mai măsoară corect toate paginile și formularele",
+            "url": "/blog/cum-verifici-dupa-un-redesign-daca-google-analytics-4-mai-masoara-corect-toate-paginile-si-formularele/"
+          },
+          {
+            "label": "Ghid din același subiect",
+            "title": "Cum creezi o proprietate GA4 pentru un website nou fără setări care te încurcă mai târziu",
+            "url": "/blog/cum-creezi-o-proprietate-ga4-pentru-un-website-nou-fara-setari-care-te-incurca-mai-tarziu/"
+          }
+        ],
+        "schema_types": [
+          "BlogPosting",
+          "FAQPage",
+          "BreadcrumbList",
+          "Article"
+        ],
+        "batch": "final-definitiv-ro-2026-500",
+        "publication_order": 144,
+        "query_map_count": 20,
+        "image_selected": false,
+        "author": {
+          "name": "Alexie Popescu",
+          "role": "Fondatorul proiectului CAB-IT Expert și coordonator editorial",
+          "bio": "Documentează și revizuiește ghiduri despre website-uri, SEO, e-commerce, promovare online, analiză și conversii."
+        },
+        "related_links": [
+          {
+            "url": "/servicii/analiza-digitala/",
+            "title": "Analiză digitală și măsurare GA4"
+          },
+          {
+            "url": "/contact/",
+            "title": "Discută proiectul cu CAB-IT"
+          }
+        ],
+        "writer": {
+          "auto_seo_title": false,
+          "auto_meta_description": false,
+          "auto_excerpt": false
+        }
+      },
+      "content_file": "cum-instalezi-google-analytics-4-pe-un-website-si-cum-verifici-ca-masoara-utilizatorii-reali.html"
+    },
+    {
+      "slug": "audit-seo-profesional-pret-ce-include",
+      "baseline_fields": [
+        "title",
+        "seo_title",
+        "meta_description",
+        "excerpt",
+        "content",
+        "seo_metadata",
+        "cover_image",
+        "date_published",
+        "updated_at"
+      ],
+      "baseline_sha256": "e0a7cbbff8e7d8ea30071a6dab220cafa16c6fa99c48af4a90403e5cc36e8740",
+      "baseline_content_sha256": "551b1c3619dda12773501822496ca828731882840a98088d0fb14dbba656b8d1",
+      "baseline_updated_at": "2026-11-30T21:50:00+02:00",
+      "baseline_date_published": "2026-09-25T08:10:00+02:00",
+      "title": "Audit SEO profesional: ce verifică agenția, ce primești și cum compari prețul",
+      "seo_title": "Audit SEO profesional: preț, raport și priorități | CAB-IT",
+      "meta_description": "Ce include un audit SEO profesional: exemplu de raport, priorități și retestare. Compară ofertele și cere CAB-IT un plan pentru paginile importante.",
+      "excerpt": "Un audit util leagă fiecare problemă de pagină, dovadă, prioritate și retestare. Vezi un model de livrabil și cum stabilești ce intră în oferta pentru site-ul tău.",
+      "seo_metadata": {
+        "primary_keyword": "audit SEO profesional",
+        "secondary_keywords": [
+          "audit SEO preț",
+          "exemplu raport audit SEO"
+        ],
+        "cluster": "SEO comercial și audit",
+        "search_intent": "Comercială / înainte de achiziția serviciului",
+        "direct_answer": "Un audit SEO profesional trebuie să îți arate ce pagini au probleme, care este dovada, ce corectezi întâi și cum verifici remedierea. Prețul depinde de tipurile de pagini analizate, de volumul verificării manuale și de includerea implementării sau a retestării.",
+        "queries": [
+          "audit SEO profesional preț",
+          "ce include raportul unui audit SEO",
+          "firmă audit SEO și implementare",
+          "audit SEO gratuit sau detaliat",
+          "priorități SEO pagini de servicii"
+        ],
+        "entities": [
+          "CAB-IT Expert",
+          "Google Search",
+          "Google Search Console",
+          "SEO tehnic",
+          "conținut SEO",
+          "București"
+        ],
+        "semantic_terms": [
+          "audit SEO profesional",
+          "audit SEO preț",
+          "exemplu raport audit SEO"
+        ],
+        "boost_terms": [
+          "Audit SEO profesional: ce verifică agenția, ce primești și cum compari prețul",
+          "audit SEO profesional",
+          "audit SEO preț",
+          "exemplu raport audit SEO"
+        ],
+        "image_alt": "Audit SEO profesional cu analiză tehnică, conținut și priorități de implementare",
+        "faqs": [
+          {
+            "q": "Un audit SEO poate fi făcut automat?",
+            "a": "Instrumentele automate sunt utile pentru colectarea semnalelor, dar prioritizarea și interpretarea au nevoie de analiză. Un raport brut nu spune singur ce merită reparat prima dată."
+          },
+          {
+            "q": "Auditul SEO include și implementarea?",
+            "a": "Nu întotdeauna. Unele servicii livrează doar diagnosticul și planul, iar implementarea se ofertează separat. Acest lucru trebuie clarificat înainte de contract."
+          },
+          {
+            "q": "Cât de des trebuie refăcut un audit SEO?",
+            "a": "Un audit complet nu este necesar lunar. Poate fi repetat după redesign, migrare, schimbări majore sau când apar probleme semnificative de indexare și trafic."
+          },
+          {
+            "q": "Ce date trebuie să ofer pentru audit?",
+            "a": "Accesul la Search Console și GA4 ajută mult, iar pentru proiecte mai complexe pot fi utile date despre conversii, CMS, hosting și modificările recente ale site-ului."
+          }
+        ],
+        "related_articles": [
+          {
+            "label": "Ghid conex",
+            "title": "cum alegi o agenție SEO",
+            "url": "/blog/cum-alegi-o-agentie-seo-criterii-livrabile-si-semnale-de-alarma/"
+          },
+          {
+            "label": "Ghid conex",
+            "title": "cât costă SEO în România în 2026",
+            "url": "/blog/cat-costa-seo-in-romania-in-2026/"
+          },
+          {
+            "label": "Ghid conex",
+            "title": "audit GA4 pentru lead generation",
+            "url": "/blog/audit-ga4-pentru-lead-generation-cum-verifici-traseul-de-la-vizita-la-client-fara-sa-ghicesti/"
+          }
+        ],
+        "publication_order": 2,
+        "author": {
+          "name": "Alexie Popescu",
+          "role": "Coordonator editorial CAB-IT Expert",
+          "bio": "Documentează și revizuiește ghiduri despre creare website, SEO, promovare online, măsurarea conversiilor și automatizări digitale."
+        },
+        "related_links": [
+          {
+            "url": "/servicii/seo/",
+            "title": "Servicii SEO"
+          },
+          {
+            "url": "/contact/",
+            "title": "Discută proiectul cu CAB-IT"
+          }
+        ],
+        "writer": {
+          "auto_seo_title": false,
+          "auto_meta_description": false,
+          "auto_excerpt": false
+        }
+      },
+      "content_file": "audit-seo-profesional-pret-ce-include.html"
+    }
+  ]
+}
