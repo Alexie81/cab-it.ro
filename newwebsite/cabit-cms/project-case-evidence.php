@@ -4,6 +4,38 @@ declare(strict_types=1);
 function cms_project_case_evidence(string $slug): ?array
 {
     return match ($slug) {
+        'uncle-shu' => [
+            'updated' => '2026-12-06',
+            'heading' => 'Uncle Shu: de la meniul administrat la contactul cu restaurantul',
+            'intro' => 'Restaurantul Uncle Shu din Bragadiru avea nevoie de acces rapid la meniu și de o administrare simplă. Proiectul CAB-IT leagă meniul public, galeria și datele de contact de un panou propriu. În locul unui PDF care trebuie înlocuit integral, echipa poate gestiona structura meniului și produsele.',
+            'steps' => [
+                'În administrare se pot adăuga, edita și șterge categorii, subcategorii și produse. Meniul public prezintă această structură vizitatorului.',
+                'Galeria este personalizabilă, iar panoul reunește fișierele media, datele restaurantului, informațiile de contact și adresa de email.',
+                'Vizitatorul consultă meniul pe telefon și poate continua prin WhatsApp sau formularul conectat la email. Acestea sunt canale de contact, nu confirmări automate de rezervare.',
+                'Pentru un proiect similar stabilim împreună câmpurile meniului, conținutul, accesurile și verificările de predare. Comenzile, plățile și integrările sunt ofertate separat dacă sunt necesare.',
+            ],
+            'image' => '/assets/img/case-studies/uncle-shu-15-panou-administrare.webp',
+            'alt' => 'Panoul Uncle Shu pentru administrarea meniului, galeriei și datelor restaurantului',
+            'caption' => 'Captură din panoul realizat pentru Uncle Shu. Galeria de mai jos arată meniul, contactul și celelalte ecrane. Nu atribuim proiectului o creștere a rezervărilor sau vânzărilor fără măsurători validate.',
+            'service' => ['/servicii/creare-site-web/#website-restaurant', 'Vezi ce include un website de restaurant și cum stabilim costul'],
+            'contact' => 'Discută un website pentru restaurant',
+        ],
+        'gshop-app-crm-service' => [
+            'updated' => '2026-12-06',
+            'heading' => 'G-Shop App: ce demonstrează produsul și ce urmează înainte de lansare',
+            'intro' => 'G-Shop App este un produs CRM mobil realizat pentru activități de service și vânzări. Clientul a amânat continuarea și lansarea operațională completă. Separăm astfel interfețele și modulele construite de rezultatele care ar putea fi măsurate numai după un pilot și utilizare reală.',
+            'steps' => [
+                'Fluxul proiectat leagă clientul și echipamentul de fișa de intrare, diagnostic, deviz, lucrare și documentul de predare. Modulele includ roluri, tehnicieni și scanare QR.',
+                'Ecranele financiare diferențiază încasările, sumele în așteptare și cheltuielile. Valorile din capturi sunt de test sau demonstrație; nu reprezintă profit obținut de client.',
+                'Înaintea reluării se verifică cerințele actuale, integrările cu magazinul și facturarea, importul datelor și permisiunile. Un pilot trebuie să valideze traseul complet al unei lucrări.',
+                'Pentru alt service pornim de la propriile fișe, statusuri și responsabilități. Costul este stabilit pe module și integrări; exemplul nu este un produs universal gata de activat.',
+            ],
+            'image' => '/assets/img/case-studies/gshop-app-crm-service-04-scanare-qr.png',
+            'alt' => 'Ecranul de scanare QR din produsul G-Shop App, pentru identificarea unei fișe',
+            'caption' => 'Funcția QR este prezentată în contextul produsului realizat. Accesul la fișă trebuie validat prin autentificare și rol, nu doar prin existența codului. Nu prezentăm economii de timp ori venituri fără un pilot măsurat.',
+            'service' => ['/servicii/integrari-digitale/#crm-service', 'Vezi etapele, livrabilele și condițiile unui CRM pentru service'],
+            'contact' => 'Discută digitalizarea service-ului',
+        ],
         'g-trots-platforma-service-magazin-automatizari' => [
             'updated' => '2026-11-29',
             'heading' => 'Cum lucrează împreună atelierul și magazinul G-Trots',
@@ -87,11 +119,12 @@ function cms_project_case_evidence_markup(?array $evidence): string
     $steps = implode('', array_map(static fn(string $step): string => '<li>' . cms_e($step) . '</li>', $evidence['steps']));
     [$serviceUrl, $serviceLabel] = $evidence['service'];
     $imageUrl = cms_e(cms_relative_asset($evidence['image'], 2));
+    $contact = isset($evidence['contact']) ? '<p><a class="cabit-text-link" href="tel:+40771532949">' . cms_e($evidence['contact']) . ' · 0771 532 949</a></p><p><a class="cabit-text-link" href="https://wa.me/40771532949">Scrie echipei CAB-IT pe WhatsApp</a></p>' : '';
 
     return '<section class="cabit-content-section is-soft" aria-labelledby="case-implementation"><div class="container cabit-case-layout">'
         . '<div class="cabit-content-card"><h2 id="case-implementation">' . cms_e($evidence['heading']) . '</h2>'
         . '<p>' . cms_e($evidence['intro']) . '</p><ol>' . $steps . '</ol>'
-        . '<p><a class="cabit-text-link" href="' . cms_e($serviceUrl) . '">' . cms_e($serviceLabel) . '</a></p></div>'
+        . '<p><a class="cabit-text-link" href="' . cms_e($serviceUrl) . '">' . cms_e($serviceLabel) . '</a></p>' . $contact . '</div>'
         . '<div class="cabit-content-card"><h3>Ce poți verifica</h3>'
         . '<figure class="cabit-gallery__item"><a href="' . $imageUrl . '"><img src="' . $imageUrl . '" alt="'
         . cms_e($evidence['alt']) . '" loading="lazy" decoding="async" style="width:100%;height:auto"></a>'

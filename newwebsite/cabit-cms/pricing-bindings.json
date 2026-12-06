@@ -213,12 +213,12 @@
       {
         "id": "p1",
         "kind": "html",
-        "template": "<meta name=\"description\" content=\"Creare site web pentru firme din România. Site de prezentare {{price:website:full}} {{price:website:tax}}, până la 5 pagini. Vezi ce include oferta și proiectele CAB-IT.\">"
+        "template": "<meta name=\"description\" content=\"Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.\">"
       },
       {
         "id": "p2",
         "kind": "html",
-        "template": "<meta property=\"og:description\" content=\"Website de prezentare {{price:website:full}} {{price:website:tax}} și dezvoltare custom la ofertă. Design responsive, administrare și structură SEO de bază.\">"
+        "template": "<meta property=\"og:description\" content=\"Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.\">"
       },
       {
         "id": "p3",
@@ -231,7 +231,7 @@
               "@id": "https://cab-it.ro/servicii/creare-site-web/#service",
               "name": "Creare site web pentru firme din România",
               "serviceType": "Creare site de prezentare și dezvoltare website custom",
-              "description": "Website de prezentare {{price:website:full}} {{price:website:tax}}, cu până la 5 pagini, design responsive, formular, administrare și structură SEO de bază. Proiectele custom se estimează separat.",
+              "description": "Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.",
               "url": "https://cab-it.ro/servicii/creare-site-web/",
               "provider": {
                 "@id": "https://cab-it.ro/#organization"
@@ -307,6 +307,22 @@
                   "description": "Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu. Serviciile online sunt disponibile la nivel național. Întâlniri online, la sediul nostru sau la client, cu programare. Primim clienți la Intrarea Humulești 6A, București."
                 }
               ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/creare-site-web/#commercial-service",
+              "url": "https://cab-it.ro/servicii/creare-site-web/#website-restaurant",
+              "name": "Website pentru restaurante cu meniu administrabil",
+              "serviceType": "Website pentru restaurante cu meniu administrabil",
+              "description": "Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "mainEntityOfPage": "https://cab-it.ro/servicii/creare-site-web/"
             }
           ]
         }
@@ -1235,7 +1251,7 @@
                 "@type": "Country",
                 "name": "România"
               },
-              "description": "Construim automatizări în Excel, platforme MLM și servere pentru modele AI locale. Integrări .NET și Python, fluxuri CRM și documente, pe bază de ofertă.",
+              "description": "Automatizări și CRM pentru service-uri: fișe, devize, roluri și integrări. Vezi G-Shop App, etapele unui pilot și cum stabilim costul la CAB-IT.",
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": "Automatizări AI și integrări pentru firme",
@@ -1367,6 +1383,22 @@
                   }
                 }
               ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/integrari-digitale/#commercial-service",
+              "url": "https://cab-it.ro/servicii/integrari-digitale/#crm-service",
+              "name": "CRM și automatizări pentru service-uri",
+              "serviceType": "CRM și automatizări pentru service-uri",
+              "description": "Automatizări și CRM pentru service-uri: fișe, devize, roluri și integrări. Vezi G-Shop App, etapele unui pilot și cum stabilim costul la CAB-IT.",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "mainEntityOfPage": "https://cab-it.ro/servicii/integrari-digitale/"
             }
           ]
         }
@@ -1535,7 +1567,7 @@
               "@id": "https://cab-it.ro/servicii/analiza-digitala/#service",
               "url": "https://cab-it.ro/servicii/analiza-digitala/",
               "name": "Analiză digitală și audit website",
-              "description": "Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.",
+              "description": "Implementare și verificare GA4 pentru formulare, apeluri și WhatsApp. Plan de măsurare, teste documentate și audit website. Cere ofertă CAB-IT.",
               "serviceType": "Audit website și analiză digitală",
               "areaServed": {
                 "@type": "Country",
@@ -1651,8 +1683,8 @@
               "@type": "WebPage",
               "@id": "https://cab-it.ro/servicii/analiza-digitala/#webpage",
               "url": "https://cab-it.ro/servicii/analiza-digitala/",
-              "name": "Analiză digitală și audit website, GA4 și SEO | CAB-IT",
-              "description": "Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.",
+              "name": "Implementare GA4, conversii și analiză digitală | CAB-IT",
+              "description": "Implementare și verificare GA4 pentru formulare, apeluri și WhatsApp. Plan de măsurare, teste documentate și audit website. Cere ofertă CAB-IT.",
               "inLanguage": "ro-RO",
               "about": {
                 "@id": "https://cab-it.ro/servicii/analiza-digitala/#service"
@@ -1660,6 +1692,22 @@
               "isPartOf": {
                 "@id": "https://cab-it.ro/#website"
               }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://cab-it.ro/servicii/analiza-digitala/#commercial-service",
+              "url": "https://cab-it.ro/servicii/analiza-digitala/#implementare-ga4",
+              "name": "Implementare GA4 și verificarea conversiilor",
+              "serviceType": "Implementare GA4 și verificarea conversiilor",
+              "description": "Implementare și verificare GA4 pentru formulare, apeluri și WhatsApp. Plan de măsurare, teste documentate și audit website. Cere ofertă CAB-IT.",
+              "provider": {
+                "@id": "https://cab-it.ro/#organization"
+              },
+              "areaServed": {
+                "@type": "Country",
+                "name": "România"
+              },
+              "mainEntityOfPage": "https://cab-it.ro/servicii/analiza-digitala/"
             }
           ]
         }

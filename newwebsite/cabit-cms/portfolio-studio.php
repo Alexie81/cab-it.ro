@@ -113,7 +113,7 @@ function cms_portfolio_sync(PDO $db): void
 }
 function cms_portfolio_knowledge(PDO $db): array
 {
-    return array_map(static fn($w)=>['id'=>'cab-it-project-'.$w['slug'],'type'=>'case-study','url'=>CABIT_SITE_URL.'/portofoliu/'.$w['slug'].'/','title'=>$w['title'],'summary'=>$w['meta_description'],'content'=>cms_portfolio_search_text($w),'keywords'=>cms_portfolio_topics($w),'cluster'=>$w['category_name']?:'Studiu de caz','updated'=>$w['updated_at']],cms_portfolio_rows($db,true,true));
+    return array_map(static fn($w)=>['id'=>'cab-it-project-'.$w['slug'],'type'=>'case-study','url'=>CABIT_SITE_URL.'/portofoliu/'.$w['slug'].'/','title'=>$w['title'],'summary'=>$w['meta_description'],'content'=>cms_portfolio_search_text($w),'keywords'=>cms_portfolio_topics($w),'cluster'=>$w['category_name']?:'Studiu de caz','updated'=>cms_work_lastmod($w)],cms_portfolio_rows($db,true,true));
 }
 function cms_portfolio_topics(array $work): array
 {
@@ -122,7 +122,7 @@ function cms_portfolio_topics(array $work): array
 }
 function cms_portfolio_search_text(array $work): string
 {
-    $html=implode(' ',[$work['objective'],$work['work_done'],$work['results'],cms_work_detail_sections($work),cms_work_faq_markup($work['slug']),implode(' ',cms_portfolio_topics($work))]);
+    $html=implode(' ',[$work['objective'],$work['work_done'],$work['results'],cms_project_case_evidence_markup(cms_project_case_evidence($work['slug'])),cms_work_detail_sections($work),cms_work_faq_markup($work['slug']),implode(' ',cms_portfolio_topics($work))]);
     return trim(preg_replace('/\s+/u',' ',html_entity_decode(strip_tags(str_replace('><','> <',$html)),ENT_QUOTES|ENT_HTML5,'UTF-8'))??'');
 }
 

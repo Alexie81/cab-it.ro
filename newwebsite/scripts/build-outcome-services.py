@@ -112,3 +112,7 @@ for slug,(title,description,questions,build) in DATA.items():
  source=source.replace('</body>','<script defer src="/assets/js/service-outcomes.js?v=20261201-1"></script></body>')
  path.write_text(source,'utf8');Path(str(path)+'.gz').write_bytes(gzip.compress(source.encode(),mtime=0))
  print('Updated:',slug)
+
+# Keep the commercial GA4 scope when rebuilding the measurement service.
+import runpy
+runpy.run_path(str(ROOT/'scripts/build-commercial-services.py'))['build'](['analiza-digitala'])

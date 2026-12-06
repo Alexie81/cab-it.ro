@@ -3,9 +3,9 @@
   if (!page) return;
 
   const demo = page.querySelector('.seo-demo');
-  const exampleSwitch = demo.querySelector('.seo-switch');
-  const exampleButtons = Array.from(exampleSwitch.querySelectorAll('button'));
-  exampleSwitch.hidden = false;
+  const exampleSwitch = demo?.querySelector('.seo-switch');
+  const exampleButtons = Array.from(exampleSwitch?.querySelectorAll('button') || []);
+  if (exampleSwitch) exampleSwitch.hidden = false;
   for (const button of exampleButtons) {
     button.addEventListener('click', () => {
       for (const item of exampleButtons) {
@@ -23,6 +23,7 @@
 
   if (!('IntersectionObserver' in window)) return;
   const timeline = page.querySelector('.seo-timeline');
+  if (!timeline) return;
   const steps = Array.from(timeline.children);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let centers = [];
@@ -72,14 +73,14 @@
       const el = entry.target;
       if (el === demo) {
         demo.classList.add('is-playing');
-        demo.querySelector('.seo-example:not([hidden])').classList.add('is-playing');
+        demo.querySelector('.seo-example:not([hidden])')?.classList.add('is-playing');
       } else {
         el.classList.add('seo-in');
       }
       reveal.unobserve(el);
     }
   }, {threshold: .12});
-  reveal.observe(demo);
+  if (demo) reveal.observe(demo);
   for (const item of page.querySelectorAll('[data-seo-reveal]')) reveal.observe(item);
   for (const item of page.querySelectorAll('.seo-process h2, #seo-types, #seo-price-title, #seo-ai-title, .auto-achievement, .seo-offer-card, .seo-final')) reveal.observe(item);
 
