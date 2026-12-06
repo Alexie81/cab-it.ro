@@ -188,6 +188,10 @@ if (!cms_is_admin()) {
     exit;
 }
 
+require_once __DIR__.'/../cabit-cms/site-statistics.php';
+cms_lead_schema($pdo);
+try { cms_acquisition_exclude_admin(); } catch (Throwable) { error_log('CAB-IT: excluderea traficului intern nu este disponibilă.'); }
+
 if (isset($_GET['export']) && $_GET['export'] === 'subscribers') {
     try {
         $input=$_GET;if(!array_key_exists('status',$input))$input['status']='active';
@@ -553,7 +557,7 @@ $csrf = cms_csrf();
 <html lang="ro-RO">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-  <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
+  <title>Admin Cab-IT Expert · <?= cms_e($sectionNames[$section]) ?></title><link rel="icon" type="image/png" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="apple-touch-icon" href="<?= cms_e($base . '/img/logo.png?v=20260719-1') ?>"><link rel="stylesheet" href="styles.css?v=20261201-mobile-final"><link rel="stylesheet" href="acquisition.css?v=20261206-1"><link rel="stylesheet" href="editor.css?v=20260719-4"><link rel="stylesheet" href="cms-dialogs.css?v=20261201-audits3"><?php if ($section === 'audits'): ?><link rel="stylesheet" href="audits.css?v=20261201-audits3"><?php endif; ?>
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#f4f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="notifications.css?v=20261201-notices3">
 <?php if ($section === 'display-modes'): ?><link rel="stylesheet" href="display-modes.css?v=20261202-annual2"><?php endif; ?>
 <?php if ($section === 'offers'): ?><link rel="stylesheet" href="offers.css?v=20261203-rich1"><link rel="stylesheet" href="offer-editor.css?v=20261203-rich1"><?php endif; ?>
@@ -690,7 +694,7 @@ $csrf = cms_csrf();
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
   <script src="notifications.js?v=20261202-performance"></script><?php if($section==='notifications'): ?><link rel="stylesheet" href="performance.css?v=20261202-1"><script src="performance.js?v=20261202-1"></script><?php endif; ?>
-  <?php if ($section === 'audits'): ?><script src="audits.js?v=20261201-audits3"></script><?php endif; ?>
+  <?php if ($section === 'audits'): ?><script src="audits.js?v=20261206-attribution"></script><?php endif; ?>
   <?php if ($section === 'dashboard'): ?>
     <script defer src="<?= cms_e($base . '/assets/js/vendor/chartjs-4.6.2/chart.umd.min.js') ?>"></script>
     <script defer src="<?= cms_e($base . '/assets/js/dashboard-chart.js?v=20261201-security-cursor') ?>"></script>

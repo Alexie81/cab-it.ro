@@ -25,11 +25,17 @@ $params = ['section'=>'audits','q'=>$filter['q'],'status'=>$filter['status'],'pe
 if ($filter['from']) { $params['from']=$filter['from']->format('Y-m-d'); $params['until']=$filter['until']->format('Y-m-d'); }
 $url = static fn(array $change=[]): string => '?' . http_build_query(array_merge($params,$change));
 $jsonRows = [];
+$attributionQuery=$pdo->prepare("SELECT context FROM lead_attribution WHERE kind='audit' AND request_id=?");
 foreach ($audits as $audit) {
     unset($audit['ip_hash']);
     $audit['safe_website'] = cms_audit_safe_website($audit['website_url']);
     $audit['received_label'] = cms_audit_date($audit['created_at']);
     $audit['delivered_label'] = cms_audit_date($audit['delivered_at']);
+    $attributionQuery->execute([$audit['id']]);
+    $context=json_decode($attributionQuery->fetchColumn() ?: '{}',true) ?: cms_acquisition_unknown();
+    $audit['source_label']=cms_lead_context_label($context);
+    $audit['landing_page']=$context['landing'] ?? '';
+    $audit['contact_page']=$context['page'] ?? '';
     $jsonRows[] = $audit;
 }
 ?>
@@ -88,6 +94,7 @@ foreach ($audits as $audit) {
     <p class="audit-demo-notice" data-demo-notice hidden>Audit de test. Poți schimba statusul și notițele; contactele sunt fictive. Nu intră în statisticile reale.</p>
     <dl class="audit-contact-grid"><div class="audit-contact-wide"><span class="audit-contact-symbol is-web" aria-hidden="true"><?= admin_icon('external') ?></span><dt>Website de analizat</dt><dd data-audit-website></dd></div><div><span class="audit-contact-symbol is-email" aria-hidden="true"><?= admin_icon('subscribers') ?></span><dt>Email</dt><dd data-audit-email></dd></div><div><span class="audit-contact-symbol is-phone" aria-hidden="true"><?= admin_icon('phone') ?></span><dt>Telefon</dt><dd data-audit-phone></dd></div></dl>
     <div class="audit-contact-actions"><a data-audit-call><?= admin_icon('phone') ?><span>Apelează</span></a><a data-audit-whatsapp target="_blank" rel="noopener noreferrer"><?= admin_icon('whatsapp') ?><span>WhatsApp</span></a></div>
+    <div class="audit-acquisition"><strong>Sursa solicitării</strong><p data-audit-source></p><p data-audit-landing></p><p data-audit-contact-page></p></div>
     <div class="audit-dates"><span><?= admin_icon('calendar') ?><span>Primit<strong data-audit-received></strong></span></span><span><?= admin_icon('shield') ?><span>Livrat<strong data-audit-delivered></strong></span></span></div>
     <form method="post" id="audit-edit-form" class="audit-edit-form">
       <input type="hidden" name="action" value="update_audit"><input type="hidden" name="csrf" value="<?= cms_e($csrf) ?>"><input type="hidden" name="id">

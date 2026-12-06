@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // Run actual counters and dashboard aggregation in a disposable, isolated store.
 $root=sys_get_temp_dir().'/cabit-measurement-'.bin2hex(random_bytes(6));mkdir($root);
-foreach(['site-statistics.php','dashboard-series.php'] as $file)copy(__DIR__.'/../cabit-cms/'.$file,$root.'/'.$file);
+foreach(['site-statistics.php','dashboard-series.php','contact-attribution.php'] as $file)copy(__DIR__.'/../cabit-cms/'.$file,$root.'/'.$file);
 file_put_contents($root.'/config.php',"<?php const CABIT_STORAGE_DIR=__DIR__;");
 file_put_contents($root.'/notifications.php',"<?php function cms_notice_event(...\$args):void {} ");
 require $root.'/site-statistics.php';

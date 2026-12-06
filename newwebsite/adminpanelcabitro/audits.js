@@ -19,6 +19,9 @@
     var demo=Number(row.is_demo)===1;
     detail.querySelector('h2').textContent=row.name;detail.querySelector('[data-audit-id]').textContent='SOLICITAREA #'+row.id;
     detail.querySelector('[data-demo-notice]').hidden=!demo;
+    detail.querySelector('[data-audit-source]').textContent=row.source_label||'Sursă necunoscută';
+    detail.querySelector('[data-audit-landing]').textContent=row.landing_page?'Prima pagină: '+row.landing_page:'';
+    detail.querySelector('[data-audit-contact-page]').textContent=row.contact_page?'Solicitare din: '+row.contact_page:'';
     contact(detail.querySelector('[data-audit-website]'),row.website_url,row.safe_website,demo);
     contact(detail.querySelector('[data-audit-email]'),row.email,'',demo);
     contact(detail.querySelector('[data-audit-phone]'),row.phone,'',demo);

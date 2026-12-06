@@ -12,12 +12,13 @@ $redirect = ($base ?: '') . '/?audit=error#audit';
 $isAjax = strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '')) === 'xmlhttprequest'
     || str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
 
-function audit_response(bool $ok, string $message, string $redirect, bool $ajax, int $status = 200, ?int $requestId = null): never
+function audit_response(bool $ok, string $message, string $redirect, bool $ajax, int $status = 200, ?int $requestId = null, bool $duplicate = false): never
 {
     if ($ajax) {
         http_response_code($status);
         header('Content-Type: application/json; charset=UTF-8');
-        echo json_encode(['ok' => $ok, 'message' => $message, 'request_id' => $requestId], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        try { $measure = function_exists('cms_stats_connection') && !cms_acquisition_excluded(); } catch (Throwable) { $measure=false; }
+        echo json_encode(['measurement_allowed'=>$measure,'ok' => $ok, 'message' => $message, 'request_id' => $requestId, 'duplicate'=>$duplicate], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
     header('Location: ' . $redirect, true, 303);
@@ -41,7 +42,10 @@ try {
         $websiteUrl = 'https://' . $websiteUrl;
     }
 
-    $requestId = cms_add_audit_request($name, $email, $phone, $websiteUrl, $_SERVER['REMOTE_ADDR'] ?? '');
+    $raw = is_string($_POST['attribution'] ?? null) ? json_decode($_POST['attribution'],true) : [];
+    $context = cms_acquisition_for_form(is_array($raw)?$raw:[]);
+    $requestId = cms_add_audit_request($name, $email, $phone, $websiteUrl, $_SERVER['REMOTE_ADDR'] ?? '', $context, is_string($_POST['submission_id'] ?? null)?$_POST['submission_id']:'', $created);
+    if (!$created) audit_response(true,'Solicitarea este deja înregistrată.',($base ?: '').'/?audit=success#audit',$isAjax,200,$requestId,true);
     $safeName = cms_e($name);
     $safeEmail = cms_e($email);
     $safePhone = cms_e($phone !== '' ? $phone : '—');
@@ -59,6 +63,7 @@ try {
             '<tr><th align="left">Email</th><td><a href="mailto:' . $safeEmail . '">' . $safeEmail . '</a></td></tr>' .
             '<tr><th align="left">Telefon</th><td>' . $safePhone . '</td></tr>' .
             '<tr><th align="left">Website</th><td><a href="' . $safeWebsite . '">' . $safeWebsite . '</a></td></tr>' .
+            '<tr><th align="left">Sursă</th><td>' . cms_e(cms_lead_context_label($context)) . '</td></tr>' .
             '<tr><th align="left">Primit</th><td>' . $receivedAt . '</td></tr>' .
             '</table><p>Solicitarea este salvată și în panoul de administrare.</p>',
             $email,

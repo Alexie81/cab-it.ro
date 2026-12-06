@@ -38,7 +38,7 @@ $metrics = [
     'views' => ['Afișări de pagină', 'articles', '#1a73e8'],
     'audits' => ['Audituri primite', 'audits', '#b06000'],
     'phone' => ['Clicuri pe telefon', 'phone', '#007b83'],
-    'whatsapp' => ['Deschideri WhatsApp', 'whatsapp', '#188038'],
+    'whatsapp' => ['Clicuri spre WhatsApp', 'whatsapp', '#188038'],
     'email' => ['Clicuri pe email', 'subscribers', '#c23764'],
 ];
 $initial = 'visitors';
@@ -158,6 +158,7 @@ $tiles = [
         </table>
       </div>
     </details>
+    <?php require __DIR__.'/acquisition-view.php'; ?>
     <script type="application/json" data-chart-report><?= json_encode(array_diff_key($report, ['daily' => true]), JSON_THROW_ON_ERROR | JSON_HEX_TAG) ?></script>
   </section>
 </div>

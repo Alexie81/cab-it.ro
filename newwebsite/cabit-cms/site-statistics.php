@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/contact-attribution.php';
 
 function cms_stats_today(): DateTimeImmutable
 {
@@ -28,10 +29,11 @@ function cms_stats_connection(): PDO
         phone INTEGER NOT NULL DEFAULT 0, whatsapp INTEGER NOT NULL DEFAULT 0, email INTEGER NOT NULL DEFAULT 0,
         PRIMARY KEY(hour, visitor)
     ) WITHOUT ROWID');
+    cms_acquisition_schema($db);
     return $db;
 }
 
-function cms_stats_record(string $event, string $address, string $agent): void
+function cms_stats_record(string $event, string $address, string $agent, array $metadata = []): void
 {
     if (!in_array($event, ['views', 'phone', 'whatsapp', 'email'], true) || $address === '' || $agent === ''
         || preg_match('/bot|crawler|spider|preview|headless/i', $agent)) {
@@ -50,10 +52,21 @@ function cms_stats_record(string $event, string $address, string $agent): void
         if ($settings['cleaned_on'] < $day) {
             $db->prepare('DELETE FROM traffic WHERE day < ?')->execute([$today->modify('-89 days')->format('Y-m-d')]);
             $db->prepare('DELETE FROM hourly_traffic WHERE hour < ?')->execute([intdiv($today->modify('-89 days')->getTimestamp(), 3600)]);
+            $db->prepare('DELETE FROM acquisition_events WHERE occurred < ?')->execute([$today->modify('-89 days')->getTimestamp()]);
+            $db->prepare('DELETE FROM acquisition_visits WHERE seen < ?')->execute([$today->modify('-89 days')->getTimestamp()]);
             $db->prepare('UPDATE settings SET cleaned_on = ? WHERE id = 1')->execute([$day]);
         }
-        // Only a keyed digest is persisted, never the address, user agent or page URL.
+        // Only a keyed digest is persisted, never the address or user agent.
         $visitor = substr(hash_hmac('sha256', $address . "\0" . $agent, $settings['secret']), 0, 32);
+        $eventId = is_string($metadata['id'] ?? null) && preg_match('/^[a-zA-Z0-9_-]{16,80}$/D', $metadata['id'])
+            ? $metadata['id'] : bin2hex(random_bytes(16));
+        $existing = $db->prepare('SELECT 1 FROM acquisition_events WHERE id=?');
+        $existing->execute([$eventId]);
+        if ($existing->fetchColumn()) { $db->commit(); return; }
+        $input = cms_acquisition_input($metadata);
+        $visit = cms_acquisition_visit($db, $visitor, $metadata, $now->getTimestamp(), $event === 'views');
+        $db->prepare('INSERT INTO acquisition_events VALUES (?,?,?,?,?,?,?,?)')->execute([
+            $eventId,$visit['id'],$now->getTimestamp(),$day,$event,$input['page'],$input['placement'],$input['target']]);
         $db->prepare("INSERT INTO traffic (day, visitor, $event) VALUES (?, ?, 1)
             ON CONFLICT(day, visitor) DO UPDATE SET $event = $event + 1")->execute([$day, $visitor]);
         $db->prepare("INSERT INTO hourly_traffic (hour, visitor, $event) VALUES (?, ?, 1)

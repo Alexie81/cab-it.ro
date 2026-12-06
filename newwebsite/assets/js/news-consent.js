@@ -8,6 +8,7 @@
   google.callbackQueue = google.callbackQueue || [];
   window.dataLayer = window.dataLayer || [];
   const command = function () { window.dataLayer.push(arguments); };
+  window.__cabitAnalyticsConsent = false;
   let analytics = false, advertising = false, analyticsConfigured = false, adsLoaded = false, apiReady = false;
   const denied = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied'};
   command('consent', 'default', denied);
@@ -30,6 +31,8 @@
     const allowed = value => value === 1 || value === 3;
     const preference = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
     analytics = !preference && allowed(values.analyticsStoragePurposeConsentStatus);
+    window.__cabitAnalyticsConsent = analytics;
+    document.dispatchEvent(new Event('cabit:analytics-consent'));
     advertising = !preference && allowed(values.adStoragePurposeConsentStatus) && allowed(values.adUserDataPurposeConsentStatus);
     command('consent', 'update', {
       ad_storage: advertising ? 'granted' : 'denied',
@@ -71,6 +74,7 @@
       return;
     }
     analytics = false;
+    window.__cabitAnalyticsConsent = false;
     command('consent', 'update', denied);
     google.callbackQueue.push({CONSENT_API_READY: () => google.showRevocationMessage()});
   });

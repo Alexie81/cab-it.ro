@@ -11,6 +11,7 @@ require_once __DIR__ . '/project-g-trots-content.php';
 require_once __DIR__ . '/project-case-evidence.php';
 require_once __DIR__ . '/blog-pagination.php';
 require_once __DIR__ . '/commercial-catalog.php';
+require_once __DIR__ . '/contact-attribution.php';
 
 const CABIT_SEO_RELEASE_DATE = '2026-08-19';
 
@@ -2115,7 +2116,7 @@ function cms_add_subscriber(string $email, string $source, string $ip): bool
     return false;
 }
 
-function cms_add_audit_request(string $name, string $email, string $phone, string $websiteUrl, string $ip): int
+function cms_add_audit_request(string $name, string $email, string $phone, string $websiteUrl, string $ip, array $context = [], string $submissionId = '', ?bool &$created = null): int
 {
     $name = trim($name);
     $email = mb_strtolower(trim($email), 'UTF-8');
@@ -2133,11 +2134,29 @@ function cms_add_audit_request(string $name, string $email, string $phone, strin
     if (mb_strlen($phone) > 40) {
         throw new InvalidArgumentException('Numărul de telefon este prea lung.');
     }
-    $now = date('c');
-    $statement = cms_db()->prepare('INSERT INTO audit_requests (name, email, phone, website_url, status, notes, ip_hash, created_at, updated_at) VALUES (?, ?, ?, ?, "new", "", ?, ?, ?)');
-    $statement->execute([$name, $email, $phone, $websiteUrl, hash('sha256', $ip), $now, $now]);
-    $id=(int)cms_db()->lastInsertId();
-    cms_notice_event('audit','Ai primit un audit nou',$name.' a cerut o evaluare a website-ului.','index.php?section=audits&sort=newest&audit='.$id,'audit:'.$id);
+    $created = true;
+    $db = cms_db(); cms_lead_schema($db);
+    $db->exec('BEGIN IMMEDIATE');
+    try {
+        $validKey = preg_match('/^[a-zA-Z0-9_-]{16,80}$/D',$submissionId);
+        if ($validKey) {
+            $q = $db->prepare('SELECT request_id FROM audit_submission_keys WHERE request_key=?'); $q->execute([$submissionId]);
+            if ($found=$q->fetchColumn()) { $created=false; $db->exec('COMMIT'); return (int)$found; }
+        }
+        $q = $db->prepare('SELECT COUNT(*) FROM audit_requests WHERE ip_hash=? AND julianday(created_at)>julianday(?)');
+        $q->execute([hash('sha256',$ip),date(DATE_ATOM,time()-3600)]);
+        if ((int)$q->fetchColumn()>=5) throw new InvalidArgumentException('Ai trimis mai multe solicitări. Te rugăm să ne suni sau să încerci mai târziu.');
+        $now = date('c');
+        $statement = $db->prepare('INSERT INTO audit_requests (name, email, phone, website_url, status, notes, ip_hash, created_at, updated_at) VALUES (?, ?, ?, ?, "new", "", ?, ?, ?)');
+        $statement->execute([$name,$email,$phone,$websiteUrl,hash('sha256',$ip),$now,$now]);
+        $id=(int)$db->lastInsertId();
+        cms_lead_context_save($db,'audit',$id,$context);
+        if ($validKey) $db->prepare('INSERT INTO audit_submission_keys VALUES (?,?)')->execute([$submissionId,$id]);
+        $db->exec('COMMIT');
+    } catch (Throwable $e) { $db->exec('ROLLBACK'); throw $e; }
+    try { cms_notice_event('audit','Ai primit un audit nou',$name.' a cerut o evaluare a website-ului.','index.php?section=audits&sort=newest&audit='.$id,'audit:'.$id); }
+    catch (Throwable) { error_log('CAB-IT: audit salvat, notificarea nu a fost trimisă.'); }
+
     return $id;
 }
 
