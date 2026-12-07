@@ -1,0 +1,461 @@
+[
+  {
+    "slug": "sierra-codex-platforma-ai-interna-roluri-acces",
+    "source_urls": [
+      "https://openai.com/business/customer-stories/sierra-internal-ai-codex/"
+    ],
+    "actual_date": "2026-12-04",
+    "event_type": "Studiu de caz",
+    "checked_facts": [
+      "Sierra folosește Codex pentru platforma internă Pinecone.",
+      "Studiul descrie accesul bazat pe roluri."
+    ],
+    "availability_limitations": "Implementare internă Sierra; nu este lansare de produs pentru România.",
+    "search_intent": "Cum proiectez un asistent AI intern cu roluri și acces controlat?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "intuit-nightfalcon-securitate-fluxuri-integrate-ai",
+    "source_urls": [
+      "https://openai.com/business/customer-stories/intuit/"
+    ],
+    "actual_date": "2026-12-03",
+    "event_type": "Prezentare colaborare și proiect",
+    "checked_facts": [
+      "NightFalcon urmărește vulnerabilități între servicii.",
+      "Intuit declară proiectul open-source."
+    ],
+    "availability_limitations": "Implementare tehnică; fără promisiune de audit universal sau pachet românesc.",
+    "search_intent": "Cum verific securitatea integrării dintre website, CRM și ERP?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "pillsbury-chatgpt-enterprise-cunostinte-firma-documente",
+    "source_urls": [
+      "https://openai.com/business/customer-stories/pillsbury/"
+    ],
+    "actual_date": "2026-12-03",
+    "event_type": "Studiu de caz și direcție viitoare",
+    "checked_facts": [
+      "Pillsbury utilizează ChatGPT Enterprise.",
+      "Comparația lucrărilor trecute este prezentată ca ambiție."
+    ],
+    "availability_limitations": "Arhiva Pillsbury nu este oferită public; transformarea completă rămâne viitoare.",
+    "search_intent": "Cum caut cu AI în documentele și experiența propriei firme?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "openai-california-acces-ai-administratie-procese",
+    "source_urls": [
+      "https://openai.com/index/expanding-ai-access-california-government/"
+    ],
+    "actual_date": "2026-12-04",
+    "event_type": "Anunț de acord guvernamental",
+    "checked_facts": [
+      "Acord pentru instituții eligibile californiene.",
+      "Taxă platformă zero; reducere utilizare 50%; fără minim."
+    ],
+    "availability_limitations": "Condiții pentru instituțiile eligibile din California, nu România; beneficii potențiale.",
+    "search_intent": "Unde ajută AI într-un circuit administrativ de cereri și documente?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "google-sheets-canvas-romana-rapoarte-interactive-firme",
+    "source_urls": [
+      "https://workspaceupdates.googleblog.com/2026/12/sheets-canvas-is-now-available-in-28-additional-languages.html",
+      "https://support.google.com/docs/answer/17035851"
+    ],
+    "actual_date": "2026-12-07",
+    "event_type": "Extindere lingvistică anunțată",
+    "checked_facts": [
+      "Româna inclusă în cele 28 de limbi noi.",
+      "Datele sursă nu sunt traduse; formatele urmează locale."
+    ],
+    "availability_limitations": "Rollout din 2 decembrie, până la 15 zile; plan eligibil, smart features, limite de utilizare. Editorii pot modifica date.",
+    "search_intent": "Pot genera în română un raport interactiv din Google Sheets și cum îl verific?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "google-forms-fisiere-shared-drives-documente-echipa",
+    "source_urls": [
+      "https://workspaceupdates.googleblog.com/2026/12/use-file-upload-questions-in-google-forms-stored-in-shared-drives.html",
+      "https://support.google.com/docs/answer/7322334"
+    ],
+    "actual_date": "2026-12-04",
+    "event_type": "Actualizare produs",
+    "checked_facts": [
+      "Forms colectează fișiere în shared drives.",
+      "Dosar de răspunsuri și subdosare per întrebare."
+    ],
+    "availability_limitations": "Rapid Release din 2 dec; Scheduled din 6 ian 2027, până la 15 zile. Cont Google necesar; verificare DLP și drepturi.",
+    "search_intent": "Cum colectez documentele clienților direct într-un dosar al echipei?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "gmail-ai-inbox-business-sua-prioritizare-email-firme",
+    "source_urls": [
+      "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+      "https://support.google.com/mail/answer/16845247?hl=en"
+    ],
+    "actual_date": "2026-12-02",
+    "event_type": "Recap oficial Workspace, nu dată afirmată a lansării inițiale",
+    "checked_facts": [
+      "Recap: AI Inbox în Business Starter, Standard, Plus.",
+      "Sarcini sugerate și grupare mesaje."
+    ],
+    "availability_limitations": "SUA și engleză; beta. Fără atașamente, inboxuri delegate, emailuri criptate. Nu se afirmă disponibilitate România.",
+    "search_intent": "Ce poate face Gmail AI Inbox pentru prioritizare și este disponibil în România?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "google-meet-hardware-agenda-rezervari-sali-calendar",
+    "source_urls": [
+      "https://workspaceupdates.googleblog.com/2026/12/redesigned-homepage-agenda-for-google-meet-hardware-devices.html"
+    ],
+    "actual_date": "2026-12-03",
+    "event_type": "Anunț înainte de rollout",
+    "checked_facts": [
+      "Agendă reproiectată pentru Meet hardware.",
+      "Book now pentru săli libere."
+    ],
+    "availability_limitations": "Rollout din 10 decembrie, 1–3 zile; Workspace cu Meet hardware. Nu este integrare universală cu website-uri.",
+    "search_intent": "Cum sincronizez rezervările din website cu disponibilitatea din calendar?",
+    "checked_at": "2026-12-07",
+    "source_fact_budget_note": "Știrea separă faptele atribuite de analiza CAB-IT și exemplele ilustrative; fără rezultate proprii inventate."
+  },
+  {
+    "slug": "shopify-securitate-aplicatii-termen-8-decembrie-2026",
+    "announcement_date": "2026-12-03",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way"
+    ],
+    "checked_facts": [
+      "Termen network access: 8 decembrie; cerințe suplimentare: 1 ianuarie.",
+      "Tokenuri expirabile obligatorii pentru aplicații custom noi din 1 decembrie."
+    ],
+    "availability_limitations": "Pauzarea aplicațiilor inactive și controalele suplimentare de date sunt anunțate, fără activare confirmată în articol.",
+    "search_intent": "Ce trebuie actualizat la integrările Shopify înaintea termenelor de securitate.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "shopify-catalog-transport-estimat-date-livrare",
+    "announcement_date": "2026-12-04",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://shopify.dev/changelog/posts/catalog-api-returns-shipping-prices-and-delivery"
+    ],
+    "checked_facts": [
+      "Catalog API: estimări la nivel de variantă fizică; preț final la checkout."
+    ],
+    "availability_limitations": "Datele cer cod poștal și predicted delivery activ; fulfillment absent înseamnă necunoscut, nu gratuit.",
+    "search_intent": "Cum afișezi costul livrării în cataloage și experiențe de cumpărare conectate la Shopify.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "shopify-transfer-aplicatii-custom-proprietate-magazin",
+    "announcement_date": "2026-12-05",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://shopify.dev/changelog/posts/transfer-custom-apps-to-merchant-organizations"
+    ],
+    "checked_facts": [
+      "Transfer Partner → organizație comerciant prin Dev Dashboard; acceptare de către proprietar."
+    ],
+    "availability_limitations": "Doar aplicații custom eligibile; cererea expiră în șapte zile; drepturile pentru date pot depinde de plan.",
+    "search_intent": "Cum preiei proprietatea unei aplicații Shopify construite de agenție.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "shopify-reduceri-manuale-comenzi-api-2027-01",
+    "announcement_date": "2026-12-03",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://shopify.dev/changelog/posts/edit-manual-order-level-discounts-during-an-order-edit",
+      "https://shopify.dev/changelog"
+    ],
+    "checked_facts": [
+      "Funcționalitate anunțată pentru API 2027-01, release candidate la verificare."
+    ],
+    "availability_limitations": "Nu modifică astfel coduri promoționale, reduceri automate sau de transport; cere permisiuni de editare și reducere.",
+    "search_intent": "Cum gestionezi reducerile negociate în integrările Shopify și ERP.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "woocommerce-wordpress-studio-dezvoltare-locala-testare",
+    "announcement_date": "2026-12-03",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://developer.woocommerce.com/2026/12/03/local-woocommerce-wordpress-studio/"
+    ],
+    "checked_facts": [
+      "WooCommerce recomandă Studio în documentația locală; blueprints, WP-CLI și WC-CLI."
+    ],
+    "availability_limitations": "Recomandare, nu obligație; conectarea la alte hosturi prin SSH este beta; push poate afecta comenzi.",
+    "search_intent": "Cum verifici modificările WooCommerce pe un magazin de test fără a afecta comenzile.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "amazon-ses-global-shared-delivery-email-comenzi",
+    "announcement_date": "2026-12-02",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-global-shared-delivery/"
+    ],
+    "checked_facts": [
+      "Global Shared Delivery anunțat la 2 decembrie; fără taxă suplimentară pentru funcție."
+    ],
+    "availability_limitations": "Disponibil în regiunile comerciale SES; implicit pentru utilizări regionale începute din 19 noiembrie; nu garantează inbox.",
+    "search_intent": "Cum verifici livrarea emailurilor tranzacționale ale magazinului sau website-ului.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate.",
+    "primary_body_verification": {
+      "method": "urllib.request + BeautifulSoup, primary HTML body",
+      "http_status": 200,
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-global-shared-delivery/",
+      "announcement_date_in_body": "Dec 2, 2026",
+      "short_body_excerpt": "Global Shared Delivery is enabled by default for accounts that start using Amazon SES in an AWS Region",
+      "body_excerpt_verified": true
+    }
+  },
+  {
+    "slug": "aurora-postgresql-branching-preview-testare-aplicatii",
+    "announcement_date": "2026-12-02",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+    ],
+    "checked_facts": [
+      "Preview: PostgreSQL 17+, Ohio, Frankfurt, Mumbai; ramuri izolate cu serverless."
+    ],
+    "availability_limitations": "Nu este disponibilitate generală; calculul și datele modificate se facturează; nu înlocuiește testarea integrărilor.",
+    "search_intent": "Cum testezi migrările bazei de date pentru un portal sau o aplicație web.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate.",
+    "primary_body_verification": {
+      "method": "urllib.request + BeautifulSoup, primary HTML body",
+      "http_status": 200,
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+      "announcement_date_in_body": "Dec 2, 2026",
+      "short_body_excerpt": "Database branching is available in preview for Aurora PostgreSQL versions 17 and higher",
+      "body_excerpt_verified": true
+    }
+  },
+  {
+    "slug": "cloudflare-ai-gateway-politici-bugete-echipe",
+    "announcement_date": "2026-12-04",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://developers.cloudflare.com/changelog/post/2026-12-04-policies/",
+      "https://developers.cloudflare.com/ai-gateway/features/policies/"
+    ],
+    "checked_facts": [
+      "Politici pe identitate, modele și bugete; anunț 4 decembrie.",
+      "Documentație: prima politică activează blocarea traficului fără regulă aplicabilă."
+    ],
+    "availability_limitations": "Metadatele sunt furnizate de aplicație, nu identitate verificată; Test policies nu include consumul deja înregistrat.",
+    "search_intent": "Cum controlezi costurile AI pentru echipe și automatizările firmei.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "cloudflare-stream-clipuri-subtitrari-acces-video-website",
+    "announcement_date": "2026-12-02",
+    "verified_on": "2026-12-07",
+    "primary_urls": [
+      "https://developers.cloudflare.com/changelog/post/2026-12-02-stream-binding-clips-captions-tokens/"
+    ],
+    "checked_facts": [
+      "Stream binding Workers: clipuri din intervale, tokenuri configurabile, preluare WebVTT."
+    ],
+    "availability_limitations": "Este interfață pentru dezvoltatori; preluarea fișierului nu înseamnă generare sau verificare automată a subtitrării.",
+    "search_intent": "Cum livrezi demonstrații și instruiri video prin website sau portal de clienți.",
+    "editorial_note": "Analiza comercială și scenariile sunt originale; nu reprezintă rezultate măsurate."
+  },
+  {
+    "slug": "google-pmax-imagini-website-activare-implicita-decembrie",
+    "source_urls": [
+      "https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in?hl=en"
+    ],
+    "event_date": {
+      "announced": "2026-10-21",
+      "effective": "2026-12-04"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Google anunță activarea implicită GENERATE_IMAGE_EXTRACTION pentru campaniile Performance Max nou create de la 4 decembrie 2026.",
+      "Setarea se aplică inclusiv când Dynamic Image Extensions este oprit la nivel de cont; include interfața, Editor și API.",
+      "Campaniile existente își păstrează configurația; există opt-out explicit la nivel de campanie."
+    ],
+    "limitations": [
+      "Anunțul original este din 21 octombrie, nu din decembrie.",
+      "Articolul nu pretinde testarea unui cont sau demonstrarea unei îmbunătățiri a performanței."
+    ],
+    "search_intent": "Administratorul firmei vrea să afle dacă Google poate folosi automat fotografiile de pe site și cum controlează materialele campaniilor noi.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "google-trends-explore-clasic-retragere-cercetare-cautari",
+    "source_urls": [
+      "https://trends.google.com/explore",
+      "https://support.google.com/trends/answer/4355000",
+      "https://support.google.com/trends/answer/17309543",
+      "https://support.google.com/trends/answer/4365533"
+    ],
+    "event_date": {
+      "observed": "2026-12-07",
+      "retirement_deadline": null
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Interfața oficială Explore afișează la verificare că versiunea clasică expiră curând, dar poate fi folosită încă.",
+      "Noua interfață invită utilizatorul neautentificat să se conecteze.",
+      "Documentația oficială descrie Associated searches, diferența dintre subiecte și expresii, date normalizate 0–100."
+    ],
+    "limitations": [
+      "Nu am confirmat direct data postării Google News Initiative; articolul descrie observația verificată din 7 decembrie.",
+      "Nu există în sursele verificate o dată finală a retragerii.",
+      "Google Trends nu oferă prin scorul relativ numărul de cumpărători sau un volum absolut."
+    ],
+    "search_intent": "Firmă sau marketer care folosește Google Trends pentru sezonalitate și vrea să continue rapoartele în noua interfață.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "wpp-media-prognoza-publicitate-2027-bugete-firme",
+    "source_urls": [
+      "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+      "https://www.wppmedia.com/thought-leadership/this-year-next-year/end-of-year-december-2026"
+    ],
+    "event_date": {
+      "published": "2026-12-07"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "WPP Media publică ediția de final de an This Year Next Year pe 7 decembrie 2026.",
+      "Prognoza pentru creșterea globală este majorată la 11% în 2026 și 8,5% în 2027.",
+      "Rezumatul precizează excluderea publicității politice din SUA; raportul integral este rezervat clienților WPP."
+    ],
+    "limitations": [
+      "Prognozele sunt estimări pentru venituri globale din publicitate, nu rezultate confirmate pentru 2027.",
+      "Nu se transferă asupra costului pe clic, rentabilității sau pieței românești a unei firme."
+    ],
+    "search_intent": "Administrator sau director de marketing care pregătește bugetul pentru 2027 și caută interpretarea practică a prognozelor globale.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "videowise-meta-live-shopping-reclame-demonstratii-produse",
+    "source_urls": [
+      "https://www.einpresswire.com/article/960294503/videowise-partners-with-meta-to-help-brands-run-live-shopping-streams-as-ads",
+      "https://help.videowise.com/live-shopping/8QPJ6h4ZubvPdfT5jZBmcu/how-to-promote-a-live-show-with-facebook-live-video-ads/91EUjTrXgbN4F95har8GXg"
+    ],
+    "event_date": {
+      "announced": "2026-12-04"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Comunicatul Videowise din 4 decembrie anunță parteneriatul Meta și distribuirea live în magazinul propriu și pe Facebook.",
+      "Promovarea rulează cât transmisia este live, cu introducere treptată în sezonul sărbătorilor.",
+      "Comunicatul limitează checkout-ul nativ Facebook la branduri eligibile din SUA care folosesc Shopify."
+    ],
+    "limitations": [
+      "Comunicatul spune Instagram coming soon; documentația și paginile de produs oferă formulări diferite, deci articolul nu promite disponibilitate Instagram.",
+      "Eligibilitatea pentru România și contul concret trebuie confirmate; fără promisiuni de stimulente sau rezultate."
+    ],
+    "search_intent": "Magazin care vrea să testeze demonstrații live promovate și să afle condițiile reale înainte de buget.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "dash-social-vision-home-agenti-ai-comunicare-brand",
+    "source_urls": [
+      "https://www.globenewswire.com/news-release/2026/12/03/3415246/0/en/dash-social-introduces-vision-home-bringing-brand-intelligent-ai-agents-to-enterprise-marketing-teams.html"
+    ],
+    "event_date": {
+      "launched": "2026-12-03"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Comunicatul Dash Social anunță Vision Home pe 3 decembrie 2026.",
+      "Spațiul centralizează șase agenți pentru performanță, conținut, comunitate, listening, publicare și creatori.",
+      "Vision Home este anunțat disponibil tuturor clienților Dash Social, cu orientare spre echipe enterprise."
+    ],
+    "limitations": [
+      "Nu am testat funcțiile și nu afirmăm economii de timp sau rezultate garantate.",
+      "Articolul nu presupune că orice firmă primește acces gratuit sau că produsul este potrivit tuturor bugetelor."
+    ],
+    "search_intent": "Echipă care evaluează agenți AI pentru social media și are nevoie de reguli pentru voce, răspunsuri, aprobări și responsabilitate.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "firsthand-adaptive-sites-pagini-destinatie-intentie-client",
+    "source_urls": [
+      "https://www.firsthand.ai/news/firsthand-adaptive-sites",
+      "https://www.firsthand.ai/adaptive-sites"
+    ],
+    "event_date": {
+      "launched": "2026-12-03"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Firsthand anunță Adaptive Sites pe 3 decembrie 2026.",
+      "Experiențele folosesc conținut aprobat al brandului, pe domeniul brandului, adaptate semnalelor și interacțiunii.",
+      "Produsul poate fi folosit independent de Firsthand Adaptive Ads."
+    ],
+    "limitations": [
+      "Nu este anunțată o disponibilitate universală printr-un abonament gratuit; implementarea se discută cu furnizorul.",
+      "Rezultatele promoționale ale implementărilor Firsthand nu sunt extrapolate și nu sunt incluse ca promisiuni."
+    ],
+    "search_intent": "Firmă care plătește pentru trafic și analizează personalizarea paginilor, cu ofertă consecventă și testare verificabilă.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "profound-personal-agent-experience-vizite-ai-website",
+    "source_urls": [
+      "https://www.tryprofound.com/newsroom/profound-unveils-personal-agent-experience-to-track-ai-shoppers-as-business-to-agent-commerce-takes-off",
+      "https://product.tryprofound.com/changelog/meet-personal-agent-experience-new-suggested-actions-from-aim-and"
+    ],
+    "event_date": {
+      "announced": "2026-12-03",
+      "availability_documented": "2026-12-04"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Profound anunță Personal Agent Experience pe 3 decembrie.",
+      "Produsul urmărește agenți personali care navighează pe website și traseele lor.",
+      "Changelog-ul din 4 decembrie precizează disponibilitatea pe planurile Enterprise."
+    ],
+    "limitations": [
+      "Identificarea agenților este o capabilitate declarată de furnizor, nu un test independent CAB-IT.",
+      "Nu afirmăm că soluția identifică perfect orice agent sau că vizita dovedește achiziția.",
+      "Nu transpunem procentele promoționale de trafic asupra unui magazin românesc."
+    ],
+    "search_intent": "Administrator care observă trafic nou din AI și vrea să distingă explorarea automată de cereri, recomandări și cumpărări confirmate.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  },
+  {
+    "slug": "triton-digital-publicitate-podcasturi-video-campanii",
+    "source_urls": [
+      "https://www.tritondigital.com/resources/audio-insights-and-news/triton-digital-launches-video-podcast-advertising-opening-a-new-revenue-stream-for-podcast-publishers-and-new-inventory-for-advertisers",
+      "https://help.tritondigital.com/docs/video-in-tap-and-tap-programmatic"
+    ],
+    "event_date": {
+      "launched": "2026-12-03"
+    },
+    "checked_at": "2026-12-07",
+    "checked_facts": [
+      "Triton Digital anunță publicitatea în podcasturi video pe 3 decembrie 2026.",
+      "Comunicatul descrie trecerea fluxurilor video din beta într-o ofertă de produs, după teste cu ARN, Nova și Mamamia în Omny Studio.",
+      "Publicitatea audio și video poate fi administrată și măsurată în aceeași platformă."
+    ],
+    "limitations": [
+      "Anunțul nu demonstrează activarea funcției în orice cont sau disponibilitatea inventarului în România.",
+      "Documentația TAP actualizată anterior lansării menționează acces limitat; trebuie confirmate contul, player-ele și inventarul.",
+      "Nu afirmăm că lansarea monetizează automat orice podcast YouTube sau că statistica SUA descrie publicul românesc."
+    ],
+    "search_intent": "Firmă care analizează un buget pentru podcasturi video și vrea criterii de selecție a publicului, materialelor și raportării.",
+    "editorial_note": "Faptele despre produs sunt rezumate succint; recomandările și scenariile sunt analiză originală CAB-IT."
+  }
+]

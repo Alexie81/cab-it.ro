@@ -1,0 +1,440 @@
+[
+  {
+    "slug": "shopify-securitate-aplicatii-termen-8-decembrie-2026",
+    "title": "Shopify schimbă cerințele de securitate pentru aplicații: ce verifică magazinele la termenul din 8 decembrie",
+    "category": "Magazine online",
+    "date": "2026-12-08T08:15+02:00",
+    "words": 721,
+    "visual": "Integrări Shopify sub control",
+    "steps": [
+      "Identifică aplicația",
+      "Confirmă cerințele",
+      "Verifică o comandă"
+    ],
+    "animated": true,
+    "sources": [
+      "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way"
+    ]
+  },
+  {
+    "slug": "google-sheets-canvas-romana-rapoarte-interactive-firme",
+    "title": "Sheets canvas primește limba română: rapoarte interactive din datele firmei, cu verificări înainte de folosire",
+    "category": "Inteligență artificială",
+    "date": "2026-12-08T16:15+02:00",
+    "words": 749,
+    "visual": "Sheets canvas în limba română",
+    "steps": [
+      "Datele firmei",
+      "Întrebare în română",
+      "Rezultat verificat"
+    ],
+    "animated": false,
+    "sources": [
+      "https://workspaceupdates.googleblog.com/2026/12/sheets-canvas-is-now-available-in-28-additional-languages.html",
+      "https://support.google.com/docs/answer/17035851"
+    ]
+  },
+  {
+    "slug": "google-pmax-imagini-website-activare-implicita-decembrie",
+    "title": "Google PMax activează implicit preluarea imaginilor din website pentru campaniile noi",
+    "category": "Promovare online",
+    "date": "2026-12-09T08:15+02:00",
+    "words": 710,
+    "visual": "Imagini de website în PMax",
+    "steps": [
+      "Pagină verificată",
+      "Setare de campanie",
+      "Reclamă evaluată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in?hl=en"
+    ]
+  },
+  {
+    "slug": "shopify-catalog-transport-estimat-date-livrare",
+    "title": "Shopify adaugă estimări de transport în Catalog API: cum eviți promisiunile greșite înainte de checkout",
+    "category": "Magazine online",
+    "date": "2026-12-09T16:15+02:00",
+    "words": 710,
+    "visual": "Livrare estimată înainte de plată",
+    "steps": [
+      "Alege produsul",
+      "Introdu destinația",
+      "Confirmă în checkout"
+    ],
+    "animated": true,
+    "sources": [
+      "https://shopify.dev/changelog/posts/catalog-api-returns-shipping-prices-and-delivery"
+    ]
+  },
+  {
+    "slug": "google-meet-hardware-agenda-rezervari-sali-calendar",
+    "title": "Google Meet simplifică agenda sălilor: de ce rezervările din website și calendar trebuie să spună același lucru",
+    "category": "Automatizări și integrări",
+    "date": "2026-12-10T08:15+02:00",
+    "words": 759,
+    "visual": "O singură evidență a rezervării",
+    "steps": [
+      "Cerere de interval",
+      "Calendar verificat",
+      "Rezervare confirmată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://workspaceupdates.googleblog.com/2026/12/redesigned-homepage-agenda-for-google-meet-hardware-devices.html"
+    ]
+  },
+  {
+    "slug": "google-trends-explore-clasic-retragere-cercetare-cautari",
+    "title": "Google Trends pregătește retragerea Explore clasic și mută cercetarea în noua interfață",
+    "category": "Google și SEO",
+    "date": "2026-12-10T16:15+02:00",
+    "words": 686,
+    "visual": "Cercetare în noul Google Trends",
+    "steps": [
+      "Aceleași filtre",
+      "Comparație corectă",
+      "Decizie documentată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://trends.google.com/explore",
+      "https://support.google.com/trends/answer/4355000",
+      "https://support.google.com/trends/answer/17309543",
+      "https://support.google.com/trends/answer/4365533"
+    ]
+  },
+  {
+    "slug": "shopify-transfer-aplicatii-custom-proprietate-magazin",
+    "title": "Aplicațiile custom Shopify pot trece în proprietatea comerciantului fără reinstalare",
+    "category": "Magazine online",
+    "date": "2026-12-11T08:15+02:00",
+    "words": 717,
+    "visual": "Aplicația trece la comerciant",
+    "steps": [
+      "Pregătește predarea",
+      "Acceptă transferul",
+      "Probează integrarea"
+    ],
+    "animated": true,
+    "sources": [
+      "https://shopify.dev/changelog/posts/transfer-custom-apps-to-merchant-organizations"
+    ]
+  },
+  {
+    "slug": "sierra-codex-platforma-ai-interna-roluri-acces",
+    "title": "Sierra își dezvoltă platforma AI internă cu Codex: ce merită preluat din exemplul companiei",
+    "category": "Inteligență artificială",
+    "date": "2026-12-11T16:15+02:00",
+    "words": 755,
+    "visual": "Un asistent AI pentru echipă",
+    "steps": [
+      "Întrebare internă",
+      "Acces verificat",
+      "Răspuns cu sursă"
+    ],
+    "animated": false,
+    "sources": [
+      "https://openai.com/business/customer-stories/sierra-internal-ai-codex/"
+    ]
+  },
+  {
+    "slug": "wpp-media-prognoza-publicitate-2027-bugete-firme",
+    "title": "WPP Media majorează prognoza publicității pentru 2027: cum folosești raportul când stabilești bugetul firmei",
+    "category": "Promovare online",
+    "date": "2026-12-12T08:15+02:00",
+    "words": 717,
+    "visual": "Bugetul de promovare în 2027",
+    "steps": [
+      "Obiectiv comercial",
+      "Scenarii de buget",
+      "Rezultat verificat"
+    ],
+    "animated": false,
+    "sources": [
+      "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+      "https://www.wppmedia.com/thought-leadership/this-year-next-year/end-of-year-december-2026"
+    ]
+  },
+  {
+    "slug": "shopify-reduceri-manuale-comenzi-api-2027-01",
+    "title": "Shopify pregătește reduceri manuale pe întreaga comandă în API 2027-01",
+    "category": "Magazine online",
+    "date": "2026-12-12T16:15+02:00",
+    "words": 741,
+    "visual": "Reduceri urmărite până în ERP",
+    "steps": [
+      "Propune reducerea",
+      "Verifică totalul",
+      "Confirmă actualizarea"
+    ],
+    "animated": true,
+    "sources": [
+      "https://shopify.dev/changelog/posts/edit-manual-order-level-discounts-during-an-order-edit",
+      "https://shopify.dev/changelog"
+    ]
+  },
+  {
+    "slug": "pillsbury-chatgpt-enterprise-cunostinte-firma-documente",
+    "title": "Pillsbury arată direcția pentru ChatGPT Enterprise: experiența firmei trebuie să poată fi regăsită",
+    "category": "Inteligență artificială",
+    "date": "2026-12-13T08:15+02:00",
+    "words": 763,
+    "visual": "Experiența firmei, ușor de găsit",
+    "steps": [
+      "Documente aprobate",
+      "Cazuri comparabile",
+      "Verificarea sursei"
+    ],
+    "animated": false,
+    "sources": [
+      "https://openai.com/business/customer-stories/pillsbury/"
+    ]
+  },
+  {
+    "slug": "videowise-meta-live-shopping-reclame-demonstratii-produse",
+    "title": "Videowise și Meta aduc promovarea plătită în transmisiunile de cumpărături live",
+    "category": "Promovare online",
+    "date": "2026-12-13T16:15+02:00",
+    "words": 708,
+    "visual": "De la demonstrație la comandă",
+    "steps": [
+      "Produs explicat",
+      "Live promovat",
+      "Comandă confirmată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://www.einpresswire.com/article/960294503/videowise-partners-with-meta-to-help-brands-run-live-shopping-streams-as-ads",
+      "https://help.videowise.com/live-shopping/8QPJ6h4ZubvPdfT5jZBmcu/how-to-promote-a-live-show-with-facebook-live-video-ads/91EUjTrXgbN4F95har8GXg"
+    ]
+  },
+  {
+    "slug": "woocommerce-wordpress-studio-dezvoltare-locala-testare",
+    "title": "WooCommerce recomandă WordPress Studio pentru dezvoltare locală: cum testezi magazinul înainte de publicare",
+    "category": "Magazine online",
+    "date": "2026-12-14T08:15+02:00",
+    "words": 717,
+    "visual": "Magazin testat înainte de lansare",
+    "steps": [
+      "Pregătește copia",
+      "Verifică scenariile",
+      "Publică schimbarea"
+    ],
+    "animated": true,
+    "sources": [
+      "https://developer.woocommerce.com/2026/12/03/local-woocommerce-wordpress-studio/"
+    ]
+  },
+  {
+    "slug": "intuit-nightfalcon-securitate-fluxuri-integrate-ai",
+    "title": "Intuit și OpenAI prezintă NightFalcon: securitatea unui proces trebuie verificată între aplicații",
+    "category": "Inteligență artificială",
+    "date": "2026-12-14T16:15+02:00",
+    "words": 724,
+    "visual": "Verificarea fluxului complet",
+    "steps": [
+      "Regulă de afaceri",
+      "Test între aplicații",
+      "Remediere verificată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://openai.com/business/customer-stories/intuit/"
+    ]
+  },
+  {
+    "slug": "dash-social-vision-home-agenti-ai-comunicare-brand",
+    "title": "Vision Home reunește șase agenți AI pentru echipele de social media în platforma Dash Social",
+    "category": "Promovare online",
+    "date": "2026-12-15T08:15+02:00",
+    "words": 737,
+    "visual": "AI care cunoaște regulile firmei",
+    "steps": [
+      "Informație aprobată",
+      "Ciornă pregătită",
+      "Răspuns verificat"
+    ],
+    "animated": false,
+    "sources": [
+      "https://www.globenewswire.com/news-release/2026/12/03/3415246/0/en/dash-social-introduces-vision-home-bringing-brand-intelligent-ai-agents-to-enterprise-marketing-teams.html"
+    ]
+  },
+  {
+    "slug": "amazon-ses-global-shared-delivery-email-comenzi",
+    "title": "Amazon SES extinde infrastructura partajată de expediere pentru emailurile aplicațiilor",
+    "category": "Tehnologie web",
+    "date": "2026-12-15T16:15+02:00",
+    "words": 716,
+    "visual": "Emailuri urmărite după comandă",
+    "steps": [
+      "Înregistrează cererea",
+      "Expediază mesajul",
+      "Urmărește rezultatul"
+    ],
+    "animated": true,
+    "sources": [
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-global-shared-delivery/"
+    ]
+  },
+  {
+    "slug": "google-forms-fisiere-shared-drives-documente-echipa",
+    "title": "Google Forms poate colecta fișiere în shared drives: un pas util pentru documentele care trebuie să rămână la echipă",
+    "category": "Automatizări și integrări",
+    "date": "2026-12-16T08:15+02:00",
+    "words": 718,
+    "visual": "Documentele rămân la echipă",
+    "steps": [
+      "Formular completat",
+      "Fișiere în dosar",
+      "Verificare responsabil"
+    ],
+    "animated": false,
+    "sources": [
+      "https://workspaceupdates.googleblog.com/2026/12/use-file-upload-questions-in-google-forms-stored-in-shared-drives.html",
+      "https://support.google.com/docs/answer/7322334"
+    ]
+  },
+  {
+    "slug": "firsthand-adaptive-sites-pagini-destinatie-intentie-client",
+    "title": "Firsthand lansează Adaptive Sites pentru pagini adaptate intenției vizitatorului",
+    "category": "Promovare online",
+    "date": "2026-12-16T16:15+02:00",
+    "words": 745,
+    "visual": "Pagina potrivită pentru vizitator",
+    "steps": [
+      "Nevoie identificată",
+      "Conținut aprobat",
+      "Acțiune măsurată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://www.firsthand.ai/news/firsthand-adaptive-sites",
+      "https://www.firsthand.ai/adaptive-sites"
+    ]
+  },
+  {
+    "slug": "aurora-postgresql-branching-preview-testare-aplicatii",
+    "title": "AWS prezintă ramuri de baze de date Aurora în preview: cum testezi o schimbare fără să modifici datele active",
+    "category": "Tehnologie web",
+    "date": "2026-12-17T08:15+02:00",
+    "words": 752,
+    "visual": "Date de test pentru schimbări reale",
+    "steps": [
+      "Creează ramura",
+      "Testează migrarea",
+      "Validează rezultatul"
+    ],
+    "animated": true,
+    "sources": [
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+    ]
+  },
+  {
+    "slug": "gmail-ai-inbox-business-sua-prioritizare-email-firme",
+    "title": "Gmail AI Inbox ajunge la planuri Business în SUA: ce poate schimba prioritizarea emailurilor într-o firmă",
+    "category": "Inteligență artificială",
+    "date": "2026-12-17T16:15+02:00",
+    "words": 734,
+    "visual": "Emailuri care cer o acțiune",
+    "steps": [
+      "Mesaj primit",
+      "Prioritate propusă",
+      "Acțiune confirmată"
+    ],
+    "animated": false,
+    "sources": [
+      "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+      "https://support.google.com/mail/answer/16845247?hl=en"
+    ]
+  },
+  {
+    "slug": "profound-personal-agent-experience-vizite-ai-website",
+    "title": "Profound introduce Personal Agent Experience: cum separi vizitele agenților AI de rezultatele comerciale ale site-ului",
+    "category": "Google și SEO",
+    "date": "2026-12-18T08:15+02:00",
+    "words": 710,
+    "visual": "Ce caută agenții AI pe website",
+    "steps": [
+      "Vizită identificată",
+      "Traseu observat",
+      "Pagină îmbunătățită"
+    ],
+    "animated": false,
+    "sources": [
+      "https://www.tryprofound.com/newsroom/profound-unveils-personal-agent-experience-to-track-ai-shoppers-as-business-to-agent-commerce-takes-off",
+      "https://product.tryprofound.com/changelog/meet-personal-agent-experience-new-suggested-actions-from-aim-and"
+    ]
+  },
+  {
+    "slug": "cloudflare-ai-gateway-politici-bugete-echipe",
+    "title": "Cloudflare introduce politici de buget în AI Gateway: costurile AI pot fi împărțite pe echipe și utilizatori",
+    "category": "Inteligență artificială",
+    "date": "2026-12-18T16:15+02:00",
+    "words": 701,
+    "visual": "Buget AI pentru fiecare echipă",
+    "steps": [
+      "Identifică echipa",
+      "Aplică regulile",
+      "Urmărește consumul"
+    ],
+    "animated": true,
+    "sources": [
+      "https://developers.cloudflare.com/changelog/post/2026-12-04-policies/",
+      "https://developers.cloudflare.com/ai-gateway/features/policies/"
+    ]
+  },
+  {
+    "slug": "openai-california-acces-ai-administratie-procese",
+    "title": "OpenAI extinde accesul AI pentru administrația din California: ce spune acordul despre digitalizarea proceselor",
+    "category": "Inteligență artificială",
+    "date": "2026-12-19T08:15+02:00",
+    "words": 773,
+    "visual": "Din cerere în răspuns clar",
+    "steps": [
+      "Cerere completă",
+      "Verificare documente",
+      "Decizie responsabilă"
+    ],
+    "animated": false,
+    "sources": [
+      "https://openai.com/index/expanding-ai-access-california-government/"
+    ]
+  },
+  {
+    "slug": "triton-digital-publicitate-podcasturi-video-campanii",
+    "title": "Triton Digital include reclamele în podcasturi video în infrastructura sa publicitară",
+    "category": "Promovare online",
+    "date": "2026-12-19T16:15+02:00",
+    "words": 728,
+    "visual": "Reclame în podcasturi video",
+    "steps": [
+      "Public relevant",
+      "Mesaj clar",
+      "Raport verificabil"
+    ],
+    "animated": false,
+    "sources": [
+      "https://www.tritondigital.com/resources/audio-insights-and-news/triton-digital-launches-video-podcast-advertising-opening-a-new-revenue-stream-for-podcast-publishers-and-new-inventory-for-advertisers",
+      "https://help.tritondigital.com/docs/video-in-tap-and-tap-programmatic"
+    ]
+  },
+  {
+    "slug": "cloudflare-stream-clipuri-subtitrari-acces-video-website",
+    "title": "Cloudflare Stream extinde lucrul cu clipuri și acces video: ce poate aduce unui portal pentru clienți",
+    "category": "Tehnologie web",
+    "date": "2026-12-20T08:15+02:00",
+    "words": 715,
+    "visual": "Video util în portalul clientului",
+    "steps": [
+      "Selectează fragmentul",
+      "Verifică subtitrarea",
+      "Acordă accesul"
+    ],
+    "animated": true,
+    "sources": [
+      "https://developers.cloudflare.com/changelog/post/2026-12-02-stream-binding-clips-captions-tokens/"
+    ]
+  }
+]
