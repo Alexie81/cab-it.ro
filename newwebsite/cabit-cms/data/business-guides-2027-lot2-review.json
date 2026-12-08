@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-08",
+  "kind": "25 articole de blog, nu știri",
+  "workflow": "Redactare și revizie de către același asistent, fără agenți în paralel. Textele sunt surse HTML originale; scriptul doar validează și asamblează pachetul CMS.",
+  "word_count_scope": "Conținutul sursă, inclusiv subtitlurile, fără antet, subsol, recomandări sau legendele diagramelor adăugate la asamblare.",
+  "minimum_words": 1563,
+  "maximum_words": 1667,
+  "total_words": 40531,
+  "schedule": {
+    "timezone": "Europe/Bucharest",
+    "first": "2027-02-15T09:10:00+02:00",
+    "last": "2027-03-19T10:10:00+02:00",
+    "frequency": "Un articol în fiecare zi lucrătoare, după calendarul existent.",
+    "timing_rationale": "Ore variate de dimineață și prânz pentru un public profesional; sunt ipoteze editoriale de evaluat după trafic și cereri, nu ore garantate de conversie."
+  },
+  "reviewed": [
+    "Limbaj natural, claritate și utilitate practică",
+    "Exemple ipotetice identificate; fără rezultate comerciale sau clienți inventați",
+    "Afirmații tehnice verificate în documentația oficială legată contextual în articole",
+    "Subiecte distincte față de inventarul existent și fără paragrafe lungi duplicate în lot",
+    "Titluri SEO și metadescrieri individuale, legături interne relevante, telefon corect",
+    "25 coperți originale și 9 diagrame animate finit, cu preferința de mișcare redusă",
+    "Previzualizare reală pe desktop, 390 px și 320 px; cuprins și lipsa depășirii orizontale"
+  ],
+  "validation": {
+    "cms_input_and_sanitized_word_counts": true,
+    "existing_records_preserved": 113,
+    "calendar_total_after": 138,
+    "publication_boundaries_checked": 25,
+    "search_sitemap_ai_llms_rss_boundaries_checked": 25,
+    "live_assistant_catalog_boundaries_checked": 25,
+    "full_assistant_retrieval_local": {
+      "future_blog": 105,
+      "future_news": 55
+    },
+    "future_urls_hidden_live": 25,
+    "live_media_200": 34,
+    "discovery_routes_exclude_future": 6,
+    "internal_link_targets_200": 9
+  },
+  "source_sha256": {
+    "scripts/editorial-2027-lot2/01.html": "e7c5df9832b72a0ad76dcc09531e28c798cdf3f96ced01734aeb026d428d3790",
+    "scripts/editorial-2027-lot2/13.html": "f53e20bcbdb18d4482871ab44ff7553dee3d49fdb01fea0a9aaeb74e0077e855",
+    "scripts/editorial-2027-lot2/07.html": "d4d9f72457711fca96c44ea5ece084f76ba9f2249857baaa960bfea6acf4cecc",
+    "scripts/editorial-2027-lot2/05.html": "dd7ea45c73711201d767ad3a1108e77d192246cdc518841c739c3587525a8722",
+    "scripts/editorial-2027-lot2/16.html": "5a1edf832018d1afb83450b3abb73918abf961cfd772cbbfbc7c475d7c1fae40",
+    "scripts/editorial-2027-lot2/14.html": "f2c360a1d67a6786787243e7b5796cb8c1f1af35545be3be4c44e55c2b4d288f",
+    "scripts/editorial-2027-lot2/08.html": "bb163a6fd5315b77ea579b41be4168fcf2a43f5e5e2ffa8d6e69498328839382",
+    "scripts/editorial-2027-lot2/02.html": "17460ad9522309ec4d5015223fd2df23ac0a0ea7dbef2ae64b4f14eff9ea2fcb",
+    "scripts/editorial-2027-lot2/19.html": "545fdd5312c4655bade257478b06d361d401f63530d00a17039067c7fa71ce71",
+    "scripts/editorial-2027-lot2/06.html": "89da1e91e821ce6d30502e3dce4a1276cc5997ec159129bfa0af0a73223a24aa",
+    "scripts/editorial-2027-lot2/09.html": "6222035a419951b658fb3d9e91f31e97af5e2f35a5a4c55cf807866976ae7280",
+    "scripts/editorial-2027-lot2/20.html": "9f15e3e220fb8c4adb75a572648ed267b142fc701b5fda374d9afb1903bb1b88",
+    "scripts/editorial-2027-lot2/03.html": "46bf95a1a4931e6e6c220b504ef3a91ebedb5ff304aa4d637cf3660b37b1b330",
+    "scripts/editorial-2027-lot2/10.html": "2b91c65ef4a52f1009242d4bcb2ca4e8e080a6a0ad8b01967ebaa76de3cd1ceb",
+    "scripts/editorial-2027-lot2/21.html": "51f14ce38b6afb5e9a1de255a3bd3febc83db924362234e0649091ae5ea6020a",
+    "scripts/editorial-2027-lot2/04.html": "1de409dd1dc6d18e5fba4167f2b7458a927fd94303ceb81839c4217b6b18f76f",
+    "scripts/editorial-2027-lot2/11.html": "63dd79798e6d1847f45185f30c8fe842c51b3c6c2704518e46acfb347dbb6a0a",
+    "scripts/editorial-2027-lot2/15.html": "32208a3c1f0151c192310442026b1de5595e686554d5fc0262e126e49b25a399",
+    "scripts/editorial-2027-lot2/22.html": "00f78c8e3cc7a0ccb78aa92619c6836d6385e32539776b6260a3477d7288d2dc",
+    "scripts/editorial-2027-lot2/17.html": "16a830d60c9107be41de486595795e182383becbb48fcb8470af72f99f4284f9",
+    "scripts/editorial-2027-lot2/12.html": "0aadcae4c26b87df63586d91f48b96e4b7602c1a3d89f9fca136e0674489d43b",
+    "scripts/editorial-2027-lot2/18.html": "add5aa7859052da1e99bb5fd8988acb794f51d7c38502de3ebab1054bfcc0953",
+    "scripts/editorial-2027-lot2/24.html": "46c666a4480617475ddc5d05a69f48e87bbe014b7ad2138ea825d3bbf0e84adf",
+    "scripts/editorial-2027-lot2/23.html": "912525634eabdaff4aff9f2d67a75542b657899372fd40745924f71b0bf00a68",
+    "scripts/editorial-2027-lot2/25.html": "7b1f2e323a3f67c96c1158e4824aa06a8b837d2a6d8d861c983327ecc63d7f1f"
+  }
+}

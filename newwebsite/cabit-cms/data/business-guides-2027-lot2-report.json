@@ -1,0 +1,427 @@
+[
+  {
+    "number": 1,
+    "slug": "import-comenzi-excel-magazin-b2b-validare",
+    "title": "Comenzi B2B din Excel: cum imporți lista clientului fără produse greșite sau comenzi duble",
+    "category": "Magazine online",
+    "words": 1644,
+    "date": "2027-02-15T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/import-comenzi-excel-magazin-b2b-validare/",
+    "source": "scripts/editorial-2027-lot2/01.html",
+    "visual": "Comenzi B2B din Excel",
+    "steps": [
+      "Lista clientului",
+      "Verificare pe rând",
+      "Comandă confirmată"
+    ],
+    "animated": true
+  },
+  {
+    "number": 13,
+    "slug": "ai-pregatire-intalniri-comerciale",
+    "title": "Pregătirea întâlnirilor comerciale cu AI: un rezumat util, fără informații inventate despre client",
+    "category": "Automatizări și AI",
+    "words": 1626,
+    "date": "2027-02-16T12:20:00+02:00",
+    "url": "https://cab-it.ro/blog/ai-pregatire-intalniri-comerciale/",
+    "source": "scripts/editorial-2027-lot2/13.html",
+    "visual": "Întâlniri pregătite cu AI",
+    "steps": [
+      "Context permis",
+      "Rezumat verificat",
+      "Întrebări relevante"
+    ],
+    "animated": true
+  },
+  {
+    "number": 7,
+    "slug": "biblioteca-materiale-revanzatori-versiuni",
+    "title": "Materiale pentru revânzători: cum păstrezi fotografiile, fișele și ofertele în aceeași versiune",
+    "category": "Creare website",
+    "words": 1667,
+    "date": "2027-02-17T08:40:00+02:00",
+    "url": "https://cab-it.ro/blog/biblioteca-materiale-revanzatori-versiuni/",
+    "source": "scripts/editorial-2027-lot2/07.html",
+    "visual": "Materiale pentru revânzători",
+    "steps": [
+      "Material aprobat",
+      "Acces pe partener",
+      "Versiune actuală"
+    ],
+    "animated": false
+  },
+  {
+    "number": 5,
+    "slug": "mostre-platite-credit-comanda-finala",
+    "title": "Mostre plătite care se scad din comanda finală: un traseu online fără cupoane pierdute",
+    "category": "Optimizarea conversiilor",
+    "words": 1639,
+    "date": "2027-02-18T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/mostre-platite-credit-comanda-finala/",
+    "source": "scripts/editorial-2027-lot2/05.html",
+    "visual": "Mostre și comanda finală",
+    "steps": [
+      "Mostra aleasă",
+      "Credit identificat",
+      "Comandă finală"
+    ],
+    "animated": false
+  },
+  {
+    "number": 16,
+    "slug": "plata-reusita-comanda-lipsa-magazin",
+    "title": "Clientul a plătit, dar comanda nu apare: cum previi și rezolvi ruptura dintre plată și magazin",
+    "category": "Magazine online",
+    "words": 1630,
+    "date": "2027-02-19T10:10:00+02:00",
+    "url": "https://cab-it.ro/blog/plata-reusita-comanda-lipsa-magazin/",
+    "source": "scripts/editorial-2027-lot2/16.html",
+    "visual": "Plata și comanda, corelate",
+    "steps": [
+      "Plată verificată",
+      "Comandă identificată",
+      "Procesare unică"
+    ],
+    "animated": true
+  },
+  {
+    "number": 14,
+    "slug": "repartizare-cereri-comerciale-responsabil-absent",
+    "title": "Cine preia cererea când colegul lipsește? Automatizează repartizarea fără clienți uitați",
+    "category": "Automatizări și AI",
+    "words": 1624,
+    "date": "2027-02-22T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/repartizare-cereri-comerciale-responsabil-absent/",
+    "source": "scripts/editorial-2027-lot2/14.html",
+    "visual": "Fiecare cerere are responsabil",
+    "steps": [
+      "Cerere nouă",
+      "Responsabil disponibil",
+      "Preluare confirmată"
+    ],
+    "animated": false
+  },
+  {
+    "number": 8,
+    "slug": "programare-demonstratie-utilaj-calificare",
+    "title": "Vinzi utilaje? Transformă cererea de demonstrație într-o discuție comercială bine pregătită",
+    "category": "Creare website",
+    "words": 1642,
+    "date": "2027-02-23T12:20:00+02:00",
+    "url": "https://cab-it.ro/blog/programare-demonstratie-utilaj-calificare/",
+    "source": "scripts/editorial-2027-lot2/08.html",
+    "visual": "Demonstrații de utilaje",
+    "steps": [
+      "Aplicația clientului",
+      "Probă pregătită",
+      "Decizie informată"
+    ],
+    "animated": false
+  },
+  {
+    "number": 2,
+    "slug": "piese-inlocuitoare-produse-retrase-catalog",
+    "title": "Piese pentru produse scoase din fabricație: cum construiești un catalog de înlocuitori verificabili",
+    "category": "Magazine online",
+    "words": 1636,
+    "date": "2027-02-24T08:40:00+02:00",
+    "url": "https://cab-it.ro/blog/piese-inlocuitoare-produse-retrase-catalog/",
+    "source": "scripts/editorial-2027-lot2/02.html",
+    "visual": "Piese înlocuitoare verificate",
+    "steps": [
+      "Codul vechi",
+      "Compatibilitate",
+      "Înlocuitor verificat"
+    ],
+    "animated": false
+  },
+  {
+    "number": 19,
+    "slug": "portofoliu-proiecte-confidentiale-dovezi",
+    "title": "Proiecte confidențiale în portofoliu: cum arăți ce poți face fără să expui clientul",
+    "category": "Creare website",
+    "words": 1614,
+    "date": "2027-02-25T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/portofoliu-proiecte-confidentiale-dovezi/",
+    "source": "scripts/editorial-2027-lot2/19.html",
+    "visual": "Dovezi fără date confidențiale",
+    "steps": [
+      "Permisiune clară",
+      "Dovadă relevantă",
+      "Prezentare aprobată"
+    ],
+    "animated": false
+  },
+  {
+    "number": 6,
+    "slug": "comanda-b2b-centre-cost-puncte-lucru",
+    "title": "O comandă B2B pentru mai multe echipe: centre de cost și puncte de lucru fără tabele paralele",
+    "category": "Magazine online",
+    "words": 1659,
+    "date": "2027-02-26T10:10:00+02:00",
+    "url": "https://cab-it.ro/blog/comanda-b2b-centre-cost-puncte-lucru/",
+    "source": "scripts/editorial-2027-lot2/06.html",
+    "visual": "Comenzi pentru mai multe echipe",
+    "steps": [
+      "Necesar pe echipă",
+      "Aprobare comună",
+      "Livrări separate"
+    ],
+    "animated": true
+  },
+  {
+    "number": 9,
+    "slug": "primire-echipament-service-serie-accesorii",
+    "title": "Echipament trimis în service: înregistrează seria, accesoriile și problema înainte de primire",
+    "category": "Automatizări și AI",
+    "words": 1635,
+    "date": "2027-03-01T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/primire-echipament-service-serie-accesorii/",
+    "source": "scripts/editorial-2027-lot2/09.html",
+    "visual": "Primirea echipamentului în service",
+    "steps": [
+      "Cerere de service",
+      "Predare verificată",
+      "Fișă de intervenție"
+    ],
+    "animated": true
+  },
+  {
+    "number": 20,
+    "slug": "doua-branduri-un-singur-website-tranzitie",
+    "title": "Două firme devin un singur brand: cum pregătești website-ul fără să rupi legătura cu clienții",
+    "category": "Creare website",
+    "words": 1597,
+    "date": "2027-03-02T12:20:00+02:00",
+    "url": "https://cab-it.ro/blog/doua-branduri-un-singur-website-tranzitie/",
+    "source": "scripts/editorial-2027-lot2/20.html",
+    "visual": "Două branduri, un website",
+    "steps": [
+      "Inventar de pagini",
+      "Tranziție explicată",
+      "Contacte păstrate"
+    ],
+    "animated": false
+  },
+  {
+    "number": 3,
+    "slug": "magazin-echipamente-instalare-programare",
+    "title": "Vinzi echipamente cu instalare? Leagă produsul, evaluarea și programarea înainte de plată",
+    "category": "Magazine online",
+    "words": 1634,
+    "date": "2027-03-03T08:40:00+02:00",
+    "url": "https://cab-it.ro/blog/magazin-echipamente-instalare-programare/",
+    "source": "scripts/editorial-2027-lot2/03.html",
+    "visual": "Echipament și instalare",
+    "steps": [
+      "Echipament",
+      "Condiții verificate",
+      "Instalare programată"
+    ],
+    "animated": true
+  },
+  {
+    "number": 10,
+    "slug": "chestionare-securitate-client-raspunsuri-verificate",
+    "title": "Un client mare îți cere chestionarul de securitate: cum pregătești răspunsuri pe care le poți susține",
+    "category": "Automatizări și AI",
+    "words": 1643,
+    "date": "2027-03-04T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/chestionare-securitate-client-raspunsuri-verificate/",
+    "source": "scripts/editorial-2027-lot2/10.html",
+    "visual": "Răspunsuri susținute de dovezi",
+    "steps": [
+      "Cerința clientului",
+      "Dovadă verificată",
+      "Răspuns aprobat"
+    ],
+    "animated": false
+  },
+  {
+    "number": 21,
+    "slug": "schimbare-numar-telefon-firma-website",
+    "title": "Schimbi numărul de telefon al firmei: unde îl actualizezi ca să nu pierzi cereri",
+    "category": "Analiză digitală",
+    "words": 1589,
+    "date": "2027-03-05T10:10:00+02:00",
+    "url": "https://cab-it.ro/blog/schimbare-numar-telefon-firma-website/",
+    "source": "scripts/editorial-2027-lot2/21.html",
+    "visual": "Numărul corect, pe orice canal",
+    "steps": [
+      "Număr confirmat",
+      "Canale actualizate",
+      "Contacte verificate"
+    ],
+    "animated": false
+  },
+  {
+    "number": 4,
+    "slug": "magazin-livrare-regionala-zone-eligibilitate",
+    "title": "Magazin cu livrare regională: cum verifici zona înainte ca un client să plătească",
+    "category": "Magazine online",
+    "words": 1613,
+    "date": "2027-03-08T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/magazin-livrare-regionala-zone-eligibilitate/",
+    "source": "scripts/editorial-2027-lot2/04.html",
+    "visual": "Livrare în zona potrivită",
+    "steps": [
+      "Destinație",
+      "Produse eligibile",
+      "Livrare confirmată"
+    ],
+    "animated": false
+  },
+  {
+    "number": 11,
+    "slug": "oferta-comerciala-link-pdf-decizie",
+    "title": "Trimiți oferte PDF și nu mai primești răspuns? Ce poate clarifica o ofertă accesibilă prin link",
+    "category": "Optimizarea conversiilor",
+    "words": 1604,
+    "date": "2027-03-09T12:20:00+02:00",
+    "url": "https://cab-it.ro/blog/oferta-comerciala-link-pdf-decizie/",
+    "source": "scripts/editorial-2027-lot2/11.html",
+    "visual": "O ofertă mai ușor de înțeles",
+    "steps": [
+      "Ofertă clară",
+      "Întrebări rezolvate",
+      "Pas următor"
+    ],
+    "animated": false
+  },
+  {
+    "number": 15,
+    "slug": "liste-pret-furnizori-verificare-modificari",
+    "title": "Furnizorul trimite o listă nouă de prețuri: verifică schimbările înainte să ajungă în magazin",
+    "category": "Automatizări și AI",
+    "words": 1646,
+    "date": "2027-03-10T08:40:00+02:00",
+    "url": "https://cab-it.ro/blog/liste-pret-furnizori-verificare-modificari/",
+    "source": "scripts/editorial-2027-lot2/15.html",
+    "visual": "Prețuri noi, verificate întâi",
+    "steps": [
+      "Lista nouă",
+      "Diferențe explicate",
+      "Actualizare aprobată"
+    ],
+    "animated": false
+  },
+  {
+    "number": 22,
+    "slug": "programari-doua-resurse-specialist-spatiu",
+    "title": "O programare cere și specialist, și spațiu: cum eviți rezervările imposibile",
+    "category": "Creare website",
+    "words": 1574,
+    "date": "2027-03-11T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/programari-doua-resurse-specialist-spatiu/",
+    "source": "scripts/editorial-2027-lot2/22.html",
+    "visual": "Specialist și spațiu rezervat",
+    "steps": [
+      "Durată necesară",
+      "Resurse disponibile",
+      "Rezervare comună"
+    ],
+    "animated": true
+  },
+  {
+    "number": 17,
+    "slug": "comenzi-b2b-numar-achizitie-document",
+    "title": "Clientul are nevoie de număr de achiziție: adaptează checkout-ul B2B la procesul lui real",
+    "category": "Magazine online",
+    "words": 1625,
+    "date": "2027-03-12T10:10:00+02:00",
+    "url": "https://cab-it.ro/blog/comenzi-b2b-numar-achizitie-document/",
+    "source": "scripts/editorial-2027-lot2/17.html",
+    "visual": "Referințe de achiziție B2B",
+    "steps": [
+      "Referința clientului",
+      "Comandă verificată",
+      "Documente corelate"
+    ],
+    "animated": false
+  },
+  {
+    "number": 12,
+    "slug": "manuale-produse-versiuni-documentatie-online",
+    "title": "Manualul potrivit pentru produsul potrivit: cum organizezi documentația online pe modele și versiuni",
+    "category": "Creare website",
+    "words": 1638,
+    "date": "2027-03-15T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/manuale-produse-versiuni-documentatie-online/",
+    "source": "scripts/editorial-2027-lot2/12.html",
+    "visual": "Manualul potrivit produsului",
+    "steps": [
+      "Model identificat",
+      "Versiune potrivită",
+      "Document verificat"
+    ],
+    "animated": false
+  },
+  {
+    "number": 18,
+    "slug": "cereri-instalatori-retea-parteneri",
+    "title": "Trimiți clienții către instalatori parteneri? Construiește un flux în care cererea nu se pierde",
+    "category": "Automatizări și AI",
+    "words": 1629,
+    "date": "2027-03-16T12:20:00+02:00",
+    "url": "https://cab-it.ro/blog/cereri-instalatori-retea-parteneri/",
+    "source": "scripts/editorial-2027-lot2/18.html",
+    "visual": "Cereri către parteneri",
+    "steps": [
+      "Nevoia clientului",
+      "Partener potrivit",
+      "Preluare urmărită"
+    ],
+    "animated": true
+  },
+  {
+    "number": 24,
+    "slug": "inchiriere-utilaje-accesorii-compatibile",
+    "title": "Închiriere utilaje cu accesorii: disponibilitatea trebuie verificată pentru întregul echipament",
+    "category": "Magazine online",
+    "words": 1588,
+    "date": "2027-03-17T08:40:00+02:00",
+    "url": "https://cab-it.ro/blog/inchiriere-utilaje-accesorii-compatibile/",
+    "source": "scripts/editorial-2027-lot2/24.html",
+    "visual": "Utilaj și accesorii disponibile",
+    "steps": [
+      "Utilaj ales",
+      "Accesorii compatibile",
+      "Perioadă rezervată"
+    ],
+    "animated": false
+  },
+  {
+    "number": 23,
+    "slug": "formular-teren-conexiune-slaba-salvare",
+    "title": "Formulare folosite în teren: cum păstrezi lucrarea când conexiunea cade",
+    "category": "Automatizări și AI",
+    "words": 1563,
+    "date": "2027-03-18T09:10:00+02:00",
+    "url": "https://cab-it.ro/blog/formular-teren-conexiune-slaba-salvare/",
+    "source": "scripts/editorial-2027-lot2/23.html",
+    "visual": "Lucrări păstrate în teren",
+    "steps": [
+      "Date introduse",
+      "Salvare verificată",
+      "Trimitere confirmată"
+    ],
+    "animated": true
+  },
+  {
+    "number": 25,
+    "slug": "lansare-catalog-parteneri-inainte-public",
+    "title": "Lansezi o gamă nouă? Pregătește catalogul pentru parteneri înainte de publicarea pe site",
+    "category": "Creare website",
+    "words": 1572,
+    "date": "2027-03-19T10:10:00+02:00",
+    "url": "https://cab-it.ro/blog/lansare-catalog-parteneri-inainte-public/",
+    "source": "scripts/editorial-2027-lot2/25.html",
+    "visual": "Catalog pregătit pentru lansare",
+    "steps": [
+      "Materiale pregătite",
+      "Acces de previzualizare",
+      "Lansare coordonată"
+    ],
+    "animated": false
+  }
+]
