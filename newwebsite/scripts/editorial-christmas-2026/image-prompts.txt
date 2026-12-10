@@ -1,0 +1,39 @@
+Generation method: built-in image_gen tool, December 10, 2026.
+Brand references: img/logo_home.png; assets/img/seasonal/cab-it-christmas-logo-v2.png.
+Banner PNG: output/imagegen/christmas-2026/cab-it-christmas-banner.png
+Poster PNG: output/imagegen/christmas-2026/cab-it-christmas-poster.png
+Website WebP copies: uploads/offers/christmas-2026-banner-v1.webp; uploads/offers/christmas-2026-poster-v1.webp.
+
+BANNER PROMPT
+Use case: ads-marketing / compositing. Create ONE finished horizontal Christmas offer banner, 16:9 aspect ratio, high resolution at least 1600 px wide, for the Romanian agency CAB-IT Expert, intended as a news hero and social-media image.
+Input image 1 is the authentic CAB IT wordmark: preserve its distinctive emerald 3D C with silver sphere, CAB IT lettering and brand identity, do not invent another logo. Input image 2 is the existing festive CAB-IT symbol with a realistic Santa hat; use it as the reference for the small festive treatment on the logo.
+Art direction: exceptionally polished premium technology Christmas campaign, airy white and ice-mint background, restrained emerald green and warm ruby-red, very fine gold light. Refined modern sans-serif typography, confident heavy headline, rounded frosted-glass offer card, subtle layered shadows, beautiful product photography detail. No serif type. Realistic pine branches at the outer edges, one red glass bauble, softly sparkling snowy background, elegant ribbon and a small gift. Festive yet professional and highly readable, no clutter. On the right, a beautifully rendered silver laptop and smartphone showing a clean emerald website interface illustration with no tiny gibberish; surrounding winter styling. Keep text on the left and offer clearly dominant. Leave generous safe margins, do not crop content.
+Integrate the authentic CAB IT logo near the top. A small realistic Santa hat can sit on the digit 1 of the large discount. Exact Romanian text, correct diacritics, no extra slogans:
+"OFERTA DE CRĂCIUN"
+"Pregătește-ți afacerea pentru 2027."
+"−10%"
+"până la 500 lei reducere / proiect"
+"Plătești avansul acum."
+"Implementăm în ianuarie 2027."
+"Website • Magazine online • SEO • Promovare • AI"
+"Sună și rezervă oferta"
+"0771 532 949   •   cab-it.ro"
+"Condițiile și calendarul se confirmă înainte de plată."
+Make this a finished advertising artwork, not a photograph of a printed poster. No Romanian flags, no National Day elements, no dates of expiry, no guaranteed orders, no Apple logo, no extra watermark.
+
+POSTER PROMPT
+Use case: ads-marketing / compositing. Recompose the provided completed CAB-IT Christmas campaign banner into ONE polished PORTRAIT poster, aspect ratio 4:5, ideally 1440x1800 or larger, suitable for an Instagram/Facebook feed and a website offer dialog. Preserve the same authentic emerald CAB IT C-and-silver-sphere logo, realistic Santa hat, white snowy setting, emerald/ruby palette, photoreal pine, glass ornament, ribbon, gift and refined frosted-glass design. Preserve brand identity and typography family. This must be a finished image, no outer device or printed-poster frame.
+Vertical layout: compact authentic logo at top with breathing space; holiday heading and main promise; very prominent frosted discount card with Santa hat on digit 1; smaller elegant laptop and smartphone illustration below with the same emerald graphics; readable service row; strong CTA and contact at bottom. All content must fit in generous safe margins, clear at mobile size. Avoid tiny text, serif fonts, excessive decoration, fabricated screenshots or guaranteed sales claims.
+Use the following exact Romanian copy with correct diacritics, do not add or duplicate claims:
+"OFERTA DE CRĂCIUN"
+"Pregătește-ți afacerea pentru 2027."
+"−10%"
+"până la 500 lei reducere / proiect"
+"Plătești avansul acum."
+"Implementăm în ianuarie 2027."
+"Website • Magazine online • SEO • Promovare • AI"
+"Sună și rezervă oferta"
+"0771 532 949"
+"cab-it.ro"
+"Condițiile și calendarul se confirmă înainte de plată."
+Keep 2027 exactly, 500 lei per project, phone exactly 0771 532 949. No expiry date. No National Day flag or monument. White/ice-mint luminous background with crisp high-contrast type, premium Christmas technology campaign.
