@@ -82,7 +82,18 @@
       if(!preview&&payload.structured_data?.['@graph']?.length){const schema=document.createElement('script');schema.type='application/ld+json';schema.id='cabit-offers-schema';schema.textContent=JSON.stringify(payload.structured_data);document.head.append(schema);}
       document.dispatchEvent(new CustomEvent('cabit:prices-catalog',{detail:payload.prices}));
       const header=document.querySelector('.next-header');const footer=document.querySelector('.next-footer,footer');
+      const onErrorPage = document.body.classList.contains('cabit-page-404');
       payload.offers.forEach(o=>{
+        // Keep the way back visible first. Render a campaign once, below the 404 links.
+        if (onErrorPage && footer) {
+          const atBottom = o.footer_enabled && match(o.footer_pages, path);
+          if (atBottom || (o.banner_enabled && match(o.banner_pages, path))) {
+            const banner = buildBanner(o, atBottom ? 'footer' : 'banner');
+            footer.before(banner);
+            pieces.push(banner);
+            return;
+          }
+        }
         let main=null;
         if(o.banner_enabled&&match(o.banner_pages,path)&&header){main=buildBanner(o,'banner');header.after(main);pieces.push(main);}
         if(o.footer_enabled&&match(o.footer_pages,path)&&footer){const bottom=buildBanner(o,'footer');footer.before(bottom);pieces.push(bottom);}
