@@ -112,6 +112,14 @@ function admin_icon(string $name): string
     return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($paths[$name==='notifications'?'bell':$name] ?? $paths['dashboard']) . '</svg>';
 }
 
+// A tab can outlive its PHP session. Refresh only the anonymous login form.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['login_session']) && admin_is_ajax()) {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: private, no-store');
+    echo json_encode(cms_is_admin() ? ['signedIn' => true] : ['csrf' => cms_csrf()]);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && admin_post('action') === 'login') {
     try {
         cms_check_csrf(admin_post('csrf'));
@@ -164,7 +172,7 @@ if (!cms_is_admin()) {
           <h1>Bine ai revenit.</h1>
           <p>Autentifică-te în panoul de administrare.</p>
           <?php if (!empty($loginError)): ?><div class="admin-alert is-error" role="alert"><?= cms_e($loginError) ?></div><?php endif; ?>
-          <form method="post">
+          <form method="post" action="index.php" id="admin-login">
             <input type="hidden" name="action" value="login">
             <input type="hidden" name="csrf" value="<?= cms_e(cms_csrf()) ?>">
             <label>Utilizator
@@ -180,6 +188,59 @@ if (!cms_is_admin()) {
             </label>
             <button type="submit">Intră în panou <span aria-hidden="true">›</span></button>
           </form>
+          <script>
+            (() => {
+              const form = document.getElementById('admin-login');
+              const loginUrl = form.getAttribute('action');
+              const button = form.querySelector('button[type="submit"]');
+              const token = form.elements.csrf;
+              if (!window.fetch || !window.AbortController) return;
+
+              async function readSession(signal) {
+                const response = await fetch(loginUrl + '?login_session=1', {
+                  mode: 'same-origin', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
+                  headers: {'X-Requested-With': 'XMLHttpRequest'}, signal
+                });
+                if (!response.ok) throw new Error();
+                return response.json();
+              }
+
+              form.addEventListener('submit', async event => {
+                event.preventDefault();
+                if (button.disabled) return;
+                button.disabled = true;
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 5000);
+                try {
+                  const session = await readSession(controller.signal);
+                  if (session.signedIn) return location.replace(loginUrl);
+                  if (session.csrf && session.csrf !== token.value) {
+                    // A second read confirms the browser kept the replacement session.
+                    const check = await readSession(controller.signal);
+                    if (check.signedIn) return location.replace(loginUrl);
+                    if (check.csrf !== session.csrf) {
+                      let error = form.parentElement.querySelector('[role="alert"]');
+                      if (!error) {
+                        error = document.createElement('div');
+                        error.className = 'admin-alert is-error';
+                        error.setAttribute('role', 'alert');
+                        form.before(error);
+                      }
+                      error.textContent = 'Sesiunea nu se păstrează. Verifică dacă sunt permise cookie-urile pentru acest site și încearcă din nou.';
+                      return;
+                    }
+                    token.value = session.csrf;
+                  }
+                } catch {
+                  // Fall back to the normal, CSRF-checked POST if the refresh is unavailable.
+                } finally {
+                  clearTimeout(timer);
+                  button.disabled = false;
+                }
+                if (form.reportValidity()) form.submit();
+              });
+            })();
+          </script>
           <div class="admin-login-foot"><a class="admin-back" href="<?= cms_e($base . '/') ?>"><span aria-hidden="true">‹</span> Înapoi la site</a></div>
         </section>
       </main>
