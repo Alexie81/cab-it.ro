@@ -1,0 +1,349 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CAB-IT Editorial",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://cab-it.ro/adminpanelcabitro"
+    }
+  ],
+  "security": [
+    {
+      "EditorialKey": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "EditorialKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "Article": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "original_slug": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "description": "HTML complet filtrat de editor. Include imagini prin <img src=\"/uploads/...\" alt=\"...\">, tabele, liste, linkuri, citate, h2–h4, details/summary. Fără script sau iframe."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "scheduled",
+              "published"
+            ]
+          },
+          "date_published": {
+            "type": "string",
+            "description": "Pentru scheduled, ora viitoare Europe/Bucharest YYYY-MM-DDTHH:mm"
+          },
+          "category": {
+            "type": "string"
+          },
+          "cover_image": {
+            "type": "string"
+          },
+          "cover_alt": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Separate prin virgulă"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "seo_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "author_name": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "string",
+            "description": "Doar stiri. Adrese HTTPS, câte una pe linie, maximum 20."
+          },
+          "indexable": {
+            "type": "boolean"
+          },
+          "ai_visible": {
+            "type": "boolean"
+          },
+          "show_sources": {
+            "type": "boolean"
+          },
+          "auto_seo_title": {
+            "type": "boolean"
+          },
+          "auto_meta_description": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/editorial-api.php": {
+      "get": {
+        "operationId": "readEditorial",
+        "description": "Fără slug, listează implicit programările apropiate și categoriile. Cu slug, citește articolul și revision pentru editare.",
+        "parameters": [
+          {
+            "name": "section",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "blog",
+                "stiri"
+              ]
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "scheduled",
+                "published",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "$ref": "#/components/schemas/Article"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "readiness": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "now": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "date_published": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "default_image": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "name": "section",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "blog",
+                "stiri"
+              ]
+            }
+          }
+        ],
+        "operationId": "saveEditorial",
+        "description": "Creare cu title, implicit draft. Editare cu original_slug, revision și doar câmpurile schimbate. Se păstrează starea existentă. author_name, sources și show_sources doar la stiri. Pentru SEO manual setează auto_seo_title sau auto_meta_description la false.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Article"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "$ref": "#/components/schemas/Article"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "readiness": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/editorial-media.php": {
+      "post": {
+        "operationId": "uploadEditorialImage",
+        "description": "Încarcă o imagine publică și folosește url în content sau cover_image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "openaiFileIdRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "description": "Un singur fișier imagine JPG, PNG, GIF sau WebP din conversație, maximum 8 MiB."
+                  }
+                },
+                "required": [
+                  "openaiFileIdRefs"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "width": {
+                      "type": "integer"
+                    },
+                    "height": {
+                      "type": "integer"
+                    },
+                    "mime": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
