@@ -1,0 +1,223 @@
+/* This page is served under arbitrary URLs, including nested publication paths. */
+body.cabit-page-404 {
+  --missing-width: min(90%, 1190px);
+  --missing-edge: calc((100% - var(--missing-width)) / 2);
+  --missing-ink: #0c1935;
+  --missing-brand: #007766;
+  --missing-rule: rgb(26 72 83 / 19%);
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #f5fdfc;
+  font-family: "DM Sans", Inter, sans-serif;
+}
+
+html[data-display-mode]:not([data-display-mode="standard"]) body.cabit-page-404 {
+  --missing-ink: var(--ink);
+  --missing-brand: var(--teal-dark);
+}
+
+.missing-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body.cabit-page-404 main.missing {
+  position: relative;
+  z-index: 1;
+  width: var(--missing-width);
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--missing-ink);
+}
+
+/* Keep the seasonal artwork behind the text, including falling snow. */
+.cabit-page-404 .christmas-snow { z-index: 0; }
+.cabit-page-404 .christmas-cane { opacity: .14; }
+
+.missing .missing-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  padding: clamp(18px, 2.6vh, 40px) 0;
+}
+
+.missing-copy { padding-left: 2%; }
+.missing-copy h1 {
+  margin: 0;
+  color: var(--missing-ink);
+  font: 900 clamp(4rem, 8.45vw, 7.25rem)/.97 "DM Sans", Inter, sans-serif;
+  letter-spacing: -.065em;
+}
+
+.missing-accent { display: block; color: var(--missing-brand); }
+.missing-copy p {
+  max-width: 22em;
+  margin: 26px 0 0;
+  color: #485968;
+  font-size: clamp(1.2rem, 2.1vw, 1.75rem);
+  line-height: 1.32;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.missing-art {
+  display: block;
+  width: min(100%, max(435px, 65svh));
+  height: auto;
+  justify-self: center;
+  background: radial-gradient(ellipse closest-side, #9cf7df9c, transparent);
+}
+
+.missing-actions, .missing-actions a, .missing-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.missing-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px clamp(18px, 2.5vw, 36px);
+  margin-top: clamp(24px, 3.5vh, 36px);
+}
+
+.missing-actions a {
+  min-height: 56px;
+  gap: 10px;
+  color: var(--missing-brand);
+  font-size: clamp(1rem, 1.65vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.missing-actions .missing-home {
+  padding: 0 clamp(16px, 2vw, 28px);
+  border-radius: 11px;
+  background: var(--missing-brand);
+  color: #fff;
+}
+
+.missing :is(a, button):focus-visible, .missing-footer a:focus-visible {
+  outline: 3px solid var(--missing-ink);
+  outline-offset: 4px;
+}
+
+.missing svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.missing-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(18px, 3vh, 32px) 3%;
+  border-block: 1px solid var(--missing-rule);
+}
+
+.missing-links a {
+  gap: 14px;
+  min-height: 48px;
+  color: var(--missing-ink);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+
+.missing-links svg { width: 1.8em; height: 1.8em; stroke-width: 1.55; color: var(--missing-brand); }
+.next-footer.missing-footer { margin: 0; border: 0; background: transparent; }
+.missing-footer > [data-national-ui] { display: none; }
+.missing-footer > div:not([data-national-ui]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--missing-width);
+  margin: auto;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  color: #485968;
+  font-size: 15px;
+}
+.missing-footer a { padding-block: 10px; margin-right: 120px; color: var(--missing-brand); font-weight: 700; }
+
+/* Dock the shared chat controls next to Contact so they never cover the links. */
+.cabit-page-404 > :is(.mobile-contact, .cabi-smart-button--desktop) {
+  position: absolute;
+  right: var(--missing-edge);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+}
+.cabit-page-404 > .cabi-smart-button--desktop { right: calc(var(--missing-edge) + 56px); }
+.cabit-page-404 .mobile-contact__icon { width: 100%; height: 100%; }
+
+@media (min-width: 1021px) and (max-width: 1180px) {
+  .cabit-page-404 .next-nav-wrap { gap: 12px; padding-inline: 16px; }
+  .cabit-page-404 .next-nav { gap: 16px; white-space: nowrap; }
+  .cabit-page-404 .next-nav-actions .button { padding-inline: 12px; }
+}
+@media (max-width: 1020px) {
+  .missing-footer a { margin-right: 58px; }
+}
+
+@media (hover: hover) {
+  .missing-home:hover { filter: brightness(.87); }
+  .missing-links a:hover, .missing-footer a:hover, .missing-services:hover {
+    color: var(--missing-brand);
+    text-decoration: underline;
+    text-underline-offset: .26em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .missing-actions a, .missing a svg { transition: filter .2s, transform .3s ease; }
+  .missing-services:hover svg { transform: translateX(4px); }
+  .missing-home:hover svg { transform: translateX(-4px); }
+  .missing-links a:hover svg { transform: translateY(-3px); }
+}
+
+@media (max-width: 920px) {
+  .missing-actions a { min-height: 50px; gap: 6px; }
+  .missing-links { padding-inline: 0; }
+  .missing-links a { gap: 8px; }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .missing-copy h1 { font-size: clamp(4rem, min(8.45vw, 13svh), 7.25rem); }
+  .missing-art { width: min(100%, max(395px, 60svh)); }
+  .missing-links { padding-block: 16px; }
+}
+@media (max-width: 760px) {
+  .missing .missing-hero {
+    grid-template-columns: 1fr;
+    align-content: center;
+    text-align: center;
+    padding: 12px 0 18px;
+  }
+  .missing-copy { padding: 0; }
+  .missing-art { grid-row: 1; width: min(89%, 36svh, 355px); }
+  .missing-copy .national-edition { margin-inline: auto; margin-bottom: 12px; }
+  .missing-copy h1 { font-size: clamp(3rem, 14.8vw, 4.5rem); }
+  .missing-copy p { margin: 14px auto 0; max-width: 17em; font-size: clamp(1.1rem, 5vw, 1.35rem); }
+  .missing-actions { flex-direction: column; margin-top: 21px; gap: 4px; }
+  .missing-actions a { width: min(100%, 368px); font-size: 1.1rem; }
+  .missing-actions .missing-services { min-height: 44px; }
+  .missing-links { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 6px; padding-block: 20px; }
+  .missing-links a { flex-direction: column; font-size: clamp(.88rem, 4vw, 1.08rem); gap: 6px; }
+  .missing-footer > div:not([data-national-ui]) { font-size: .88rem; }
+}
