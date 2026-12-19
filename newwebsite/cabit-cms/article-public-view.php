@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/article-sources.php';
 function cabit_article_runtime(string $html): string
 {
+    $html=cabit_article_sources_view($html);
     if(!str_contains($html,'/assets/css/content-pins.css'))$html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/content-pins.css?v=20261202-3"></head>',$html);
     return str_contains($html,'article-engagement.js')?$html:str_replace('</body>','<script defer src="/assets/js/article-engagement.js?v=20261202-news1"></script></body>',$html);
 }

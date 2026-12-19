@@ -1,0 +1,201 @@
+/* Shared by the archived article template, the CMS preview and the public news page. */
+.cabit-page-article .cabit-references {
+  --ref-ink: #11233d;
+  --ref-teal: #006c66;
+  --ref-line: #dce8e7;
+  --ref-pad: 18px;
+  container-type: inline-size;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 1px solid var(--ref-line);
+  border-radius: 15px;
+  background: #fff;
+  color: var(--ref-ink);
+  font: 14px/1.45 Inter, system-ui, sans-serif;
+  scroll-margin-top: 100px;
+}
+
+.cabit-references summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 14px;
+}
+.cabit-references details[open] summary { border-radius: 14px 14px 0 0; }
+.cabit-references summary::-webkit-details-marker { display: none; }
+.cabit-references summary:hover,
+.cabit-references li a:hover { background: #f3fbf9; }
+.cabit-references :is(summary, a):focus-visible {
+  outline: 2px solid var(--ref-teal);
+  outline-offset: -2px;
+}
+body.cabit-theme-2026.cabit-page-article .cabit-references summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 11px var(--ref-pad);
+  color: var(--ref-ink);
+  font: 700 17px/1.25 Manrope, Inter, system-ui, sans-serif;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.cabit-references summary svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 10px;
+  color: var(--ref-teal);
+  background: #e4f6f2;
+}
+.cabit-references__count {
+  min-width: 24px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: #e4f6f2;
+  color: var(--ref-teal);
+  text-align: center;
+  font: 700 12px/18px Inter, system-ui, sans-serif;
+}
+.cabit-references__count::before { content: attr(data-source-total); }
+.cabit-references__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding-right: 3px;
+  color: var(--ref-teal);
+  white-space: nowrap;
+  letter-spacing: 0;
+  font: 600 13px/1.4 Inter, system-ui, sans-serif;
+}
+.cabit-references__toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+[open] > summary .cabit-references__toggle::after { transform: translateY(2px) rotate(225deg); }
+.cabit-references__toggle::before { content: attr(data-closed); }
+[open] > summary .cabit-references__toggle::before { content: attr(data-open); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cabit-references details { --reveal: 360ms cubic-bezier(.33, 0, .2, 1); }
+  .cabit-references summary { transition: background-color .18s ease; }
+  .cabit-references__toggle::after { transition: transform var(--reveal); }
+  @supports selector(details::details-content) {
+    .cabit-references__list { min-height: 0; overflow: hidden; }
+    .cabit-references details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      content-visibility: visible;
+      visibility: hidden;
+      opacity: 0;
+      transition: grid-template-rows var(--reveal), opacity var(--reveal), visibility 0s linear 360ms;
+    }
+    .cabit-references details[open]::details-content {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+  }
+}
+
+body.cabit-page-article .cabit-references details .cabit-references__list p {
+  margin: 0;
+  padding: 0 var(--ref-pad) 10px;
+  color: #526379;
+  font: 13px/1.45 Inter, system-ui, sans-serif;
+}
+body.cabit-page-article .cabit-references .cabit-references__list :is(ul, ol) {
+  margin: 0;
+  padding: 0 var(--ref-pad);
+  list-style: none;
+  counter-reset: ref;
+}
+body.cabit-page-article .cabit-references .cabit-references__list :is(ul, ol) li {
+  counter-increment: ref;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ref-line);
+  font: inherit;
+}
+.cabit-page-article .cabit-references li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 3px;
+  color: var(--ref-teal);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.cabit-references li a::before {
+  content: counter(ref, decimal-leading-zero);
+  min-width: 16px;
+  color: #586c80;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.cabit-references li a::after {
+  content: "↗";
+  margin-left: auto;
+  font: 17px/1 system-ui, sans-serif;
+}
+.cabit-references li a small {
+  margin-left: auto;
+  color: #526379;
+  font-size: 12px;
+}
+.cabit-references li a:has(small)::after { margin-left: 0; }
+.cabit-credits, .cabit-credits > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.cabit-credits {
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 3px var(--ref-pad);
+  border-radius: inherit;
+  background: #f6f9fa;
+  color: #526379;
+  font-size: 13px;
+}
+.cabit-credits strong { color: #31455a; font-weight: 600; }
+.cabit-references__list > .cabit-credits {
+  border-top: 1px solid var(--ref-line);
+  border-radius: 0 0 14px 14px;
+}
+.cabit-page-article .cabit-credits a {
+  padding-block: 5px;
+  color: var(--ref-teal);
+  font-weight: 500;
+  text-decoration: none;
+}
+.cabit-credits a + a::before {
+  content: "";
+  display: inline-block;
+  height: .85em;
+  margin-right: 14px;
+  border-left: 1px solid #c5d5d9;
+  vertical-align: middle;
+}
+.cabit-page-article .cabit-references a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@container (max-width: 530px) {
+  .cabit-references :is(summary, details, .cabit-credits) { --ref-pad: 12px; }
+  body.cabit-theme-2026.cabit-page-article .cabit-references summary h2 { font-size: 15px; gap: 7px; }
+  .cabit-references summary svg { width: 18px; height: 18px; padding: 5px; }
+  .cabit-references__toggle::before, .cabit-credits > span > span { display: none; }
+  .cabit-credits, .cabit-credits > div { column-gap: 9px; font-size: 12px; }
+  .cabit-credits a + a::before { margin-right: 9px; }
+  .cabit-page-article .cabit-references li a { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 9px; }
+  .cabit-references li a::before { grid-area: 1 / 1; }
+  .cabit-references li a::after { grid-area: 1 / 3; }
+  .cabit-references li a small { grid-area: 2 / 2; margin-left: 0; }
+}
