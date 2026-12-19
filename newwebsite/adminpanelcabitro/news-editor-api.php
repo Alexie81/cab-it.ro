@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../cabit-cms/bootstrap.php';
+require_once __DIR__.'/../cabit-cms/article-sources.php';
 require_once __DIR__.'/../cabit-cms/remember-login.php';
 require_once __DIR__.'/../cabit-cms/news.php';
 cms_start_session();$db=cms_db();cms_resume_device($db);
@@ -21,7 +22,8 @@ try{
         }
         if(isset($_GET['preview'])){
             $item=cms_writer_get($db,$slug,CABIT_NEWS_DIR);header('Content-Type: text/html; charset=utf-8');
-            $html=cms_article_page(cabit_article_category_cover($item,$db));$html=preg_replace('~<script\b[^>]*>.*?</script>~is','',$html);
+            $html=cms_article_page(cabit_article_category_cover($item,$db));
+            $html=cabit_article_sources_view(preg_replace('~<script\b[^>]*>.*?</script>~is','',$html));
             echo str_replace('<head>','<head><base href="/stiri/'.cms_e($slug).'/"><meta name="robots" content="noindex, nofollow">',$html);exit;
         }
         $response=['categories'=>cms_writer_categories($db)];
@@ -43,7 +45,8 @@ try{
     elseif($action==='preview'){
         $old=empty($input['original_slug'])?null:cms_writer_get($db,(string)$input['original_slug'],CABIT_NEWS_DIR);
         $item=cms_news_enrich(cms_writer_normalize(array_replace($input,['state'=>'draft']),$old),$input);
-        $html=cms_article_page(cabit_article_category_cover($item,$db));$html=preg_replace('~<script\b[^>]*>.*?</script>~is','',$html);
+        $html=cms_article_page(cabit_article_category_cover($item,$db));
+        $html=cabit_article_sources_view(preg_replace('~<script\b[^>]*>.*?</script>~is','',$html));
         $result=['html'=>str_replace('<head>','<head><base href="/stiri/'.cms_e($item['slug']).'/"><meta name="robots" content="noindex, nofollow">',$html)];
     }
     elseif($action==='save')$result=['item'=>cms_writer_save($db,$input,CABIT_NEWS_DIR,'stiri')];
