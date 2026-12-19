@@ -15,10 +15,18 @@ function editorial_auth(): void
     header('Cache-Control: private, no-store');
     header('X-Content-Type-Options: nosniff');
     header('X-Robots-Tag: noindex');
-    $secret = (string)getenv('CABIT_EDITORIAL_API_KEY');
-    if (strlen($secret) < 32) editorial_reply(['error'=>'API neconfigurat.'], 503);
+    $secret = getenv('CABIT_EDITORIAL_API_KEY');
+    if ($secret === false) {
+        // Shared hosting: only the digest is stored, one level above public_html.
+        $path = dirname(__DIR__, 2).'/.cabit-editorial-api.sha256';
+        $digest = trim((string)@file_get_contents($path, false, null, 0, 67));
+    } else {
+        $digest = strlen($secret) >= 32 ? hash('sha256', $secret) : '';
+    }
+    if (!preg_match('/^[a-f0-9]{64}$/D', $digest)) editorial_reply(['error'=>'API neconfigurat.'], 503);
     $key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-    if (!hash_equals($secret, $key)) editorial_reply(['error'=>'Cheie invalidă.'], 401);
+    if (strlen($key) < 32 || !hash_equals($digest, hash('sha256', $key)))
+        editorial_reply(['error'=>'Cheie invalidă.'], 401);
 }
 
 function editorial_json(): array

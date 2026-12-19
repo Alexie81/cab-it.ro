@@ -4,7 +4,12 @@
 
 Publică fișierele PHP din ramură în instalarea CMS care servește cab-it.ro. Păstrează datele existente din storage și uploads. PHP are nevoie de acces la scriere în aceste directoare, extensiile CMS, fileinfo și cURL pentru referințe GPT. Configurează upload_max_filesize la cel puțin 8M și post_max_size peste 8M pentru multipart.
 
-Generează secretul o singură dată în terminal privat cu `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`. Configurează valoarea ca variabilă de mediu `CABIT_EDITORIAL_API_KEY` în serviciul PHP sau în configurația privată a serverului. Reîncarcă serviciul. Sub 32 de caractere API-ul răspunde cu 503. Pentru revocare schimbă sau elimină variabila.
+Generează cheia o singură dată în terminal privat cu `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`. Clientul trimite valoarea completă în antetul `X-API-Key`. Alege una dintre cele două metode de configurare pe server.
+
+- Pe găzduire partajată, salvează doar amprenta SHA-256 a cheii în `.cabit-editorial-api.sha256`, lângă directorul `public_html`, cu permisiuni `0600`. Calculează amprenta pe textul cheii fără spații sau linie nouă. Fișierul conține cele 64 de cifre hexazecimale mici ale amprentei. PHP trebuie să poată citi fișierul.
+- Dacă serviciul PHP definește variabila de mediu `CABIT_EDITORIAL_API_KEY`, aceasta are prioritate asupra fișierului. Folosește cheia completă de minimum 32 de caractere și reîncarcă serviciul.
+
+Pentru revocare elimină configurația activă și verifică dacă există o a doua metodă configurată. Fără o configurație validă, API-ul răspunde cu 503.
 
 Folosește exclusiv HTTPS. Cheia conferă acces de citire și publicare la ambele secțiuni, inclusiv ciorne. Păstreaz-o în managerul de secrete al integrării, în afara Git, URL-urilor, prompturilor și jurnalelor. Limitează accesul la GPT persoanelor autorizate să publice.
 

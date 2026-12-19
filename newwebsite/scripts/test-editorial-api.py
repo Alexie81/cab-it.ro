@@ -1,5 +1,5 @@
 """Run with PHP on PATH or set PHP_BINARY. Uses an isolated copy of the CMS."""
-import base64, json, os, secrets, shutil, socket, subprocess, tempfile, time
+import base64, hashlib, json, os, secrets, shutil, socket, subprocess, tempfile, time
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -54,7 +54,8 @@ def test():
         print(section,'OK')
 
 with tempfile.TemporaryDirectory() as tmp:
-    site = Path(tmp)
+    site = Path(tmp)/'public_html'
+    digest = site.parent/'.cabit-editorial-api.sha256'
     shutil.copytree(root/'cabit-cms',site/'cabit-cms',ignore=shutil.ignore_patterns('data','*.gz'))
     (site/'adminpanelcabitro').mkdir()
     for path in (root/'adminpanelcabitro').glob('editorial-*.php'):
@@ -63,9 +64,27 @@ with tempfile.TemporaryDirectory() as tmp:
         sock.bind(('127.0.0.1',0))
         host = '127.0.0.1:'+str(sock.getsockname()[1])
     base = 'http://'+host+'/adminpanelcabitro/'
-    with subprocess.Popen([php,'-S',host],cwd=tmp,env=dict(os.environ,CABIT_EDITORIAL_API_KEY=key)) as server:
+    env = os.environ.copy()
+    env.pop('CABIT_EDITORIAL_API_KEY',None)
+    with subprocess.Popen([php,'-S',host],cwd=site,env=env) as server:
         try:
             time.sleep(.6)
+            call(status=503)
+            digest.write_text('invalid')
+            call(status=503)
+            digest.write_text(hashlib.sha256(key.encode()).hexdigest()+'\n')
+            call(status=401,token='a'*64)
             test()
+            digest.unlink()
+            call(status=503)
+        finally:
+            server.terminate()
+    with subprocess.Popen([php,'-S',host],cwd=site,env=dict(env,CABIT_EDITORIAL_API_KEY=key)) as server:
+        try:
+            time.sleep(.6)
+            digest.write_text(hashlib.sha256(b'b'*64).hexdigest())
+            call('section=blog')
+            call('section=blog',status=401,token='b'*64)
+            print('Key precedence OK')
         finally:
             server.terminate()
