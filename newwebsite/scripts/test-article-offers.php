@@ -9,6 +9,14 @@ function checkOffer(bool $ok, string $reason): void
 }
 
 $catalog = require __DIR__.'/../cabit-cms/article-offers.php';
+$guides = require __DIR__.'/../cabit-cms/article-topic-offers.php';
+foreach ($guides as $slug => $details) {
+    checkOffer(($catalog[$slug] ?? null) === $details, "Shadowed guide for $slug");
+    checkOffer(str_ends_with($details[1], '?') && trim($details[2]) !== '', "Incomplete offer for $slug");
+    checkOffer(in_array($details[0], ['website', 'redesign', 'website-local', 'programari', 'seo',
+        'seo-local', 'audit-seo', 'promovare', 'social-media', 'magazin-online', 'tehnic', 'analiza',
+        'automatizare', 'crm', 'conversii'], true), "Unknown service on $slug");
+}
 $js = file_get_contents(__DIR__.'/../assets/js/quote-form.js');
 $body = '<aside class="cabit-answer-box"><p>Răspuns.</p></aside><p>Text.</p>';
 $related = '<section class="cabit-content-section is-soft cabit-smart-related-section"></section>';
@@ -33,7 +41,8 @@ foreach ($catalog as $slug => [$service]) {
         checkOffer(substr_count($result, 'tel:+40771532949') === 2, "Wrong phone on $slug");
         checkOffer(substr_count($result, cabit_quote_url($service)) === 2, "Wrong form on $slug");
         checkOffer(strpos($result, 'id="contact-articol"') < strpos($result, $related), "Footer below recommendations on $slug");
-        if ($slug === 'plata-card-apare-neconfirmata-magazin-online') {
+        if (in_array($slug, ['plata-card-apare-neconfirmata-magazin-online', 'site-compromis-ce-faci',
+            'https-si-certificat-ssl', 'google-ads-nu-are-afisari'], true)) {
             checkOffer(strpos($result, 'Răspuns.') < strpos($result, 'id="oferta-articol"'), 'Offer before support answer');
         }
     }
