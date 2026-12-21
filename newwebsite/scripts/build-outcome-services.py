@@ -210,7 +210,7 @@ for slug in selected:
   # The CMS owns price placeholders, schema and the seasonal shell.
   source=re.sub(r'<main\b.*?</main>',lambda _:build(source),source,count=1,flags=re.S)
   source=re.sub(r'<link rel="stylesheet" href="/assets/css/(?:service-outcomes|conversion-page)\.css[^"]*">','',source)
-  source=source.replace('</head>','<link rel="stylesheet" href="/assets/css/conversion-page.css?v=20261221-1"></head>')
+  source=source.replace('</head>','<link rel="stylesheet" href="/assets/css/conversion-page.css?v=20261221-2"></head>')
   path.write_text(source,'utf8')
   Path(str(path)+'.gz').write_bytes(gzip.compress(source.encode(),mtime=0))
   print('Updated:',slug)

@@ -20,6 +20,11 @@
 .cro-page .out-icon { width: 22px; height: 22px; flex-shrink: 0 }
 .cro-page a { color: var(--leaf); text-underline-offset: 4px }
 .cro-page :is(#tarife,#intrebari,#rata-conversie) { scroll-margin-top: 18px }
+/* The promotion moves into the header during a jump from the top of the page.
+   Once visible, the sticky header already contributes its height to scroll-padding. */
+body:has(.next-header:not(.co-bar-visible) .co-track) .cro-page :is(#tarife,#intrebari,#rata-conversie) {
+  scroll-margin-top: 68px;
+}
 .cro-page [hidden] { display: none !important }
 /* The shared modern theme applies important vertical padding to every section. */
 .cro-page > section.cro-hero { padding-block: 0 !important }
