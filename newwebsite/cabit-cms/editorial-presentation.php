@@ -26,6 +26,16 @@ function cabit_wide_cover(string $path): ?array
 
 function cabit_wide_search_entry(array $entry): array
 {
+    if (empty($entry['image']) && !empty($entry['slug'])) {
+        require_once __DIR__.'/article-covers.php';
+        $fallback = cabit_editorial_cover(dirname(__DIR__), $entry['slug'], $entry['title'] ?? '');
+        if ($fallback) {
+            $entry['image'] = $fallback['image'];
+            $entry['image_alt'] = $fallback['alt'];
+            $dimensions = @getimagesize(dirname(__DIR__).$entry['image']);
+            if ($dimensions) [$entry['image_width'],$entry['image_height']] = $dimensions;
+        }
+    }
     $cover = cabit_wide_cover((string)($entry['image'] ?? ''));
     if ($cover) {
         [$entry['image'],$entry['image_alt']] = $cover;
@@ -74,14 +84,30 @@ function cabit_wide_article(string $html): string
     return $head.$body;
 }
 
+function cabit_inline_rate(array $price): string
+{
+    $text = trim(cms_price_text($price).' '.cms_price_tax($price));
+    if (empty($price['_offer'])) return $text;
+    $offer = $price['_offer'];
+    $details = ['tarif promoțional orientativ'];
+    if (!empty($price['period'])) {
+        $n = (int)$offer['periods'];
+        $details[] = $n === 1 ? 'pentru prima perioadă de facturare' : "pentru primele $n perioade de facturare";
+    }
+    if ($offer['cap_ron'] !== null) $details[] = 'reducere totală de cel mult '.cms_price_number($offer['cap_ron']).' lei pe proiect';
+    $details[] = empty($offer['ends_at']) ? 'valabil până la dezactivarea ofertei' : 'valabil până la '.$offer['ends_at'].' (ora României)';
+    return $text.' ('.implode(', ', $details).')';
+}
+
 /** Resolve only deliberately marked inline prices. Leave a readable fallback in the CMS and feeds. */
 function cabit_article_rates(string $html): string
 {
     if (!str_contains($html, 'data-cabit-rate="')) return $html;
-    require_once __DIR__.'/pricing-runtime.php';
+    require_once __DIR__.'/offers-public.php';
     return preg_replace_callback('~<span data-cabit-rate="(ads|website|seo_monthly|shop)">[^<]*</span>~u', static function ($m) {
         try {
-            $value = cabit_resolve_price_tokens('{{price:'.$m[1].':full}} {{price:'.$m[1].':tax}}');
+            $catalog = cabit_offer_effective_prices()['prices'];
+            $value = cabit_inline_rate($catalog[$m[1]]);
             return '<span>'.htmlspecialchars(trim($value),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'</span>';
         } catch (Throwable $e) {
             error_log('Editorial price unavailable for '.$m[1]);

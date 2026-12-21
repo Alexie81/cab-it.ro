@@ -49,3 +49,8 @@ seo_check(str_contains($linked,'/blog/administrare-google-ads-pret-ce-include/')
 seo_check(!str_contains(cabit_related_reading($sample.'<a href="/blog/administrare-google-ads-pret-ce-include/">A</a>'),'Ghid practic'),'never duplicate existing links');
 $price=cms_sanitize_html('<p><span data-cabit-rate="website">tarif la cerere</span></p>');
 seo_check(str_contains($price,'data-cabit-rate') && !str_contains(cabit_article_rates($price),'data-cabit-rate'), 'inline rates resolve from the public catalog');
+$rate=cabit_public_prices()['ads'];
+$rate['_offer']=['periods'=>1,'ends_at'=>'','cap_ron'=>500];
+seo_check(str_contains(cabit_inline_rate($rate),'prima perioadă') && str_contains(cabit_inline_rate($rate),'500 lei'), 'single billing period and cap');
+$rate['_offer']['periods']=2;
+seo_check(str_contains(cabit_inline_rate($rate),'primele 2 perioade'), 'multiple billing periods');

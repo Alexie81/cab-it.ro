@@ -1,0 +1,11 @@
+Element;Responsabil;Dovada de predare;Test de acceptare;Data verificarii;Stare
+Domeniu si DNS;;Cont titular si data expirarii;Titularul poate consulta inregistrarile si reinnoirea;;
+Gazduire;;Furnizor si plan activ;Administratorul poate verifica resursele si facturarea;;
+Acces CMS;;Cont individual si rol;Editorul poate publica si retrage o pagina de test;;
+Cod sursa;;Adresa depozitului si versiunea livrata;Responsabilul tehnic poate obtine versiunea livrata;;
+Copii de siguranta;;Frecventa si procedura;Restaurare verificata intr-un mediu separat;;
+Licente;;Furnizori si perioade de valabilitate;Titularul poate verifica si reinnoi licentele;;
+Formulare si email;;Destinatari si procedura de test;Un mesaj de proba ajunge la destinatarul corect;;
+Search Console si Analytics;;Lista proprietatilor si a rolurilor;Firma poate verifica datele fara accesul furnizorului;;
+Redirectionari;;Lista URL vechi si URL noi;Adresele vechi deschid paginile corecte;;
+Mentenanta;;Contact si conditii de interventie;Exista un responsabil pentru incidente si actualizari;;
