@@ -15,6 +15,7 @@
       <label>Rezumat scurt <span class="writer-optional">opțional</span><textarea name="excerpt" rows="3" maxlength="500" placeholder="Dacă îl lași gol, folosim începutul conținutului."></textarea></label>
       <label>Imaginea principală<div class="writer-input-action"><input name="cover_image" type="url" placeholder="https://… sau încarcă o imagine"><button type="button" data-cover-add aria-label="Încarcă imaginea"><?= admin_icon('plus') ?></button></div></label>
       <label>Text alternativ pentru copertă<input name="cover_alt" maxlength="240" placeholder="Descrie ce se vede în imagine"></label>
+      <small>Folosește o copertă relevantă de minimum 1.200 px lățime, ideal 1.600 × 900. Verifică sursa și dreptul de utilizare. Păstrează capturile verticale în conținut.</small>
       <label>Teme și cuvinte-cheie<input name="keywords" maxlength="500" placeholder="SEO, magazin online, viteză…"><small>Separate prin virgulă. Ajută organizarea și căutarea în site.</small></label>
     </section>
     <section data-writer-panel="seo" class="writer-settings" hidden><header><span>CLAR PENTRU OAMENI ȘI MOTOARE</span><h3>SEO, cu ultimul cuvânt la tine.</h3><p>Generăm un punct de pornire din titlu și conținut. Recomandăm să verifici și să rafinezi manual înainte de publicare.</p></header>

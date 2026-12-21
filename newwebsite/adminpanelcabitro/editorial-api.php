@@ -25,7 +25,15 @@ try {
     }
     $result = ['item'=>editorial_fields($item,$news),'timezone'=>'Europe/Bucharest',
         'url'=>'https://cab-it.ro/'.$section.'/'.$item['slug'].'/'];
-    if ($news) $result['readiness'] = cms_news_readiness($item);
+    if ($news) {
+        $result['readiness'] = cms_news_readiness($item);
+    } else {
+        $effective = cabit_article_with_editorial_cover($item, CABIT_PUBLIC_ROOT);
+        $image = $effective['cover_image'] ?? '';
+        $wide = cabit_wide_cover($image);
+        [$width, $height] = cms_asset_image_dimensions($wide[0] ?? $image, [0,0]);
+        $result['readiness'] = ['cover'=>$image !== '', 'large_image'=>$width>=1200, 'width'=>$width, 'height'=>$height];
+    }
     editorial_reply($result);
 } catch (Throwable $e) {
     editorial_error($e);

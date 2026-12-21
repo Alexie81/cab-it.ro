@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/editorial-seo.php';
+require_once __DIR__.'/editorial-presentation.php';
 
 require_once __DIR__ . '/blog-chronology.php';
 require_once __DIR__ . '/content-pins.php';
@@ -54,7 +55,7 @@ function cabit_editorial_blog_entries(array $existing, array $posts, ?array $sch
             $combined[] = $entry;
         }
     }
-    return cms_pin_order(cabit_blog_newest_first($combined),cms_public_pin('articles'));
+    return cms_pin_order(cabit_blog_newest_first(array_map('cabit_wide_search_entry',$combined)),cms_public_pin('articles'));
 }
 
 /** Remove every managed baseline copy before adding its current eligible version. */
@@ -84,7 +85,7 @@ function cabit_editorial_project(string $path,string $baseline,array $posts,arra
     }
     if(in_array($path,['/sitemap.xml','/sitemap-articles.xml'],true)){
         $baseline=preg_replace_callback('~<url>.*?</url>~s',static fn($m)=>isset($managed[$slugOf($m[0])])?'':$m[0],$baseline);
-        return str_replace('</urlset>',implode("\n",array_column($seo,'sitemap'))."\n</urlset>",$baseline);
+        return cabit_wide_sitemap(str_replace('</urlset>',implode("\n",array_column($seo,'sitemap'))."\n</urlset>",$baseline));
     }
     if($path==='/sitemap-index.xml'&&$seo){
         // A scheduled item changes this sitemap when it becomes public, even if

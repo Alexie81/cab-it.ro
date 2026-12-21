@@ -35,3 +35,17 @@ seo_check(cabit_news_listing_url(['q'=>'','topic'=>'','page'=>1])==='/stiri/' &&
 seo_check(cabit_editorial_excerpt('Cum alegi un serviciu pentru companie',18)==='Cum alegi un','automatic descriptions stop at word boundaries');
 $roundtrip=cms_sanitize_html('<aside id="raspuns-rapid" class="cabit-answer-box" onclick="alert(1)">Răspuns</aside><table><caption>Titlu</caption></table>');
 seo_check(str_contains($roundtrip,'<aside id="raspuns-rapid"') && str_contains($roundtrip,'<caption>Titlu</caption>') && !str_contains($roundtrip,'onclick'),'preserve semantic elements and strip events');
+$portrait = '/assets/img/blog/editorial-december-2026/documente-oferta.webp';
+$entry=cabit_wide_search_entry(['image'=>$portrait]);
+$wide=$entry['image'];
+seo_check($wide!==$portrait && $entry['image_width']===1312 && getimagesize(dirname(__DIR__).$wide)[0]===1312, 'wide image search dimensions');
+$hero='<head><meta property="og:image" content="https://cab-it.ro'.$portrait.'"><meta property="og:image:width" content="667"></head><header><img src="../..'.$portrait.'" width="667" height="1000"></header>';
+$inline='<p><img src="'.$portrait.'"></p>';
+$out=cabit_wide_article($hero.$inline);
+seo_check(str_contains($out,'content="1312"') && str_contains($out,'width="1312"') && str_ends_with($out,$inline) && cabit_wide_article($out)===$out,'wide cover preserves inline images');
+$sample='<h1>Costul unei campanii Google Ads</h1><aside class="cabit-sticky-aside"></aside>';
+$linked=cabit_related_reading($sample);
+seo_check(str_contains($linked,'/blog/administrare-google-ads-pret-ce-include/') && cabit_related_reading($linked)===$linked,'related reading is contextual and unique');
+seo_check(!str_contains(cabit_related_reading($sample.'<a href="/blog/administrare-google-ads-pret-ce-include/">A</a>'),'Ghid practic'),'never duplicate existing links');
+$price=cms_sanitize_html('<p><span data-cabit-rate="website">tarif la cerere</span></p>');
+seo_check(str_contains($price,'data-cabit-rate') && !str_contains(cabit_article_rates($price),'data-cabit-rate'), 'inline rates resolve from the public catalog');

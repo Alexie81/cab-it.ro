@@ -434,6 +434,8 @@ function cms_sanitize_html(string $html): string
             $allowedAttribute = false;
             if ($name === 'id' && (($tag === 'div' && $value === 'cms-root') || (in_array($tag, ['h2', 'h3', 'section', 'aside'], true) && preg_match('/^[a-z0-9][a-z0-9-]*$/', $value)))) {
                 $allowedAttribute = true;
+            } elseif ($tag === 'span' && $name === 'data-cabit-rate') {
+                $allowedAttribute = in_array($value, ['ads','website','seo_monthly','shop'], true);
             } elseif ($name === 'style') {
                 $styles=[];
                 foreach(explode(';',$value) as $declaration){
