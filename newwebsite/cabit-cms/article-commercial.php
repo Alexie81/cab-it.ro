@@ -6,6 +6,9 @@ require_once __DIR__.'/quote-links.php';
 function cabit_article_offer_details(string $key): array
 {
     return match ($key) {
+        'social-media' => ['Social media', '/servicii/social-media/', 'Vezi serviciile pentru rețele sociale', 'Spune-ne ce promovezi, pe ce rețele și ce materiale ai deja. Alegem împreună un test și rezultatele pe care le urmărim.'],
+        'programari' => ['Rezervări online', '/servicii/creare-site-web/#proces', 'Vezi cum lucrăm', 'Spune-ne ce servicii se pot rezerva, ce resurse sunt necesare și cum ții acum evidența programărilor.'],
+        'website-local' => ['Website pentru servicii locale', '/servicii/creare-site-web/#oferta', 'Vezi prețul de pornire', 'Descrie-ne serviciile, localitățile în care lucrezi și cum preiei solicitările. Îți propunem o structură și un deviz.'],
         'seo', 'audit-seo' => ['Servicii SEO', '/servicii/seo/#tarife', 'Vezi tarifele SEO', 'Trimite-ne adresa site-ului, serviciile prioritare și obiectivul tău. Îți propunem pașii de lucru și costurile.'],
         'seo-local' => ['SEO local', '/servicii/seo-local/#oferta', 'Ce include oferta', 'Spune-ne unde lucrezi și ce servicii vrei să promovezi. Poți include și profilul firmei din Google Maps.'],
         'promovare' => ['Reclame online', '/servicii/reclame-platite/#tarife', 'Vezi tarifele de administrare', 'Spune-ne ce vrei să promovezi, cui și cu ce buget lunar. Îți propunem o campanie și un mod de a măsura rezultatele.'],
@@ -50,6 +53,9 @@ function cabit_article_commercial(string $html): string
         'plata-card-apare-neconfirmata-magazin-online', 'stoc-furnizor-disponibil-cand-confirmi',
         'ridicare-doua-magazine-acelasi-cos', 'cos-produse-stoc-si-la-comanda-termene',
         'curier-respinge-colet-supradimensionat-dupa-plata',
+        'site-compromis-ce-faci', 'https-si-certificat-ssl', 'backup-website-frecventa',
+        'google-ads-nu-are-afisari', 'european-accessibility-act-website-romania',
+        'redesign-website-cand-nu-mai-ai-acces-la-vechiul-furnizor-redesign-fara-acces-furnizor',
     ], true);
     $opening = '</header><section class="cabit-content-section">';
     $position = strpos($html, $opening);

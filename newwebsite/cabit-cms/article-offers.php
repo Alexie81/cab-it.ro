@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Optional fourth value points to a public example for the same kind of project.
  * Review against Search Console periodically. Do not infer the offer from a keyword alone.
  */
-return [
+$offers = [
     'website-pentru-servicii-cu-preturi-afisate-website-servicii-preturi-afisate' => [
         'website', 'Vrei să afișezi prețurile pe site?',
         'Îți organizăm serviciile în pachete ușor de comparat și legăm fiecare preț de o cerere de ofertă.',
@@ -336,3 +336,5 @@ return [
         'Spune-ne ce pagini, texte și fotografii ai deja. Separăm în ofertă costul pachetului standard de funcțiile și materialele suplimentare.',
     ],
 ];
+
+return $offers + (require __DIR__.'/article-topic-offers.php');
