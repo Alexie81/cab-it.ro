@@ -1,6 +1,6 @@
 """Refresh the two public measurement services, retaining the shared site shell."""
 from pathlib import Path
-import gzip, html, json, re
+import gzip, html, json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PATHS = {
@@ -43,13 +43,55 @@ ANALYSIS_FAQ=[
  ('Analiza digitală este disponibilă în toată România?','Da. Lucrăm online cu site-uri de servicii, magazine online și echipe din toată România, inclusiv firme care se adresează piețelor externe. Aria de analiză și piețele urmărite se stabilesc la început.'),
 ]
 
+def cro_chart(index, a, b):
+    # The paths illustrate two simulations. Their endpoints use the same rates as the legend.
+    y_a, y_b = (7 - a) * 32, (7 - b) * 32
+    ticks = ''.join(f'<span style="top:{i * 20}%">{7 - i},0%</span>' for i in range(6))
+    if index == 0:
+        before = 'M0 158 C48 147 66 137 110 133 S173 130 210 111 S285 112 326 87 S380 69 440'
+        after = 'M0 151 C47 111 66 147 113 105 S177 114 230 68 S301 75 354 39 S397 18 440'
+    else:
+        before = 'M0 146 C43 130 65 134 107 109 S163 119 213 87 S280 83 331 58 S408 34 440'
+        after = 'M0 142 C38 127 79 116 122 90 S184 97 237 60 S301 73 351 42 S412 23 440'
+    def marker(key, rate):
+        label = f'{rate:.1f}'.replace('.', ',') + '%'
+        return f'<span class="cro-pin {key}" style="top:{(7-rate)*20:g}%"><b>{key} · {label}</b></span>'
+    return f'''<div class="cro-plot" aria-hidden="true">
+        <div class="cro-ticks">{ticks}</div>
+        <svg viewBox="0 0 440 160" preserveAspectRatio="none" fill="none">
+          <defs><linearGradient id="wash-{index}" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#20d294" stop-opacity=".36"/><stop offset="1" stop-color="#20d294" stop-opacity=".05"/>
+          </linearGradient></defs>
+          <path d="{after} {y_b:g} V160 H0Z" fill="url(#wash-{index})"/>
+          <path d="{before} {y_a:g}" stroke="#748b98" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 6" vector-effect="non-scaling-stroke"/>
+          <path d="{after} {y_b:g}" stroke="#00996f" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        {marker('A', a)}{marker('B', b)}
+    </div>'''
+
 def cro_demo():
- scenarios=[('form','Formular','Cerere de ofertă','Eliminăm câmpurile care nu sunt necesare primului contact și explicăm ce urmează după trimitere.','Cereri valide','1.200','60','78','5,0%','6,5%',30),('bag','Checkout','Finalizarea comenzii','Arătăm costul total înainte de plată și explicăm eroarea lângă câmpul care trebuie corectat.','Comenzi confirmate','2.000','120','128','6,0%','6,4%',7)]
- tabs=''.join(f'<button type="button" data-out-tab="cro-{i}" aria-controls="cro-{i}" aria-pressed="{str(i==0).lower()}">{icon(s[0])}{s[1]}</button>' for i,s in enumerate(scenarios))
- panels=''
- for i,(symbol,label,title,hypothesis,metric,sessions,a,b,ra,rb,lift) in enumerate(scenarios):
-  panels+=f'''<article class="out-demo-panel" id="cro-{i}"><span class="out-demo-label">SCENARIU · {label.upper()}</span><h3>{title}</h3><p>{hypothesis}</p><div class="out-variant-head"><span>Varianta de pornire</span><span>Varianta testată</span></div><div class="out-metric-pair"><div><small>Rată de conversie</small><strong>{ra}</strong><span>{a} / {sessions} sesiuni</span><i style="--bar:65%"></i></div><div class="is-variant"><small>Rată de conversie</small><strong>{rb}</strong><span>{b} / {sessions} sesiuni</span><i style="--bar:{65+lift}%"></i></div></div><div class="out-demo-conclusion">{icon('shield')}<p><strong>{metric}, înainte de concluzii.</strong>Diferența observată se verifică împreună cu volumul, incertitudinea și calitatea rezultatelor.</p></div></article>'''
- return '<div class="out-experiment" data-out-tabs><div class="out-demo-top"><span>'+icon('target')+'LABORATOR CRO</span><span class="out-demo-status">Exemplu interactiv</span></div><div class="out-tabs" role="group" aria-label="Alege traseul de conversie" hidden>'+tabs+'</div>'+panels+'<p class="out-demo-foot">Date fictive pentru explicarea metodei. Nu sunt rezultate ale clienților și nu demonstrează un câștig statistic.</p></div>'
+    scenarios = [
+        ('Formular', 'Cerere de ofertă', 'În varianta B cerem doar datele necesare pentru primul contact.', 'cereri', 1200, 60, 78),
+        ('Checkout', 'Finalizarea comenzii', 'În varianta B afișăm costul livrării înainte de pasul de plată.', 'comenzi', 2000, 120, 128),
+    ]
+    tabs, panels = '', ''
+    for i, (label, title, change, unit, sessions, a, b) in enumerate(scenarios):
+        tabs += f'<button type="button" data-out-tab="cro-{i}" aria-controls="cro-{i}" aria-pressed="{str(i == 0).lower()}">{label}</button>'
+        ra, rb = (n * 100 / sessions for n in (a, b))
+        sample = f'{sessions:,}'.replace(',', '.')
+        legend = ''
+        for key, name, total, rate in [('A', 'Inițial', a, ra), ('B', 'Test', b, rb)]:
+            percent = f'{rate:.1f}%'.replace('.', ',')
+            legend += f'<span><b>{key} · {name}</b> {total} {unit} ({percent})</span>'
+        panels += f'''<article class="cro-scenario" id="cro-{i}">
+            <h2>{title}</h2><p>{change}</p>
+            {cro_chart(i, ra, rb)}
+            <div class="cro-key">{legend}</div>
+            <p class="cro-note">Simulare cu {sample} de sesiuni pe variantă. Rezultatele sunt fictive.</p>
+        </article>'''
+    return f'''<div class="cro-demo" data-out-tabs>
+        <div class="cro-chooser"><div class="out-tabs" role="group" aria-label="Alege traseul de conversie" hidden>{tabs}</div>
+        <span>{icon('chart')} Exemplu interactiv</span></div>{panels}</div>'''
 
 def analysis_demo():
  findings=[('form','Formular','Critic','Cererea nu ajunge la echipă.','După trimitere apare confirmarea, dar solicitarea de test nu se regăsește în sistem.','Reproducem pe mobil și desktop. Verificăm răspunsul serverului și înregistrarea solicitării.','Restabilim salvarea cererii și notificarea echipei.','O cerere de test se salvează o singură dată, cu toate câmpurile, iar echipa o poate prelua.'),('chart','Măsurare','Prioritar','Același eveniment se numără de două ori.','Raportul poate arăta mai multe conversii decât solicitările înregistrate.','Comparăm evenimentul din instrumentul de analiză cu înregistrarea din formular sau comandă.','Corectăm declanșarea și regula de deduplicare înainte de a compara campaniile.','Aceeași acțiune generează un singur eveniment, iar reîncărcarea paginii nu dublează rezultatul.'),('bag','Checkout','De testat','Costul de livrare apare prea târziu.','Clientul află totalul final abia după ce completează datele.','Notăm pașii pe dispozitive și verificăm abandonul unde există măsurare validă.','Propunem afișarea costurilor mai devreme și o ipoteză de test.','Comparăm finalizarea comenzilor și valoarea lor, cu aceleași reguli de măsurare.')]
@@ -69,14 +111,82 @@ def offer(kind):
  includes=['Sursele, perioada și limitele datelor','Raport cu dovezi și priorități','Pașii de implementare și verificare'] if analysis else ['Pagini și acțiuni incluse în analiză','Variantele și modificările agreate','Planul de măsurare și raportul testului']
  return '<section class="seo-wrap seo-section out-offer" id="tarife">'+heading('INVESTIȚIE CLARĂ','Un scop precis.<br><em>O ofertă pe măsura lui.</em>')+f'<div class="out-offer-grid"><div><span class="out-tile">{icon("layers")}</span><h3>Preț la ofertă personalizată</h3><p>{text}</p><ul>'+''.join(f'<li>{icon("check")}{v}</li>' for v in includes)+'</ul><p class="out-offer-note">Implementările și costurile instrumentelor se clarifică separat în ofertă.</p></div><aside><span class="out-kicker">DISCUTĂ DIRECT CU ECHIPA</span><h3>Spune-ne unde se blochează lucrurile.</h3>'+actions('Trimite detaliile proiectului')+('</aside></div><a class="out-audit-link" href="/#audit">'+icon('search')+'Vrei un prim punct de plecare? Cere auditul gratuit.</a>' if analysis else '</aside></div>')+'</section>'
 
-def cro():
- content=hero('optimizare-conversii','Optimizarea conversiilor.<br><em>De la vizită la acțiune.</em>','Ai trafic, dar prea puține cereri sau comenzi? Analizăm ce îi oprește pe oameni, simplificăm formularul sau checkoutul și măsurăm dacă schimbarea ajută afacerea.',cro_demo())
- content+='<section class="seo-wrap seo-section">'+heading('CE FACEM CONCRET','Mai puține obstacole.<br><em>Un pas următor mai clar.</em>','Optimizăm traseul complet, de la promisiunea din pagină la solicitarea salvată sau plata confirmată.')+'<div class="out-cards">'+''.join([card('form','Formulare și programări','Verificăm câmpurile, etichetele, validarea, confirmarea și livrarea solicitării. Simplificăm ce nu este necesar primului contact.'),card('bag','Coș și checkout','Verificăm costurile, opțiunile de livrare, plata, mesajele de eroare și utilizarea pe telefon. Intervenim în limitele platformei existente.'),card('target','Pagini de destinație','Aliniem oferta cu reclama sau căutarea: titlu, explicații, dovezi, întrebări și apelul la acțiune. Păstrăm clar ce primește clientul.'),card('chart','Măsurare și calitatea cererilor','Validăm evenimentele și separăm clicurile de cereri reale sau comenzi. Urmărim și ce se întâmplă după completarea formularului.')])+'</div></section>'
- content+='<section class="seo-wrap seo-section out-method">'+heading('METODA CAB-IT','O ipoteză. Un test.<br><em>O decizie documentată.</em>')+timeline([('search','Identificăm blocajul','Parcurgem traseul pe telefon și desktop. Corelăm erorile observate cu datele disponibile, sursele de trafic și întrebările clienților.'),('target','Definim testul','Alegem o ipoteză și un indicator principal. Stabilim segmentul eligibil, durata, volumul necesar și indicatorii pe care nu vrem să îi afectăm.'),('code','Implementăm și verificăm','Pregătim varianta, testăm formularele și plățile în mediul potrivit și verificăm măsurarea. Pentru A/B, distribuirea variantelor trebuie să fie comparabilă.'),('chart','Păstrăm, ajustăm sau revenim','Analizăm rezultatul și limitele lui. Documentăm ce a fost modificat, ce arată datele și următoarea decizie. Nu oprim testul doar pentru un vârf de o zi.')])+'</section>'
- content+='<section class="seo-wrap seo-section out-measure">'+heading('CE URMĂRIM','Măsurăm ce contează<br><em>pentru afacerea ta.</em>')+'<div class="out-measure-grid"><article><span class="out-tile">'+icon('form')+'</span><h3>Pentru un formular</h3><dl><div><dt>Obiectiv principal</dt><dd>Sesiuni cu o cerere validă, salvată și disponibilă echipei.</dd></div><div><dt>Semnale de blocaj</dt><dd>Erori pe câmpuri, porniri fără finalizare și probleme la confirmare.</dd></div><div><dt>Ce protejăm</dt><dd>Calitatea leadurilor, cantitatea de spam și informațiile necesare ofertării.</dd></div></dl></article><article><span class="out-tile">'+icon('bag')+'</span><h3>Pentru un magazin</h3><dl><div><dt>Obiectiv principal</dt><dd>Comenzi confirmate raportate la sesiunile eligibile din checkout.</dd></div><div><dt>Semnale de blocaj</dt><dd>Erori de plată, surprize la livrare și pași abandonați.</dd></div><div><dt>Ce protejăm</dt><dd>Valoarea comenzilor, marja unde există date, anulările și retururile.</dd></div></dl></article></div><div class="out-note">'+icon('shield')+'<p><strong>Un clic nu este automat o vânzare.</strong> Apelurile și deschiderile WhatsApp arată intenție. Cererile valide și comenzile confirmate se urmăresc distinct.</p></div></section>'
- content+=offer('cro')
- content+='<section class="seo-wrap seo-section out-delivery">'+heading('CE PRIMEȘTI','Un rezultat pe care<br><em>îl poți verifica.</em>')+'<div class="out-cards three">'+card('search','Lista blocajelor','Pagini, capturi și pași de reproducere, ordonați după impactul asupra conversiei.')+card('code','Varianta implementată','Modificările agreate, verificate pe telefon și desktop, cu posibilitatea de revenire.')+card('chart','Raportul de decizie','Indicatorul urmărit, perioada, rezultatul, limitele și recomandarea pentru următorul pas.')+'</div><nav class="out-links" aria-label="Servicii complementare"><a href="/servicii/analiza-digitala/">'+icon('chart')+'Analiză digitală și audit</a><a href="/servicii/reclame-platite/">'+icon('target')+'Google și Social Ads</a><a href="/servicii/creare-magazin-online/">'+icon('bag')+'Creare magazin online</a></nav></section>'
- return content+faq(CRO_FAQ)
+def cro(source):
+    def price(key, fallback):
+        binding = re.search(f'<!--cms-price:{key}-->.*?<!--/cms-price:{key}-->', source, re.S)
+        return binding[0] if binding else f'<!--cms-price:{key}-->{fallback}<!--/cms-price:{key}-->'
+    def contact(label='Cere o ofertă'):
+        return f'''<div class="cro-actions"><a href="tel:+40771532949">{icon('phone')}0771 532 949</a>
+            <a href="/contact/#formular">{label}</a></div>'''
+    services = [
+        ('form', 'Formulare și programări', 'Testăm fiecare câmp pe telefon și urmărim cererea până ajunge la echipa ta.'),
+        ('bag', 'Coș și checkout', 'Verificăm când apar costurile, ce se întâmplă dacă plata eșuează și cum se confirmă comanda.'),
+        ('target', 'Pagini de destinație', 'Verificăm dacă oferta din reclamă se regăsește pe pagină și dacă următorul pas e ușor de găsit.'),
+        ('chart', 'Calitatea cererilor', 'Verificăm câte solicitări sunt valide, câte sunt acceptate și câte se încheie cu un contract.'),
+    ]
+    method = [
+        ('Găsim blocajul', 'Parcurgem site-ul pe telefon și calculator. Comparăm erorile cu datele de trafic și întrebările clienților.'),
+        ('Definim testul', 'Stabilim ce schimbăm, pentru ce vizitatori, cât durează testul și cum vom lua decizia.'),
+        ('Verificăm variantele', 'Testăm formularele, plățile și măsurarea. Într-un test A/B comparăm grupuri similare de vizitatori.'),
+        ('Decidem ce păstrăm', 'Analizăm volumul și calitatea rezultatelor. Dacă datele sunt insuficiente, documentăm ce mai trebuie verificat.'),
+    ]
+    delivery = [
+        ('Lista blocajelor', 'Primești paginile, capturile și pașii de reproducere în ordinea priorității.'),
+        ('Modificările agreate', 'Verificăm varianta pe telefon și calculator și pregătim revenirea la cea inițială.'),
+        ('Raportul testului', 'Vezi perioada, indicatorii, limitele rezultatului și recomandarea pentru următorul pas.'),
+    ]
+    items = ''.join(f'<article><span>{icon(symbol)}</span><h3>{name}</h3><p>{text}</p></article>' for symbol, name, text in services)
+    steps = ''.join(f'<li><span aria-hidden="true">{i}</span><h3>{name}</h3><p>{text}</p></li>' for i, (name, text) in enumerate(method, 1))
+    checklist = ''.join(f'<li>{icon("check")}<h3>{name}</h3><p>{text}</p></li>' for name, text in delivery)
+    questions = ''.join(f'<details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>' for q,a in CRO_FAQ)
+    body = f'''<main class="seo-page cro-page" id="continut">
+    <section class="cro-hero">
+      <div class="cro-wrap">
+        <div class="cro-copy">
+          <nav class="seo-crumbs" aria-label="Navigare ierarhică"><a href="/">Acasă</a><span aria-hidden="true">›</span><a href="/servicii/">Servicii</a><span aria-hidden="true">›</span><span aria-current="page">Optimizarea conversiilor</span></nav>
+          <h1>Optimizarea conversiilor.<em>De la vizită la acțiune.</em></h1>
+          <p>Ai trafic, dar prea puține cereri sau comenzi? Aflăm unde se opresc vizitatorii, simplificăm pașii și măsurăm câte cereri valide sau comenzi primești.</p>
+          <div class="cro-price">{price('p2','<strong>Ofertă personalizată</strong>')} <a href="#tarife">Ce include?</a></div>
+          {contact()}
+        </div>
+        {cro_demo()}
+      </div>
+    </section>
+    <section class="cro-wrap cro-intro"><h2>Ce include serviciul de optimizare a conversiilor</h2>
+      <p>Analizăm tot traseul, de la prima pagină până la confirmarea primită de client.</p>
+      <div class="cro-services">{items}</div>
+    </section>
+    <section class="cro-wrap cro-method"><h2>Cum lucrăm în patru pași</h2><ol>{steps}</ol></section>
+    <section class="cro-wrap cro-impact">
+      <div><h2>Cum măsurăm impactul</h2>
+        <p>Un clic pe telefon sau WhatsApp arată intenție. Pentru decizii comparăm ce se întâmplă după acel clic.</p>
+        <a href="/servicii/analiza-digitala/">Analiză digitală și audit <span aria-hidden="true">→</span></a>
+      </div>
+      <table aria-label="Indicatori pentru formulare și magazine online">
+        <thead><tr><th scope="col">Ce urmărim</th><th scope="col">Formular</th><th scope="col">Magazin online</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Conversie</th><td>Cereri valide raportate la vizite</td><td>Comenzi confirmate raportate la sesiunile de checkout</td></tr>
+          <tr><th scope="row">Blocaje</th><td>Câmpuri cu erori, formulare abandonate</td><td>Plăți eșuate, costuri de livrare neașteptate</td></tr>
+          <tr><th scope="row">Calitate</th><td>Cereri acceptate, duplicate și spam</td><td>Valoarea comenzilor, marja și retururile</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="cro-wrap cro-offer" id="tarife">
+      <div><h2>Ce include oferta pentru site-ul tău?</h2>
+        {price('p3','<h3 data-cms-price-mode="quote">Ofertă personalizată</h3>')}
+        <p>Stabilim paginile, modificările și planul de măsurare. Precizăm separat costurile pentru implementare și instrumente.</p>
+      </div>{contact('Trimite detaliile')}
+    </section>
+    <div class="cro-wrap cro-lower">
+      <section><h2>Ce primești</h2><ul>{checklist}</ul>
+        <nav aria-label="Servicii complementare"><a href="/servicii/reclame-platite/">Google și Social Ads</a><a href="/servicii/creare-magazin-online/">Creare magazin online</a></nav>
+      </section>
+      <section id="intrebari"><h2>Întrebări frecvente</h2><div class="out-faq-grid">{questions}</div></section>
+    </div>
+    <section class="cro-wrap cro-final"><div><h2>Vrei o rată de conversie mai bună?</h2>
+      <p>Trimite adresa site-ului și spune-ne ce acțiune vrei să facă vizitatorii.</p></div>{contact()}</section>
+    </main>'''
+    return re.sub(r'\n\s*', '', body)
 
 def analysis():
  content=hero('analiza-digitala','Analiză digitală.<br><em>Claritate înainte de investiție.</em>','Unde pierzi cereri, ce date poți folosi și ce merită reparat întâi? Verificăm website-ul, traficul și măsurarea, apoi transformăm constatările într-un plan de lucru.',analysis_demo())
@@ -92,8 +202,19 @@ DATA={
  'optimizare-conversii':('Optimizare conversii (CRO) pentru site și magazin | CAB-IT','Optimizăm formulare, pagini și checkout: audit CRO, implementare, teste și măsurarea cererilor sau comenzilor. Cere o ofertă personalizată CAB-IT.',CRO_FAQ,cro),
  'analiza-digitala':('Analiză digitală și audit website, GA4 și SEO | CAB-IT','Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.',ANALYSIS_FAQ,analysis),
 }
-for slug,(title,description,questions,build) in DATA.items():
+selected = sys.argv[1:] or DATA
+for slug in selected:
+ title,description,questions,build = DATA[slug]
  path=ROOT/'servicii'/slug/'index.html';source=path.read_text('utf8');url='https://cab-it.ro/servicii/'+slug+'/'
+ if slug == 'optimizare-conversii':
+  # The CMS owns price placeholders, schema and the seasonal shell.
+  source=re.sub(r'<main\b.*?</main>',lambda _:build(source),source,count=1,flags=re.S)
+  source=re.sub(r'<link rel="stylesheet" href="/assets/css/(?:service-outcomes|conversion-page)\.css[^"]*">','',source)
+  source=source.replace('</head>','<link rel="stylesheet" href="/assets/css/conversion-page.css?v=20261221-1"></head>')
+  path.write_text(source,'utf8')
+  Path(str(path)+'.gz').write_bytes(gzip.compress(source.encode(),mtime=0))
+  print('Updated:',slug)
+  continue
  source=re.sub(r'<title>.*?</title>',f'<title>{html.escape(title)}</title>',source,count=1)
  for key,value in [('description',description),('og:title',title),('og:description',description),('twitter:title',title),('twitter:description',description)]:
   source=re.sub(r'(<meta (?:name|property)="'+re.escape(key)+r'" content=")[^"]*(">)',lambda m:m[1]+html.escape(value,quote=True)+m[2],source,count=1)
@@ -115,4 +236,5 @@ for slug,(title,description,questions,build) in DATA.items():
 
 # Keep the commercial GA4 scope when rebuilding the measurement service.
 import runpy
-runpy.run_path(str(ROOT/'scripts/build-commercial-services.py'))['build'](['analiza-digitala'])
+if 'analiza-digitala' in selected:
+ runpy.run_path(str(ROOT/'scripts/build-commercial-services.py'))['build'](['analiza-digitala'])

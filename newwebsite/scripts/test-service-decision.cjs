@@ -18,6 +18,11 @@ for (const row of [[0,0,0],[1,1,2],[5,6,1],[9,1.5,0]]) assert.equal(conversion(.
 assert.equal(seoBudget(1259.1, 1399, 1), 4057.1);
 assert.equal(seoBudget(1000, 1200, 6), 3000);
 assert.equal(seoBudget(1200, 1200, 0), 3600);
+assert.equal(seoBudget(1000, 1200, 1, 1), 1000);
+assert.equal(seoBudget(1000, 1200, 2, 6), 6800);
+assert.equal(seoBudget(1000, 1200, 0, 12), 14400);
+assert.equal(seoBudget(1000, 1200, 6, 3), 3000);
+assert.deepEqual(conversion(100, 100, 100), [1, 1, 1]);
 const script = fs.readFileSync(resolve(__dirname,'../assets/js/quote-form.js'), 'utf8');
 function prefill(id, choices, value = '') {
   const brief = { value };

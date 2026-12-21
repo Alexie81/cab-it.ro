@@ -38,6 +38,14 @@ foreach (['servicii' => cabit_service_evidence(), 'portofoliu' => cabit_case_obs
         if (isset($info['anchor'])) {
             checkDecision(str_contains($output, $website ? 'id="proces"' : cabit_evidence_url($info)), 'Source '.$path);
             if (isset($info['title'])) checkDecision(str_contains($output, '<title>'.$info['title'].'</title>'), 'Title '.$path);
+            if (str_contains($output, 'data-estimator=')) {
+                checkDecision(substr_count($output, 'class="ds-reset"') === 1 && substr_count($output, '<output aria-live=') === 1, 'Calculator controls '.$path);
+            }
+            if ($slug === 'optimizare-conversii') {
+                checkDecision(substr_count($output, 'class="cro-plot"') === 2, 'Comparison graphs');
+                checkDecision(str_contains($output, 'id="ghiduri-serviciu"') && str_contains($output, 'id="intrebari"'), 'Guides and FAQ');
+                checkDecision(str_contains($output, 'href="/contact/?serviciu=conversii#formular"'), 'Conversion enquiry');
+            }
             $prices += substr_count($output, 'data-estimator=');
         }
         $links[$path] = $output;

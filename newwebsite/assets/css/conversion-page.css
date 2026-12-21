@@ -1,0 +1,229 @@
+/* Conversion service. Global navigation, campaigns and seasonal decorations stay outside main. */
+.cro-page {
+  --ink: #0c2032;
+  --copy: #364e60;
+  --leaf: #006554;
+  --line: #d7e8e4;
+  --mint: #dff9ef;
+  --wide: min(1216px, calc(100% - 88px));
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  padding-bottom: 36px;
+}
+.cro-page .cro-wrap { width: var(--wide); margin-inline: auto }
+.cro-page :is(h1,h2,h3) { color: var(--ink); font-weight: 750; line-height: 1.14; letter-spacing: -.038em }
+.cro-page h2 { font-size: clamp(26px, 2.45vw, 35px) }
+.cro-page h3 { font-size: 19px; letter-spacing: -.023em; line-height: 1.24 }
+.cro-page p { color: var(--copy); font-size: 16px; line-height: 1.56 }
+.cro-page h2 + p { margin-top: 9px }
+.cro-page .out-icon { width: 22px; height: 22px; flex-shrink: 0 }
+.cro-page a { color: var(--leaf); text-underline-offset: 4px }
+.cro-page :is(#tarife,#intrebari,#rata-conversie) { scroll-margin-top: 18px }
+.cro-page [hidden] { display: none !important }
+/* The shared modern theme applies important vertical padding to every section. */
+.cro-page > section.cro-hero { padding-block: 0 !important }
+.cro-hero {
+  isolation: isolate;
+  position: relative;
+  background: radial-gradient(ellipse at 86% 44%, #c1f5e886, transparent 56%), linear-gradient(160deg,#f9fefc,#e9fbf5 65%,#f4fcfa);
+}
+.cro-hero::before {
+  content: ""; z-index: -1; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(#3189770e 1px, transparent 1px), linear-gradient(90deg, #3189770e 1px, transparent 1px);
+  background-size: 26px 26px; mask-image: linear-gradient(180deg, #000, transparent 97%);
+}
+.cro-hero .cro-wrap {
+  display: grid; align-items: center; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: clamp(30px, 4vw, 68px); padding: clamp(32px, 3.5vw, 56px) 0 78px;
+}
+.cro-page .seo-crumbs { display: flex; flex-wrap: wrap; gap: 7px; color: var(--copy); margin: 0 0 26px; font-size: 13px }
+.cro-page .seo-crumbs a { color: inherit; text-decoration: none }
+.cro-page .seo-crumbs a:hover { text-decoration: underline }
+.cro-page h1 {
+  font-size: clamp(44px, 5vw, 70px); letter-spacing: -.055em; line-height: .99;
+  font-weight: 790; margin: 0 0 20px; text-wrap: initial;
+}
+.cro-page h1 em { display: block; color: var(--leaf); font-size: .73em; letter-spacing: -.05em; font-style: italic; line-height: 1.11; margin-top: 10px }
+.cro-page .cro-copy p { font-size: clamp(17px, 1.33vw, 19px); line-height: 1.5; max-width: 52ch; color: #233f4b }
+.cro-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; font-size: 17px; margin: 18px 0 }
+.cro-price a { font-size: 14px; font-weight: 600 }
+.cro-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap }
+.cro-page .cro-actions a {
+  display: inline-flex; gap: 10px; align-items: center; justify-content: center;
+  padding: 14px clamp(18px, 2vw, 30px); border: 1.5px solid var(--ink); border-radius: 10px; min-height: 50px;
+  color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 700; line-height: 1.2;
+  transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+}
+.cro-page .cro-actions a:first-child { color: white; border-color: transparent; background: linear-gradient(115deg,#036f60,#00473f); box-shadow: 0 4px 10px #003a2c14 }
+.cro-page .cro-actions a:hover { transform: translateY(-2px); background: #113d39; color: white; box-shadow: 0 6px 12px #003a2c19 }
+.cro-actions svg { stroke-width: 2; width: 19px; height: 19px }
+.cro-demo {
+  min-width: 0; border-radius: 20px; padding: clamp(19px, 2vw, 29px);
+  background: linear-gradient(145deg,#fff,#fbfefd); border: 1px solid #cce5e1;
+  box-shadow: 0 19px 52px -17px #00766435, 0 4px 9px #16364b08;
+}
+.cro-chooser, .cro-chooser > span, .cro-key { display: flex; align-items: center }
+.cro-chooser { justify-content: space-between; gap: 6px; margin-bottom: 20px }
+.cro-chooser > span { gap: 6px; color: var(--copy); font-size: 13px; font-weight: 550 }
+.cro-chooser > span svg { color: var(--leaf); width: 17px }
+.cro-chooser .out-tabs { display: inline-flex; padding: 3px; border-radius: 10px; border: 1px solid #d5e5e3; background: #f7fbfa }
+.cro-chooser button {
+  appearance: none; border: 0; background: none; border-radius: 7px; padding: 9px clamp(12px,1.65vw,24px);
+  color: var(--ink); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; min-height: 38px; line-height: 1.22;
+  transition: background .2s;
+}
+.cro-chooser button:hover { background: #e6f4f0 }
+.cro-chooser button[aria-pressed="true"] { background: #bef6df; color: #003e32; box-shadow: inset 0 1px 5px #009c6912 }
+.cro-page .cro-scenario h2 { font-size: clamp(22px, 1.85vw, 26px) }
+.cro-page .cro-scenario p { font-size: 14px; line-height: 1.38; margin: 6px 0 0 }
+.cro-plot {
+  position: relative; margin: 35px 20px 24px 46px; height: clamp(150px, 14vw, 192px);
+  background: linear-gradient(to bottom, #e1ecea 1px, transparent 1px) 0 0 / 100% 20%;
+  border-left: 1px solid #d8e6e5; border-bottom: 1px solid #d8e6e5;
+}
+.cro-plot svg { width: 100%; height: 100%; display: block; overflow: visible }
+.cro-ticks span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); font-size: 12px; color: var(--copy); font-variant-numeric: tabular-nums }
+.cro-pin {
+  --pin-color: #009268;
+  border: 3px solid var(--pin-color); background: white; position: absolute; left: 100%;
+  transform: translate(-50%,-50%); width: 13px; height: 13px; border-radius: 50%;
+}
+.cro-pin b { white-space: nowrap; position: absolute; right: -14px; bottom: 14px; background: var(--pin-color); color: white; font-size: 14px; font-weight: 700; padding: 4px 8px; line-height: 1.3; border-radius: 6px; box-shadow: 0 2px 6px #143d3921 }
+.cro-pin.A { --pin-color: #8094a1 }
+.cro-pin.A b { bottom: auto; top: 14px; color: var(--ink); background: white; border: 1px solid #d9e8e5 }
+.cro-key { gap: 6px 16px; flex-wrap: wrap; font-size: 13px; font-variant-numeric: tabular-nums; justify-content: space-between }
+.cro-key b { margin-right: 4px; color: var(--copy) }
+.cro-key span:last-child b { color: var(--leaf) }
+.cro-page p.cro-note { font-size: 12.5px; margin-top: 10px; color: #4a6372 }
+.cro-scenario + .cro-scenario:not([hidden]) { margin-top: 28px }
+.cro-scenario[hidden] + .cro-scenario { margin: 0 }
+.cro-page > :is(.cro-intro,.cro-method,.cro-impact,.cro-lower) { padding-block: clamp(32px,3.8vw,52px) !important }
+.cro-method, .cro-impact { border-top: 1px solid var(--line) }
+.cro-services, .cro-method ol {
+  margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: clamp(22px, 2.4vw, 36px); list-style: none; padding: 0;
+}
+.cro-services article, .cro-method li { position: relative }
+.cro-services article > span, .cro-method li > span, .cro-lower li > svg {
+  background: var(--mint); display: grid; place-items: center; border-radius: 14px; color: #007557;
+  width: 52px; height: 52px; margin-bottom: 15px;
+}
+.cro-page .cro-services .out-icon { width: 28px; height: 28px }
+.cro-page :is(.cro-services, .cro-method, .cro-lower) h3 + p { font-size: 15px; line-height: 1.52; margin-top: 7px }
+.cro-method li > span { width: 44px; height: 44px; border-radius: 50%; font-size: 22px; font-weight: 750 }
+.cro-method li:not(:last-child)::after {
+  content: ""; height: 2px; position: absolute; top: 21px; left: 58px; right: -9px;
+  background: radial-gradient(circle, #369883 1px, transparent 1.3px) 0 center / 8px 2px;
+}
+.cro-impact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.9fr); gap: 48px; align-items: center }
+.cro-impact a, .cro-lower nav a { display: inline-block; margin-top: 15px; font-size: 15px; font-weight: 660 }
+.cro-impact table {
+  width: 100%; color: var(--copy); border-collapse: separate; border-spacing: 0; border-radius: 16px;
+  border: 1px solid var(--line); overflow: hidden; box-shadow: 0 6px 20px #143d3907; font-size: 15px; line-height: 1.42;
+}
+.cro-impact :is(td,th) { text-align: left; padding: 13px 17px; vertical-align: middle; border: 0 }
+.cro-impact th { font-weight: 680; color: var(--ink) }
+.cro-impact td, .cro-impact thead th + th { border-left: 1px solid var(--line) }
+.cro-impact tbody :is(td,th) { border-top: 1px solid var(--line) }
+.cro-impact thead { background: #f5faf9 }
+.cro-impact td:last-child { background: #edfbf6 }
+.cro-impact thead th:last-child { background: #c9f8e6 }
+.cro-page > section:is(.cro-offer, .cro-final) {
+  display: flex; justify-content: space-between; align-items: center; gap: 28px;
+  padding: clamp(25px,3.2vw,43px) !important; border-radius: 22px; background: linear-gradient(110deg,#ddf8ee,#edfcf7);
+}
+.cro-page > section.cro-offer {
+  background: linear-gradient(155deg, transparent 74%, #0db5933d 74%, transparent 90%, #1ee7a93d 90%),
+    radial-gradient(ellipse at 86% 30%, #007363, transparent 67%), linear-gradient(110deg,#033e39,#006450);
+}
+.cro-page > section:is(.cro-offer, .cro-final) > div:first-child { max-width: 62ch }
+.cro-page > section:is(.cro-offer, .cro-final) h2 { font-size: clamp(26px,2.25vw,32px) }
+.cro-page .cro-offer :is(h2,h3,p) { color: white }
+.cro-page .cro-offer h3 { margin: 15px 0 5px; font-size: 17px; color: #adffda }
+.cro-page .cro-offer p { color: #e4faf5 }
+.cro-page .cro-offer .cro-actions a { border-color: white; color: white; background: transparent }
+.cro-page .cro-offer .cro-actions a:first-child, .cro-page .cro-offer .cro-actions a:hover { color: #06483d; background: white }
+.cro-page .cro-offer .cro-actions a:first-child:hover { background: #c5ffeb }
+.cro-lower { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px,4vw,66px) }
+.cro-lower > section:first-child { padding-right: clamp(26px,4vw,66px); border-right: 1px solid var(--line) }
+.cro-lower ul { display: grid; gap: 18px; padding: 0; margin: 24px 0 6px; list-style: none }
+.cro-lower li { position: relative; padding-left: 33px }
+.cro-page .cro-lower li svg { position: absolute; top: 0; left: 0; margin: 0; width: 21px; height: 21px; padding: 4px; background: #00875f; color: white; stroke-width: 3 }
+.cro-page .cro-lower li h3 { font-size: 17px }
+.cro-lower nav { display: flex; flex-wrap: wrap; gap: 0 18px }
+.cro-lower .out-faq-grid { margin-top: 12px }
+.cro-lower details { border-bottom: 1px solid var(--line); overflow: hidden }
+.cro-lower summary {
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 18px;
+  font-size: 17px; font-weight: 640; letter-spacing: -.015em; line-height: 1.4; padding-block: 16px; list-style: none;
+}
+.cro-lower summary::-webkit-details-marker { display: none }
+.cro-lower summary span { color: var(--leaf); font-size: 25px; line-height: 1; transition: transform .25s }
+.cro-lower details[open] span { transform: rotate(45deg) }
+.cro-lower summary:hover { color: var(--leaf) }
+.cro-page .cro-lower summary:focus-visible { outline-offset: -2px }
+.cro-lower details p { padding-bottom: 24px }
+.cro-page .cabit-decision-guides { margin-top: 0; background: transparent; padding: 24px 0; border: 0; border-radius: 0; border-top: 1px solid var(--line); width: var(--wide) }
+@media (min-width: 1020px) {
+  .cro-page > section:is(.cro-offer, .cro-final) .cro-actions { flex-wrap: nowrap; flex-shrink: 0 }
+}
+@media (max-width: 1130px) {
+  .cro-page { --wide: calc(100% - 56px) }
+  .cro-services { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px }
+  .cro-services article { padding-left: 66px }
+  .cro-services article > span { position: absolute; left: 0; top: 0 }
+  .cro-impact { gap: 24px; grid-template-columns: 1fr 2.1fr }
+  .cro-impact :is(td,th) { padding: 12px }
+  .cro-page .cro-actions a { font-size: 15px; padding-inline: 16px }
+}
+@media (max-width: 940px) {
+  .cro-page { --wide: min(708px,calc(100% - 44px)) }
+  .cro-hero .cro-wrap, .cro-impact, .cro-lower { grid-template-columns: minmax(0,1fr) }
+  .cro-page .cro-copy p { max-width: none }
+  .cro-page h1 { font-size: clamp(40px,7vw,58px) }
+  .cro-method ol { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .cro-method li:nth-child(2)::after { display: none }
+  .cro-page > section:is(.cro-offer, .cro-final) { align-items: start; flex-direction: column; gap: 20px }
+  .cro-lower > section:first-child { padding: 0; border: 0 }
+  .cro-page .cro-lower { gap: 40px }
+  .cro-plot { height: 180px }
+}
+@media (max-width: 650px) {
+  .cro-page { --wide: calc(100% - 36px) }
+  .cro-hero .cro-wrap { padding: 22px 0 53px; gap: 24px }
+  .cro-page .seo-crumbs { margin-bottom: 21px; font-size: 12px; gap: 5px }
+  .cro-page h1 { font-size: clamp(37px,11vw,55px); margin-bottom: 14px }
+  .cro-page h1 em { font-size: .71em; margin-top: 7px }
+  .cro-page .cro-copy p { font-size: 16px }
+  .cro-price { font-size: 16px; margin: 14px 0 }
+  .cro-actions { gap: 9px; width: 100% }
+  .cro-page .cro-actions a { flex: 1 1 auto; font-size: 14px; min-height: 47px; padding: 12px 9px; gap: 6px }
+  .cro-actions .out-icon { width: 17px; height: 17px }
+  .cro-demo { padding: 16px; border-radius: 16px }
+  .cro-chooser > span { display: none }
+  .cro-chooser { margin-bottom: 15px }
+  .cro-chooser .out-tabs { width: 100% }
+  .cro-chooser button { flex: 1 }
+  .cro-plot { margin: 35px 15px 22px 36px; height: 140px }
+  .cro-pin b { font-size: 12px }
+  .cro-ticks span { font-size: 11px; right: calc(100% + 6px) }
+  .cro-key { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; font-size: 12px }
+  .cro-key b { display: block; font-size: 14px }
+  .cro-page p.cro-note { font-size: 12px }
+  .cro-services, .cro-method ol { grid-template-columns: 1fr; gap: 24px }
+  .cro-services article, .cro-method li { padding-left: 54px }
+  .cro-services article > span, .cro-method li > span { width: 40px; height: 40px; border-radius: 11px }
+  .cro-page .cro-services .out-icon { width: 23px; height: 23px }
+  .cro-method li > span { border-radius: 50%; position: absolute; left: 0; top: 0; font-size: 19px }
+  .cro-method li:not(:last-child)::after { display: block; left: 19px; top: 50px; border-left: 2px dotted #8ecfc1; height: auto; bottom: -14px; background: none }
+  .cro-impact table { font-size: 13px; table-layout: fixed; overflow-wrap: anywhere }
+  .cro-impact :is(td,th) { padding: 11px 8px }
+  .cro-impact th:first-child { width: 26% }
+  .cro-page > section:is(.cro-offer,.cro-final) { border-radius: 16px; padding: 21px 16px !important }
+  .cro-lower summary { font-size: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cro-page *, .cro-page *::before, .cro-page *::after { transition: none !important; animation: none !important }
+  .cro-page .cro-actions a:hover { transform: none }
+}

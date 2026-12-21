@@ -4,27 +4,50 @@ require_once __DIR__.'/service-evidence.php';
 
 function cabit_decision_fields(string $id): string
 {
-    $number = static function(string $name, string $label, string $initial = '', string $max = '100000000', bool $integer = false): string {
-        return '<label class="ds-field">'.$label.'<input type="number" name="'.$name.'" min="0" max="'.$max
-            .'" step="'.($integer ? '1' : '0.01').'" inputmode="'.($integer ? 'numeric' : 'decimal').'" value="'.$initial
-            .'" placeholder="0" autocomplete="off"></label>';
+    $number = static function(string $name, string $label, string $value, string $unit = 'lei', string $max = '100000000'): string {
+        $count = $unit === '';
+        $min = $name === 'visits' ? 1 : (in_array($name, ['media','margin','close'], true) ? 0.01 : 0);
+        return '<label class="ds-field">'.$label.'<span><input type="number" name="'.$name.'" min="'.$min.'" max="'.$max
+            .'" step="'.($count ? '1' : '0.01').'" inputmode="'.($count ? 'numeric' : 'decimal').'" value="'.$value.'"'
+            .($name === 'extra' ? ' placeholder="0"' : ' required').' autocomplete="off">'
+            .($count ? '' : '<i>'.$unit.'</i>').'</span></label>';
     };
     return match ($id) {
-        'buget-magazin' => '<label class="ds-field">Câte produse vei publica?<select name="package">'
+        'buget-magazin' => '<label class="ds-field">Produse în catalog<select name="package">'
             .'<option value="shop">Până la 100 de produse</option><option value="shop500">101–500 de produse</option>'
             .'<option value="shoplarge">Peste 500 de produse</option></select></label>'
-            .$number('extra','Import și integrări cotate separat (lei)')
-            .'<small>Transportul, tranzacțiile și licențele recurente se verifică separat cu furnizorii aleși.</small>',
-        'cost-cerere' => '<div class="ds-fields">'.$number('media','Buget media lunar (lei)','3000')
-            .$number('fee','Administrare (lei/lună)').$number('margin','Marjă pe contract (lei)','1500')
-            .$number('close','Rată de închidere (%)','20','100').'</div>'
-            .'<small>Exemplu editabil pentru o lună. Pornim de la tariful afișat. Adaugă la administrare și alte costuri fixe ale campaniei, dacă există.</small>',
-        'rata-conversie' => '<div class="ds-fields">'.$number('visits','Vizite','1000','100000000',true)
-            .$number('sent','Cereri confirmate','40','100000000',true).$number('qualified','Cereri acceptate','12','100000000',true).'</div>'
-            .'<small>Exemplu editabil cu o singură cerere distinctă pe vizită. Folosește aceeași perioadă pentru toate valorile.</small>',
-        'raport-seo' => '<h3>Buget orientativ pentru 3 luni</h3><p>Simulare pentru un abonament nou. Pentru intervenția internă de mai sus nu a existat o factură către client.</p>',
+            .$number('extra','Import și integrări suplimentare',''),
+        'cost-cerere' => $number('media','Buget media lunar','3000').$number('fee','Administrare lunară','')
+            .$number('margin','Marjă pe contract','1500').$number('close','Rată de închidere','20','%','100'),
+        'rata-conversie' => $number('visits','Vizite','1000','').$number('sent','Cereri confirmate','40','')
+            .$number('qualified','Cereri acceptate','12',''),
+        'raport-seo' => '<fieldset class="ds-duration"><legend>Durata abonamentului</legend>'
+            .implode('',array_map(static fn(int $n): string => '<label><input type="radio" name="months" value="'.$n.'"'
+                .($n === 3 ? ' checked' : '').'><span>'.$n.($n === 1 ? ' lună' : ' luni').'</span></label>', [1,3,6,12]))
+            .'</fieldset>',
         default => '',
     };
+}
+
+function cabit_calculator(array $item, string $key, string $fields, string $steps): string
+{
+    $id = $item['anchor'];
+    [$title, $hint, $help] = match ($id) {
+        'buget-magazin' => ['Buget de lansare', 'Alege mărimea catalogului și adaugă costurile de import sau integrare pe care le cunoști.', 'Cum alegi pachetul'],
+        'cost-cerere' => ['Costul unei cereri', 'Află cât poți plăti pentru o cerere ca să acoperi costul campaniei. Folosește sume pe aceeași bază fiscală.', 'Cum calculăm pragul'],
+        'rata-conversie' => ['Calculator de conversii', 'Vezi câte vizite devin cereri acceptate. Folosește aceeași perioadă și numără o singură cerere pe vizită.', 'Cum interpretezi rezultatul'],
+        'raport-seo' => ['Calculator de buget SEO', 'Compară costul unui abonament nou pe mai multe perioade. Auditul separat și intervențiile suplimentare se cotează la cerere.', 'Studiu de caz SEO · 221 de articole'],
+    };
+    return '<section class="cabit-decision" data-tool="'.$id.'" id="'.$id.'" aria-labelledby="'.$id.'-title">'
+        .'<div class="ds-intro"><h2 id="'.$id.'-title">'.$title.'</h2><p>'.$hint.'</p></div>'
+        .'<div data-estimator="'.$id.'" hidden><div class="ds-controls"><div class="ds-fields">'.$fields.'</div>'
+        .'<button type="button" class="ds-reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.2 7M3 4v7h7"/></svg>Resetează</button></div>'
+        .'<output aria-live="polite" aria-atomic="true"></output></div>'
+        .'<noscript>Activează JavaScript pentru calculul interactiv sau cere direct o estimare.</noscript>'
+        .'<div class="ds-footer"><details class="ds-info"><summary>'.$help.'</summary>'
+        .'<div class="ds-explanation"><h3>'.$item['heading'].'</h3><p>'.$item['answer'].'</p><dl>'.$steps.'</dl>'
+        .'<a href="'.cabit_evidence_url($item).'">'.$item['link'].' <span aria-hidden="true">→</span></a></div></details>'
+        .'<a class="ds-quote" href="'.cabit_quote_url($key).'">'.$item['cta'].' <span aria-hidden="true">→</span></a></div></section>';
 }
 
 function cabit_service_extra(string $id): string
@@ -49,9 +72,8 @@ function cabit_decision_markup(array $item, string $key): string
         $steps .= '<div><dt>'.$name.'</dt><dd>'.$detail.'</dd></div>';
     }
     $fields = cabit_decision_fields($id);
-    $interactive = $fields === '' ? cabit_service_extra($id) :
-        '<div data-estimator="'.$id.'" hidden>'.$fields.'<output aria-live="polite" aria-atomic="true"></output></div>'
-        .'<noscript><p>Activează JavaScript pentru calculul interactiv sau cere direct o estimare.</p></noscript>';
+    if ($fields !== '') return cabit_calculator($item, $key, $fields, $steps);
+    $interactive = cabit_service_extra($id);
     return '<section class="cabit-decision" id="'.$id.'" aria-labelledby="'.$id.'-title">'
         .'<div class="ds-copy"><span class="ds-kicker">'.$item['label'].'</span>'
         .'<h2 id="'.$id.'-title">'.$item['heading'].'</h2><p>'.$item['answer'].'</p><dl>'.$steps.'</dl>'
@@ -91,7 +113,8 @@ function cabit_decision_page(string $html, string $path, string $key): string
     }
     if ($reading !== '') {
         $links = '<details class="ds-reading"><summary>Exemple practice din ghiduri</summary><ul>'.$reading.'</ul></details>';
-        $block = str_replace('</div><div class="ds-panel">', $links.'</div><div class="ds-panel">', $block);
+        $target = str_contains($block, 'data-estimator') ? '</div></details>' : '</div><div class="ds-panel">';
+        $block = str_replace($target, $links.$target, $block);
     }
     // Keep existing implementation sections beside their hero on project pages.
     $afterHero = $hero[0][1] + strlen($hero[0][0]);
@@ -103,7 +126,7 @@ function cabit_decision_page(string $html, string $path, string $key): string
         $html = preg_replace('~<title>[^<]*</title>~i', '<title>'.$title.'</title>', $html, 1) ?? $html;
         $html = preg_replace('~(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"~i', '$1'.$title.'"', $html) ?? $html;
     }
-    $assets = '<link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-2">';
-    if (str_contains($block, 'data-estimator')) $assets .= '<script defer src="/assets/js/service-decision.js?v=20261221-2"></script>';
+    $assets = '<link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-3">';
+    if (str_contains($block, 'data-estimator')) $assets .= '<script defer src="/assets/js/service-decision.js?v=20261221-3"></script>';
     return str_replace('</head>', $assets.'</head>', $html);
 }

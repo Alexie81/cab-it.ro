@@ -54,7 +54,7 @@ function cabit_decision_guides(string $html, string $path): string
             ['ctr-in-search-console-cand-este-mic-din-cauza-snippetului-si-cand-este-mic-din-cauza-intentiei', 'Cum afli de ce scade rata de clic?']],
     ];
     if (!isset($services[$path]) || str_contains($html, 'id="ghiduri-serviciu"')) return $html;
-    if (!preg_match('~<section class="(?:web-final-call studio-final|seo-final seo-wrap(?: out-final)?)"~', $html, $m, PREG_OFFSET_CAPTURE)) return $html;
+    if (!preg_match('~<section class="(?:cro-wrap cro-final|web-final-call studio-final|seo-final seo-wrap(?: out-final)?)"~', $html, $m, PREG_OFFSET_CAPTURE)) return $html;
 
     [$heading, $first, $second] = $services[$path];
     $links = '';

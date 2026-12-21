@@ -16,9 +16,9 @@
         accepted < 0 || accepted > sent || sent > visits) return null;
     return [sent / visits, sent ? accepted / sent : null, accepted / visits];
   }
-  function seoBudget(active, regular, periods) {
-    const months = Math.min(3, Math.max(0, periods));
-    return months * active + (3 - months) * regular;
+  function seoBudget(active, regular, periods, duration = 3) {
+    const months = Math.min(duration, Math.max(0, periods));
+    return months * active + (duration - months) * regular;
   }
   if (typeof document === 'undefined') {
     if (typeof module !== 'undefined') module.exports = { ads, conversion, seoBudget };
@@ -34,11 +34,30 @@
   const decimal = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 });
   const currencyFormat = new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const money = n => (Number.isInteger(n) ? decimal : currencyFormat).format(n) + ' lei';
-  const pct = n => decimal.format(n * 100) + '%';
-  function result(first, rest) {
-    const big = document.createElement('strong');
-    big.textContent = first;
-    output.replaceChildren(big, document.createTextNode(rest));
+  const pct = n => n > 0 && n < 0.00005 ? '<0,01%' : decimal.format(n * 100) + '%';
+  function part(tag, name, text) {
+    const node = document.createElement(tag);
+    node.className = name;
+    node.textContent = text;
+    return node;
+  }
+  function notice(title, message, invalid = []) {
+    invalid.forEach(input => input.setAttribute('aria-invalid', 'true'));
+    output.className = 'ds-notice';
+    output.replaceChildren(part('strong', 'ds-alert', title), part('span', 'ds-message', message));
+  }
+  function result(title, amount, rows, note = '', ratio = null) {
+    output.className = ratio === null ? '' : 'ds-rate';
+    const value = part('strong', 'ds-value', amount);
+    if (ratio !== null) value.style.setProperty('--rate', (ratio * 100) + '%');
+    const list = part('span', 'ds-rows', '');
+    for (const [label, figure] of rows) {
+      const row = part('span', 'ds-row', label);
+      row.append(part('b', '', figure));
+      list.append(row);
+    }
+    output.replaceChildren(part('span', 'ds-title', title), value, list);
+    if (note) output.append(part('span', 'ds-note', note));
   }
   let state = {};
   try { state = JSON.parse(document.getElementById('cabit-offers-state')?.textContent || '{}'); } catch { /* static fallback */ }
@@ -57,40 +76,66 @@
     const current = Number(element?.dataset.priceAmount);
     const currency = element?.dataset.priceCurrency;
     if (priceKey && (!record || record.mode === 'quote' || !element || current <= 0 || !Number.isFinite(current) || currency !== 'RON')) {
-      result('Estimare la cerere', 'Confirmăm tariful și moneda aplicabile proiectului tău înainte de ofertare.');
+      notice('Estimare la cerere', 'Confirmăm tariful și moneda aplicabile proiectului tău înainte de ofertare.');
       return;
     }
     const tax = record?.tax === 'without' ? 'fără TVA' : record?.tax === 'included' ? 'cu TVA' : 'conform tarifelor afișate';
     if (id === 'cost-cerere' && !userFee) field('fee').value = String(current);
-    if (fields.some(input => !input.validity.valid || (input.value === '' && ['cost-cerere','rata-conversie'].includes(id)))) {
-      result('Verifică valorile', 'Folosește numere în limitele indicate, fără valori negative. Procentele pot ajunge la 100%.');
-      return;
+    fields.forEach(input => input.removeAttribute('aria-invalid'));
+    const invalid = fields.filter(input => !input.validity.valid);
+    if (invalid.length) {
+      const input = invalid[0];
+      const message = input.validity.stepMismatch && input.step === '1' ? 'Folosește numere întregi pentru vizite și cereri.'
+        : 'Introdu o valoare între ' + decimal.format(input.min) + ' și ' + decimal.format(input.max) +
+          (input.step === '1' ? '.' : ', cu cel mult două zecimale.');
+      return notice('Verifică valorile', message, invalid);
     }
     if (id === 'buget-magazin') {
-      result('De la ' + money(current + value('extra')), 'Pachet ' + money(current) + ' și costuri introduse ' +
-        money(value('extra')) + '. Estimare ' + tax + ', înainte de costurile recurente.');
+      result('Buget de lansare de la', money(current + value('extra')), [
+        ['Pachet', money(current)], ['Import și integrări', money(value('extra'))]
+      ], 'Sume ' + tax + '. Transportul, tranzacțiile și licențele recurente se verifică separat.');
     } else if (id === 'cost-cerere') {
       const data = ads(value('media'), value('fee'), value('margin'), value('close'));
-      if (!data) return result('Pragul nu poate fi calculat', 'Bugetul media, marja și rata de închidere trebuie să fie mai mari decât zero.');
-      result(money(data.gross) + ' / cerere, în total',
-        'Din acest prag, media poate consuma cel mult ' + money(data.maxMedia) + ' pe cerere. La un cost lunar de ' +
-        money(data.total) + ', pragul teoretic este de ' + data.inquiries + ' cereri la rata aleasă. Pentru acoperirea cheltuielii ai nevoie de ' +
-        data.contracts + (data.contracts === 1 ? ' contract.' : ' contracte.') + ' Folosește sume pe aceeași bază fiscală. Tariful de pornire este ' + tax + '.');
+      if (!data) return notice('Verifică bugetul', 'Bugetul media, marja și rata de închidere trebuie să fie pozitive.');
+      result('Prag total pe cerere', money(data.gross), [
+        ['Din care media, cel mult', money(data.maxMedia)],
+        ['Buget lunar total', money(data.total)],
+        ['Cereri estimate la prag', decimal.format(data.inquiries)],
+        ['Contracte necesare', decimal.format(data.contracts)]
+      ], 'Tariful de pornire pentru administrare este ' + tax + '.');
     } else if (id === 'rata-conversie') {
       const rates = conversion(value('visits'), value('sent'), value('qualified'));
-      if (!rates) return result('Verifică ordinea valorilor', 'Sunt necesare vizite. Cererile acceptate nu pot depăși confirmările, iar confirmările nu pot depăși vizitele.');
-      result(pct(rates[2]) + ' din vizite aduc cereri acceptate',
-        pct(rates[0]) + ' din vizite au o confirmare. ' + (rates[1] === null ? 'Fără confirmări nu putem calcula rata de acceptare.' : pct(rates[1]) + ' dintre cererile confirmate sunt acceptate.'));
+      if (!rates) {
+        const tooMany = value('sent') > value('visits');
+        return notice('Verifică numărul de cereri', tooMany ? 'Confirmările nu pot depăși vizitele.' :
+          'Cererile acceptate nu pot depăși confirmările.', [field(tooMany ? 'sent' : 'qualified')]);
+      }
+      result('Rata de conversie', pct(rates[2]), [
+        ['Confirmate din vizite', pct(rates[0])],
+        ['Acceptate din confirmate', rates[1] === null ? '—' : pct(rates[1])]
+      ], 'Cereri acceptate din totalul vizitelor', rates[2]);
     } else if (id === 'raport-seo') {
       const base = Number(record._offer?.old_amount || current);
       const periods = current === base ? 0 : Number(record._offer?.periods ?? 1);
-      const amount = seoBudget(current, base, periods);
-      result('De la ' + money(amount) + ' în 3 luni',
-        'Prima lună de la ' + money(current) + '. Tarif standard de la ' + money(base) + ' pe lună, ' + tax +
-        '. Calcul orientativ pentru un proiect, conform ofertei curente. Auditul separat și intervențiile suplimentare se cotează la cerere.');
+      const months = Number(box.querySelector('[name="months"]:checked').value);
+      const amount = seoBudget(current, base, periods, months);
+      const rows = [['Prima lună de la', money(current)], ['Tarif standard lunar', money(base)]];
+      if (base > current) rows.push(['Reducere totală', money(base * months - amount)]);
+      result((months === 1 ? 'Prima lună' : 'Total pe ' + months + ' luni') + ' de la', money(amount), rows,
+        'Estimare ' + tax + ', conform ofertei curente.');
     }
   }
 
+  box.querySelector('.ds-reset').addEventListener('click', () => {
+    userFee = false;
+    for (const input of fields) input.value = input.defaultValue;
+    if (id === 'raport-seo') box.querySelector('[name="months"][value="3"]').checked = true;
+    if (id === 'buget-magazin') {
+      field('package').selectedIndex = 0;
+      field('package').dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    update();
+  });
   box.hidden = false;
   box.addEventListener('input', event => {
     if (event.target.name === 'fee') userFee = true;
