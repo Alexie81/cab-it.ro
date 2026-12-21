@@ -66,6 +66,7 @@ function cabit_discovery_services(array &$documents): void
             $isService = $route[1] === 'servicii';
             $item = ($isService ? $services : $cases)[$route[2]] ?? null;
             if (!$item) continue;
+            $document['updated'] = cabit_decision_revision((string) parse_url($document['url'], PHP_URL_PATH), (string) ($document['updated'] ?? ''));
             $answer = $isService ? $item['answer'] : $item['finding'].' '.$item['method'];
             $document['direct_answer'] = $answer;
             if (!str_contains((string)($document['content'] ?? ''), $answer)) {

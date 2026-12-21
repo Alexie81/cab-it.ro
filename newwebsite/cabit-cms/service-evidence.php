@@ -1,6 +1,18 @@
 <?php
 declare(strict_types=1);
 
+/** Dates of substantive public copy changes. Never advance them with the current clock. */
+function cabit_decision_revision(string $path, string $previous): string
+{
+    static $published = null;
+    if ($published === null) {
+        $published = [];
+        foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2026-12-21';
+        foreach (array_keys(cabit_case_observations()) as $slug) $published['/portofoliu/'.$slug.'/'] = '2026-12-21';
+    }
+    return max($previous, $published[$path] ?? '');
+}
+
 /** Public observations only. Dates refer to the measurement, not to the start of the contract. */
 function cabit_case_observations(): array
 {

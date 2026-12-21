@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/editorial-seo.php';
+require_once __DIR__.'/service-evidence.php';
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/notifications.php';
@@ -1260,7 +1261,8 @@ function cms_work_detail_sections(array $work): string
 function cms_work_lastmod(array $work): string
 {
     $evidence = cms_project_case_evidence((string) $work['slug']);
-    return max(substr((string) $work['updated_at'], 0, 10), CABIT_SEO_RELEASE_DATE, $evidence['updated'] ?? '');
+    $previous = max(substr((string) $work['updated_at'], 0, 10), CABIT_SEO_RELEASE_DATE, $evidence['updated'] ?? '');
+    return cabit_decision_revision('/portofoliu/'.$work['slug'].'/', $previous);
 }
 
 function cms_work_page(PDO $pdo, array $work): string
@@ -1834,7 +1836,7 @@ function cms_update_sitemap(PDO $pdo): void
     $latestArticleUpdate = max(CABIT_SEO_RELEASE_DATE, $articles ? max(array_map(static fn(array $article): string => substr((string) $article['updated_at'], 0, 10), $articles)) : '');
     $latestWorkUpdate = $works ? max(array_map('cms_work_lastmod', $works)) : CABIT_SEO_RELEASE_DATE;
     foreach ($staticUrls as $url => $staticLastmod) {
-        $lastmod = $staticLastmod;
+        $lastmod = cabit_decision_revision((string) parse_url($url, PHP_URL_PATH), $staticLastmod);
         if ($url === CABIT_SITE_URL . '/blog/' && $latestArticleUpdate !== '') {
             $lastmod = max($lastmod, $latestArticleUpdate);
         } elseif ($url === CABIT_SITE_URL . '/portofoliu/' && $latestWorkUpdate !== '') {
@@ -1855,10 +1857,7 @@ function cms_update_sitemap(PDO $pdo): void
             foreach ($works as $work) {
                 $orderedUrls[] = [
                     'url' => CABIT_SITE_URL . '/portofoliu/' . $work['slug'] . '/',
-                    'lastmod' => max(
-                        substr((string) $work['updated_at'], 0, 10) ?: $today,
-                        cms_project_case_evidence((string) $work['slug'])['updated'] ?? ''
-                    ),
+                    'lastmod' => cms_work_lastmod($work),
                 ];
             }
         }

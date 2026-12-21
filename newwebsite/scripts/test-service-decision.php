@@ -36,6 +36,8 @@ foreach (['servicii' => cabit_service_evidence(), 'portofoliu' => cabit_case_obs
     }
 }
 checkDecision(count($documents) === 12 && $prices === 5, 'Coverage');
+checkDecision(cabit_decision_revision('/servicii/', '2026-08-03') === '2026-08-03', 'Unrelated page date');
+checkDecision(cabit_decision_revision('/servicii/seo/', '2027-01-03') === '2027-01-03', 'Newer CMS revision');
 $reading = [];
 foreach (cabit_decision_reading() as $slug => $guides) {
     $prefix = isset(cabit_case_observations()[$slug]) ? 'portofoliu' : 'servicii';
@@ -50,6 +52,7 @@ $updated = $documents;
 cabit_discovery_services($documents);
 checkDecision($updated === $documents, 'Repeat discovery');
 foreach ($documents as $doc) {
+    checkDecision($doc['updated'] === '2026-12-21', 'Missing revision for '.$doc['url']);
     checkDecision(str_contains($doc['content'], 'Existing copy') && isset($doc['evidence']['url']), 'Existing content');
     foreach ($doc['evidence'] as $url) {
         if (!str_starts_with($url, 'https://cab-it.ro/')) continue;
