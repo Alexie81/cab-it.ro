@@ -66,13 +66,18 @@ function cabit_editorial_project(string $path,string $baseline,array $posts,arra
     $seo=array_filter($posts,static fn($p)=>($p['indexable']??true)===true);
     $ai=array_filter($seo,static fn($p)=>($p['ai_visible']??true)===true);
     if($path==='/blog-search-index.json'){
+        require_once __DIR__.'/editorial-discovery.php';
+        foreach ($posts as $key => $post) $posts[$key] = cabit_discovery_project($post, 'search');
         $data=json_decode($baseline,true,512,JSON_THROW_ON_ERROR);$data['articles']=cabit_editorial_blog_entries($data['articles'],$posts,$schedule);$data['count']=count($data['articles']);
         return json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
     }
     if($path==='/ai-knowledge-base.json'){
+        require_once __DIR__.'/editorial-discovery.php';
+        foreach ($ai as $key => $post) $ai[$key] = cabit_discovery_project($post, 'knowledge');
         $data=json_decode($baseline,true,512,JSON_THROW_ON_ERROR);
         $data['documents']=array_values(array_filter($data['documents'],static fn($d)=>!isset($managed[$slugOf((string)($d['url']??''))])));
         $data['documents']=array_merge(array_column($ai,'knowledge'),$data['documents']);$data['count']=count($data['documents']);
+        cabit_discovery_services($data['documents']);
         return json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
     }
     if(in_array($path,['/llms.txt','/llms-full.txt','/AGENTS.md'],true)){

@@ -1,0 +1,59 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/editorial-presentation.php';
+
+/** Keep inline words intact and separate paragraphs, headings and cells in text exports. */
+function cabit_discovery_text(string $html): string
+{
+    $parts = preg_replace('~</?(?:article|aside|blockquote|br|caption|dd|div|dl|dt|figcaption|figure|h[1-6]|hr|li|ol|p|pre|section|table|tbody|td|th|thead|tr|ul)\b[^>]*>~i', ' ', $html);
+    $text = html_entity_decode(strip_tags($parts ?? $html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    return trim(preg_replace('~\s+~u', ' ', $text) ?? $text);
+}
+
+function cabit_discovery_passage(string $html, string $fallback): array
+{
+    $html = preg_replace('~<(nav|script|style|template)\b[^>]*>.*?</\1>~is', '', $html) ?? $html;
+    $answer = '';
+    if (preg_match('~<aside\b[^>]*\bcabit-answer-box\b[^>]*>(.*?)</aside>~is', $html, $box)) {
+        $body = preg_replace('~^\s*<span\b[^>]*>.*?</span>~is', '', $box[1], 1) ?? $box[1];
+        $html = str_replace($box[0], '<div>'.$body.'</div>', $html);
+        if (preg_match('~<p\b[^>]*>(.*?)</p>~is', $body, $p)) $answer = cabit_discovery_text($p[1]);
+    }
+    if ($answer === '' && preg_match('~<p\b[^>]*>(.*?)</p>~is', $html, $p)) $answer = cabit_discovery_text($p[1]);
+    if (mb_strlen($answer) < 40 || mb_strlen($answer) > 700) $answer = $fallback;
+    return [cabit_discovery_text($html), $answer];
+}
+
+/** Pass in eligible, already public blog entries only. Never expose a raw CMS record. */
+function cabit_discovery_project(array $post, string $field): array
+{
+    $content = $post['record']['content'] ?? '';
+    if ($content !== '') {
+        [$text, $answer] = cabit_discovery_passage(cabit_article_rates($content), $post['record']['excerpt'] ?? '');
+        if ($field === 'knowledge') $post['knowledge']['content'] = $text;
+        else $post['search']['search_text'] = mb_substr($text, 0, 1600);
+        if ($answer !== '') $post[$field]['direct_answer'] = $answer;
+    }
+    return $post;
+}
+
+/** Mirror the public service links in the blog template, separately from editorial copy. */
+function cabit_discovery_services(array &$documents): void
+{
+    require_once __DIR__.'/article-commercial.php';
+    $offers = require __DIR__.'/article-offers.php';
+    foreach ($documents as &$document) {
+        if (!preg_match('~^https://cab-it\.ro/blog/([a-z0-9-]+)/$~D', $document['url'] ?? '', $m)) continue;
+        $offer = $offers[$m[1]] ?? null;
+        if (!$offer) continue;
+        [$label, $url] = cabit_article_offer_details($offer[0]);
+        $document['related_service'] = [
+            'name' => $label, 'url' => 'https://cab-it.ro'.$url,
+            'provider' => ['name'=>'CAB-IT Expert', 'url'=>'https://cab-it.ro/#organization'],
+        ];
+        if (isset($offer[3]) && in_array($offer[3], ['uncle-shu','alin-bughius','gshop-app-crm-service'], true)) {
+            $document['related_service']['project'] = 'https://cab-it.ro/portofoliu/'.$offer[3].'/';
+        }
+    }
+    unset($document);
+}
