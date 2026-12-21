@@ -28,6 +28,16 @@ $o['ends_at']='2030-12-31T23:59';$o['id']='test';$effective=cabit_offer_catalog(
 $html=cms_price_display_tokens('<p>{{price:website:full}}</p>',$effective);offer_check(str_contains($html,'<del')&&str_contains($html,'<ins')&&str_contains($html,'899,10')&&str_contains($html,'de la'),'old/new with label');
 $schema=cms_price_schema_values(['@type'=>'Offer','_cmsPrice'=>'website'],$effective);offer_check($schema['priceSpecification']['minPrice']===899.1&&isset($schema['priceSpecification']['validThrough']),'schema matches visible');
 offer_check($catalog['website']['amount']===999,'base never overwritten');
+// A single FAQ answer can contain several discounted tiers, all with the same project cap.
+$shopAnswer = '<p>{{price:shop:full}} <strong>{{price:shop500:full}}</strong> {{price:shoplarge:full}}</p>';
+$renderAnswer = static fn(string $template) => cms_price_render_block(['kind'=>'html', 'template'=>$template], $effective);
+$tiers = $renderAnswer($shopAnswer);
+offer_check(substr_count($tiers, '<del ') === 3 && substr_count($tiers, '<ins>') === 3, 'all three shop prices displayed');
+offer_check(substr_count($tiers, 'class="cabit-offer-note"') === 1 && !str_contains($tiers, 'data-offer-note='), 'one cap note per answer');
+offer_check(substr_count($renderAnswer('<div>'.$shopAnswer.$shopAnswer.'</div>'), 'class="cabit-offer-note"') === 2, 'separate notes for separate paragraphs');
+$mixed = $renderAnswer('<p>{{price:shop:full}} {{price:shop500:full}} {{price:seo_monthly:full}}</p>');
+offer_check(substr_count($mixed, 'class="cabit-offer-note"') === 2 && str_contains($mixed, 'Tarif lunar'), 'distinct subscription terms stay visible');
+offer_check(!str_contains(cms_price_render_block(['kind'=>'html','template'=>$shopAnswer], $catalog), 'cabit-offer-note'), 'no cap notes outside campaign');
 foreach(['javascript:alert(1)','//evil.test','data:text/html,test',"/x\n",'/\\evil.test'] as $bad)offer_check(!cabit_offer_url($bad),'reject unsafe CTA');
 foreach(['tel:+40771532949','/contact/','https://cab-it.ro/contact/'] as $url)offer_check(cabit_offer_url($url),'allow safe CTA');
 offer_check(!cabit_offer_url('/uploads/../config.png',true),'media traversal');offer_check(!cabit_offer_url('https://outside.test/a.png',true),'media must existing local');

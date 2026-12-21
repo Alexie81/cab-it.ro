@@ -88,7 +88,16 @@ function cms_price_render_block(array $block,array $catalog): string
         libxml_clear_errors();libxml_use_internal_errors($previous);$xpath=new DOMXPath($dom);
         foreach($xpath->query('//*[@data-offer-note]') as $amount){
             $container=$amount->parentNode;while($container->parentNode&&$container->parentNode instanceof DOMElement&&$container->parentNode->getAttribute('id')!=='offer-render-root'&&!in_array(strtolower($container->nodeName),['p','h3','div'],true))$container=$container->parentNode;
-            $note=$dom->createElement('small');$note->setAttribute('class','cabit-offer-note');$note->appendChild($dom->createTextNode($amount->getAttribute('data-offer-note')));$container->appendChild($note);$amount->removeAttribute('data-offer-note');
+            $text = $amount->getAttribute('data-offer-note');
+            $amount->removeAttribute('data-offer-note');
+            // Share identical conditions only within the same paragraph or price block.
+            foreach ($xpath->query('./small[@class="cabit-offer-note"]', $container) as $existing) {
+                if ($existing->textContent === $text) continue 2;
+            }
+            $note = $dom->createElement('small');
+            $note->setAttribute('class', 'cabit-offer-note');
+            $note->appendChild($dom->createTextNode($text));
+            $container->appendChild($note);
         }
         $html='';foreach($dom->getElementById('offer-render-root')->childNodes as $child)$html.=$dom->saveHTML($child);
     }
