@@ -7,6 +7,8 @@ body.cabit-page-article.cabit-inner-page main > article > .cabit-content-section
 }
 
 body.cabit-page-article .cabit-article-contact:is(.cabit-project, .cabit-project-end) {
+  position: relative;
+  z-index: 1;
   background: radial-gradient(ellipse at 108% 140%, #315c4d, transparent 62%),
               linear-gradient(110deg, #163f3d, #092c2a 64%);
   gap: 18px clamp(28px, 5vw, 70px);

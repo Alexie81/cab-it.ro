@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/decision-guides.php';
 
 /** Public quote links use the same service keys as the pricing page. */
 function cabit_quote_url(string $service): string
@@ -41,5 +42,5 @@ function cabit_quote_links(string $html, string $path): string
         $main = str_replace('href="/contact/#formular">Cere o ofertă pentru restaurant', 'href="'.cabit_quote_url('restaurant').'">Cere o ofertă pentru restaurant', $main);
         $main = str_replace(['href="/contact/#formular"', 'href="/contact/?serviciu='.$key.'"'], 'href="'.cabit_quote_url($key).'"', $main);
     }
-    return substr_replace($html, $main, $start, $end - $start);
+    return cabit_decision_guides(substr_replace($html, $main, $start, $end - $start), $path);
 }

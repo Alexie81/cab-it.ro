@@ -87,5 +87,5 @@ function cabit_article_commercial(string $html): string
     } else {
         $html = preg_replace_callback('~<section class="cabit-article-contact" id="contact-articol"[^>]*>.*?</section>~s', static fn() => $final, $html, 1) ?? $html;
     }
-    return str_replace('</head>', '<link rel="stylesheet" href="/assets/css/article-commercial.css?v=20261221-1"></head>', $html);
+    return str_replace('</head>', '<link rel="stylesheet" href="/assets/css/article-commercial.css?v=20261221-2"></head>', $html);
 }

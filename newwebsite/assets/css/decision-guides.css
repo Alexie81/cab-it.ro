@@ -1,0 +1,47 @@
+main .cabit-decision-guides {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 5vw, 72px);
+  width: min(1160px, calc(100% - 72px));
+  margin: clamp(26px, 4vw, 48px) auto;
+  padding: clamp(22px, 3vw, 40px);
+  border: 1px solid #d5e8e4;
+  border-radius: 22px;
+  background: #f3faf8;
+  text-align: left;
+}
+main .cabit-decision-guides h2 {
+  margin: 0;
+  scroll-margin-top: 195px;
+  color: #123534;
+  font-size: clamp(23px, 2.3vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+main .cabit-decision-guides a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 12px 0;
+  gap: 16px;
+  color: #005f55;
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+main .cabit-decision-guides a + a { border-top: 1px solid #cfe2de; }
+main .cabit-decision-guides a span { font-size: 22px; }
+main .cabit-decision-guides a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main .cabit-decision-guides a:focus-visible { outline: 2px solid #00665c; outline-offset: 3px; }
+@media (max-width: 760px) {
+  main .cabit-decision-guides {
+    width: calc(100% - 36px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 22px 18px 12px;
+  }
+}

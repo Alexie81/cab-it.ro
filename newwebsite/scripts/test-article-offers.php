@@ -44,4 +44,7 @@ $service = cabit_quote_links($page, '/servicii/seo/');
 checkOffer(str_starts_with($service, $nav) && str_contains($service, 'https://example.com/contact/'), 'Non-offer link was replaced');
 checkOffer(substr_count($service, cabit_quote_url('seo')) === 1, 'Missing SEO quote');
 checkOffer(cabit_quote_links($page, '/preturi/') === $page, 'Unrelated page changed');
+$withGuides = cabit_quote_links(str_replace('</main>', '<section class="seo-final seo-wrap"></section></main>', $page), '/servicii/seo/');
+checkOffer(substr_count($withGuides, 'href="/blog/') === 2, 'Missing SEO guides');
+checkOffer(cabit_quote_links($withGuides, '/servicii/seo/') === $withGuides, 'Repeated service links');
 echo count($catalog)." article topics, legacy/current templates and service links OK\n";
