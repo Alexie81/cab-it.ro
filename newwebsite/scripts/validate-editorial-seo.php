@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../cabit-cms/bootstrap.php';
+require_once __DIR__.'/../cabit-cms/news.php';
+require_once __DIR__.'/../cabit-cms/article-public-view.php';
+
+function seo_check(bool $pass, string $test): void
+{
+    if (!$pass) throw new RuntimeException($test);
+    echo "PASS $test\n";
+}
+$published = '2026-12-21T12:15:00+02:00';
+$early = '2026-12-10T12:10:00+02:00';
+$later = '2026-12-21T11:00:00+00:00';
+$record = ['slug'=>'test-seo', 'date_published'=>$published, 'updated_at'=>$early, 'content'=>'<p>Text editorial.</p>',
+    'cover_image'=>'', 'title'=>'Test editorial', 'seo_title'=>'Test editorial', 'excerpt'=>'Test', 'meta_description'=>'Test',
+    'seo_metadata'=>json_encode(['kind'=>'news','author'=>['name'=>'Redacția CAB-IT Expert']])];
+$post = cms_editorial_updated_post(['slug'=>'test-seo','search'=>['url'=>'https://cab-it.ro/stiri/test-seo/'],'knowledge'=>[]],$record,'stiri');
+seo_check($post['record']['updated_at']===$early && $post['knowledge']['updated']===$published && str_contains($post['sitemap'],$published),'new writer preserves history and projects public dates');
+$post['sitemap']=str_replace($published,$early,$post['sitemap']);
+$post['knowledge']['updated']=$early;
+$projected=cabit_public_post($post);
+seo_check(cabit_public_post($projected)===$projected && str_contains($projected['sitemap'],$published) && $projected['knowledge']['updated']===$published,'legacy publication and knowledge dates');
+seo_check(cabit_public_revision($published,$later)===$later && cabit_public_revision($published,'2026-12-21T12:12:00+02:00')===$published,'same day and timezone boundaries');
+seo_check(!cabit_editorial_visible($post,strtotime($published)-1) && cabit_editorial_visible($post,strtotime($published)),'publication boundary unchanged');
+seo_check(cabit_collective_author('Redactia CAB-IT Expert') && cabit_collective_author('Echipa CAB-IT Expert') && !cabit_collective_author('Alexie Popescu'),'team and named authors');
+$html=cms_article_page($record);
+seo_check(str_contains($html,'"author":{"@type":"Organization"') && !str_contains($html,'actualizat la') && !str_contains($html,$early),'team and initial publication markup');
+$old='<head><meta property="article:published_time" content="'.$published.'"><meta property="article:modified_time" content="'.$early.'"><script>{"dateModified":"'.$early.'"}</script></head><p class="cabit-article-date">Publicat la <time>21</time> · actualizat la <time>10</time></p><code>'.$early.'</code>';
+$corrected=cabit_compiled_dates($old);
+seo_check(substr_count($corrected,$published)===3 && substr_count($corrected,$early)===1 && !str_contains($corrected,'actualizat la') && cabit_compiled_dates($corrected)===$corrected,'archived HTML preserves article body');
+$article= str_replace($early,$later,$old);
+seo_check(cabit_compiled_dates($article)===$article,'retain real revisions');
+seo_check(cabit_news_listing_url(['q'=>'','topic'=>'','page'=>1])==='/stiri/' && cabit_news_listing_url(['page'=>2])==='/stiri/?page=2' && cabit_news_listing_url(['q'=>'0','topic'=>'AI & SEO','page'=>3])==='/stiri/?q=0&topic=AI%20%26%20SEO&page=3','clean pagination preserves active filters');
+seo_check(cabit_editorial_excerpt('Cum alegi un serviciu pentru companie',18)==='Cum alegi un','automatic descriptions stop at word boundaries');
+$roundtrip=cms_sanitize_html('<aside id="raspuns-rapid" class="cabit-answer-box" onclick="alert(1)">Răspuns</aside><table><caption>Titlu</caption></table>');
+seo_check(str_contains($roundtrip,'<aside id="raspuns-rapid"') && str_contains($roundtrip,'<caption>Titlu</caption>') && !str_contains($roundtrip,'onclick'),'preserve semantic elements and strip events');

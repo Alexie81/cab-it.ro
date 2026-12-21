@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/editorial-seo.php';
 
 require_once __DIR__ . '/blog-chronology.php';
 require_once __DIR__ . '/content-pins.php';
@@ -33,7 +34,7 @@ function cabit_editorial_posts(?int $at = null, string $directory = CABIT_EDITOR
                 $effective=cabit_article_category_cover($post['record']);
                 $post['search']['image']=$effective['cover_image']??'';
             }
-            $published[$post['slug']] = $post;
+            $published[$post['slug']] = cabit_public_post($post);
         }
     }
     uasort($published, static fn(array $a, array $b): int => (int)$b['publish_at'] <=> (int)$a['publish_at']);

@@ -38,7 +38,7 @@ function cms_news_posts(?int $now=null,string $directory=CABIT_NEWS_DIR): array
     foreach(cabit_editorial_schedule($directory) as $post){
         if(!cabit_editorial_visible($post,$now))continue;
         if(isset($post['record'])){$effective=cabit_article_category_cover($post['record'],cms_news_db());$post['search']['image']=$effective['cover_image']??'';}
-        $out[$post['slug']]=$post;
+        $out[$post['slug']]=cabit_public_post($post);
     }
     uasort($out,static fn($a,$b)=>$b['publish_at']<=>$a['publish_at']);return $out;
 }

@@ -95,9 +95,9 @@ function cms_writer_normalize(array $input,?array $old=null,?int $now=null): arr
     $cover=$text('cover_image',1000);
     if($cover!==''&&!preg_match('~^(?:/(?!/)|https://)[^\s<>"\x00-\x1f]+$~D',$cover))throw new InvalidArgumentException('Imaginea trebuie încărcată sau să aibă o adresă HTTPS validă.');
     $record=array_replace($old??[],['id'=>$old['id']??0,'slug'=>$slug,'title'=>$title,'content'=>$content,
-        'seo_title'=>$autoTitle?mb_substr($title,0,60):$text('seo_title',100),
-        'meta_description'=>$autoDescription?mb_substr($plain?:$title,0,160):$text('meta_description',300),
-        'excerpt'=>$text('excerpt',500)?:mb_substr($plain,0,220),'cover_image'=>$cover,
+        'seo_title'=>$autoTitle?cabit_editorial_excerpt($title,60):$text('seo_title',100),
+        'meta_description'=>$autoDescription?cabit_editorial_excerpt($plain?:$title,160):$text('meta_description',300),
+        'excerpt'=>$text('excerpt',500)?:cabit_editorial_excerpt($plain,220),'cover_image'=>$cover,
         'date_published'=>$date->format('c'),'created_at'=>$old['created_at']??date('c',$now),'updated_at'=>date('c',$now),
         'seo_metadata'=>json_encode($meta,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),'state'=>$state,
         'indexable'=>($input['indexable']??true)===true,'ai_visible'=>($input['ai_visible']??true)===true]);
@@ -127,7 +127,7 @@ function cms_writer_save(PDO $db,array $input,string $directory=CABIT_EDITORIAL_
         $post=cms_editorial_updated_post($post,$effective,$namespace);$post['record']=$record;
         $post['state']=$record['state'];$post['indexable']=$record['indexable'];$post['ai_visible']=$record['ai_visible'];
         foreach(['search','knowledge'] as $field){$post[$field]['cluster']=$meta['cluster'];$post[$field]['keywords']=array_merge([$meta['primary_keyword']],$meta['secondary_keywords']);$post[$field]['queries']=$post[$field]['queries']??[];}
-        $post['search']['image_alt']=$meta['image_alt'];[$post['search']['image_width'],$post['search']['image_height']]=cms_article_image_dimensions($record);
+        $post['search']['image_alt']=$meta['image_alt'];[$post['search']['image_width'],$post['search']['image_height']]=cms_article_image_dimensions($effective);
         if($index===null)$schedule[]=$post;else $schedule[$index]=$post;
         $html=cms_article_page($effective);
         if(!$record['indexable'])$html=str_replace('content="index, follow, max-snippet:-1, max-image-preview:large"','content="noindex, follow"',$html);

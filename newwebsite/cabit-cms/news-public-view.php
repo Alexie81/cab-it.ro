@@ -6,10 +6,14 @@ $policy=$path==='/stiri/politica-editoriala/';$q=is_string($_GET['q']??null)?mb_
 $library=cms_article_library(cms_news_db(),array_values($posts));$list=cms_articles_list($library,['q'=>$q,'topic'=>$topic,'status'=>'published','page'=>$_GET['page']??1,'per_page'=>10,'sort'=>$q!==''?'relevance':'newest','public_pin'=>cms_public_pin('news')]);
 $canonical='https://cab-it.ro'.$path.(!$policy&&$list['page']>1?'?page='.$list['page']:'');
 $title=$policy?'Politica editorială | CAB-IT Expert':'Știri despre tehnologie, AI și marketing | CAB-IT Expert';$description=$policy?'Cum publicăm știrile CAB-IT Expert: autori, surse, actualizări și corecturi.':'Știri și actualizări despre inteligență artificială, Google, SEO, tehnologie și afaceri online. Context, surse și explicații de la CAB-IT Expert.';
+if (!$policy && $list['page'] > 1) {
+    $title = str_replace(' | CAB-IT Expert', ' · Pagina '.$list['page'].' | CAB-IT Expert', $title);
+    $description .= ' Pagina '.$list['page'].'.';
+}
 $shareImage='https://cab-it.ro/assets/img/brand/cab-it-expert-preview-v1.jpg';
 $schema=['@context'=>'https://schema.org','@type'=>'CollectionPage','name'=>$policy?'Politica editorială':'Știri CAB-IT Expert','url'=>$canonical,'inLanguage'=>'ro-RO','image'=>$shareImage,'publisher'=>['@type'=>'Organization','name'=>'CAB-IT Expert','url'=>'https://cab-it.ro/']];
 if(!$policy)$schema['mainEntity']=['@type'=>'ItemList','itemListElement'=>array_map(static fn($r,$i)=>['@type'=>'ListItem','position'=>$i+1,'url'=>'https://cab-it.ro/stiri/'.$r['slug'].'/','name'=>$r['title']],$list['rows'],array_keys($list['rows']))];
-$url=static fn($changes)=>'/stiri/?'.http_build_query(array_merge(['q'=>$q,'topic'=>$topic,'page'=>$list['page']],$changes));
+$url=static fn($changes)=>cabit_news_listing_url(array_merge(['q'=>$q,'topic'=>$topic,'page'=>$list['page']],$changes));
 $newsIcon=static function(string $name):string{
     $paths=['search'=>'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>','arrow'=>'<path d="m9 5 7 7-7 7"/>','book'=>'<path d="M12 5v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2V4Z"/>','filter'=>'<path d="M4 7h16M7 12h10M10 17h4"/>','calendar'=>'<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>'];
     return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'.($paths[$name]??$paths['arrow']).'</svg>';

@@ -43,7 +43,7 @@ function cms_editorial_updated_post(array $post,array $record,string $namespace=
     $post['sitemap']='  <url><loc>'.$xml($url).'</loc><lastmod>'.$xml($record['updated_at']).'</lastmod></url>';
     $post['llms']='- ['.str_replace(["\n",']'],[' ',''],$record['title']).']('.$url.'): '.str_replace(["\n","\r"],' ',$record['meta_description']);
     unset($record['editorial_slug'],$record['editorial_revision']);$post['record']=$record;
-    return $post;
+    return cabit_public_post($post);
 }
 
 function cms_editorial_replace(string $path,string $value): void
