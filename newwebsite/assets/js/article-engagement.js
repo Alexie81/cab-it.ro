@@ -11,12 +11,13 @@
     fetch(endpoint,{method:'POST',keepalive:true,credentials:'same-origin',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,slug:target,kind:targetKind,id})}).then(response=>{
       if(!['intro_quote','final_quote'].includes(event)||response.headers.get('X-Cabit-Measurement')!=='recorded')return;
       if(!allowed()||window.__cabitAnalyticsConsent!==true||typeof window.gtag!=='function')return;
-      window.gtag('event','article_quote_click',{placement:event==='intro_quote'?'intro':'final',page_location:location.origin+location.pathname,page_referrer:''});
+      window.gtag('event','article_quote_click',{send_to:'G-QPKXFL2GW9',placement:event==='intro_quote'?'intro':'final',page_location:location.origin+location.pathname,page_referrer:''});
     }).catch(()=>{});
   }
   const companyNumber=value=>['40771532949','40764198917','40762093915'].includes(value.replace(/\D/g,'').replace(/^00/,'').replace(/^0(?=7\d{8}$)/,'40'));
   let lastAction='',lastTime=0;
   function action(event){
+    if(!allowed())return;
     const now=Date.now();
     if(event===lastAction&&now-lastTime<700)return;
     lastAction=event; lastTime=now; report(event);
