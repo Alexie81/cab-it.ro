@@ -24,7 +24,7 @@ function cabit_case_observations(): array
             'method' => 'Am numărat elementele product-detail și legăturile tel: și wa.me din HTML-ul paginii de meniu. Același preparat poate apărea în mai multe secțiuni.',
             'test' => 'Alege un preparat pe telefon, verifică prețul și deschide opțiunea de contact. Separat, cronometrează de la aprobarea unui preț nou până la afișarea lui în meniul deschis de pe alt telefon.',
             'metric' => 'Compară timpul median pentru modificări similare. Pentru rezervări, numără separat apăsările, conversațiile primite și mesele confirmate de restaurant.',
-            'service' => 'creare-site-web', 'action' => 'Estimează bugetul site-ului',
+            'service' => 'creare-site-web', 'action' => 'Vezi oferta pentru un site',
         ],
         'auto-la-domiciliu' => [
             'name' => 'Auto La Domiciliu', 'title' => 'Poate șoferul să confirme o deplasare?',
@@ -52,14 +52,9 @@ function cabit_service_evidence(): array
 {
     return [
         'creare-site-web' => [
-            'title' => 'Creare site web pentru firme | Estimare de preț | CAB-IT',
-            'anchor' => 'buget-site', 'label' => 'Estimator de buget', 'heading' => 'Cât costă un site în primul an?',
-            'answer' => 'Pentru un site de prezentare de până la 5 pagini, pornește de la pachetul de bază. Adaugă doar costurile suplimentare confirmate pentru proiect și separă reînnoirile de investiția inițială.',
-            'steps' => [
-                'La lansare' => 'Stabilește cine scrie textele, câte limbi sunt necesare și dacă rezervările se confirmă manual sau direct în calendar.',
-                'După lansare' => 'Notează când expiră domeniul, găzduirea și licențele. Dacă primul an este inclus, treci costul abia la reînnoire.',
-            ],
-            'case' => 'uncle-shu', 'link' => 'Vezi meniul administrabil Uncle Shu', 'cta' => 'Cere devizul pentru site',
+            'anchor' => 'oferta', 'summary' => 'Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.',
+            'answer' => 'Un site de prezentare explică serviciile firmei și permite trimiterea unei cereri. Pentru funcții precum rezervări, conturi de client sau integrări, stabilim separat ce trebuie dezvoltat.',
+            'resource' => '/servicii/creare-site-web/#proces',
         ],
         'creare-magazin-online' => [
             'anchor' => 'buget-magazin', 'label' => 'Alegerea pachetului', 'heading' => 'Cât costă lansarea magazinului?',

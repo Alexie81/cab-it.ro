@@ -17,7 +17,7 @@ function cms_project_case_evidence(string $slug): ?array
             'image' => '/assets/img/case-studies/uncle-shu-15-panou-administrare.webp',
             'alt' => 'Panoul Uncle Shu pentru administrarea meniului, galeriei și datelor restaurantului',
             'caption' => 'Captură din panoul realizat pentru Uncle Shu. Galeria de mai jos arată meniul, contactul și celelalte ecrane. Nu atribuim proiectului o creștere a rezervărilor sau vânzărilor fără măsurători validate.',
-            'service' => ['/servicii/creare-site-web/#website-restaurant', 'Vezi ce include un website de restaurant și cum stabilim costul'],
+            'service' => ['/servicii/creare-site-web/#oferta', 'Vezi ce include un site de prezentare și cum stabilim costul'],
             'contact' => 'Discută un website pentru restaurant',
         ],
         'gshop-app-crm-service' => [

@@ -10,13 +10,6 @@ function cabit_decision_fields(string $id): string
             .'" placeholder="0" autocomplete="off"></label>';
     };
     return match ($id) {
-        'buget-site' => '<fieldset><legend>Ce vrei să includă oferta?</legend>'
-            .'<label><input type="checkbox" name="copy"> Texte pentru pagini</label>'
-            .'<label><input type="checkbox" name="language"> Versiune în altă limbă</label>'
-            .'<label><input type="checkbox" name="calendar"> Rezervări online</label></fieldset>'
-            .'<div class="ds-fields">'.$number('extra','Opțiuni cotate (lei)').$number('first','Alte costuri anul 1 (lei)')
-            .$number('renew','Reînnoiri anul 2 (lei)').'</div>'
-            .'<small>Bifele se transferă în cererea de ofertă. Trece suma pentru opțiuni doar dacă ai deja o estimare. Lasă necompletate costurile necunoscute.</small>',
         'buget-magazin' => '<label class="ds-field">Câte produse vei publica?<select name="package">'
             .'<option value="shop">Până la 100 de produse</option><option value="shop500">101–500 de produse</option>'
             .'<option value="shoplarge">Peste 500 de produse</option></select></label>'
@@ -87,7 +80,7 @@ function cabit_decision_page(string $html, string $path, string $key): string
 
     $service = $parts[1] === 'servicii';
     $item = ($service ? cabit_service_evidence() : cabit_case_observations())[$parts[2]] ?? null;
-    if (!$item) return $html;
+    if (!$item || ($service && $parts[2] === 'creare-site-web')) return $html;
     $block = $service ? cabit_decision_markup($item, $key) : cabit_case_markup($item);
     $reading = '';
     foreach (cabit_decision_reading()[$parts[2]] ?? [] as $slug => $label) {

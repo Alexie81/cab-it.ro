@@ -41,7 +41,6 @@ function cabit_quote_links(string $html, string $path): string
     if (str_starts_with($path, '/portofoliu/')) {
         $main = str_replace('href="/contact/">Vreau un proiect similar', 'href="'.cabit_quote_url($key).'">Vreau un proiect similar', $main);
     } else {
-        $main = str_replace('href="/contact/#formular">Cere o ofertă pentru restaurant', 'href="'.cabit_quote_url('restaurant').'">Cere o ofertă pentru restaurant', $main);
         $main = str_replace(['href="/contact/#formular"', 'href="/contact/?serviciu='.$key.'"'], 'href="'.cabit_quote_url($key).'"', $main);
     }
     $html = cabit_decision_guides(substr_replace($html, $main, $start, $end - $start), $path);

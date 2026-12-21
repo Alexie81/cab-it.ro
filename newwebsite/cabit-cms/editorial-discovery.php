@@ -67,6 +67,12 @@ function cabit_discovery_services(array &$documents): void
             $item = ($isService ? $services : $cases)[$route[2]] ?? null;
             if (!$item) continue;
             $document['updated'] = cabit_decision_revision((string) parse_url($document['url'], PHP_URL_PATH), (string) ($document['updated'] ?? ''));
+            // The static discovery export can predate the removal of the restaurant offer.
+            if ($isService && $route[2] === 'creare-site-web') {
+                $document['summary'] = $item['summary'];
+                $text = (string)($document['content'] ?? '');
+                $document['content'] = preg_replace('~Un meniu pe care îl poți actualiza\..*?(?=Catalogul, coșul și checkout-ul)~su', '', $text) ?? $text;
+            }
             $answer = $isService ? $item['answer'] : $item['finding'].' '.$item['method'];
             $document['direct_answer'] = $answer;
             if (!str_contains((string)($document['content'] ?? ''), $answer)) {

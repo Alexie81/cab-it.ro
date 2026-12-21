@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/service-evidence.php';
 
 /** Specific buying questions for each service. URLs are independent of article order. */
 function cabit_decision_guides(string $html, string $path): string
@@ -57,7 +58,13 @@ function cabit_decision_guides(string $html, string $path): string
 
     [$heading, $first, $second] = $services[$path];
     $links = '';
-    foreach ([$first, $second] as [$slug, $title]) {
+    $guides = [$first, $second];
+    if ($path === '/servicii/creare-site-web/') {
+        foreach (cabit_decision_reading()['creare-site-web'] as $slug => $label) {
+            $guides[] = [$slug, $label];
+        }
+    }
+    foreach ($guides as [$slug, $title]) {
         if (str_contains($html, 'href="/blog/'.$slug.'/"')) continue;
         $links .= '<a href="/blog/'.$slug.'/">'.$title.'<span aria-hidden="true">→</span></a>';
     }

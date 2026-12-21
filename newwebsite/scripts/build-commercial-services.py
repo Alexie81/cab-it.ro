@@ -1,4 +1,4 @@
-"""Regenerate the three commercial content extensions without replacing their site shell.
+"""Regenerate commercial service metadata and optional content extensions without replacing their site shell.
 
 Run after any service-page builder. Source is cabit-cms/data/commercial-services-2026-12-06.
 Only marked content, metadata and its own schema nodes are replaced. Base prices are untouched.
@@ -12,9 +12,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'cabit-cms/data/commercial-services-2026-12-06'
 CONFIG = {
-    'creare-site-web': ('website-restaurant', 'Website pentru restaurante cu meniu administrabil',
-        'Creare site web pentru firme din România | CAB-IT',
-        'Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.'),
+    'creare-site-web': (None, None, 'Creare site web pentru firme din România | CAB-IT',
+        'Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.'),
     'integrari-digitale': ('crm-service', 'CRM și automatizări pentru service-uri',
         'Automatizări și CRM pentru service-uri, AI și integrări | CAB-IT',
         'Automatizări și CRM pentru service-uri: fișe, devize, roluri și integrări. Vezi G-Shop App, etapele unui pilot și cum stabilim costul la CAB-IT.'),
@@ -33,6 +32,7 @@ def transform_graph(graph, slug):
     for node in graph['@graph']:
         if node.get('@type') == 'Service': node['description'] = description
         if node.get('@type') == 'WebPage': node.update(name=title, description=description)
+    if not anchor: return graph
     graph['@graph'].append({'@type':'Service', '@id':focus_id, 'url':url+'#'+anchor, 'name':name,
         'serviceType':name, 'description':description, 'provider':{'@id':'https://cab-it.ro/#organization'},
         'areaServed':{'@type':'Country','name':'România'}, 'mainEntityOfPage':url})
@@ -40,19 +40,22 @@ def transform_graph(graph, slug):
 
 def transform(source, slug):
     anchor, name, title, description = CONFIG[slug]
-    block = (SOURCE / (slug + '.html')).read_text(encoding='utf-8').strip()
-    marked = START + '\n' + block + '\n' + END
-    if START in source:
-        source, n = re.subn(re.escape(START)+r'.*?'+re.escape(END), lambda _: marked, source, flags=re.S)
+    if not anchor:
+        source = re.sub(re.escape(START)+r'.*?'+re.escape(END)+r'\n?', '', source, flags=re.S)
     else:
-        # A buyer sees the concrete offer immediately after the existing introductory hero.
-        source, n = re.subn(r'(<main\b[^>]*>.*?</section>)', lambda m:m[1]+'\n'+marked, source, count=1, flags=re.S)
-    if n != 1: raise ValueError('Expected exactly one content insertion for '+slug)
+        block = (SOURCE / (slug + '.html')).read_text(encoding='utf-8').strip()
+        marked = START + '\n' + block + '\n' + END
+        if START in source:
+            source, n = re.subn(re.escape(START)+r'.*?'+re.escape(END), lambda _: marked, source, flags=re.S)
+        else:
+            # A buyer sees the concrete offer immediately after the existing introductory hero.
+            source, n = re.subn(r'(<main\b[^>]*>.*?</section>)', lambda m:m[1]+'\n'+marked, source, count=1, flags=re.S)
+        if n != 1: raise ValueError('Expected exactly one content insertion for '+slug)
     source = re.sub(r'<title>.*?</title>', '<title>'+html.escape(title)+'</title>', source, count=1)
     for key, value in [('description', description), ('og:title', title), ('og:description', description), ('twitter:title', title), ('twitter:description', description)]:
         source = re.sub(r'(<meta (?:name|property)="'+re.escape(key)+r'" content=")[^"]*(">)', lambda m:m[1]+html.escape(value,quote=True)+m[2], source, count=1)
     source = re.sub(r'<link rel="stylesheet" href="/assets/css/commercial-focus.css[^"\n]*">', '', source)
-    source = source.replace('</head>', '<link rel="stylesheet" href="/assets/css/commercial-focus.css?v=20261206-1"></head>')
+    if anchor: source = source.replace('</head>', '<link rel="stylesheet" href="/assets/css/commercial-focus.css?v=20261206-1"></head>')
     source = re.sub(r'/assets/js/seo-service\.js(?:\?[^"\s]*)?', '/assets/js/seo-service.js?v=20261206-2', source)
     schema_match = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
     graph = transform_graph(json.loads(schema_match[1]), slug)

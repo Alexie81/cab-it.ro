@@ -76,9 +76,6 @@ function cabit_article_commercial(string $html): string
     $link = cabit_article_offer_link($url, $label);
     if ($example !== '') $link = cabit_article_offer_link('/portofoliu/'.$offer[3].'/', $example);
     $decision = match ($slug) {
-        'website-pentru-servicii-cu-preturi-afisate-website-servicii-preturi-afisate',
-        'realizare-site-web-profesional-realizare-site-web-profesional',
-        'refacere-site-redesign-pret-seo-migrare' => ['/servicii/creare-site-web/#buget-site', 'Estimează bugetul site-ului'],
         'cat-costa-seo-in-romania-in-2026' => ['/servicii/seo/#raport-seo', 'Vezi raportul și bugetul SEO'],
         'seo-local-bucuresti-pret-strategie' => ['/servicii/seo-local/#plan-local', 'Compară sediile cu deplasările'],
         'administrare-google-ads-pret-ce-include' => ['/servicii/reclame-platite/#cost-cerere', 'Calculează costul pe cerere'],

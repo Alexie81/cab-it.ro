@@ -21,21 +21,29 @@ foreach (['servicii' => cabit_service_evidence(), 'portofoliu' => cabit_case_obs
             .'<section>Scope</section><a href="/contact/">Vreau un proiect similar</a></main></body>';
         $input = is_file($file) ? file_get_contents($file) : $fixture;
         $output = cabit_quote_links($input, $path);
-        checkDecision(substr_count($output, 'class="cabit-decision"') === 1, 'Missing block '.$path);
-        checkDecision(substr_count($output, '<h1') === 1 && strpos($output, 'class="cabit-decision"') > strpos($output, '</h1>'), 'Hero '.$path);
+        $website = $path === '/servicii/creare-site-web/';
+        if ($website) {
+            foreach (['buget-site', 'website-restaurant', 'Estimator de buget', 'Uncle Shu', 'data-estimator=', 'commercial-focus.css'] as $removed) {
+                checkDecision(!str_contains($output, $removed), 'Unexpected '.$removed);
+            }
+        } else {
+            checkDecision(substr_count($output, 'class="cabit-decision"') === 1, 'Missing block '.$path);
+            checkDecision(strpos($output, 'class="cabit-decision"') > strpos($output, '</h1>'), 'Hero '.$path);
+        }
+        checkDecision(substr_count($output, '<h1') === 1, 'Heading '.$path);
         checkDecision(cabit_quote_links($output, $path) === $output, 'Repeated injection '.$path);
         checkDecision(substr_count($input, '<!--cms-price:') === substr_count($output, '<!--cms-price:'), 'Prices '.$path);
         checkDecision(substr_count($input, 'application/ld+json') === substr_count($output, 'application/ld+json'), 'Schema '.$path);
         checkDecision(str_contains($output, 'id="'.($info['anchor'] ?? 'proba-publica').'"'), 'Fragment '.$path);
         if (isset($info['anchor'])) {
-            checkDecision(str_contains($output, cabit_evidence_url($info)), 'Source '.$path);
+            checkDecision(str_contains($output, $website ? 'id="proces"' : cabit_evidence_url($info)), 'Source '.$path);
             if (isset($info['title'])) checkDecision(str_contains($output, '<title>'.$info['title'].'</title>'), 'Title '.$path);
             $prices += substr_count($output, 'data-estimator=');
         }
         $links[$path] = $output;
     }
 }
-checkDecision(count($documents) === 12 && $prices === 5, 'Coverage');
+checkDecision(count($documents) === 12 && $prices === 4, 'Coverage');
 checkDecision(cabit_decision_revision('/servicii/', '2026-08-03') === '2026-08-03', 'Unrelated page date');
 checkDecision(cabit_decision_revision('/servicii/seo/', '2027-01-03') === '2027-01-03', 'Newer CMS revision');
 $reading = [];
@@ -65,4 +73,4 @@ foreach ($documents as $doc) {
         checkDecision(str_contains($links[$target['path']] ?? '', 'id="'.$target['fragment'].'"'), $url);
     }
 }
-echo "9 services, 3 case studies, 5 calculators and knowledge links OK\n";
+echo "9 services, 3 case studies, 4 calculators and knowledge links OK\n";

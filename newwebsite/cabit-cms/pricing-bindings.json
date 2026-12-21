@@ -213,12 +213,12 @@
       {
         "id": "p1",
         "kind": "html",
-        "template": "<meta name=\"description\" content=\"Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.\">"
+        "template": "<meta name=\"description\" content=\"Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.\">"
       },
       {
         "id": "p2",
         "kind": "html",
-        "template": "<meta property=\"og:description\" content=\"Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.\">"
+        "template": "<meta property=\"og:description\" content=\"Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.\">"
       },
       {
         "id": "p3",
@@ -231,7 +231,7 @@
               "@id": "https://cab-it.ro/servicii/creare-site-web/#service",
               "name": "Creare site web pentru firme din România",
               "serviceType": "Creare site de prezentare și dezvoltare website custom",
-              "description": "Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.",
+              "description": "Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.",
               "url": "https://cab-it.ro/servicii/creare-site-web/",
               "provider": {
                 "@id": "https://cab-it.ro/#organization"
@@ -307,22 +307,6 @@
                   "description": "Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu. Serviciile online sunt disponibile la nivel național. Întâlniri online, la sediul nostru sau la client, cu programare. Primim clienți la Intrarea Humulești 6A, București."
                 }
               ]
-            },
-            {
-              "@type": "Service",
-              "@id": "https://cab-it.ro/servicii/creare-site-web/#commercial-service",
-              "url": "https://cab-it.ro/servicii/creare-site-web/#website-restaurant",
-              "name": "Website pentru restaurante cu meniu administrabil",
-              "serviceType": "Website pentru restaurante cu meniu administrabil",
-              "description": "Website pentru firma ta sau restaurant cu meniu administrabil. Vezi livrabilele, proiectul Uncle Shu și cum stabilim oferta. Sună echipa CAB-IT.",
-              "provider": {
-                "@id": "https://cab-it.ro/#organization"
-              },
-              "areaServed": {
-                "@type": "Country",
-                "name": "România"
-              },
-              "mainEntityOfPage": "https://cab-it.ro/servicii/creare-site-web/"
             }
           ]
         }

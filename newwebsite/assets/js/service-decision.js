@@ -40,7 +40,6 @@
     big.textContent = first;
     output.replaceChildren(big, document.createTextNode(rest));
   }
-  function optional(name) { return field(name).value !== ''; }
   let state = {};
   try { state = JSON.parse(document.getElementById('cabit-offers-state')?.textContent || '{}'); } catch { /* static fallback */ }
   let catalog = state.prices || {};
@@ -48,7 +47,7 @@
 
   function update() {
     const priceKey = {
-      'buget-site': 'website', 'buget-magazin': field('package')?.value,
+      'buget-magazin': field('package')?.value,
       'cost-cerere': 'ads', 'raport-seo': 'seo_monthly'
     }[id];
     // Both the expiry fallback and subsequent campaign updates replace visible price elements.
@@ -67,13 +66,7 @@
       result('Verifică valorile', 'Folosește numere în limitele indicate, fără valori negative. Procentele pot ajunge la 100%.');
       return;
     }
-    if (id === 'buget-site') {
-      const included = box.querySelector('input:checked') && !optional('extra') ? ' Opțiunile bifate sunt de cotat.' : '';
-      const renewal = optional('renew') ? money(value('renew')) : 'de confirmat';
-      result('De la ' + money(current + value('extra') + value('first')) + ' în primul an',
-        'Pachet ' + money(current) + ', suplimente introduse ' + money(value('extra') + value('first')) +
-        '. Reînnoiri în anul 2 — ' + renewal + '. Sume orientative ' + tax + '. Costurile necunoscute nu intră în total.' + included);
-    } else if (id === 'buget-magazin') {
+    if (id === 'buget-magazin') {
       result('De la ' + money(current + value('extra')), 'Pachet ' + money(current) + ' și costuri introduse ' +
         money(value('extra')) + '. Estimare ' + tax + ', înainte de costurile recurente.');
     } else if (id === 'cost-cerere') {
@@ -110,14 +103,11 @@
   update();
 
   // The URL contains public option codes only. No prices, margins, or free text.
-  if (id === 'buget-site' || id === 'buget-magazin') {
+  if (id === 'buget-magazin') {
     const link = box.parentElement.querySelector('.ds-quote');
     function syncPlan() {
-      const codes = id === 'buget-magazin' ? [field('package').value]
-        : ['copy', 'language', 'calendar'].filter(name => field(name).checked);
       const url = new URL(link.href);
-      if (codes.length) url.searchParams.set('pachet', codes.join('.'));
-      else url.searchParams.delete('pachet');
+      url.searchParams.set('pachet', field('package').value);
       link.href = url.href;
     }
     function syncShop() {
