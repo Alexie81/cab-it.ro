@@ -2,6 +2,23 @@
 declare(strict_types=1);
 require_once __DIR__.'/editorial-presentation.php';
 
+/** Reflect published revisions only. Preserve a newer baseline and ignore future schedule entries. */
+function cabit_discovery_version(string $version, array $posts): string
+{
+    $current = strtotime($version) ?: 0;
+    $now = time();
+    foreach ($posts as $post) {
+        $published = (int)($post['publish_at'] ?? 0);
+        if ($published > $now || in_array($post['state'] ?? '', ['draft','deleted'], true)) continue;
+        $edited = strtotime($post['record']['updated_at'] ?? $post['knowledge']['updated'] ?? '') ?: 0;
+        $stamp = max($published, $edited <= $now ? $edited : 0);
+        if ($stamp <= $current) continue;
+        $current = $stamp;
+        $version = (new DateTimeImmutable('@'.$stamp))->setTimezone(new DateTimeZone('Europe/Bucharest'))->format('c');
+    }
+    return $version;
+}
+
 /** Keep inline words intact and separate paragraphs, headings and cells in text exports. */
 function cabit_discovery_text(string $html): string
 {

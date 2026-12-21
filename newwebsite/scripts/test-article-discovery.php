@@ -24,4 +24,12 @@ $docs = json_decode($data,true,512,JSON_THROW_ON_ERROR)['documents'];
 discoveryCheck(count($docs)===1 && !str_contains($data,'SECRET') && $docs[0]['content']===$search['search_text']);
 discoveryCheck($docs[0]['related_service']['url']==='https://cab-it.ro/servicii/seo-local/#oferta');
 discoveryCheck(cabit_discovery_project(['knowledge'=>['content'=>'Legacy']], 'knowledge')['knowledge']['content']==='Legacy');
+$initial = '2024-01-01T10:00:00+02:00';
+$revision = '2024-02-01T10:00:00+02:00';
+$future = time() + 86400;
+discoveryCheck(cabit_discovery_version($initial, [
+    ['publish_at'=>strtotime($initial), 'record'=>['updated_at'=>$revision]],
+    ['publish_at'=>$future], ['publish_at'=>time()-1, 'state'=>'draft'],
+]) === $revision);
+discoveryCheck(cabit_discovery_version($revision, [['publish_at'=>strtotime($initial)]]) === $revision);
 echo "Discovery text, answer, public service, exclusion and legacy checks OK\n";
