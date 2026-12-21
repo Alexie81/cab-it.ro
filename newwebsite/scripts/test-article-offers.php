@@ -10,6 +10,9 @@ function checkOffer(bool $ok, string $reason): void
 
 $catalog = require __DIR__.'/../cabit-cms/article-offers.php';
 $guides = require __DIR__.'/../cabit-cms/article-topic-offers.php';
+$local = require __DIR__.'/../cabit-cms/article-local-offers.php';
+checkOffer(count($local) === 226 && !array_intersect_key($guides, $local), 'Unexpected overlap in guide topics');
+$guides += $local;
 foreach ($guides as $slug => $details) {
     checkOffer(($catalog[$slug] ?? null) === $details, "Shadowed guide for $slug");
     checkOffer(str_ends_with($details[1], '?') && trim($details[2]) !== '', "Incomplete offer for $slug");

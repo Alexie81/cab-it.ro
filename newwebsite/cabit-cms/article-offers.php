@@ -337,4 +337,5 @@ $offers = [
     ],
 ];
 
-return $offers + (require __DIR__.'/article-topic-offers.php');
+return $offers + (require __DIR__.'/article-topic-offers.php')
+    + (require __DIR__.'/article-local-offers.php');
