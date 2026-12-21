@@ -210,6 +210,12 @@ body.cabit-web-call-page .web-partner-copy li::before { content: "✓"; color: #
 body.cabit-web-call-page .web-partner-info { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 17px; color: #9aebe1; font-size: 13px; font-weight: 600; }
 body.cabit-web-call-page .web-partner-info:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* The desktop contact bar is centered and leaves the right corner free. */
+@media (min-width: 1021px) {
+  body.cabit-web-call-page .cabi-smart-button--desktop {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
 body.cabit-web-call-page .web-sticky-actions {
   width: min(calc(100% - 32px),430px);
   grid-template-columns: minmax(0,1fr) 148px;

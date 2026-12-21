@@ -44,5 +44,6 @@ function cabit_quote_links(string $html, string $path): string
         $main = str_replace(['href="/contact/#formular"', 'href="/contact/?serviciu='.$key.'"'], 'href="'.cabit_quote_url($key).'"', $main);
     }
     $html = cabit_decision_guides(substr_replace($html, $main, $start, $end - $start), $path);
+    $html = str_replace('creare-site-web-refinement.css?v=20261202-1', 'creare-site-web-refinement.css?v=20261221-1', $html);
     return cabit_decision_page($html, $path, $key);
 }
