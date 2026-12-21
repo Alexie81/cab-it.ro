@@ -203,10 +203,13 @@ DATA={
  'analiza-digitala':('Analiză digitală și audit website, GA4 și SEO | CAB-IT','Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.',ANALYSIS_FAQ,analysis),
 }
 selected = sys.argv[1:] or DATA
+outcome_script = '<script defer src="/assets/js/service-outcomes.js?v=20261221-2"></script>'
 for slug in selected:
  title,description,questions,build = DATA[slug]
  path=ROOT/'servicii'/slug/'index.html';source=path.read_text('utf8');url='https://cab-it.ro/servicii/'+slug+'/'
+ source=re.sub(r'<script defer src="/assets/js/service-outcomes.js\?v=[^"]+"></script>','',source)
  if slug == 'optimizare-conversii':
+  source=source.replace('</body>',outcome_script+'</body>')
   # The CMS owns price placeholders, schema and the seasonal shell.
   source=re.sub(r'<main\b.*?</main>',lambda _:build(source),source,count=1,flags=re.S)
   source=re.sub(r'<link rel="stylesheet" href="/assets/css/(?:service-outcomes|conversion-page)\.css[^"]*">','',source)
@@ -229,8 +232,7 @@ for slug in selected:
  source=source.replace('</head>','<link rel="stylesheet" href="/assets/css/service-outcomes.css?v=20261201-1"></head>')
  final='<section class="seo-final seo-wrap out-final"><div class="seo-final-copy"><span class="out-kicker">URMĂTORUL PAS</span><h2>Hai să vedem<br>ce putem îmbunătăți.</h2><p>Spune-ne ce vrei să obții și trimite adresa website-ului. Stabilim împreună primul pas.</p>'+actions('Cere o ofertă personalizată')+'</div><span class="seo-final-orb" aria-hidden="true"></span></section>'
  source=re.sub(r'<main\b.*?</main>','<main class="seo-page" id="continut">'+build()+final+'</main>',source,count=1,flags=re.S)
- source=re.sub(r'<script defer src="/assets/js/service-outcomes.js\?v=[^"]+"></script>','',source)
- source=source.replace('</body>','<script defer src="/assets/js/service-outcomes.js?v=20261201-1"></script></body>')
+ source=source.replace('</body>',outcome_script+'</body>')
  path.write_text(source,'utf8');Path(str(path)+'.gz').write_bytes(gzip.compress(source.encode(),mtime=0))
  print('Updated:',slug)
 

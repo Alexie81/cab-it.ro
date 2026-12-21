@@ -7,15 +7,50 @@
   buttons.forEach((b,i)=>{b.addEventListener('click',()=>select(i));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[n].focus();select(n);});});
   select(0,false);bar.hidden=false;
  });
- document.querySelectorAll('.out-faq-grid details').forEach(details=>{
-  const summary=details.querySelector('summary'),body=details.querySelector('p');let animation=null;
-  summary.addEventListener('click',event=>{
-   if(reduced.matches)return;event.preventDefault();if(animation)return;
-   const opening=!details.open,start=details.offsetHeight;if(opening)details.open=true;
-   const end=opening?details.offsetHeight:summary.offsetHeight;
-   animation=details.animate([{height:start+'px'},{height:end+'px'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});
-   body.animate([{opacity:opening?0:1,transform:opening?'translateY(-5px)':'translateY(0)'},{opacity:opening?1:0,transform:opening?'translateY(0)':'translateY(-5px)'}],{duration:230,fill:'none'});
-   animation.finished.then(()=>{if(!opening)details.open=false;animation=null;}).catch(()=>{animation=null;});
-  });
+ document.querySelectorAll('.out-faq-grid details').forEach(details => {
+   const summary = details.querySelector('summary');
+   const answer = details.querySelector('p');
+   const icon = summary?.querySelector('span[aria-hidden="true"]');
+   if (!summary || !answer?.animate) return;
+
+   let animation = null;
+   let expanding = false;
+   function settle() {
+     const finished = animation;
+     animation = null;
+     details.open = expanding;
+     if (icon) icon.style.removeProperty('transform');
+     finished.onfinish = finished.oncancel = null;
+     finished.cancel();
+   }
+
+   summary.addEventListener('click', event => {
+     if (event.defaultPrevented) return;
+     if (reduced.matches) {
+       if (animation) settle();
+       return; // Native details interaction, including keyboard activation.
+     }
+     event.preventDefault();
+     expanding = animation ? !expanding : !details.open;
+     if (icon) icon.style.transform = expanding ? 'rotate(45deg)' : 'rotate(0deg)';
+     if (animation) {
+       animation.reverse();
+       return;
+     }
+
+     // Animate only the answer. The summary and the border never change height.
+     details.open = true;
+     const natural = {
+       height: answer.getBoundingClientRect().height + 'px',
+       paddingBottom: getComputedStyle(answer).paddingBottom,
+       opacity: 1
+     };
+     const folded = { height: '0px', paddingBottom: '0px', opacity: 0 };
+     animation = answer.animate(expanding ? [folded, natural] : [natural, folded], {
+       duration: 300, easing: 'cubic-bezier(.35,0,.2,1)', fill: 'both'
+     });
+     // Hold the final frame until the native open state is in sync.
+     animation.onfinish = animation.oncancel = settle;
+   });
  });
 })();
