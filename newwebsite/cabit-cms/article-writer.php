@@ -87,6 +87,17 @@ function cms_writer_normalize(array $input,?array $old=null,?int $now=null): arr
         if(!$date||$date->format('Y-m-d\TH:i')!==$value||$date->getTimestamp()<=$now)throw new InvalidArgumentException('Alege o dată și o oră viitoare, în ora României.');
     }elseif($state==='published'&&($old['state']??'')==='published'){$date=new DateTimeImmutable($old['date_published']);}
     $meta=$old?cms_article_metadata($old):[];
+    // Imported articles can carry questions from an earlier version of the body.
+    // Only keep structured answers that readers can still find in the new text.
+    if (isset($meta['faqs']) && is_array($meta['faqs'])) {
+        $meta['faqs'] = array_values(array_filter($meta['faqs'], static function ($pair) use ($plain): bool {
+            if (!is_array($pair) || !is_string($pair['q'] ?? null) || !is_string($pair['a'] ?? null)) return false;
+            $question = cms_writer_plain($pair['q']);
+            $answer = cms_writer_plain($pair['a']);
+            return $question !== '' && $answer !== ''
+                && str_contains($plain, $question) && str_contains($plain, $answer);
+        }));
+    }
     $autoTitle=($input['auto_seo_title']??true)===true;$autoDescription=($input['auto_meta_description']??true)===true;
     $meta['cluster']=$text('category',80)?:'Ghid CAB-IT Expert';$meta['image_alt']=$text('cover_alt',240)?:$title;
     $keywords=array_values(array_filter(array_map('trim',explode(',',$text('keywords',500)))));
