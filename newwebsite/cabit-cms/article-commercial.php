@@ -49,6 +49,7 @@ function cabit_article_commercial(string $html): string
     $afterAnswer = in_array($slug, [
         'plata-card-apare-neconfirmata-magazin-online', 'stoc-furnizor-disponibil-cand-confirmi',
         'ridicare-doua-magazine-acelasi-cos', 'cos-produse-stoc-si-la-comanda-termene',
+        'curier-respinge-colet-supradimensionat-dupa-plata',
     ], true);
     $opening = '</header><section class="cabit-content-section">';
     $position = strpos($html, $opening);

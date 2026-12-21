@@ -171,4 +171,168 @@ return [
         'audit-seo', 'Google vede conținutul aplicației tale web?',
         'Comparăm HTML-ul inițial cu pagina afișată în browser și identificăm ce informații importante depind de JavaScript.',
     ],
+    'creare-website-automatizari-lead-oferta-factura' => [
+        'automatizare', 'Câte cereri copiezi manual din site în CRM?',
+        'Conectăm formularul cu aplicația ta de vânzări. Fiecare solicitare ajunge la un coleg, iar oferta și factura pornesc din datele deja verificate.', 'gshop-app-crm-service',
+    ],
+    'meniu-digital-alergeni-qr-versiuni' => [
+        'restaurant', 'Vrei un meniu QR pe care îl poți actualiza singur?',
+        'Construim meniul localului pe site, cu categorii, prețuri și informațiile despre ingrediente pe care le validează echipa ta.', 'uncle-shu',
+    ],
+    'cereri-website-concediu-predare-echipa-ianuarie' => [
+        'automatizare', 'Cine preia cererile când echipa e în concediu?',
+        'Legăm formularele de calendarul echipei și direcționăm solicitările către colegul disponibil, cu confirmare pentru client.',
+    ],
+    'chatgpt-ads-romania-test-firma-servicii' => [
+        'promovare', 'Vrei să afli dacă merită un nou canal de promovare?',
+        'Verificăm disponibilitatea pentru firma ta și stabilim înainte de test un buget maxim, ce înseamnă o cerere relevantă și când oprim campania.',
+    ],
+    'sincronizare-stoc-magazin-online-emag-erp' => [
+        'automatizare', 'Stocul din magazin diferă de cel de pe eMAG?',
+        'Conectăm magazinul, platforma de vânzare și ERP-ul. Stabilim când se rezervă produsele și cum se corectează diferențele de stoc.',
+    ],
+    'prototip-platit-inainte-dezvoltare-portal' => [
+        'website', 'Vrei să testezi portalul înainte să plătești dezvoltarea completă?',
+        'Alegem împreună un flux esențial, construim un prototip interactiv și definim ce trebuie să poată face utilizatorii înainte să trecem la dezvoltare.',
+    ],
+    'programare-sau-rezervare-in-ga4-ce-eveniment-urmaresti-pe-un-website-de-servicii' => [
+        'analiza', 'Câte rezervări confirmate îți aduce site-ul?',
+        'Configurăm măsurarea în GA4 și testăm o programare de la alegerea orei până la confirmarea din calendar.',
+    ],
+    'integrarea-erp-cu-magazinul-online-ce-date-trebuie-sa-circule-si-cine-ramane-sursa-de-adevar' => [
+        'automatizare', 'Vrei să conectezi magazinul online la ERP?',
+        'Stabilim de unde vin prețurile și stocurile, apoi legăm comenzile, facturile și retururile de sistemul folosit de echipă.',
+    ],
+    'redesign-website-buzau-saloane-si-barbershop-uri' => [
+        'programari', 'Ai un salon în Buzău și pierzi programări pe mobil?',
+        'Refacem traseul de la alegerea serviciului la confirmarea orei, ținând cont de programul fiecărui specialist.', 'alin-bughius',
+    ],
+    'crm-service-modificari-simultane-tehnicieni' => [
+        'crm', 'Se suprascriu modificările din fișele de service?',
+        'Construim un CRM care păstrează istoricul intervențiilor și avertizează tehnicienii când lucrează pe aceeași fișă.', 'gshop-app-crm-service',
+    ],
+    'agentie-seo-bucuresti-servicii-oferta' => [
+        'seo', 'Cauți o echipă SEO pentru firma ta din București?',
+        'Trimite-ne site-ul și serviciile prioritare. Îți explicăm ce putem implementa, cum verificăm rezultatele și cât costă colaborarea.',
+    ],
+    'ga4-vs-bigquery-de-ce-aceleasi-date-pot-arata-diferit-dupa-export' => [
+        'analiza', 'GA4 și BigQuery îți arată rezultate diferite?',
+        'Comparăm aceeași perioadă, definiție a conversiei și sursă de date. Îți arătăm ce diferențe țin de raportare și ce trebuie corectat.',
+    ],
+    'quality-score-google-ads' => [
+        'promovare', 'Ce poți îmbunătăți în campaniile Google Ads?',
+        'Analizăm căutările, anunțurile și pagina de destinație împreună cu prețul plătit pentru o cerere relevantă.',
+    ],
+    'redesign-website-barlad-firme-de-curatenie-profesionala' => [
+        'redesign', 'Refaci site-ul firmei de curățenie din Bârlad?',
+        'Păstrăm paginile care atrag cereri și simplificăm estimarea pentru apartamente, birouri și abonamente recurente.',
+    ],
+    'search-query-mining-in-google-ads-cum-transformi-termenii-reali-in-decizii-de-campanie-si-continut' => [
+        'promovare', 'Plătești pentru căutări care nu aduc clienți?',
+        'Grupăm termenii reali din cont după intenție, propunem excluderi și alegem paginile potrivite pentru căutările care aduc cereri.',
+    ],
+    'portal-wholesale-preturi-diferite-moq-si-aprobarea-conturilor-b2b' => [
+        'magazin-online', 'Clienții tăi B2B comandă încă prin email?',
+        'Configurăm conturi aprobate, liste de prețuri pe client, cantități minime și comenzi repetate direct din portal.',
+    ],
+    'creare-website-turda-saloane-si-barbershop-uri' => [
+        'programari', 'Vrei programări online pentru salonul tău din Turda?',
+        'Construim un site cu servicii, tarife și ore disponibile pentru fiecare membru al echipei.', 'alin-bughius',
+    ],
+    'email-profesional-pe-domeniu' => [
+        'tehnic', 'Vrei adrese de email pe domeniul firmei?',
+        'Verificăm domeniul și serviciul de email, planificăm mutarea conturilor și testăm trimiterea și primirea mesajelor.',
+    ],
+    'promovare-online-harlau-distribuitori-si-companii-en-gros' => [
+        'promovare', 'Cauți parteneri de distribuție pentru firma din Hârlău?',
+        'Pregătim campanii și pagini de ofertare care explică volumele minime, zonele livrate și condițiile de colaborare.',
+    ],
+    'cms-headless-pentru-firme' => [
+        'website', 'Merită un CMS headless pentru proiectul tău?',
+        'Comparăm administrarea, publicarea pe mai multe canale și costurile de întreținere pentru două variante de implementare.',
+    ],
+    'redesign-inainte-google-ads-ce-repari' => [
+        'conversii', 'Pregătești site-ul pentru Google Ads?',
+        'Verificăm pagina de destinație, formularul și măsurarea cererilor. Îți arătăm ce merită reparat înainte de a investi în trafic.',
+    ],
+    'cum-instalezi-google-analytics-4-pe-un-website-si-cum-verifici-ca-masoara-utilizatorii-reali' => [
+        'analiza', 'Vrei să știi ce campanii îți aduc cereri reale?',
+        'Configurăm GA4 și testăm formularele, apelurile și comenzile. Îți arătăm unde verifici fiecare rezultat după lansare.',
+    ],
+    'cum-alegi-o-agentie-google-ads-criterii-si-livrabile' => [
+        'promovare', 'Compari agenții pentru Google Ads?',
+        'Îți prezentăm un plan de campanie cu buget media, onorariu de administrare și indicatori pentru raportul lunar.',
+    ],
+    'site-custom-vs-wordpress-in-2026-avantaje-si-riscuri' => [
+        'website', 'WordPress sau dezvoltare personalizată pentru firma ta?',
+        'Comparăm opțiunile pe baza funcțiilor, integrărilor și bugetului tău. Vezi cât costă lansarea și ce presupune întreținerea.',
+    ],
+    'firma-creare-site-web-cum-alegi-oferta' => [
+        'website', 'Vrei o ofertă pe care să o poți compara ușor?',
+        'Îți detaliem separat paginile, funcțiile, termenele, costurile recurente și ce primești la predarea site-ului.',
+    ],
+    'promovare-online-romania-canale-potrivite' => [
+        'promovare', 'Unde merită să investești în promovare?',
+        'Pornim de la clienții pe care îi cauți, marja pe vânzare și bugetul disponibil. Alegem împreună un prim canal și un criteriu de evaluare.',
+    ],
+    'mentenanta-website-ce-include-si-cat-costa' => [
+        'tehnic', 'Cine se ocupă de site după lansare?',
+        'Stabilim ce actualizări, copii de siguranță și verificări intră în mentenanță și cum se estimează intervențiile suplimentare.',
+    ],
+    'creare-site-web-pentru-firme' => [
+        'website', 'Ai nevoie de un site care să aducă cereri de ofertă?',
+        'Prezentăm serviciile, lucrările și tarifele firmei și construim un traseu simplu de la prima vizită la o discuție cu echipa ta.',
+    ],
+    'creare-site-web-seo-inclus-fundatie-organica' => [
+        'website', 'Vrei un site pregătit pentru căutările din Google?',
+        'Includem în ofertă structura paginilor, verificările de indexare și măsurarea rezultatelor. Separăm lucrările de lansare de optimizarea lunară.',
+    ],
+    'seo-local-campina-firme-de-transport-si-logistica' => [
+        'seo-local', 'Vrei cereri de transport din zona Câmpina?',
+        'Corelăm serviciile de transport și rutele deservite cu profilul firmei și paginile locale de pe site.',
+    ],
+    'creare-magazin-online-florarie-livrare-programata' => [
+        'magazin-online', 'Vrei să primești comenzi online pentru florărie?',
+        'Configurăm buchetele, mesajele cadou, zonele de livrare și intervalele pe care echipa ta le poate onora.',
+    ],
+    'bundle-in-merchant-center-cand-un-pachet-este-bundle-si-cand-este-doar-multipack' => [
+        'magazin-online', 'Vinzi seturi de produse în Google Shopping?',
+        'Verificăm cum sunt definite pachetele în magazin și corectăm datele trimise către Merchant Center.',
+    ],
+    'calificarea-leadurilor-cu-ai-ce-poate-automatiza-si-ce-intrebari-trebuie-lasate-omului' => [
+        'automatizare', 'Vrei să triezi mai repede solicitările de ofertă?',
+        'Automatizăm extragerea informațiilor din cereri, cu verificare umană pentru deciziile comerciale și cazurile neclare.',
+    ],
+    'programari-online-pe-website' => [
+        'programari', 'Clienții tăi pot rezerva direct pe site?',
+        'Integrăm calendarul echipei, confirmările și reprogramările, astfel încât clientul să poată alege un interval disponibil.', 'alin-bughius',
+    ],
+    'curier-respinge-colet-supradimensionat-dupa-plata' => [
+        'magazin-online', 'Vinzi produse voluminoase și afli prea târziu costul livrării?',
+        'Calculăm opțiunile de transport pe baza dimensiunilor coletului și a regulilor curierilor înainte ca un client să plătească.',
+    ],
+    'redesign-checkout-magazin-online-redesign-checkout-magazin-online' => [
+        'conversii', 'Clienții adaugă produse în coș și pleacă înainte de plată?',
+        'Verificăm formularul pe mobil, livrarea și erorile de plată. Îți propunem modificări pe care le putem măsura în comenzi finalizate.',
+    ],
+    'google-ads-corectare-vanzare-anulata-ramburs-partial' => [
+        'promovare', 'Google Ads include în rezultate și comenzi anulate?',
+        'Verificăm legătura dintre comenzile din magazin și conversiile raportate. Stabilim cum se actualizează valorile după anulări și retururi.',
+    ],
+    'website-restaurante-si-cafenele-victoria' => [
+        'restaurant', 'Ai un restaurant sau o cafenea în Victoria?',
+        'Îți pregătim un site cu meniu actualizabil, program, hartă și acces direct la rezervări de pe telefon.', 'uncle-shu',
+    ],
+    'log-file-analysis-pentru-seo-ce-poti-afla-din-vizitele-googlebot-pe-un-site-mare' => [
+        'audit-seo', 'Ce pagini vizitează Googlebot pe site-ul tău?',
+        'Comparăm jurnalele serverului cu sitemap-ul și datele din Search Console și identificăm paginile importante greu de descoperit.',
+    ],
+    'promovare-pe-google-campanii-care-aduc-clienti' => [
+        'promovare', 'Vrei să promovezi un serviciu pe Google?',
+        'Alegem căutările relevante, pregătim pagina de destinație și urmărim cât costă apelurile și cererile de ofertă.',
+    ],
+    'creare-site-prezentare-pret-ce-include-oferta' => [
+        'website', 'Ce intră în prețul site-ului tău de prezentare?',
+        'Spune-ne ce pagini, texte și fotografii ai deja. Separăm în ofertă costul pachetului standard de funcțiile și materialele suplimentare.',
+    ],
 ];

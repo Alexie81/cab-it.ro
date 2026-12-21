@@ -39,7 +39,7 @@ function cabit_decision_guides(string $html, string $path): string
             ['cat-costa-seo-in-romania-in-2026', 'Cât costă un abonament SEO pe trei luni?'],
             ['audit-seo-profesional-pret-ce-include', 'Ce ar trebui să primești într-un audit SEO?']],
         '/servicii/seo-local/' => ['Cum evaluezi vizibilitatea locală', $local,
-            ['agentie-web-design-dorohoi-restaurante-si-cafenele', 'Cum compari ofertele locale pentru un restaurant din Dorohoi?']],
+            ['agentie-seo-bucuresti-servicii-oferta', 'Cum compari două oferte de SEO în București?']],
         '/servicii/reclame-platite/' => ['Cum alegi bugetul de promovare', $ads,
             ['google-ads-pentru-firme-mici-structura-cu-buget-limitat', 'Cu ce începi dacă ai un buget mic pentru reclame?']],
         '/servicii/social-media/' => ['De la conținut la promovare', $cases,
