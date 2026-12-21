@@ -1,0 +1,90 @@
+/* Scoped to the public service and portfolio decision sections. */
+.cabit-decision {
+  --ds-ink: #102743;
+  --ds-leaf: #075e57;
+  --ds-copy: #354e60;
+  --ds-stroke: #cde2df;
+  width: min(1200px, calc(100% - 48px));
+  margin: clamp(48px, 6vw, 88px) auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 92px);
+  scroll-margin-top: 114px;
+  color: var(--ds-ink);
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.cabit-decision *, .cabit-decision { box-sizing: border-box }
+.cabit-decision [hidden] { display: none !important }
+.cabit-decision .ds-kicker {
+  color: var(--ds-leaf); font-size: .79rem; letter-spacing: .075em;
+  font-weight: 750; text-transform: uppercase;
+}
+.cabit-decision .ds-copy h2 {
+  margin: 12px 0 18px; font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+  line-height: 1.1; color: var(--ds-ink); letter-spacing: -.042em; text-wrap: balance;
+}
+.cabit-decision .ds-panel h3 {
+  margin: 0 0 8px; font-size: 1.3rem; line-height: 1.28; color: var(--ds-ink); letter-spacing: -.025em;
+}
+.cabit-decision p, .cabit-decision dl, .cabit-decision dd {
+  margin: 0; color: var(--ds-copy); font-size: 1rem; line-height: 1.6;
+}
+.cabit-decision dl { margin: 22px 0; display: grid; gap: 16px }
+.cabit-decision dl div { border-left: 3px solid #67bfad; padding-left: 16px }
+.cabit-decision dt { font-weight: 720; color: var(--ds-ink); margin-bottom: 3px }
+.cabit-decision dd { font-size: .936rem }
+.cabit-decision a { color: var(--ds-leaf); text-underline-offset: 4px; text-decoration: underline; font-weight: 680 }
+.cabit-decision a:hover { text-decoration-thickness: 2px }
+.cabit-decision .ds-panel {
+  background: linear-gradient(140deg, #f3fbf9, #eaf5f3);
+  border: 1px solid var(--ds-stroke); border-radius: 24px; padding: clamp(22px, 3vw, 40px);
+  min-width: 0; color-scheme: light;
+}
+.cabit-decision .ds-panel p + h3, .cabit-decision .ds-panel p + p { margin-top: 18px }
+.cabit-decision .ds-panel pre {
+  font-size: .94rem; line-height: 1.65; background: #102e36; color: #b6f2d8;
+  margin: 18px 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 18px; border-radius: 12px;
+}
+.cabit-decision .ds-panel code { background: transparent; color: inherit; padding: 0; white-space: inherit }
+.cabit-decision .ds-quote {
+  display: flex; padding: 14px 20px; margin-top: 20px; align-items: center;
+  justify-content: center; gap: 12px; text-decoration: none; line-height: 1.34;
+  color: #fff; background: #084f49; border-radius: 14px; min-height: 52px;
+}
+.cabit-decision .ds-quote:hover { background: #073b38 }
+.cabit-decision .ds-quote span { font-size: 1.26rem }
+.cabit-decision fieldset { margin: 0 0 18px; padding: 0; min-width: 0; border: 0 }
+.cabit-decision legend { font-weight: 750; padding: 0; margin-bottom: 4px; color: var(--ds-ink) }
+.cabit-decision fieldset label { display: flex; gap: 10px; align-items: center; padding: 7px 0; cursor: pointer; min-height: 42px }
+.cabit-decision input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--ds-leaf); flex-shrink: 0 }
+.cabit-decision .ds-field { display: grid; color: var(--ds-ink); font-size: .88rem; font-weight: 660; gap: 6px; min-width: 0 }
+.cabit-decision .ds-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: end }
+.cabit-decision .ds-field + .ds-field:last-child:nth-child(odd) { grid-column: 1 / -1 }
+.cabit-decision .ds-field:has(select) { margin-bottom: 14px }
+.cabit-decision input[type="number"], .cabit-decision select {
+  width: 100%; min-width: 0; font: inherit; font-size: 16px; height: 48px; color: var(--ds-ink);
+  background: white; border: 1px solid #97b6b0; border-radius: 10px; padding: 8px 12px;
+}
+.cabit-decision :is(input, select, a):focus-visible { outline: 3px solid #00887f; outline-offset: 3px }
+.cabit-decision small { color: var(--ds-copy); display: block; font-size: .835rem; line-height: 1.48; margin-top: 14px }
+.cabit-decision output {
+  display: block; border-top: 1px solid #bfd8d4; margin-top: 20px; padding-top: 18px;
+  font-size: .94rem; font-weight: 560; line-height: 1.52;
+}
+.cabit-decision output strong {
+  display: block; font-size: clamp(1.36rem, 2.1vw, 2rem); color: var(--ds-leaf);
+  line-height: 1.16; letter-spacing: -.03em; margin: 0 0 8px;
+}
+@media (max-width: 900px) {
+  .cabit-decision { grid-template-columns: minmax(0, 1fr); gap: 26px; width: min(680px, calc(100% - 36px)); margin-block: 42px }
+  .cabit-decision .ds-panel { padding: clamp(18px, 5vw, 32px); border-radius: 18px }
+  .cabit-decision .ds-copy h2 { font-size: clamp(1.69rem, 6.8vw, 2.2rem) }
+}
+@media (max-width: 430px) {
+  .cabit-decision .ds-fields { grid-template-columns: minmax(0, 1fr); gap: 10px }
+  .cabit-decision .ds-quote { padding-inline: 12px }
+}

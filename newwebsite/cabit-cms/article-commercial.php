@@ -75,6 +75,16 @@ function cabit_article_commercial(string $html): string
     };
     $link = cabit_article_offer_link($url, $label);
     if ($example !== '') $link = cabit_article_offer_link('/portofoliu/'.$offer[3].'/', $example);
+    $decision = match ($slug) {
+        'website-pentru-servicii-cu-preturi-afisate-website-servicii-preturi-afisate',
+        'realizare-site-web-profesional-realizare-site-web-profesional',
+        'refacere-site-redesign-pret-seo-migrare' => ['/servicii/creare-site-web/#buget-site', 'Estimează bugetul site-ului'],
+        'cat-costa-seo-in-romania-in-2026' => ['/servicii/seo/#raport-seo', 'Vezi raportul și bugetul SEO'],
+        'seo-local-bucuresti-pret-strategie' => ['/servicii/seo-local/#plan-local', 'Compară sediile cu deplasările'],
+        'administrare-google-ads-pret-ce-include' => ['/servicii/reclame-platite/#cost-cerere', 'Calculează costul pe cerere'],
+        default => null,
+    };
+    if ($decision !== null) $link .= cabit_article_offer_link(...$decision);
     $intro = '<div id="oferta-articol" class="cabit-article-contact cabit-project'.($afterAnswer ? ' cabit-project--inline' : '').'" role="region" aria-labelledby="oferta-articol-title" data-nosnippet>'
         .'<div><div class="cabit-project-meta"><span>'.$service.'</span>'.$link.'</div>'
         .'<strong id="oferta-articol-title">'.$escape($question).'</strong><p>'.$escape($scope).'</p></div>'

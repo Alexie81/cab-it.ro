@@ -30,6 +30,19 @@
   const hint = form.querySelectorAll('.contact-prompt > span')[index];
   choice.checked = true;
   if (hint) hint.textContent = question;
+  const plan = new URLSearchParams(location.search).get('pachet');
+  if (plan && (key === 'website' || key === 'magazin-online')) {
+    const options = key === 'website'
+      ? [['copy', 'texte pentru pagini'], ['language', 'versiune în altă limbă'], ['calendar', 'rezervări online']]
+      : [['shop', 'până la 100 de produse'], ['shop500', '101–500 de produse'], ['shoplarge', 'peste 500 de produse']];
+    const brief = form.querySelector('textarea[name="message"]');
+    const codes = key === 'website' ? plan.split('.') : [plan];
+    const selected = options.filter(([code]) => codes.includes(code)).map(([, text]) => text);
+    if (brief && !brief.value && selected.length) {
+      brief.value = 'Doresc o ofertă pentru ' +
+        (key === 'website' ? 'un site de prezentare cu ' : 'un magazin online cu ') + selected.join(', ') + '.\n';
+    }
+  }
   if (label && choice.parentElement.lastChild?.nodeType === Node.TEXT_NODE) {
     choice.parentElement.lastChild.textContent = label;
     choice.value = label;

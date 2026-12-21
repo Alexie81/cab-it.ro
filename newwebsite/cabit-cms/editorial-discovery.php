@@ -59,7 +59,25 @@ function cabit_discovery_services(array &$documents): void
 {
     require_once __DIR__.'/article-commercial.php';
     $offers = require __DIR__.'/article-offers.php';
+    $services = cabit_service_evidence();
+    $cases = cabit_case_observations();
     foreach ($documents as &$document) {
+        if (preg_match('~^https://cab-it\.ro/(servicii|portofoliu)/([a-z0-9-]+)/$~D', $document['url'] ?? '', $route)) {
+            $isService = $route[1] === 'servicii';
+            $item = ($isService ? $services : $cases)[$route[2]] ?? null;
+            if (!$item) continue;
+            $answer = $isService ? $item['answer'] : $item['finding'].' '.$item['method'];
+            $document['direct_answer'] = $answer;
+            if (!str_contains((string)($document['content'] ?? ''), $answer)) {
+                $document['content'] = $answer."\n".($document['content'] ?? '');
+            }
+            $document['evidence'] = [
+                'url' => $document['url'].'#'.($item['anchor'] ?? 'proba-publica'),
+                'reference' => $isService ? 'https://cab-it.ro'.cabit_evidence_url($item) : $item['source'],
+            ];
+            if (!$isService) $document['evidence']['observed'] = '2026-12-21';
+            continue;
+        }
         if (!preg_match('~^https://cab-it\.ro/blog/([a-z0-9-]+)/$~D', $document['url'] ?? '', $m)) continue;
         $offer = $offers[$m[1]] ?? null;
         if (!$offer) continue;

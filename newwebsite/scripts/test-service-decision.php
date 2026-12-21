@@ -1,0 +1,56 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit;
+require_once __DIR__.'/../cabit-cms/quote-links.php';
+require_once __DIR__.'/../cabit-cms/editorial-discovery.php';
+
+function checkDecision(bool $ok, string $test): void
+{
+    if (!$ok) throw new RuntimeException($test);
+}
+
+$documents = [];
+$links = [];
+$prices = 0;
+foreach (['servicii' => cabit_service_evidence(), 'portofoliu' => cabit_case_observations()] as $folder => $items) {
+    foreach ($items as $slug => $info) {
+        $path = '/'.$folder.'/'.$slug.'/';
+        $documents[] = ['url'=>'https://cab-it.ro'.$path, 'content'=>'Existing copy'];
+        $file = __DIR__.'/..'.$path.'index.html';
+        $fixture = '<head><title>Test</title></head><body><main><section><h1>Test</h1></section>'
+            .'<section>Scope</section><a href="/contact/">Vreau un proiect similar</a></main></body>';
+        $input = is_file($file) ? file_get_contents($file) : $fixture;
+        $output = cabit_quote_links($input, $path);
+        checkDecision(substr_count($output, 'class="cabit-decision"') === 1, 'Missing block '.$path);
+        checkDecision(substr_count($output, '<h1') === 1 && strpos($output, 'class="cabit-decision"') > strpos($output, '</h1>'), 'Hero '.$path);
+        checkDecision(cabit_quote_links($output, $path) === $output, 'Repeated injection '.$path);
+        checkDecision(substr_count($input, '<!--cms-price:') === substr_count($output, '<!--cms-price:'), 'Prices '.$path);
+        checkDecision(substr_count($input, 'application/ld+json') === substr_count($output, 'application/ld+json'), 'Schema '.$path);
+        checkDecision(str_contains($output, 'id="'.($info['anchor'] ?? 'proba-publica').'"'), 'Fragment '.$path);
+        if (isset($info['anchor'])) {
+            checkDecision(str_contains($output, cabit_evidence_url($info)), 'Source '.$path);
+            if (isset($info['title'])) checkDecision(str_contains($output, '<title>'.$info['title'].'</title>'), 'Title '.$path);
+            $prices += substr_count($output, 'data-estimator=');
+        }
+        $links[$path] = $output;
+    }
+}
+checkDecision(count($documents) === 12 && $prices === 5, 'Coverage');
+cabit_discovery_services($documents);
+$updated = $documents;
+cabit_discovery_services($documents);
+checkDecision($updated === $documents, 'Repeat discovery');
+foreach ($documents as $doc) {
+    checkDecision(str_contains($doc['content'], 'Existing copy') && isset($doc['evidence']['url']), 'Existing content');
+    foreach ($doc['evidence'] as $url) {
+        if (!str_starts_with($url, 'https://cab-it.ro/')) continue;
+        $target = parse_url($url);
+        if (str_starts_with($target['path'], '/blog/')) {
+            $catalog = require __DIR__.'/../cabit-cms/article-offers.php';
+            checkDecision(isset($catalog[basename($target['path'])]), $url);
+            continue;
+        }
+        checkDecision(str_contains($links[$target['path']] ?? '', 'id="'.$target['fragment'].'"'), $url);
+    }
+}
+echo "9 services, 3 case studies, 5 calculators and knowledge links OK\n";
