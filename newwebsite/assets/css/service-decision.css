@@ -39,6 +39,10 @@
 .cabit-decision dd { font-size: .936rem }
 .cabit-decision a { color: var(--ds-leaf); text-underline-offset: 4px; text-decoration: underline; font-weight: 680 }
 .cabit-decision a:hover { text-decoration-thickness: 2px }
+.cabit-decision .ds-reading { margin-top: 16px; border-top: 1px solid var(--ds-stroke); padding-top: 8px }
+.cabit-decision .ds-reading summary { padding: 9px 0; cursor: pointer; color: var(--ds-ink); font-weight: 690 }
+.cabit-decision .ds-reading ul { margin: 0; padding-left: 1.25rem; font-size: .94rem }
+.cabit-decision .ds-reading li { margin: 9px 0 }
 .cabit-decision .ds-panel {
   background: linear-gradient(140deg, #f3fbf9, #eaf5f3);
   border: 1px solid var(--ds-stroke); border-radius: 24px; padding: clamp(22px, 3vw, 40px);

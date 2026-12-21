@@ -139,3 +139,57 @@ function cabit_evidence_url(array $item): string
 {
     return isset($item['case']) ? '/portofoliu/'.$item['case'].'/#proba-publica' : $item['resource'];
 }
+
+/** Practical reading chosen by the customer's next decision, independent of publication order. */
+function cabit_decision_reading(): array
+{
+    return [
+        'creare-site-web' => [
+            'agentie-web-design-rasnov-clinici-medicale' => 'Cum testezi programările unei clinici',
+            'agentie-web-design-piatra-neamt-firme-de-constructii' => 'Ce ceri pentru un site de construcții',
+            'documentatia-pe-care-merita-s-o-ceri-dupa-lansarea-site-ului-pentru-a-nu-depinde-de-furnizor' => 'Ce documente primești la predarea site-ului',
+        ],
+        'creare-magazin-online' => [
+            'cat-costa-magazin-online-braila-2026' => 'Cum estimezi platforma, integrările și livrarea în Brăila',
+            'buget-website-promovare-anina-magazine-specializate' => 'Ce costuri implică pregătirea catalogului',
+            'buget-website-promovare-ramnicu-valcea-producatori-locali' => 'Cum calculezi costul distribuției pentru un producător',
+        ],
+        'seo' => [
+            'redesign-website-bailesti-agentii-imobiliare' => 'Ce faci cu anunțurile imobiliare retrase',
+            'redesign-website-nehoiu-furnizori-de-servicii-b2b' => 'Cum păstrezi accesul la documentele unui furnizor B2B',
+        ],
+        'seo-local' => [
+            'seo-local-nadlac-firme-de-reparatii-si-servicii-pentru-casa' => 'Cum descrii aria de intervenție la domiciliu',
+            'redesign-website-buzau-saloane-si-barbershop-uri' => 'Cum păstrezi rezervările când refaci site-ul salonului',
+        ],
+        'reclame-platite' => [
+            'cautari-cu-oras-in-google-ads-cum-separi-intentia-locala-de-simpla-mentiune-a-unei-locatii' => 'Ce arată numele orașului într-o căutare în Google Ads',
+            'promovare-online-harlau-distribuitori-si-companii-en-gros' => 'Cum atragi cumpărători en-gros',
+            'promovare-online-slatina-firme-de-transport-si-logistica' => 'Cum separi cursele ocazionale de contractele logistice',
+        ],
+        'integrari-digitale' => [
+            'agenti-ai-pentru-firme' => 'Cum alegi primul proces pentru un agent AI',
+            'website-magazine-specializate-teius' => 'Cum urmărești comenzile pentru produse indisponibile',
+        ],
+        'optimizare-conversii' => [
+            'web-design-targu-secuiesc-magazine-specializate' => 'Cum testezi filtrele pe telefon',
+            'creare-website-cehu-silvaniei-unitati-de-cazare-si-experiente-turistice' => 'Cum explici restricțiile de sejur înainte de rezervare',
+            'agentie-web-design-breaza-firme-de-curatenie-profesionala' => 'Ce date sunt utile într-o ofertă de curățenie',
+        ],
+        'social-media' => [
+            'recenzii-de-produse-cum-colectezi-feedback-util-si-filtrezi-spamul-fara-a-ascunde-criticile' => 'Cum moderezi recenziile fără a elimina criticile',
+            'agentie-web-design-resita-organizatori-de-evenimente' => 'Cum confirmi o dată pentru un eveniment promovat',
+        ],
+        'analiza-digitala' => [
+            'lead-enrichment-ce-date-adauga-valoare-comerciala-si-unde-incepe-riscul-de-confidentialitate' => 'Ce informații merită să păstrezi în CRM',
+        ],
+        'uncle-shu' => ['creare-website-azuga-restaurante-si-cafenele' => 'Cum legi o cerere de masă de programul bucătăriei'],
+        'auto-la-domiciliu' => [
+            'website-service-uri-auto-beius' => 'Ce verifici înainte de programarea la service',
+            'redesign-website-reghin-firme-de-reparatii-si-servicii-pentru-casa' => 'Cum păstrezi apelurile către echipa de intervenții',
+        ],
+        'g-trots-platforma-service-magazin-automatizari' => [
+            'creare-website-caransebes-magazine-specializate' => 'Cum verifici compatibilitatea unei piese în catalog',
+        ],
+    ];
+}

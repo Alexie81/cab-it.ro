@@ -89,6 +89,17 @@ function cabit_decision_page(string $html, string $path, string $key): string
     $item = ($service ? cabit_service_evidence() : cabit_case_observations())[$parts[2]] ?? null;
     if (!$item) return $html;
     $block = $service ? cabit_decision_markup($item, $key) : cabit_case_markup($item);
+    $reading = '';
+    foreach (cabit_decision_reading()[$parts[2]] ?? [] as $slug => $label) {
+        $href = '/blog/'.$slug.'/';
+        if (!str_contains($html, 'href="'.$href.'"') && !str_contains($html, 'href="https://cab-it.ro'.$href.'"')) {
+            $reading .= '<li><a href="'.$href.'">'.$label.'</a></li>';
+        }
+    }
+    if ($reading !== '') {
+        $links = '<details class="ds-reading"><summary>Exemple practice din ghiduri</summary><ul>'.$reading.'</ul></details>';
+        $block = str_replace('</div><div class="ds-panel">', $links.'</div><div class="ds-panel">', $block);
+    }
     // Keep existing implementation sections beside their hero on project pages.
     $afterHero = $hero[0][1] + strlen($hero[0][0]);
     $next = strpos($html, '</section>', $afterHero);
@@ -99,7 +110,7 @@ function cabit_decision_page(string $html, string $path, string $key): string
         $html = preg_replace('~<title>[^<]*</title>~i', '<title>'.$title.'</title>', $html, 1) ?? $html;
         $html = preg_replace('~(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"~i', '$1'.$title.'"', $html) ?? $html;
     }
-    $assets = '<link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-1">';
+    $assets = '<link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-2">';
     if (str_contains($block, 'data-estimator')) $assets .= '<script defer src="/assets/js/service-decision.js?v=20261221-2"></script>';
     return str_replace('</head>', $assets.'</head>', $html);
 }

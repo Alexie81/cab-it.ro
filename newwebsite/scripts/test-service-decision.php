@@ -36,6 +36,15 @@ foreach (['servicii' => cabit_service_evidence(), 'portofoliu' => cabit_case_obs
     }
 }
 checkDecision(count($documents) === 12 && $prices === 5, 'Coverage');
+$reading = [];
+foreach (cabit_decision_reading() as $slug => $guides) {
+    $prefix = isset(cabit_case_observations()[$slug]) ? 'portofoliu' : 'servicii';
+    foreach ($guides as $guide => $label) {
+        checkDecision(str_contains($links['/'.$prefix.'/'.$slug.'/'], '/blog/'.$guide.'/'), 'Guide '.$guide);
+        $reading[$guide] = true;
+    }
+}
+checkDecision(count($reading) === 25, 'Reading coverage');
 cabit_discovery_services($documents);
 $updated = $documents;
 cabit_discovery_services($documents);
