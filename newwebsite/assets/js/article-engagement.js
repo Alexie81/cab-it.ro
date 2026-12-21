@@ -4,23 +4,43 @@
   const script=document.currentScript,root=new URL('../../',script?.src||location.href),endpoint=new URL('article-event.php',root);
   const articleSlug=url=>{if(url.origin!==location.origin)return '';const match=url.pathname.match(/^\/(?:blog|portofoliu|stiri)\/([a-z0-9][a-z0-9-]*)\/$/);return match&&!['arhiva','page','politica-editoriala'].includes(match[1])?match[1]:'';};
   const slug=articleSlug(new URL(location.href)),kind=location.pathname.startsWith('/portofoliu/')?'portfolio':location.pathname.startsWith('/stiri/')?'news':'article';
+  const allowed=()=>navigator.doNotTrack!=='1'&&navigator.globalPrivacyControl!==true&&window.__cabitAnalyticsConsent!==false;
   function report(event,target=slug,targetKind=kind){
-    if(!target||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
+    if(!target||!allowed()||endpoint.origin!==location.origin)return;
     const id=crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
-    fetch(endpoint,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,slug:target,kind:targetKind,id})}).catch(()=>{});
+    fetch(endpoint,{method:'POST',keepalive:true,credentials:'same-origin',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,slug:target,kind:targetKind,id})}).then(response=>{
+      if(!['intro_quote','final_quote'].includes(event)||response.headers.get('X-Cabit-Measurement')!=='recorded')return;
+      if(!allowed()||window.__cabitAnalyticsConsent!==true||typeof window.gtag!=='function')return;
+      window.gtag('event','article_quote_click',{placement:event==='intro_quote'?'intro':'final',page_location:location.origin+location.pathname,page_referrer:''});
+    }).catch(()=>{});
+  }
+  const companyNumber=value=>['40771532949','40764198917','40762093915'].includes(value.replace(/\D/g,'').replace(/^00/,'').replace(/^0(?=7\d{8}$)/,'40'));
+  let lastAction='',lastTime=0;
+  function action(event){
+    const now=Date.now();
+    if(event===lastAction&&now-lastTime<700)return;
+    lastAction=event; lastTime=now; report(event);
   }
   document.addEventListener('click',event=>{
     const link=event.target.closest?.('a[href]');if(!link||event.button>0||link.closest('[data-article-share-dialog]'))return;
     let url;try{url=new URL(link.href,location.href);}catch{return;}
     const destination=articleSlug(url);if(destination&&(destination!==slug||(url.pathname.startsWith('/portofoliu/')?'portfolio':url.pathname.startsWith('/stiri/')?'news':'article')!==kind))report('opens',destination,url.pathname.startsWith('/portofoliu/')?'portfolio':url.pathname.startsWith('/stiri/')?'news':'article');
     if(!slug)return;
-    if(url.protocol==='tel:')report('phone');
-    else if(url.protocol==='whatsapp:'||['wa.me','api.whatsapp.com'].includes(url.hostname))report('whatsapp');
+    if(url.protocol==='tel:'&&companyNumber(url.pathname))action('phone');
+    else if(url.protocol==='whatsapp:'||['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(url.hostname)){
+      if(companyNumber(url.searchParams.get('phone')||(url.hostname==='wa.me'?url.pathname:'')))action('whatsapp');
+    }
+    else if(kind==='article'&&url.protocol==='mailto:'&&/@cab-it\.ro$/i.test(url.pathname))action('email');
+    else if(kind==='article'&&url.origin===location.origin&&url.pathname==='/contact/'){
+      action(link.closest('#oferta-articol')?'intro_quote':link.closest('#contact-articol')?'final_quote':'contact');
+    }
+    else if(kind==='article'&&url.origin===location.origin&&/^\/(?:servicii\/|preturi\/)/.test(url.pathname)&&link.closest('article'))action('services');
     else if(link.closest('.cabit-article-content, .article-content, [data-article-body], .cabit-case-story, .cabit-case-hero'))report('links');
   },{capture:true});
   if(!slug)return;
   let viewed=false;
-  function view(){if(viewed||document.prerendering||document.visibilityState!=='visible')return;viewed=true;report('views');}
+  function view(){if(viewed||document.prerendering||document.visibilityState!=='visible'||!allowed())return;viewed=true;report('views');}
+  document.addEventListener('cabit:analytics-consent',view);
   view();document.addEventListener('visibilitychange',view);document.addEventListener('prerenderingchange',view);
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('assets/css/article-engagement.css?v=20261202-2',root);document.head.append(css);
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>';

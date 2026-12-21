@@ -14,6 +14,7 @@ function cms_acquisition_schema(PDO $db): void
         kind TEXT NOT NULL, page TEXT NOT NULL, placement TEXT NOT NULL, target TEXT NOT NULL
     )');
     $db->exec('CREATE INDEX IF NOT EXISTS acquisition_day ON acquisition_events(day, kind)');
+    $db->exec('CREATE INDEX IF NOT EXISTS acquisition_visit_timeline ON acquisition_events(visit, kind, occurred)');
 }
 
 function cms_acquisition_token(mixed $value): string
@@ -108,10 +109,15 @@ function cms_acquisition_for_form(array $raw): array
         $secret = $db->query('SELECT secret FROM settings WHERE id=1')->fetchColumn();
         if (!$secret) return cms_acquisition_unknown();
         $visitor = substr(hash_hmac('sha256', ($_SERVER['REMOTE_ADDR'] ?? '')."\0".($_SERVER['HTTP_USER_AGENT'] ?? ''), $secret),0,32);
-        $query = $db->prepare('SELECT source,medium,campaign,landing FROM acquisition_visits WHERE visitor=? AND seen>=? ORDER BY seen DESC,started DESC LIMIT 1');
+        $query = $db->prepare('SELECT id,source,medium,campaign,landing FROM acquisition_visits WHERE visitor=? AND seen>=? ORDER BY seen DESC,started DESC LIMIT 1');
         $query->execute([$visitor,time()-1800]);
         $context = $query->fetch() ?: cms_acquisition_unknown();
         $context['page'] = cms_acquisition_path($raw['page'] ?? '');
+        $visit = $context['id'] ?? '';
+        unset($context['id']);
+        if ($visit && $context['page'] && !str_starts_with($context['page'], '/stiri/')) {
+            $context['article'] = cms_conversion_article($context['page']) ?: cms_conversion_recent($db, $visit, time());
+        }
         return $context;
     } catch (Throwable) { return cms_acquisition_unknown(); }
 }

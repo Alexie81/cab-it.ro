@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 $root=sys_get_temp_dir().'/cabit-acquisition-'.bin2hex(random_bytes(6)); mkdir($root);
-foreach(['site-statistics.php','dashboard-series.php','contact-attribution.php','acquisition-report.php'] as $file) copy(__DIR__.'/../cabit-cms/'.$file,$root.'/'.$file);
+foreach(['site-statistics.php','dashboard-series.php','contact-attribution.php','acquisition-report.php','article-conversions.php'] as $file) copy(__DIR__.'/../cabit-cms/'.$file,$root.'/'.$file);
 file_put_contents($root.'/config.php',"<?php const CABIT_STORAGE_DIR=__DIR__;");
 file_put_contents($root.'/notifications.php',"<?php function cms_notice_event(...\$args):void {} ");
 require $root.'/acquisition-report.php';
@@ -14,8 +14,8 @@ try {
     check_acquisition((int)$db->query('SELECT SUM(views) FROM traffic')->fetchColumn()===1,'Transport retry cannot double-count views');
     cms_stats_record('views',$ip,$ua,['id'=>str_repeat('b',32),'page'=>'/contact/','referrer'=>'internal']);
     cms_stats_record('phone',$ip,$ua,['id'=>str_repeat('c',32),'page'=>'/contact/','placement'=>'header','target'=>'40771532949']);
-    cms_stats_record('whatsapp',$ip,$ua,['id'=>str_repeat('d',32),'page'=>'/contact/','placement'=>'contact-form','target'=>'40771532949']);
-    cms_stats_record('whatsapp',$ip,$ua,['id'=>str_repeat('d',32),'page'=>'/contact/','placement'=>'contact-form','target'=>'40771532949']);
+    cms_stats_record('whatsapp',$ip,$ua,['id'=>str_repeat('d',32),'page'=>'/contact/','placement'=>'contact-form','target'=>'40771532949'],true);
+    cms_stats_record('whatsapp',$ip,$ua,['id'=>str_repeat('d',32),'page'=>'/contact/','placement'=>'contact-form','target'=>'40771532949'],true);
     check_acquisition((int)$db->query('SELECT COUNT(*) FROM acquisition_visits')->fetchColumn()===1,'UTM source survives internal navigation and contact actions');
     $_SERVER['REMOTE_ADDR']=$ip;$_SERVER['HTTP_USER_AGENT']=$ua;
     $context=cms_acquisition_for_form(['page'=>'/contact/']);

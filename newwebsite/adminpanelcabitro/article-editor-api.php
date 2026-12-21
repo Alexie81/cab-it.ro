@@ -10,6 +10,16 @@ if(!cms_is_admin()){http_response_code(401);echo json_encode(['error'=>'Autentif
 try{
     $method=$_SERVER['REQUEST_METHOD']??'GET';
     if($method==='GET'){
+        if (isset($_GET['conversions'])) {
+            require_once __DIR__.'/../cabit-cms/article-statistics.php';
+            require_once __DIR__.'/../cabit-cms/article-conversions.php';
+            require_once __DIR__.'/../cabit-cms/articles-list.php';
+            $period = $_GET['period'] ?? '30';
+            if (!in_array($period, ['7','30','90'], true)) throw new InvalidArgumentException('Interval invalid.');
+            $summary = cms_conversion_summary(cms_article_stats_db(), cms_article_library($db), (int)$period);
+            echo json_encode($summary, JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+            exit;
+        }
         if(isset($_GET['check_slug'])){
             if(!is_string($_GET['check_slug'])||!is_string($_GET['original']??''))throw new InvalidArgumentException('Adresă invalidă.');
             echo json_encode(['available'=>cms_writer_slug_available($db,$_GET['check_slug'],$_GET['original']??'')]);exit;

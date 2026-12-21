@@ -680,6 +680,7 @@ $csrf = cms_csrf();
           $draftFields=null; if(isset($_GET['draft'])&&is_string($_GET['draft'])){$dq=cms_notice_db()->prepare('SELECT fields FROM article_drafts WHERE draft_key=? AND admin_id=?');$dq->execute([$_GET['draft'],(int)$_SESSION['admin_id']]);$df=$dq->fetchColumn();if($df)$draftFields=json_decode($df,true);}
           $articleList=cms_articles_list($articleLibrary,$_GET); ?>
         <header class="article-heading"><div><span class="article-app-icon" aria-hidden="true"><?= admin_icon('articles') ?></span><div><h1><?= $editArticle ? 'Editează articolul' : 'Articole<span>.</span>' ?></h1><p>Idei publicate. Conținut pregătit pentru mâine.</p></div></div><div class="writer-list-actions"><button type="button" data-writer-categories aria-label="Gestionează categoriile articolelor" title="Categorii articole"><?= admin_icon('categories') ?></button><a href="?section=articles&new=1" data-writer-new aria-label="Articol nou" title="Articol nou"><?= admin_icon('plus') ?></a></div></header>
+        <?php require __DIR__.'/../cabit-cms/article-conversions-view.php'; ?>
         <?php require __DIR__.'/../cabit-cms/article-editor-view.php'; ?>
         <?php require __DIR__.'/../cabit-cms/articles-view.php'; ?>
       <?php endif; ?>
@@ -751,7 +752,7 @@ $csrf = cms_csrf();
   <?php if ($section === 'portfolio'): ?><script src="portfolio.js?v=20261202-1"></script><script defer src="portfolio-editor.js?v=20261202-1"></script><script defer src="portfolio-statistics.js?v=20261202-1"></script><?php endif; ?>
   <?php if (in_array($section,['articles','news'],true)): require __DIR__.'/../cabit-cms/content-pins-view.php'; ?><script defer src="content-pins.js?v=20261202-1"></script><?php endif; ?>
   <?php if ($section === 'news'): ?><script src="articles.js?v=20261202-pins1"></script><script defer src="news-editor.js?v=20261202-news1"></script><script defer src="news-statistics.js?v=20261202-news1"></script><?php endif; ?>
-  <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-pins1"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261202-2"></script><?php endif; ?>
+  <?php if ($section === 'articles'): ?><script src="articles.js?v=20261202-pins1"></script><script defer src="article-editor.js?v=20261202-5"></script><script defer src="article-statistics.js?v=20261221-1"></script><script defer src="article-conversions.js?v=20261221-1"></script><?php endif; ?>
   <?php if ($section === 'categories'): ?><script src="categories.js?v=20261201-cats1"></script><?php endif; ?>
   <?php if ($section === 'subscribers'): ?><script src="subscribers.js?v=20261201-subs2"></script><?php endif; ?>
   <script src="notifications.js?v=20261202-performance"></script><?php if($section==='notifications'): ?><link rel="stylesheet" href="performance.css?v=20261202-1"><script src="performance.js?v=20261202-1"></script><?php endif; ?>

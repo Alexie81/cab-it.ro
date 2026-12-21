@@ -46,6 +46,7 @@ try {
     $context = cms_acquisition_for_form(is_array($raw)?$raw:[]);
     $requestId = cms_add_audit_request($name, $email, $phone, $websiteUrl, $_SERVER['REMOTE_ADDR'] ?? '', $context, is_string($_POST['submission_id'] ?? null)?$_POST['submission_id']:'', $created);
     if (!$created) audit_response(true,'Solicitarea este deja înregistrată.',($base ?: '').'/?audit=success#audit',$isAjax,200,$requestId,true);
+    if (function_exists('cms_conversion_saved_audit')) cms_conversion_saved_audit($context);
     $safeName = cms_e($name);
     $safeEmail = cms_e($email);
     $safePhone = cms_e($phone !== '' ? $phone : '—');

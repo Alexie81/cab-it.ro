@@ -3,6 +3,11 @@ const dialog=document.querySelector('#article-statistics');if(!dialog)return;
 const $=s=>dialog.querySelector(s),labels={views:'Vizualizări',opens:'Deschideri din site',links:'Clicuri pe linkuri',phone:'Clicuri pe apel',whatsapp:'Clicuri pe WhatsApp',shares:'Distribuiri inițiate'};
 const colors={views:'#287df0',opens:'#7952cc',links:'#0d9488',phone:'#d59724',whatsapp:'#16a66c',shares:'#d15b86'};
 let slug='',report=null,metric='views',chart=null,controller,loadChart;
+dialog.querySelectorAll('[data-conversion-metric]').forEach(button=>{
+ const key=button.dataset.statMetric;
+ labels[key]=button.querySelector('small').textContent;
+ colors[key]='#087968';
+});
 const date=s=>new Date(s+'T12:00:00').toLocaleDateString('ro-RO',{day:'2-digit',month:'short'}),number=n=>new Intl.NumberFormat('ro').format(n);
 function chartReady(){return loadChart??=(window.Chart?Promise.resolve():new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='../assets/js/vendor/chartjs-4.6.2/chart.umd.min.js';s.onload=resolve;s.onerror=()=>{loadChart=null;reject(Error('Graficul nu s-a încărcat. Datele rămân disponibile în tabel.'));};document.head.append(s);}));}
 function draw(){
@@ -22,10 +27,9 @@ async function load(){
  $('[data-stat-empty]').hidden=Object.values(report.totals).some(Boolean);draw();await chartReady();if(!signal.aborted)draw();
  }catch(e){if(e.name!=='AbortError'){$('[data-stat-error]').textContent=e.message;$('[data-stat-error]').hidden=false;}}finally{if(!signal.aborted)dialog.setAttribute('aria-busy','false');}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-article-stats]');if(!b)return;e.preventDefault();slug=b.dataset.articleStats;report=null;metric='views';chart?.destroy();chart=null;$('[data-stat-article]').textContent='Se încarcă articolul…';dialog.querySelectorAll('[data-stat-value]').forEach(v=>v.textContent='—');$('[data-stat-rows]').replaceChildren();window.CmsDialogs.open(dialog,{focus:false});load();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-article-stats]');if(!b)return;e.preventDefault();slug=b.dataset.articleStats;if(b.dataset.days)$('[name=stats_period]').value=b.dataset.days;report=null;metric='views';chart?.destroy();chart=null;$('[data-stat-article]').textContent='Se încarcă articolul…';dialog.querySelectorAll('[data-stat-value]').forEach(v=>v.textContent='—');$('[data-stat-rows]').replaceChildren();window.CmsDialogs.open(dialog,{focus:false});load();});
 dialog.addEventListener('click',e=>{const b=e.target.closest('[data-stat-metric]');if(b){metric=b.dataset.statMetric;draw();}});
 dialog.addEventListener('change',e=>{if(e.target.matches('[name^=stats_]'))load();});dialog.addEventListener('close',()=>controller?.abort());
 const now=new Date(),end=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest'}).format(now);$('[name=stats_until]').value=end;$('[name=stats_until]').max=end;$('[name=stats_from]').max=end;now.setDate(now.getDate()-29);$('[name=stats_from]').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest'}).format(now);
-
 const deep=new URLSearchParams(location.search);if(deep.get('stats')){slug=deep.get('stats');if(deep.get('stats_from')&&deep.get('stats_until')){$('[name=stats_period]').value='custom';$('[name=stats_from]').value=deep.get('stats_from');$('[name=stats_until]').value=deep.get('stats_until');}window.CmsDialogs.open(dialog,{focus:false});load();}
 })();

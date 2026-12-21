@@ -41,6 +41,14 @@
 <dialog class="cms-dialog writer-categories" id="writer-categories" aria-labelledby="writer-categories-title"><div class="cms-dialog-grip" data-dialog-grip><span></span></div><button type="button" class="cms-dialog-x" data-dialog-close aria-label="Închide"><?= admin_icon('close') ?></button><header><span class="writer-category-symbol"><?= admin_icon('categories') ?></span><h2 id="writer-categories-title" tabindex="-1">Categoriile articolelor.</h2><p>Organizează ideile, fără să părăsești editorul.</p></header><form data-category-form><input type="hidden" name="id"><label>Numele categoriei<input name="name" required minlength="2" maxlength="80" placeholder="De exemplu, Inteligență artificială"></label><button type="submit" class="writer-save"><?= admin_icon('plus') ?><span>Salvează</span></button><label class="writer-category-image-field">Imagine prestabilită<div><input name="default_image" placeholder="Încarcă o imagine sau lipește adresa HTTPS"><button type="button" data-category-upload aria-label="Încarcă imaginea categoriei"><?= admin_icon('plus') ?></button><img data-category-image-preview alt="Coperta categoriei" hidden></div><small>Folosită când articolul nu are o copertă proprie.</small></label><input type="file" accept="image/jpeg,image/png,image/webp" data-category-file hidden></form><label class="writer-category-search"><?= admin_icon('search') ?><input type="search" placeholder="Caută o categorie" aria-label="Caută o categorie"></label><div data-category-list></div><p data-category-error role="alert" hidden></p></dialog>
 <dialog class="cms-dialog writer-preview" id="writer-preview" aria-label="Previzualizarea articolului"><div class="cms-dialog-grip" data-dialog-grip><span></span></div><header><h2 tabindex="-1">Previzualizare</h2><button type="button" data-dialog-close aria-label="Închide previzualizarea"><?= admin_icon('close') ?></button></header><iframe title="Articolul înainte de publicare" sandbox="allow-same-origin"></iframe></dialog>
 
+<?php
+$conversionLabels = ($articleList['section'] ?? 'articles') === 'articles' ? [
+    'intro_quote'=>'Ofertă la început', 'final_quote'=>'Ofertă la final', 'contact'=>'Alte linkuri de contact',
+    'services'=>'Servicii și prețuri', 'email'=>'Clicuri pe email', 'ai_views'=>'Afișări din vizite AI',
+    'assisted_phone'=>'Apel după articol', 'assisted_whatsapp'=>'WhatsApp după articol', 'assisted_email'=>'Email după articol',
+    'handoffs'=>'Formulare spre WhatsApp', 'audits'=>'Cereri de audit salvate',
+] : [];
+?>
 <dialog class="cms-dialog article-statistics" id="article-statistics" aria-labelledby="article-statistics-title">
  <div class="cms-dialog-grip" data-dialog-grip><span></span></div>
  <header class="article-stat-head" data-dialog-drag><span><?= admin_icon('chart') ?></span><div><small>IMPACTUL ARTICOLULUI</small><h2 id="article-statistics-title" tabindex="-1">Dincolo de cuvinte.</h2></div><button type="button" data-dialog-close aria-label="Închide statisticile"><?= admin_icon('close') ?></button></header>
@@ -48,9 +56,20 @@
  <div class="article-stat-period"><span data-stat-range></span><label><span class="cms-sr">Perioada statisticilor</span><select name="stats_period"><option value="7">Ultimele 7 zile</option><option value="30" selected>Ultimele 30 zile</option><option value="90">Ultimele 90 zile</option><option value="all">Toată perioada</option><option value="custom">Interval ales</option></select></label></div>
  <div class="article-stat-dates" data-stat-dates hidden><label>De la<input type="date" name="stats_from"></label><label>Până la<input type="date" name="stats_until"></label></div>
  <div class="article-stat-metrics"><?php foreach(['views'=>['eye','Vizualizări'],'opens'=>['external','Deschideri din site'],'links'=>['external','Clicuri pe linkuri'],'phone'=>['phone','Clicuri pe apel'],'whatsapp'=>['whatsapp','Clicuri pe WhatsApp'],'shares'=>['globe','Distribuiri inițiate']] as $metric=>[$icon,$label]): ?><button type="button" data-stat-metric="<?= $metric ?>" aria-pressed="<?= $metric==='views'?'true':'false' ?>"><span><?= admin_icon($icon) ?></span><strong data-stat-value="<?= $metric ?>">—</strong><small><?= $label ?></small></button><?php endforeach; ?></div>
+ <?php if ($conversionLabels): ?>
+ <details class="conversion-details">
+   <summary>Conversii și trasee de contact</summary>
+   <div class="conversion-grid">
+   <?php foreach ($conversionLabels as $key=>$label): ?>
+     <button type="button" data-conversion-metric data-stat-metric="<?= $key ?>" aria-pressed="false"><strong data-stat-value="<?= $key ?>">—</strong><small><?= $label ?></small></button>
+   <?php endforeach; ?>
+   </div>
+   <p>Începând cu 21 decembrie 2026. Alege un indicator pentru grafic. Acțiunile de pe alte pagini se atribuie ultimului articol citit în aceeași vizită, în maximum 30 de minute. Formularul pregătește mesajul WhatsApp. Trimiterea lui rămâne la alegerea vizitatorului.</p>
+ </details>
+ <?php endif; ?>
  <section class="article-stat-chart"><header><h3 data-stat-chart-title>Vizualizări</h3><span>Evoluție în interval</span></header><div><canvas aria-label="Evoluția indicatorului selectat; valorile sunt disponibile și în tabel" role="img"></canvas></div><p data-stat-empty>Nu sunt interacțiuni înregistrate în acest interval.</p></section>
  <div class="article-stat-copies"><?= admin_icon('external') ?><span>Linkuri copiate pentru distribuire</span><strong data-stat-value="copies">0</strong></div>
- <details class="article-stat-table"><summary>Datele din grafic <?= admin_icon('chevron') ?></summary><div><table><thead><tr><th>Data</th><th>Vizualizări</th><th>Deschideri</th><th>Linkuri</th><th>Apel</th><th>WhatsApp</th><th>Distribuiri</th></tr></thead><tbody data-stat-rows></tbody></table></div></details>
+ <details class="article-stat-table"><summary>Datele din grafic <?= admin_icon('chevron') ?></summary><div><table><thead><tr><th>Data</th><th>Vizualizări</th><th>Deschideri</th><th>Linkuri</th><th>Apel</th><th>WhatsApp</th><th>Distribuiri</th><?php foreach ($conversionLabels as $label): ?><th><?= $label ?></th><?php endforeach; ?></tr></thead><tbody data-stat-rows></tbody></table></div></details>
  <p class="article-stat-note"><span data-stat-start></span> Deschiderile numără accesările din linkurile site-ului. Apelurile și distribuirile sunt acțiuni inițiate, nu confirmări ale unei convorbiri sau ale unei postări. Respectăm setările de confidențialitate ale browserului.</p><p data-stat-error role="alert" hidden></p>
  </div>
 </dialog>

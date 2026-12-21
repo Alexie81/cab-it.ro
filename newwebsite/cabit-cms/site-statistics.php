@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/contact-attribution.php';
+require_once __DIR__ . '/article-conversions.php';
 
 function cms_stats_today(): DateTimeImmutable
 {
@@ -33,7 +34,7 @@ function cms_stats_connection(): PDO
     return $db;
 }
 
-function cms_stats_record(string $event, string $address, string $agent, array $metadata = []): void
+function cms_stats_record(string $event, string $address, string $agent, array $metadata = [], bool $acceptedForm = false): void
 {
     if (!in_array($event, ['views', 'phone', 'whatsapp', 'email'], true) || $address === '' || $agent === ''
         || preg_match('/bot|crawler|spider|preview|headless/i', $agent)) {
@@ -64,6 +65,7 @@ function cms_stats_record(string $event, string $address, string $agent, array $
         $existing->execute([$eventId]);
         if ($existing->fetchColumn()) { $db->commit(); return; }
         $input = cms_acquisition_input($metadata);
+        if (!$acceptedForm && $input['placement'] === 'contact-form') $input['placement'] = 'page';
         $visit = cms_acquisition_visit($db, $visitor, $metadata, $now->getTimestamp(), $event === 'views');
         $db->prepare('INSERT INTO acquisition_events VALUES (?,?,?,?,?,?,?,?)')->execute([
             $eventId,$visit['id'],$now->getTimestamp(),$day,$event,$input['page'],$input['placement'],$input['target']]);
@@ -71,6 +73,11 @@ function cms_stats_record(string $event, string $address, string $agent, array $
             ON CONFLICT(day, visitor) DO UPDATE SET $event = $event + 1")->execute([$day, $visitor]);
         $db->prepare("INSERT INTO hourly_traffic (hour, visitor, $event) VALUES (?, ?, 1)
             ON CONFLICT(hour, visitor) DO UPDATE SET $event = $event + 1")->execute([$hour, $visitor]);
+        try {
+            cms_conversion_from_visit($db, $visit, $event, $input, $now);
+        } catch (Throwable $conversionError) {
+            error_log('CAB-IT: atribuirea conversiei este indisponibilă.');
+        }
         $db->commit();
         if(in_array($event,['phone','whatsapp'],true)){
             require_once __DIR__.'/notifications.php';

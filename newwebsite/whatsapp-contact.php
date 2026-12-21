@@ -71,7 +71,7 @@ if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'same-origin'
         $metadata['placement']='contact-form'; $metadata['target']='40771532949';
         $metadata['id']=$_POST['submission_id'] ?? '';
         $measurementAllowed=!cms_acquisition_excluded() && empty($metadata['disabled']);
-        if ($measurementAllowed) cms_stats_record('whatsapp', $_SERVER['REMOTE_ADDR'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '',$metadata);
+        if ($measurementAllowed) cms_stats_record('whatsapp', $_SERVER['REMOTE_ADDR'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '',$metadata,true);
     } catch (Throwable $error) {
         // The handoff to WhatsApp must also work when reporting is unavailable.
     }
