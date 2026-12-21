@@ -7,7 +7,11 @@
   buttons.forEach((b,i)=>{b.addEventListener('click',()=>select(i));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[n].focus();select(n);});});
   select(0,false);bar.hidden=false;
  });
+ // Match the @supports rule in seo-service.css. Starting another animation on
+ // the answer would make ::details-content collapse again when open is cleared.
+ const usesNativeTransition = window.CSS?.supports('interpolate-size: allow-keywords');
  document.querySelectorAll('.out-faq-grid details').forEach(details => {
+   if (usesNativeTransition && details.closest('.seo-page')) return;
    const summary = details.querySelector('summary');
    const answer = details.querySelector('p');
    const icon = summary?.querySelector('span[aria-hidden="true"]');

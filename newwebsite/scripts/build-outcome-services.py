@@ -203,7 +203,7 @@ DATA={
  'analiza-digitala':('Analiză digitală și audit website, GA4 și SEO | CAB-IT','Audit website și analiză digitală: GA4, Search Console, conversii și priorități de implementare. Vezi un exemplu de raport și cere ofertă CAB-IT.',ANALYSIS_FAQ,analysis),
 }
 selected = sys.argv[1:] or DATA
-outcome_script = '<script defer src="/assets/js/service-outcomes.js?v=20261221-2"></script>'
+outcome_script = '<script defer src="/assets/js/service-outcomes.js?v=20261221-3"></script>'
 for slug in selected:
  title,description,questions,build = DATA[slug]
  path=ROOT/'servicii'/slug/'index.html';source=path.read_text('utf8');url='https://cab-it.ro/servicii/'+slug+'/'
