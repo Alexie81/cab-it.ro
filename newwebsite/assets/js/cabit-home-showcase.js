@@ -173,6 +173,7 @@ document.querySelectorAll('[data-reader-controls]').forEach(controls => {
   const next = controls.querySelector('[data-carousel-next]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let offsets = [];
+  let indicatorsFrame = 0;
   let centers = [];
   let active = 0;
   let timer;
@@ -183,7 +184,7 @@ document.querySelectorAll('[data-reader-controls]').forEach(controls => {
   }
 
   function paintIndicator() {
-    if (centers.length < 2) return;
+    if (centers.length < 2 || centers.length !== offsets.length) return;
     const x = Math.min(offsets[offsets.length - 1], Math.max(0, track.scrollLeft));
     const i = Math.max(1, offsets.findIndex(offset => offset >= x));
     const fraction = (x - offsets[i - 1]) / (offsets[i] - offsets[i - 1]);
@@ -220,6 +221,12 @@ document.querySelectorAll('[data-reader-controls]').forEach(controls => {
       }));
     }
     controls.hidden = offsets.length < 2;
+    // All tracks write first, then read the finished indicator layout together.
+    if (!indicatorsFrame) indicatorsFrame=requestAnimationFrame(measureIndicators);
+  }
+
+  function measureIndicators() {
+    indicatorsFrame=0;
     const left = dots.getBoundingClientRect().left;
     centers = Array.from(dots.children, button => {
       const box = button.getBoundingClientRect();
@@ -242,9 +249,20 @@ document.querySelectorAll('[data-reader-controls]').forEach(controls => {
     event.preventDefault();
     select(active + (event.key === 'ArrowLeft' ? -1 : 1));
   });
-  measure();
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
-  else window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) {
+    const resize = new ResizeObserver(measure);
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        resize.observe(track);
+        near.disconnect();
+      }, {rootMargin:'800px 0px'});
+      near.observe(track);
+    } else resize.observe(track);
+  } else {
+    measure();
+    window.addEventListener('resize', measure);
+  }
 });
 
 // The review shares the same dismissal path for the close button, backdrop and sheet gesture.

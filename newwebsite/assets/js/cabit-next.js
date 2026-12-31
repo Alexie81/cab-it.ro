@@ -151,6 +151,7 @@
             '<a href="/servicii/seo/"><span class="nav-menu-icon is-seo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><strong>Optimizare SEO</strong><small>Vizibilitate organică relevantă</small></a>' +
             '<a href="/servicii/reclame-platite/"><span class="nav-menu-icon is-ads" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13V9l12-5v14L4 13Z"/><path d="m7 14 1.5 6h3L10 15M19 8v6"/></svg></span><strong>Google &amp; Social Ads</strong><small>Campanii orientate spre conversii</small></a>' +
             '<a href="/servicii/integrari-digitale/"><span class="nav-menu-icon is-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M9 2v4m6-4v4M2 10h3m14 0h3M9 12h.01M15 12h.01M9 15h6"/></svg></span><strong>Automatizări AI</strong><small>Procese mai simple și mai rapide</small></a>' +
+            '<a href="https://ai.cab-it.ro/"><span class="nav-menu-icon is-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zm4 5h8M8 13h5"/></svg></span><strong>CAB AI</strong><small>Chatboți și agenți AI pentru firme</small></a>' +
           '</div></div>' +
           '<a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a>' +
           '<div class="next-nav-dropdown"><button type="button" aria-expanded="false">Resurse <span class="nav-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></button><div class="next-nav-menu is-compact">' +
@@ -160,15 +161,15 @@
         '<div class="next-nav-actions">' + call + audit + '</div><div class="cabit-mobile-call">' + mobileCall + '</div>' +
         '<button class="next-menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>' +
       '</div>' +
-      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/resurse/">Instrumente gratuite</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + mobileCall + audit + '</div></div>' +
+      '<div class="next-mobile-menu" id="mobile-menu" hidden><a href="/">Acasă</a><a href="/servicii/">Servicii</a><a href="https://ai.cab-it.ro/">CAB AI</a><a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/resurse/">Instrumente gratuite</a><a href="/glosar-seo/">Glosar SEO</a><a href="/preturi/">Prețuri</a><a href="/contact/">Contact</a><div class="cabit-mobile-actions">' + mobileCall + audit + '</div></div>' +
     '</header>';
   }
 
   function footerMarkup() {
     return '<footer class="next-footer" id="newsletter">' +
       '<div class="section-shell next-footer-main">' +
-        '<div class="footer-brand"><img src="/img/logo_home.png" alt="CAB-IT Expert SRL" width="560" height="195"><p>Construim soluții digitale pe care oamenii le înțeleg și afacerile le pot măsura.</p><strong>Future is Online.</strong><img class="footer-partner-badge" src="/assets/img/partners/google-partner.png" alt="Google Partner" width="550" height="550" loading="lazy" decoding="async"></div>' +
-        '<div><h2>Servicii</h2><a href="/servicii/creare-site-web/">Creare website</a><a href="/servicii/seo/">Optimizare SEO</a><a href="/servicii/reclame-platite/">Google &amp; Social Ads</a><a href="/servicii/integrari-digitale/">Automatizări AI</a></div>' +
+        '<div class="footer-brand"><img loading="lazy" decoding="async" src="/img/logo_home.png" alt="CAB-IT Expert SRL" width="560" height="195"><p>Construim soluții digitale pe care oamenii le înțeleg și afacerile le pot măsura.</p><strong>Future is Online.</strong><img class="footer-partner-badge" src="/assets/img/partners/google-partner.png" alt="Google Partner" width="550" height="550" loading="lazy" decoding="async"></div>' +
+        '<div><h2>Servicii</h2><a href="/servicii/creare-site-web/">Creare website</a><a href="/servicii/seo/">Optimizare SEO</a><a href="/servicii/reclame-platite/">Google &amp; Social Ads</a><a href="/servicii/integrari-digitale/">Automatizări AI</a><a href="https://ai.cab-it.ro/">CAB AI · Chatboți pentru firme</a></div>' +
         '<div><h2>Companie</h2><a href="/resurse/">Instrumente gratuite</a><a href="/despre-noi/">Despre noi</a><a href="/portofoliu/">Proiecte</a><a href="/blog/">Blog</a><a href="/stiri/">Știri</a><a href="/contact/">Contact</a><a href="/stiri/politica-editoriala/">Politica editorială</a><a href="/termeni-si-conditii/">Termeni și condiții</a><a href="/politica-de-confidentialitate/">Confidențialitate și cookie-uri</a></div>' +
         '<div class="footer-newsletter"><h2>Resurse utile, fără spam</h2><p>Primește ghiduri practice despre SEO, promovare online și website-uri.</p><form action="/newsletter-subscribe.php" method="post"><label class="sr-only" for="next-footer-email">Adresa ta de email</label><div><input id="next-footer-email" type="email" name="email" autocomplete="email" placeholder="nume@companie.ro" required><button type="submit" aria-label="Abonează-te"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><input type="hidden" name="source" value="footer-global"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>' +
       '</div>' +
@@ -193,7 +194,7 @@
     if (body.classList.contains("cabit-home")) {
       // Keep the homepage's actions and branding, but share navigation with every page.
       var homeNav = doc.querySelector('.next-header .next-nav');
-      if (homeNav) {
+      if (homeNav && !homeNav.closest("[data-server-nav]")) {
         var sharedHeader = doc.createElement('template');
         sharedHeader.innerHTML = headerMarkup();
         homeNav.innerHTML = sharedHeader.content.querySelector('.next-nav').innerHTML;
@@ -202,8 +203,8 @@
     }
     body.classList.add("cabit-next-shell");
     var existingHeader=doc.querySelector('.next-header');
-    if(existingHeader)existingHeader.outerHTML=headerMarkup();
-    else body.insertAdjacentHTML('afterbegin',headerMarkup());
+    if (!existingHeader) body.insertAdjacentHTML('afterbegin',headerMarkup());
+    else if (!existingHeader.hasAttribute('data-server-nav')) existingHeader.outerHTML=headerMarkup();
     if (!doc.querySelector(".next-footer")) body.insertAdjacentHTML("beforeend", footerMarkup());
     if (!doc.querySelector(".mobile-contact")) body.insertAdjacentHTML("beforeend", '<a class="mobile-contact" href="https://wa.me/40771532949?text=Bun%C4%83%2C%20a%C8%99%20dori%20mai%20multe%20detalii" target="_blank" rel="noopener" aria-label="Hai să discutăm pe WhatsApp"><span class="mobile-contact__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16.1 4.2A11.5 11.5 0 0 0 6.2 21.6L4.7 27l5.5-1.4a11.5 11.5 0 1 0 5.9-21.4Zm0 20.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.2.8.9-3.1-.2-.4a9.2 9.2 0 1 1 7.9 4.3Zm5.1-6.8c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.4 8.4 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .6.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg></span><span class="mobile-contact__tooltip" role="tooltip"><span class="mobile-contact__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Hai să discutăm</span></span></a>');
   }
@@ -2079,18 +2080,17 @@
       if (!headerGeometryFrame) headerGeometryFrame = requestAnimationFrame(syncHeaderGeometry);
     }
     if ('ResizeObserver' in window) {
-      var headerGeometryObserver = new ResizeObserver(queueHeaderGeometry);
+      // A resize notification follows layout. No synchronous read after injecting the menu.
+      var headerGeometryObserver = new ResizeObserver(syncHeaderGeometry);
       headerGeometryObserver.observe(header);
       headerDropdowns.forEach(function (dropdown) { headerGeometryObserver.observe(dropdown); });
     }
-    new MutationObserver(queueHeaderGeometry).observe(header, { attributes: true, attributeFilter: ['class'] });
+    if (!('ResizeObserver' in window)) {
+      new MutationObserver(queueHeaderGeometry).observe(header, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('load', queueHeaderGeometry, { once: true });
+      queueHeaderGeometry();
+    }
     window.addEventListener('resize', queueHeaderGeometry, { passive: true });
-    window.addEventListener('load', queueHeaderGeometry, { once: true });
-    doc.addEventListener('load', function (event) {
-      if (event.target.tagName === 'LINK') queueHeaderGeometry();
-    }, true);
-    if (doc.fonts) doc.fonts.ready.then(queueHeaderGeometry);
-    queueHeaderGeometry();
   }
 
   if (menuToggle && mobileMenu) {
@@ -2103,6 +2103,8 @@
     var menuGrabber = mobileMenu.querySelector(".next-mobile-menu__grab");
     localizeRootPaths(mobileMenu);
     var mobileMenuDetails = {
+      "https://ai.cab-it.ro/": ["is-blue", "Chatboți și agenți AI", '<path d="M4 5h16v12H9l-5 4zm4 5h8M8 13h5"/>'],
+      "/resurse/": ["is-violet", "Demonstrații și fișe", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>'],
       "/": ["", "Prima pagină", '<path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/>'],
       "/servicii/": ["is-blue", "Website, SEO și promovare", '<rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/>'],
       "/portofoliu/": ["is-violet", "Studii de caz", '<rect x="3" y="7.5" width="18" height="13" rx="2.5"/><path d="M8 7.5v-2A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5v2M3 13h18m-10 0h2v2h-2z"/>'],
@@ -2242,7 +2244,9 @@
   }
 
   function normalizedPath(value) {
-    var pathname = new URL(value, window.location.href).pathname.replace(/index\.(html|php)$/i, "");
+    var destination = new URL(value, window.location.href);
+    if (destination.origin !== window.location.origin) return destination.origin + destination.pathname;
+    var pathname = destination.pathname.replace(/index\.(html|php)$/i, "");
     if (siteRootPath !== "/" && pathname.indexOf(siteRootPath) === 0) {
       pathname = "/" + pathname.slice(siteRootPath.length).replace(/^\/+/, "");
     }
@@ -2253,7 +2257,7 @@
 
   var currentPath = normalizedPath(window.location.href);
   var serviceSection = currentPath.indexOf("/servicii/") === 0;
-  var resourceSection = currentPath.indexOf("/blog/") === 0 || currentPath.indexOf("/stiri/") === 0 || currentPath.indexOf("/glosar-seo/") === 0 || currentPath.indexOf("/preturi/") === 0 || currentPath.indexOf("/termeni-si-conditii/") === 0;
+  var resourceSection = currentPath.indexOf("/resurse/") === 0 || currentPath.indexOf("/blog/") === 0 || currentPath.indexOf("/stiri/") === 0 || currentPath.indexOf("/glosar-seo/") === 0 || currentPath.indexOf("/preturi/") === 0 || currentPath.indexOf("/termeni-si-conditii/") === 0;
 
   function markActiveLink(link, active) {
     link.classList.toggle("is-active", active);
@@ -2344,9 +2348,9 @@
   }
 
   function watchTimeline(section, update, schedule) {
-    update();
-    if (reducedMotion) return;
+    if (reducedMotion) { update(); return; }
     if (!("IntersectionObserver" in window)) {
+      schedule();
       window.addEventListener("scroll", schedule, { passive: true });
     } else {
       new IntersectionObserver(function (entries) {
@@ -2354,7 +2358,10 @@
           window.addEventListener("scroll", schedule, { passive: true });
         } else {
           window.removeEventListener("scroll", schedule);
+          // Keep the correct final state when scrolling past, but skip measuring untouched distant sections.
+          if (entries[entries.length - 1].boundingClientRect.top > window.innerHeight && !section.hasAttribute('data-timeline-seen')) return;
         }
+        section.setAttribute('data-timeline-seen','');
         schedule();
       }, { rootMargin: "200px 0px" }).observe(section);
     }
@@ -2912,10 +2919,10 @@
 /* Load article entry tracking on other public pages too; article routes also include it directly. */
 (()=>{if(window.__cabitArticleEngagement||document.querySelector('script[src*="article-engagement.js"]'))return;const s=document.createElement('script');s.src=new URL('article-engagement.js?v=20261202-news1',document.currentScript.src).href;s.defer=true;document.head.append(s);})();
 
-(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261203-dialog-center';s.defer=true;document.head.append(s);})();
+(()=>{if(document.querySelector('script[data-display-mode-runtime]'))return;const s=document.createElement('script');s.dataset.displayModeRuntime='';s.src='/assets/js/display-mode.js?v=20261231-4';s.defer=true;document.head.append(s);})();
 
 /* Stable service card entrance, independent of seasonal presentation. */
 (()=>{if(!document.querySelector('.service-rail .mini-service'))return;const s=document.createElement('link');s.rel='stylesheet';s.href='/assets/css/service-cards.css?v=20261202-1';document.head.append(s);})();
 
 /* Campaign placement is independent of the global seasonal theme. */
-(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=20261203-poster2';s.defer=true;document.head.append(s);})();
+(()=>{if(window.CabitOffers||document.querySelector('script[data-offers-runtime]'))return;const s=document.createElement('script');s.dataset.offersRuntime='';s.src='/assets/js/offers.js?v=20261231-4';s.defer=true;document.head.append(s);})();

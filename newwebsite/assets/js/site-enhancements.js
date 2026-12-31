@@ -216,7 +216,7 @@
 
   var useNextShell = document.body.classList.contains("cabit-theme-2026");
   var isNextHome = document.body.classList.contains("cabit-home");
-  var existingHeader = document.querySelector("body > header");
+  var existingHeader = document.querySelector("body > header:not(.next-header)");
   if (existingHeader && !isNextHome) existingHeader.remove();
   if (!useNextShell) document.body.insertAdjacentHTML("afterbegin", globalHeaderMarkup);
   document.querySelectorAll(".tp-offcanvas-area, [data-cabit-shared-offcanvas]").forEach(function (offcanvas) {
@@ -390,7 +390,7 @@
       '</div>' +
     '</footer>';
 
-  var existingFooter = document.querySelector("footer");
+  var existingFooter = document.querySelector("body > footer:not(.next-footer)");
   if (existingFooter && !isNextHome) existingFooter.remove();
   if (!useNextShell) {
     if (!document.querySelector("[data-cabit-editorial-contact-style]")) {

@@ -9,6 +9,7 @@
   const date = s => s ? s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)+' · '+s.slice(11) : 'La activare';
   const theme = o => o.theme || document.documentElement.dataset.displayMode || 'standard';
   const themeName = value => ({'national-day':'Ziua Națională',christmas:'Ediția de Crăciun','new-year':'Anul Nou',standard:'CAB-IT Expert'}[value] || 'CAB-IT Expert');
+  let firstPaint=null, stateRendered=false;
   let state=null, observer=null, resize=null, timer=null, origin=null, modal=null, imageModal=null, paused=false, signature='', clockOffset=0;
   const expandIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>';
   const pieces=[];
@@ -18,8 +19,8 @@
   function seasonalArt(o,placement=''){
     const mode=theme(o);
     if(mode==='national-day')return '<img class="co-flag" src="/assets/img/seasonal/romania-flag.svg" alt="">';
-    if(mode==='christmas'&&placement==='badge')return '<span class="co-christmas-discount"><span>−</span><b>'+number(o.percent)+'<small>%</small><img src="/assets/img/seasonal/santa-hat-realistic-v2.webp" alt=""></b></span>';
-    if(mode==='christmas')return '<img class="co-hat" src="/assets/img/seasonal/santa-hat-realistic-v2.webp" alt=""><span class="co-snow-spark">✦</span>';
+    if(mode==='christmas'&&placement==='badge')return '<span class="co-christmas-discount"><span>−</span><b>'+number(o.percent)+'<small>%</small><img src="/assets/img/cards/santa-hat-240.webp" alt=""></b></span>';
+    if(mode==='christmas')return '<img class="co-hat" src="/assets/img/cards/santa-hat-240.webp" alt=""><span class="co-snow-spark">✦</span>';
     if(mode==='new-year')return '<span class="co-toast">'+(window.CabitSeasonalArtwork?.champagne()||icon)+'</span>';
     return icon;
   }
@@ -78,7 +79,12 @@
   function render(payload,{preview=false,path=location.pathname}={}){
     if(payload!==state)clockOffset=payload.now*1000-Date.now();state=payload;clearTimeout(timer);
     const next=JSON.stringify([payload.offers,payload.fragments,payload.prices,payload.structured_data,document.documentElement.dataset.displayMode,!!window.CabitSeasonalArtwork,path]);
-    if(signature!==next){clear();signature=next;applyFragments(payload.fragments);
+    if(signature!==next){
+      const alreadyPrinted=!stateRendered && payload===firstPaint;
+      clear();signature=next;
+      if(!alreadyPrinted)applyFragments(payload.fragments);
+      stateRendered=true;
+      document.querySelector('[data-offer-space]')?.remove();
       if(!preview&&payload.structured_data?.['@graph']?.length){const schema=document.createElement('script');schema.type='application/ld+json';schema.id='cabit-offers-schema';schema.textContent=JSON.stringify(payload.structured_data);document.head.append(schema);}
       document.dispatchEvent(new CustomEvent('cabit:prices-catalog',{detail:payload.prices}));
       const header=document.querySelector('.next-header');const footer=document.querySelector('.next-footer,footer');
@@ -101,8 +107,21 @@
           const slot=document.createElement('div');slot.className='co-bar-slot';const bar=document.createElement('div');decorate(bar,o);bar.classList.add('co-bar');
           bar.innerHTML='<span class="co-bar-mark" aria-hidden="true">'+barBadge(o)+'</span><span class="co-sr">Reducere '+number(o.percent)+'%. '+esc(o.bar_text)+'</span><div class="co-marquee" aria-hidden="true"><div class="co-track"><div class="co-loop"></div><div class="co-loop"></div></div></div><button type="button" class="co-button" data-offer-open><span class="co-desktop">'+esc(o.bar_button)+'</span><span class="co-mobile">'+esc(o.bar_button_mobile)+'</span><span aria-hidden="true">›</span></button>';
           const loops=bar.querySelectorAll('.co-loop');const track=bar.querySelector('.co-track');
-          const measure=()=>{loops.forEach(loop=>{loop.innerHTML='<span>'+esc(o.bar_text)+'<i aria-hidden="true"> · </i></span>';while(loop.getBoundingClientRect().width<bar.querySelector('.co-marquee').clientWidth+32&&loop.children.length<30)loop.append(loop.firstChild.cloneNode(true));});};
-          track.style.animationDuration=o.bar_duration+'s';bar.dataset.motion=o.bar_animation;slot.append(bar);header.prepend(slot);pieces.push(slot);measure();resize=new ResizeObserver(measure);resize.observe(bar.querySelector('.co-marquee'));
+          // Read the available width once, before writing either copy of the loop.
+          const marquee=bar.querySelector('.co-marquee');
+          const line='<span>'+esc(o.bar_text)+'<i aria-hidden="true"> · </i></span>';
+          loops.forEach(loop=>{loop.innerHTML=line;});
+          let copies=1;
+          const measure=()=>{
+            const width=loops[0].firstElementChild.getBoundingClientRect().width;
+            if(!width)return;
+            const count=Math.max(1,Math.min(30,Math.ceil((marquee.clientWidth+32)/width)));
+            if(count===copies)return;
+            copies=count;
+            loops.forEach(loop=>{while(loop.children.length>count)loop.lastChild.remove();loop.insertAdjacentHTML('beforeend',line.repeat(count-loop.children.length));});
+          };
+          track.style.animationDuration=o.bar_duration+'s';bar.dataset.motion=o.bar_animation;slot.append(bar);header.prepend(slot);pieces.push(slot);
+          resize=new ResizeObserver(measure);resize.observe(marquee);resize.observe(loops[0].firstElementChild);
           bar.dataset.paused=String(paused);bar.querySelector('[data-offer-open]').onclick=()=>showModal(o);
           const visibility=visible=>{header.classList.toggle('co-bar-visible',visible);slot.dataset.visible=String(visible);bar.inert=!visible;bar.setAttribute('aria-hidden',String(!visible));};
           // The floating row does not change document flow at scroll thresholds.
@@ -117,10 +136,10 @@
   function resume(){if(state?.expires&&Date.now()+clockOffset>=state.expires*1000){clear();signature='';applyFragments(state.base_fragments);document.dispatchEvent(new CustomEvent('cabit:prices-catalog',{detail:state.base_prices}));}refresh();}
   window.CabitOffers={render,showModal,closeModal,resolveTheme:theme};
   window.addEventListener('cabit:display-mode',()=>{if(state)render(state,{preview:!!window.__CABIT_OFFER_PREVIEW__,path:window.__CABIT_OFFER_PREVIEW_PATH__||location.pathname});});
-  const offerStyles=document.querySelector('link[href*="/offers.css"]');if(offerStyles){offerStyles.href='/assets/css/offers.css?v=20261203-poster2';}else{const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/offers.css?v=20261203-poster2';document.head.append(style);}
+  const offerStyles=document.querySelector('link[href*="/offers.css"]');if(!offerStyles){const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/offers.css?v=20261203-poster2';document.head.append(style);}
   if(window.__CABIT_OFFER_PREVIEW__){render(window.__CABIT_OFFER_PREVIEW__,{preview:true,path:window.__CABIT_OFFER_PREVIEW_PATH__||'/'});return;}
-  const initial=document.querySelector('#cabit-offers-state');if(initial){try{render(JSON.parse(initial.textContent));}catch(_){}}
-  refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);
+  const initial=document.querySelector('#cabit-offers-state');if(initial){try{firstPaint=JSON.parse(initial.textContent);render(firstPaint);firstPaint=null;}catch(_){}}
+  if(!state)refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);
   if('BroadcastChannel' in window){const changes=new BroadcastChannel('cabit-offers');changes.onmessage=resume;}
-  window.addEventListener('pageshow',resume);document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume();});
+  window.addEventListener('pageshow',e=>{if(e.persisted)resume();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume();});
 })();
