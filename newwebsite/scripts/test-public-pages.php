@@ -1,0 +1,58 @@
+<?php
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+require_once __DIR__.'/../cabit-cms/service-examples.php';
+require_once __DIR__.'/../cabit-cms/quote-links.php';
+require_once __DIR__.'/../cabit-cms/buyer-pages.php';
+
+function check_public_page(bool $passed, string $reason): void
+{
+    if (!$passed) throw new RuntimeException($reason);
+}
+
+$paths = ['/', '/preturi/', '/servicii/'];
+foreach (array_keys(cabit_buyer_services()) as $slug) $paths[] = '/servicii/'.$slug.'/';
+$titles = $descriptions = [];
+$total = 0;
+foreach ($paths as $path) {
+    $source = file_get_contents(dirname(__DIR__).$path.'index.html');
+    $priced = cabit_offer_render_page($source, $path);
+    $input = $path === '/' ? cabit_business_identity($priced, $path) : cabit_quote_links($priced, $path);
+    $html = cabit_render_search_page($input, $path);
+    check_public_page(substr_count($html,'data-server-nav') === 1, $path.' server navigation');
+    check_public_page(substr_count($html, '<link rel="canonical" href="https://cab-it.ro'.$path.'">') === 1, $path.' canonical');
+    check_public_page(preg_match_all('~<h1\b~i', $html) === 1, $path.' h1');
+    check_public_page(str_contains($html, 'href="https://ai.cab-it.ro/"'), $path.' product link');
+    check_public_page(str_contains($html, 'class="buyer-proof"'), $path.' proof link');
+    if ($path !== '/') check_public_page(str_contains($html, 'assets/css/service-base.css'), $path.' base styles');
+    preg_match('~<title>(.*?)</title>~is', $html, $title);
+    preg_match('~<meta name="description" content="([^"]*)"~i', $html, $desc);
+    $titles[] = $t = html_entity_decode($title[1], ENT_QUOTES|ENT_HTML5, 'UTF-8');
+    $descriptions[] = $d = html_entity_decode($desc[1], ENT_QUOTES|ENT_HTML5, 'UTF-8');
+    check_public_page(mb_strlen($t) >= 50 && mb_strlen($t) <= 60, $path.' title');
+    check_public_page(mb_strlen($d) >= 140 && mb_strlen($d) <= 160, $path.' description');
+    preg_match_all('~<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>~is', $html, $scripts);
+    $byId = $faq = [];
+    foreach ($scripts[1] as $json) {
+        $ld = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        foreach ($ld['@graph'] ?? [$ld] as $node) {
+            if (isset($node['@id'], $node['@type'])) {
+                $id = $node['@id'];
+                check_public_page(!isset($byId[$id]), $path.' duplicate '.$id);
+                $byId[$id] = $node;
+            }
+            if (($node['@type'] ?? '') === 'FAQPage') $faq[] = $node['mainEntity'];
+        }
+    }
+    check_public_page(isset($byId[CABIT_AGENCY], $byId[CABIT_PRODUCT]), $path.' organization and application');
+    check_public_page($byId[CABIT_NETWORK]['hasPart'][0]['@id'] === CABIT_PRODUCT_SITE, $path.' publisher network');
+    check_public_page($byId[CABIT_PRODUCT_SITE]['isPartOf']['@id'] === CABIT_NETWORK, $path.' inverse link');
+    check_public_page(count($faq) === 1 && count($faq[0]) > 0 && $faq[0] === cabit_visible_questions($html), $path.' FAQ mismatch');
+    $total += count($faq[0]);
+}
+check_public_page(count(array_unique($titles)) === count($paths), 'Duplicate title');
+check_public_page(count(array_unique($descriptions)) === count($paths), 'Duplicate description');
+http_response_code(404);
+check_public_page(cabit_render_search_page($input, '/') === $input, 'Error page rewritten');
+printf("OK %d public templates and %d visible FAQ answers\n", count($paths), $total);

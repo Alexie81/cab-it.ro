@@ -67,6 +67,9 @@ function cabit_resource_discovery(string $path, string $source): string
                 static fn($m)=>isset($guides[$m[2]]) ? $m[1].max($m[3],'2026-12-31') : $m[0],$xml) ?? $xml;
         }
         if ($path === '/sitemap-articles.xml') return $xml;
+        // Publication of the service comparisons and case study introductions.
+        $xml = preg_replace_callback('~(<loc>https://cab-it\.ro/(?:|servicii/|despre-noi/|termeni-si-conditii/|portofoliu/[a-z0-9-]+/)</loc>\s*<lastmod>)([^<]+)~',
+            static fn($m)=>$m[1].max($m[2],'2026-12-31'),$xml) ?? $xml;
         if ($path === '/sitemap.xml') {
             $entries = '';
             foreach (cabit_resource_pages() as $slug => $info) {
@@ -85,6 +88,10 @@ function cabit_resource_discovery(string $path, string $source): string
     if ($path === '/ai-knowledge-base.json') {
         $data = json_decode($source, true, 512, JSON_THROW_ON_ERROR);
         $data['organization']['registration_number'] = 'J2024008303400';
+        $data['organization']['id'] = 'https://cab-it.ro/#organization';
+        $data['organization']['contact_email'] = 'contact@cab-it.ro';
+        $data['organization']['product'] = ['name'=>'CAB AI','id'=>'https://ai.cab-it.ro/#software',
+            'url'=>'https://ai.cab-it.ro/','website'=>'https://ai.cab-it.ro/#website','implementation'=>'https://cab-it.ro/servicii/integrari-digitale/'];
         $data['organization']['business_email'] = 'office@cab-it.ro';
         $data['organization']['registered_office'] = $legal;
         $data['organization']['meeting_location'] = ['address'=>$visits,'by_appointment'=>true,
@@ -112,10 +119,22 @@ function cabit_resource_discovery(string $path, string $source): string
         }
         return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     }
+    require_once __DIR__.'/buyer-copy.php';
     $intro = "## Contact și servicii pentru firme\n\n- CAB IT EXPERT SRL · CUI 49972605 · J2024008303400\n"
         ."- Sediu social · ".$legal."\n- Întâlniri cu programare · ".$visits."\n"
         ."- [Contact și oferte](https://cab-it.ro/contact/) · office@cab-it.ro · +40 771 532 949\n"
-        ."- [Portofoliu și studii de caz](https://cab-it.ro/portofoliu/)\n\n## Instrumente de lucru gratuite\n\n";
+        ."- [Portofoliu și studii de caz](https://cab-it.ro/portofoliu/)\n"
+        ."- [Servicii](https://cab-it.ro/servicii/) · [Prețuri](https://cab-it.ro/preturi/) · [Blog](https://cab-it.ro/blog/)\n"
+        ."- CAB-IT Expert, agenție din București, lucrează cu firme din toată România. Contact pentru proiecte · contact@cab-it.ro\n\n";
+    foreach (cabit_buyer_services() as $slug=>[$label,$audience,$result]) {
+        $intro .= '- ['.$label.'](https://cab-it.ro/servicii/'.$slug.'/) · '.$result."\n";
+    }
+    $intro .= "\n## CAB AI, produsul CAB IT EXPERT SRL\n\n"
+        ."[CAB AI](https://ai.cab-it.ro/) răspunde din sursele aprobate de firmă, recomandă produse și ajută la programări. "
+        ."CAB-IT Expert configurează asistentul și verifică integrările necesare cu echipa clientului. "
+        ."[Implementare](https://cab-it.ro/servicii/integrari-digitale/) · [Demo de programare](https://cab-it.ro/resurse/programari-cab-ai/)\n\n"
+        ."Organizație · https://cab-it.ro/#organization · Site · https://cab-it.ro/#website\n\n"
+        ."Aplicație · https://ai.cab-it.ro/#software · Site produs · https://ai.cab-it.ro/#website\n\n## Instrumente de lucru gratuite\n\n";
     foreach (cabit_public_templates() as $id=>[$title,$target]) {
         $intro .= '- ['.$title.'](https://cab-it.ro'.$target.') · [Fișier CSV](https://cab-it.ro'.cabit_template_url($id).")\n";
     }
