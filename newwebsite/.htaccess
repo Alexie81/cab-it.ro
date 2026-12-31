@@ -21,6 +21,11 @@ ErrorDocument 404 /404/index.html
     RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
     RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
 
+    # Only the main site's public pages and private handlers. Do not change access control.
+    RewriteCond %{HTTP_HOST} ^cab-it\.ro$ [NC]
+    RewriteRule ^(?:adminpanelcabitro|cabit-cms|storage|PHPMailer|scripts|shop-api|trotty-api|ai/(?:api|models|data)|test-oferte-[a-z0-9-]+|(?:audit-request|newsletter-subscribe|article-event|site-event)\.php)(?:/|$) - [E=CABIT_PRIVATE:1,NC]
+    RewriteCond %{HTTP_HOST} ^cab-it\.ro$ [NC]
+    RewriteRule ^(?:contact|despre-noi|glosar-seo|termeni-si-conditii|resurse(?:/cereri-duplicate-crm|/programari-cab-ai|/reconciliere-excel)?)/$ public-information.php [END]
     RewriteRule ^$ home-news.php [END]
     RewriteRule ^service-prices\.json$ offers-catalog.php [END]
     # Render current campaigns from source bindings on every commercial-page request.
@@ -71,6 +76,8 @@ ErrorDocument 404 /404/index.html
 </IfModule>
 
 <IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow" env=CABIT_PRIVATE
+    Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_CABIT_PRIVATE
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"

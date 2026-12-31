@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../cabit-cms/buyer-pages.php';
 
 require_once __DIR__ . '/../cabit-cms/blog-pagination.php';
 require_once __DIR__ . '/../cabit-cms/editorial-publication.php';
@@ -45,7 +46,9 @@ try {
         header('X-Robots-Tag: noindex, follow');
     }
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
-        require_once dirname(__DIR__).'/cabit-cms/article-public-view.php'; echo cabit_article_runtime($html);
+        require_once dirname(__DIR__).'/cabit-cms/article-public-view.php'; $html = cabit_article_runtime($html);
+        if ((int)$pageValue === 1 && $sizeValue === '10' && trim($query) === '') $html = cabit_render_search_page($html,'/blog/');
+        echo $html;
     }
 } catch (OutOfRangeException $error) {
     http_response_code(404);

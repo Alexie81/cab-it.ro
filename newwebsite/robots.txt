@@ -9,6 +9,14 @@ Disallow: /PHPMailer/
 Disallow: /ai/api/
 Disallow: /ai/models/
 Disallow: /ai/data/
+Disallow: /scripts/
+Disallow: /shop-api/
+Disallow: /trotty-api/
+Disallow: /audit-request.php
+Disallow: /newsletter-subscribe.php
+Disallow: /article-event.php
+Disallow: /site-event.php
+Disallow: /test-oferte-
 
 # Google Search, imagini, video și servicii AI Google
 User-agent: Googlebot
@@ -25,6 +33,14 @@ Disallow: /PHPMailer/
 Disallow: /ai/api/
 Disallow: /ai/models/
 Disallow: /ai/data/
+Disallow: /scripts/
+Disallow: /shop-api/
+Disallow: /trotty-api/
+Disallow: /audit-request.php
+Disallow: /newsletter-subscribe.php
+Disallow: /article-event.php
+Disallow: /site-event.php
+Disallow: /test-oferte-
 
 # Microsoft Bing și servicii care folosesc indexul Bing
 User-agent: Bingbot
@@ -37,6 +53,14 @@ Disallow: /PHPMailer/
 Disallow: /ai/api/
 Disallow: /ai/models/
 Disallow: /ai/data/
+Disallow: /scripts/
+Disallow: /shop-api/
+Disallow: /trotty-api/
+Disallow: /audit-request.php
+Disallow: /newsletter-subscribe.php
+Disallow: /article-event.php
+Disallow: /site-event.php
+Disallow: /test-oferte-
 
 # DuckDuckGo, Apple, Brave și alte motoare de căutare
 User-agent: DuckDuckBot
@@ -53,6 +77,14 @@ Disallow: /PHPMailer/
 Disallow: /ai/api/
 Disallow: /ai/models/
 Disallow: /ai/data/
+Disallow: /scripts/
+Disallow: /shop-api/
+Disallow: /trotty-api/
+Disallow: /audit-request.php
+Disallow: /newsletter-subscribe.php
+Disallow: /article-event.php
+Disallow: /site-event.php
+Disallow: /test-oferte-
 
 # OpenAI: ChatGPT Search, citare la cererea utilizatorului și modele
 User-agent: OAI-SearchBot
@@ -67,6 +99,14 @@ Disallow: /PHPMailer/
 Disallow: /ai/api/
 Disallow: /ai/models/
 Disallow: /ai/data/
+Disallow: /scripts/
+Disallow: /shop-api/
+Disallow: /trotty-api/
+Disallow: /audit-request.php
+Disallow: /newsletter-subscribe.php
+Disallow: /article-event.php
+Disallow: /site-event.php
+Disallow: /test-oferte-
 
 # Anthropic, Perplexity și alte servicii de căutare/răspuns AI
 User-agent: ClaudeBot
@@ -89,7 +129,16 @@ Disallow: /PHPMailer/
 Disallow: /ai/api/
 Disallow: /ai/models/
 Disallow: /ai/data/
+Disallow: /scripts/
+Disallow: /shop-api/
+Disallow: /trotty-api/
+Disallow: /audit-request.php
+Disallow: /newsletter-subscribe.php
+Disallow: /article-event.php
+Disallow: /site-event.php
+Disallow: /test-oferte-
 
+Sitemap: https://cab-it.ro/sitemap.xml
 Sitemap: https://cab-it.ro/sitemap-index.xml
 Sitemap: https://cab-it.ro/sitemap-news.xml
 Sitemap: https://cab-it.ro/sitemap-stiri.xml

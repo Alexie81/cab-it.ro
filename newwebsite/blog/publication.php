@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../cabit-cms/buyer-pages.php';
 
 require_once __DIR__ . '/../cabit-cms/editorial-publication.php';
 require_once __DIR__ . '/../cabit-cms/article-public-view.php';
@@ -25,7 +26,7 @@ try {
         $slug = $match[1];
         if (!isset($posts[$slug]) && !isset(array_column($schedule,null,'slug')[$slug]) && is_file($root.'/blog/'.$slug.'/index.html')) {
             header('Content-Type: text/html; charset=UTF-8');
-            if ($method !== 'HEAD') echo cabit_article_public_html((string)file_get_contents($root.'/blog/'.$slug.'/index.html'),null,$slug);
+            if ($method !== 'HEAD') echo cabit_render_search_page(cabit_article_public_html((string)file_get_contents($root.'/blog/'.$slug.'/index.html'),null,$slug),$path);
             exit;
         }
         if (!isset($posts[$slug])) {
@@ -49,7 +50,7 @@ try {
         }
         header('Content-Type: text/html; charset=UTF-8');
         if ($method !== 'HEAD') {
-            echo cabit_article_public_html((string)file_get_contents($file),$posts[$slug]['record']??null);
+            echo cabit_render_search_page(cabit_article_public_html((string)file_get_contents($file),$posts[$slug]['record']??null),$path);
         }
         exit;
     }
@@ -88,7 +89,7 @@ try {
     if ($path === '/blog/arhiva/') {
         require_once $root.'/cabit-cms/blog-pagination.php';
         $index=json_decode((string)file_get_contents($root.'/blog-search-index.json'),true,512,JSON_THROW_ON_ERROR);
-        echo cabit_article_runtime(cabit_blog_archive_map($baseline,cabit_editorial_blog_entries($index['articles'],$posts,$schedule)));
+        echo cabit_render_search_page(cabit_article_runtime(cabit_blog_archive_map($baseline,cabit_editorial_blog_entries($index['articles'],$posts,$schedule))),$path);
     } else {
         require_once $root.'/cabit-cms/news.php';
         require_once $root.'/cabit-cms/offers-discovery.php';

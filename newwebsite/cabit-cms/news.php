@@ -87,7 +87,13 @@ function cms_news_discovery(string $path,string $baseline,?array $posts=null,?in
     }
     if($path==='/sitemap.xml'){
         $baseline=preg_replace('~<url>\s*<loc>https://cab-it\.ro/stiri/[^<]*</loc>.*?</url>~s','',$baseline);
-        return str_replace('</urlset>','<url><loc>https://cab-it.ro/stiri/</loc></url>'.implode("\n",array_column($seo,'sitemap')).'</urlset>',$baseline);
+        $changed = 0;
+        foreach ($seo as $post) {
+            $edited = strtotime($post['record']['updated_at'] ?? '') ?: 0;
+            $changed = max($changed, (int)($post['publish_at'] ?? 0), $edited <= $now ? $edited : 0);
+        }
+        $stamp = $changed ? '<lastmod>'.gmdate('Y-m-d\TH:i:s\Z',$changed).'</lastmod>' : '';
+        return str_replace('</urlset>','<url><loc>https://cab-it.ro/stiri/</loc>'.$stamp.'</url>'.implode("\n",array_column($seo,'sitemap')).'</urlset>',$baseline);
     }
     return $baseline;
 }

@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/cabit-cms/public-images.php';
+require_once __DIR__.'/cabit-cms/buyer-pages.php';
 
 require_once __DIR__ . '/cabit-cms/article-covers.php';
 require_once __DIR__ . '/cabit-cms/bootstrap.php';
@@ -65,6 +67,8 @@ function cabit_home_news_rows(string $root, int $now): string
             $cover = cabit_editorial_cover($root, $slug, $entry['title']);
             $image = $cover['image'] ?? '';
         }
+        $image = cabit_news_card_url($image, $root);
+        if ($image === '/assets/img/blog/editorial-december-2026/program-sarbatori.webp') $image = '/assets/img/cards/program-sarbatori-336.webp';
         $thumb = preg_match('~^/(?:assets|uploads|img)/~', $image)
             ? '<img src="' . $escape($image) . '" alt="" width="224" height="148" loading="lazy" decoding="async">' : '';
         $date = (new DateTimeImmutable('@' . $entry['published']))->setTimezone($zone);
@@ -111,6 +115,6 @@ if (PHP_SAPI !== 'cli') {
         require_once __DIR__.'/cabit-cms/discovery-identity.php';
         $page = cabit_offer_render_page(cabit_article_runtime($page),'/');
         $page = str_replace(['mailto:contact@cab-it.ro','>contact@cab-it.ro<'],['mailto:office@cab-it.ro','>office@cab-it.ro<'],$page);
-        echo cabit_business_identity($page,'/');
+        echo cabit_render_search_page(cabit_business_identity($page,'/'),'/');
     }
 }
