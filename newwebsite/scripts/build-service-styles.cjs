@@ -31,6 +31,12 @@ const effects = css => {
 const original = effects(sheet);
 const omitted = new Set();
 sheet.walkRules(rule => {
+  // Service templates already space their own sections. Keep the legacy insets
+  // for the pricing page, including the other selector in the mobile rule.
+  if (rule.selector.includes('.cabit-modern-page main>section')) {
+    rule.selector = rule.selector.replace('.cabit-modern-page main>section',
+      '.cabit-modern-page main:where(:not(.seo-page,.web-call-main))>section');
+  }
   // Keep the entire rule, all breakpoints and all selector branches whenever in doubt.
   if (/[\[\\(]/.test(rule.selector) || rule.nodes.some(d => /transition|animation/.test(d.prop))) return;
   const missing = rule.selectors.map(sel =>

@@ -69,6 +69,51 @@ body main #migrare .web-shell p>a{color:#005c52!important;text-decoration:underl
 }
 @media(prefers-reduced-motion:reduce){.buyer-panel *{scroll-behavior:auto}}
 
+/* Service templates use either margins between blocks or padding on full-width bands. */
+:is(.cabit-page-service,.cabit-page-services) main {
+  --service-gap: clamp(36px,4vw,64px);
+  --service-inset: clamp(20px,2.4vw,38px);
+}
+:is(.cabit-page-service,.cabit-page-services) .seo-page:not(.cro-page) > :is(.seo-section,.seo-partner,.auto-achievement,.seo-proof,.cabit-decision) {
+  margin-block: var(--service-gap);
+}
+:is(.cabit-page-service,.cabit-page-services) main > :is(.cab-example,.buyer-panel,.cabit-decision-guides) {
+  margin-block: var(--service-inset);
+}
+.cabit-page-service .web-call-main > .web-section {
+  padding-block: calc(var(--service-gap) / 2);
+}
+/* The analytics template also had an inset above each heading. */
+.service-outcomes .seo-page > .seo-section { padding-block: 0; }
+.service-outcomes .seo-page > .out-final { margin-top: var(--service-gap) !important; }
+.cabit-page-service .cro-page > :is(.cro-intro,.cro-method,.cro-impact,.cro-lower) {
+  padding-block: calc(var(--service-gap) / 2) !important;
+}
+.cabit-page-service .seo-page > :is(.seo-faq,.seo-process,.seo-ai,.auto-achievement) {
+  padding-block: clamp(20px,3vw,44px);
+}
+.cabit-page-service main > .cab-example-jump + .cabit-decision[data-tool] {
+  margin-top: var(--service-inset);
+}
+
+/* Prices can contain multiple inline elements. Only the chevron belongs at the edge. */
+.seo-page .seo-faq-group summary {
+  display: block;
+  position: relative;
+  padding: 16px 38px 16px 0;
+  text-wrap: pretty;
+}
+.seo-page .seo-faq-group summary > .seo-icon {
+  position: absolute;
+  inset: 0 0 0 auto;
+  margin-block: auto;
+}
+.seo-faq-group summary .cabit-offer-price,
+.seo-faq-group summary .cabit-offer-price > ins {
+  display: inline !important;
+}
+.seo-faq-group summary cabit-money { white-space: nowrap; }
+
 /* Provide opaque, readable foregrounds when the embedded privacy dialog inherits the overlay backdrop. */
 body .fc-dialog .fc-faq-header .fc-faq-label,
 body .fc-dialog .fc-footer a.fc-vendors-list-dialog,

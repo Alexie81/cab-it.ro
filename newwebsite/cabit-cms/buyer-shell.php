@@ -50,7 +50,7 @@ function cabit_public_shell(string $html, string $path, array $state): string
     if ($path === '/preturi/' || $path === '/servicii/' ||
         (isset(cabit_buyer_services()[basename($path)]) && $path === '/servicii/'.basename($path).'/')) {
         // Use the audited bundle only on known templates and the exact upstream revision.
-        $html = str_replace('assets/css/site.min.css?v=20260819-4"', 'assets/css/service-base.css?v=20261231-1"', $html);
+        $html = str_replace('assets/css/site.min.css?v=20260819-4"', 'assets/css/service-base.css?v=20261231-2"', $html);
     }
     if (!str_contains($html,'data-cabit-editorial-contact-style')) {
         $head .= '<link rel="stylesheet" data-cabit-editorial-contact-style href="/assets/css/cabit-editorial-contact.css?v=20261231-menu2">';
@@ -120,7 +120,7 @@ function cabit_public_shell(string $html, string $path, array $state): string
     $html = preg_replace('~assets/js/cabit-next\.min\.js(?:\?[^"\']*)?~','assets/js/cabit-next.min.js?v=20261231-6',$html);
     $html = preg_replace('~assets/js/(site-enhancements|cabit-home-showcase)\.js(?:\?[^"\']*)?~','assets/js/$1.js?v=20261231-4',$html);
     // Head discovery lets the browser fetch these in parallel with the shared navigation.
-    $head .= '<link rel="stylesheet" href="/assets/css/buyer.css?v=20261231-7">'
+    $head .= '<link rel="stylesheet" href="/assets/css/buyer.css?v=20261231-8">'
         .'<script defer data-display-mode-runtime src="/assets/js/display-mode.js?v=20261231-4"></script>'
         .'<script defer data-offers-runtime src="/assets/js/offers.js?v='.CABIT_OFFERS_ASSET_VERSION.'"></script>';
     $html = preg_replace('~(<meta\b[^>]*charset=[^>]+>)~i','$1'.$hints,$html,1);
