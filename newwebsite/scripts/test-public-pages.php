@@ -25,7 +25,14 @@ foreach ($paths as $path) {
     check_public_page(preg_match_all('~<h1\b~i', $html) === 1, $path.' h1');
     check_public_page(str_contains($html, 'href="https://ai.cab-it.ro/"'), $path.' product link');
     check_public_page(str_contains($html, 'class="buyer-proof"'), $path.' proof link');
-    if ($path !== '/') check_public_page(str_contains($html, 'assets/css/service-base.css'), $path.' base styles');
+    if ($path === '/servicii/creare-site-web/') {
+        foreach (['website-base', 'website-layout', 'website-showcase'] as $sheet) {
+            check_public_page(substr_count($html, 'assets/css/'.$sheet.'.css') === 1, $path.' missing or duplicate '.$sheet);
+        }
+        check_public_page(!str_contains($html, '/service-base.css') && !str_contains($html, '/cabit-next.min.css'), 'Duplicate website styles');
+    } elseif ($path !== '/') {
+        check_public_page(str_contains($html, 'assets/css/service-base.css'), $path.' base styles');
+    }
     preg_match('~<title>(.*?)</title>~is', $html, $title);
     preg_match('~<meta name="description" content="([^"]*)"~i', $html, $desc);
     $titles[] = $t = html_entity_decode($title[1], ENT_QUOTES|ENT_HTML5, 'UTF-8');
