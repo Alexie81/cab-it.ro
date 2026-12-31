@@ -49,6 +49,17 @@ foreach ([
     $html = cabit_buyer_graph($html, $path, 'Creare site web', 'Preț și exemple');
     check_showcase(substr_count($html,'class="buyer-proof"') === 1 && str_contains($html, 'Vezi proiectul ARRA Events'), 'Single project proof');
     check_showcase(substr_count($html,'aria-label="Repere în pagină"') === 1, 'Single section menu');
+    preg_match('~<nav class="web-jump"[^>]*>(.*?)</nav>~s', $html, $menu);
+    preg_match_all('~<a href="#([^"]+)"~', $menu[1] ?? '', $shortcuts);
+    check_showcase($shortcuts[1] === ['oferta','proiecte','proces','migrare','exemplu-practic','intrebari'], 'Website section shortcuts');
+    foreach ($shortcuts[1] as $target) {
+        check_showcase(substr_count($html, 'id="'.$target.'"') === 1, 'Unique shortcut target '.$target);
+    }
+    preg_match_all('~<use href="#(wi-[^"]+)"~', $html, $icons);
+    foreach (array_unique($icons[1]) as $icon) {
+        check_showcase(substr_count($html, 'id="'.$icon.'"') === 1, 'Missing or duplicate website icon '.$icon);
+    }
+    check_showcase(substr_count($html, 'class="web-request"') === 1, 'Single sample quote');
     check_showcase(substr_count($html,'id="proces"') === 1 && !str_contains($html,'id="buyer-process"'), 'Single project timeline');
     preg_match('~<script type="application/ld\+json">(.*?)</script>~s',$html,$ld);
     $nodes = json_decode($ld[1],true,512,JSON_THROW_ON_ERROR)['@graph'];

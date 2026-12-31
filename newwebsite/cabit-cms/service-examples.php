@@ -25,15 +25,20 @@ function cabit_buyer_examples(): array
         ],
         'creare-site-web' => [
             'label'=>'Exemplu · Firmă de curățenie',
-            'question'=>'Ce trebuie să poți face pe telefon înainte să accepți site-ul?',
-            'answer'=>'Pentru o firmă de curățenie, un vizitator ar trebui să poată cere o estimare pentru un apartament de 60 m², în sectorul 5, o dată la două săptămâni. Verifică dacă toate cele trei detalii ajung la persoana care face oferta.',
+            'question'=>'Cum testezi o cerere de ofertă pe mobil?',
+            'answer'=>'Cere de pe telefon o ofertă pentru curățenia unui apartament. Verifică dacă firma primește suprafața, zona și frecvența alese.',
+            'sample_fields'=>[
+                ['area', 'Suprafață', '60 m²'],
+                ['pin', 'Zonă', 'Sectorul 5'],
+                ['calendar', 'Frecvență', 'La 2 săptămâni'],
+            ],
             'rows'=>[
-                'Înainte de lansare'=>'Încearcă formularul pe un ecran îngust. Lasă suprafața necompletată, corectează eroarea și verifică dacă localitatea și frecvența au rămas selectate.',
-                'Dacă muți site-ul'=>'Deschide dintr-un rezultat vechi pagina pentru curățenie după renovare. Redirecționarea trebuie să ducă direct la serviciul echivalent, cu formular funcțional.',
-                'La predare'=>'Intră din contul firmei, schimbă aria de lucru și revino la versiunea inițială. Cere lista accesurilor la domeniu și găzduire, plus procedura de restaurare.',
+                'Testează formularul'=>'Omite suprafața, apoi corectează eroarea. Zona și frecvența ar trebui să rămână selectate.',
+                'Încearcă un link vechi'=>'După migrare, linkul pentru curățenie după renovare trebuie să deschidă același serviciu, cu formularul funcțional.',
+                'Verifică accesul la predare'=>'Schimbă zona de lucru și revino la versiunea inițială. Cere acces la domeniu și găzduire, plus pașii de restaurare.',
             ],
             'links'=>['/servicii/creare-site-web/#migrare'=>'Planul de migrare','/servicii/seo-local/#exemplu-practic'=>'Site și Google Maps'],
-            'action'=>'Discută site-ul firmei', 'anchor'=>'oferta',
+            'action'=>'Discută cu noi despre site', 'anchor'=>'oferta',
         ],
         'creare-magazin-online' => [
             'label'=>'Exemplu · Import și retur',
@@ -143,8 +148,17 @@ function cabit_buyer_example_html(array $item, string $key): string
     foreach ($item['links'] as $url=>$text) {
         $links .= '<a href="'.htmlspecialchars($url, ENT_QUOTES, 'UTF-8').'">'.$text.'</a>';
     }
+    $sample = '';
+    if (!empty($item['sample_fields'])) {
+        $sample = '<ul class="web-request" aria-label="Exemplu de cerere primită">';
+        foreach ($item['sample_fields'] as [$icon, $label, $value]) {
+            $sample .= '<li><svg class="web-glyph" width="21" height="21" aria-hidden="true"><use href="#wi-'.htmlspecialchars($icon).'"/></svg>'
+                .'<span>'.htmlspecialchars($label).'</span><strong>'.htmlspecialchars($value).'</strong></li>';
+        }
+        $sample .= '</ul>';
+    }
     return '<section class="cab-example" id="exemplu-practic" aria-labelledby="titlu-exemplu">'
-        .'<div><span>'.$item['label'].'</span><h2 id="titlu-exemplu">'.$item['question'].'</h2><p>'.$item['answer'].'</p>'
+        .'<div><span>'.$item['label'].'</span><h2 id="titlu-exemplu">'.$item['question'].'</h2><p>'.$item['answer'].'</p>'.$sample
         .'<a class="example-quote" href="'.cabit_quote_url($key).'">'.$item['action'].' <span aria-hidden="true">→</span></a></div>'
         .'<div><dl>'.$pairs.'</dl><div class="example-links">'.$links.'</div></div></section>';
 }
