@@ -64,8 +64,8 @@
 .web-intro-terms { gap:.45em; color:var(--tone); margin-top:4px; flex-wrap:wrap; font-size:clamp(13px,1vw,15px); line-height:1.55 }
 .web-intro-terms a { color:var(--jade); font-weight:700; gap:.28em; text-decoration:none }
 .web-intro-terms a:before { margin-right:.6em; background:#96acae }
-.web-intro-terms a span,.arra-demo figcaption a span { font-size:1.1em }
-.web-intro-terms a:hover,.arra-demo figcaption a:hover { text-decoration:underline; text-underline-offset:4px }
+.web-intro-terms a span { font-size:1.1em }
+.web-intro-terms a:hover { text-decoration:underline; text-underline-offset:4px }
 .web-intro-contact { margin-top:min(2.2vw,34px); gap:min(1vw,15px) }
 .web-intro-contact a {
   justify-content:center;
@@ -134,8 +134,65 @@
 .arra-demo.is-paused :is(.arra-pointer,.arra-touch),.arra-demo.is-paused:not(.is-returning) .arra-curtain:before,.arra-demo.is-paused:not(.is-returning) .arra-curtain:after { animation-play-state:paused }
 .arra-devices .arra-step { position:absolute; inset:0; z-index:3; border:0; background:transparent; padding:0; width:100%; border-radius:3cqw; cursor:pointer }
 .cabit-web-call-page .web-sticky-actions.web-hero-visible:not(:focus-within) { visibility:hidden; pointer-events:none; opacity:0 }
-.arra-demo figcaption { justify-content:space-between; margin-top:5cqw; padding:0 3.5cqw 0 .35cqw; min-height:44px }
-.web-intro .arra-demo a.buyer-proof { display:inline-flex; gap:.4em; align-items:center; min-height:44px; margin:0; padding:0; color:var(--jade); background:none; border:0; font-size:clamp(13px,1.07vw,16px); font-weight:700; line-height:1.3; letter-spacing:-.014em }
+/* Tuck the project and controls under the browser, beside the protruding phone. */
+.arra-demo figcaption {
+  position:relative;
+  z-index:4;
+  justify-content:space-between;
+  width:73%;
+  margin-top:calc(16px - 6.5cqw);
+  gap:8px;
+}
+.web-intro .arra-demo a.buyer-proof {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  grid-template-areas:"seal action arrow" "seal title arrow";
+  align-items:center;
+  column-gap:clamp(9px,2cqw,14px);
+  width:clamp(210px,44cqw,264px);
+  margin:0;
+  padding:8px 12px 8px 9px;
+  background:#fff;
+  border:1px solid #b6dcd7;
+  border-radius:18px;
+  box-shadow:0 6px 18px -8px #124e6040;
+  color:var(--ink);
+  font-size:clamp(15px,3cqw,18px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+  text-align:left;
+  text-decoration:none;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.arra-demo .buyer-proof::before {
+  content:"";
+  grid-area:seal;
+  width:clamp(40px,8cqw,48px);
+  aspect-ratio:1;
+  background:#f7e7cd url(/assets/img/case-studies/arra-wide-intro.webp) center / 280% auto no-repeat;
+  border-radius:50%;
+}
+.arra-demo .buyer-proof small { grid-area:action; align-self:end; color:#00695f; font-size:13px; font-weight:650; letter-spacing:0 }
+.arra-demo .buyer-proof strong { grid-area:title; align-self:start; margin-top:2px; font-size:inherit; font-weight:800 }
+.arra-demo .buyer-proof svg {
+  grid-area:arrow;
+  width:clamp(32px,6cqw,38px);
+  height:auto;
+  padding:8px;
+  color:#fff;
+  background:#00766a;
+  border-radius:50%;
+  transition:background .22s ease;
+}
+.web-intro .arra-demo a.buyer-proof:is(:hover,:focus-visible) {
+  border-color:#36988e;
+  box-shadow:0 9px 22px -9px #0f625c55;
+}
+.arra-demo .buyer-proof:is(:hover,:focus-visible) svg { background:#00584f }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .web-intro .arra-demo a.buyer-proof:hover { transform:translateY(-2px) }
+}
+.arra-controls { flex:none }
 .arra-controls[hidden] { display:none }
 .arra-controls button { width:clamp(36px,7.3cqw,50px); height:44px; border:0; padding:0; display:grid; place-items:center; position:relative; background:none; border-radius:12px; color:var(--jade) }
 .arra-controls button[data-show]:before,.arra-controls button[data-show] span { content:""; height:4px; width:86%; background:#c9e0dd; border-radius:8px; grid-area:1/1 }
@@ -167,24 +224,35 @@
   .web-intro-contact { gap:3.5%; margin-top:clamp(18px,5.35vw,27px) }
   .web-intro-contact a,.web-intro-contact a+a { width:48.25%; font-size:clamp(13px,3.75vw,17px); min-height:clamp(48px,13.3vw,58px) }
   .web-intro .arra-demo { width:98%; justify-self:center; padding-top:0; transform:none }
-  .arra-demo figcaption { margin-top:5.7cqw; padding:0; margin-right:-6px }
-  .web-intro .arra-demo a.buyer-proof { font-size:clamp(11.5px,3.55vw,16px); gap:.4em }
-  .arra-controls .arra-play:before { width:29px; height:29px }
-  .arra-controls .arra-play { width:40px }
-  .arra-controls button[data-show] { width:clamp(26px,10.5cqw,46px) }
   .web-arcs { top:auto; height:44% }
+}
+@container (max-width:480px) {
+  .arra-demo figcaption { width:100%; margin-top:0 }
+  .arra-controls .arra-play:before { width:30px; height:30px }
+  .arra-controls .arra-play { width:38px }
+  .arra-controls button[data-show] { width:clamp(25px,10cqw,40px) }
+  .web-intro .arra-demo a.buyer-proof {
+    width:min(210px,calc(100% - 46px - clamp(50px,20cqw,80px)));
+    padding:7px;
+    column-gap:8px;
+    border-radius:16px;
+  }
+}
+@container (max-width:310px) {
+  .web-intro .arra-demo a.buyer-proof { padding:6px 5px; column-gap:5px; font-size:14px }
+  .arra-demo .buyer-proof::before { width:31px }
+  .arra-demo .buyer-proof small { font-size:12px }
+  .arra-demo .buyer-proof svg { width:25px; padding:5px }
 }
 @media(prefers-reduced-motion:reduce) {
   .web-intro :is(.arra-curtain,.arra-touch,.arra-pointer) { display:none }
-  .web-intro .arra-demo .arra-gallery,.web-intro .web-intro-contact a { transition:none }
+  .web-intro .arra-demo .arra-gallery,.web-intro .web-intro-contact a,.web-intro .arra-demo a.buyer-proof,.arra-demo .buyer-proof svg { transition:none }
 }
 
 /* Follow the public display mode without adding a second row to the headline. */
 .web-intro .web-intro-copy :is(.national-edition,[data-edition-space]) {
   position:absolute!important; top:3%; right:6%; margin:0!important;
 }
-.web-intro .arra-demo a.buyer-proof { text-decoration:none }
-.web-intro .arra-demo a.buyer-proof:hover { text-decoration:underline }
 .web-intro .arra-phone .arra-display img:not(.arra-gallery) { height:96% }
 .arra-demo:has(.arra-step[hidden]):not(.is-opening) :is(.arra-pointer,.arra-touch) { display:none }
 .web-call-main .web-jump {
