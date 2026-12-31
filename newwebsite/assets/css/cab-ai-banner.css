@@ -1,263 +1,368 @@
-/* CAB AI on the homepage. Both slides share one grid cell to reserve the
-   same space during changes, including when a visitor enlarges the text. */
+/* CAB AI. The two examples share a grid cell so the news below never moves. */
 .cabit-home .cabai {
-  --travel: .95s;
-  --reveal: 1.02s;
-  --shop-delay: .8s;
-  --shop-duration: 2s;
-  --art-height: clamp(375px, 30vw, 460px);
-  --light-side: url("../img/cab-ai/liquid-glass-1440.webp");
+  --ink: #0b2536;
+  --muted: #405c6b;
+  --teal: #007c72;
   position: relative;
-  z-index: 9;
   isolation: isolate;
   overflow: hidden;
+  z-index: 9;
   width: 100%;
   margin: clamp(26px, 3.2vw, 52px) auto 0;
   padding: 0;
-  background: #e4f6f7;
-  color: #152b32;
-  font: 500 1rem/1.5 Manrope, Inter, sans-serif;
-  letter-spacing: -.01em;
+  color: var(--ink);
   text-align: left;
+  background:
+    radial-gradient(ellipse 29% 92% at 59% 55%, #9fdbfc, #d6edffcc 44%, transparent 92%),
+    radial-gradient(ellipse 35% 85% at 94% 85%, #b7f3ed 0%, #c4f7f3 44%, transparent 86%),
+    radial-gradient(ellipse 40% 40% at 0% 104%, #def9f6, transparent),
+    linear-gradient(109deg, #f5fcfe, #fafcfd 40%, #eafbfc 87%, #e7fffc);
   touch-action: pan-y pinch-zoom;
+  scroll-margin-top: 9rem;
 }
 .cabai + .home-news.section-shell { margin-block-start: clamp(10px, 1.3vw, 24px); }
-.cabai-stage { display: grid; }
-.cabai-slide {
-  position: relative;
-  grid-area: 1/1;
-  min-width: 0;
-  isolation: isolate;
-  background: #eafbf8 url("../img/cab-ai/menta.webp") right center/63% 100% no-repeat;
+.cabai .cabai-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  fill: none;
+  stroke: #ffffffa6;
 }
-.cabai-slide[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
-.cabai-slide::before {
+.cabai .cabai-narrow { display: none; }
+.cabai-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 90rem);
+  margin: auto;
+  font-size: clamp(.625rem, 1.11111vw, 1rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+/* The homepage and reading shell otherwise assign different fonts to a heading and its spans. */
+#cab-ai .cabai-stage, #cab-ai .cabai-stage * { font-family: var(--cabit-font-family, "DM Sans", sans-serif) !important; }
+.cabai-stage svg {
+  display: block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cabai-toolbar {
+  grid-area: 1 / 1;
+  place-self: start;
+  display: flex;
+  align-items: center;
+  gap: 1.95em;
+  margin: 2.625em 0 0 7.08%;
+  z-index: 1;
+}
+.cabai-controls:not([hidden]) {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 43% 57%;
+  width: 15.125em;
+  min-height: max(2.75em, 40px);
+  padding: .2em;
+  background: #dcedf2d9;
+  box-shadow: inset 0 0 0 1px #b4d7e247;
+  border-radius: 99px;
+}
+.cabai-controls::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 auto 0 0;
-  width: 54%;
-  background: linear-gradient(100deg, #c2e6ff55, #5395f220), #e5f3ff var(--light-side) center/cover no-repeat;
-  clip-path: polygon(0 0,100% 0,74% 100%,0 100%);
+  inset: .2em auto .2em .2em;
+  width: 42%;
+  border-radius: inherit;
+  background: #fff;
+  box-shadow: 0 1px 5px #25496908;
 }
-.cabai-slide:not(.cabai-shop)::before {
-  /* Mirror the glass sweep to frame the open left edge. */
-  transform: scaleX(-1);
-  clip-path: polygon(0 0,100% 0,100% 100%,26% 100%);
+.cabai-controls:has([aria-pressed="true"]:last-child)::before {
+  left: 43%;
+  width: calc(57% - .2em);
 }
-.cabai-shop { --light-side: url("../img/cab-ai/skills-silk-1040.webp"); }
-.cabai-inner {
-  display: grid;
-  grid-template-columns: 55% 45%;
-  align-items: center;
-  width: min(98%, 1400px);
-  min-height: var(--art-height);
-  margin-inline: auto;
-}
-.cabai-art {
+.cabai-controls button {
   position: relative;
-  height: var(--art-height);
-  pointer-events: none;
-  user-select: none;
-}
-.cabai-art > div { position: absolute; width: 46%; height: 82%; left: 8%; top: 8%; }
-.cabai-art > div + div { left: 52%; top: 7%; height: 86%; }
-.cabai-art img {
-  display: block;
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 15px 13px #002e7630);
-}
-.cabai-shop .cabai-art > div:first-child img { rotate: -9deg; }
-.cabai-shop .cabai-art > div + div img { rotate: 2deg; }
-.cabai-copy { padding: 17px 0 23px 1vw; min-width: 0; }
-.cabai-kicker {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: #006c63;
-  font-size: 1rem;
-  font-weight: 750;
-  letter-spacing: .105em;
-  text-transform: uppercase;
+  justify-content: center;
+  gap: .52em;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: #4b6371;
+  font-size: max(.9375em, .8125rem);
+  font-weight: 660;
+  line-height: 1.25;
+  letter-spacing: -.035em;
 }
-.cabai-kicker::before { content: ""; width: 1.65em; height: 2px; border-radius: 2px; background: currentColor; opacity: .8; }
+.cabai-controls button::after { content: ""; position: absolute; inset: -8px 0; }
+.cabai-controls button:is([aria-pressed="true"], :hover) { color: #006f66; }
+.cabai-status {
+  display: flex;
+  align-items: center;
+  gap: .69em;
+  color: #08675e;
+  font-size: max(.92em, .75rem);
+  font-weight: 660;
+  white-space: nowrap;
+}
+.cabai-status::before {
+  content: "";
+  width: .56em;
+  height: .56em;
+  border-radius: 50%;
+  background: #0da987;
+  box-shadow: 0 0 0 .28em #49dccd30;
+}
+.cabai-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 43.3% 56.7%;
+  align-items: center;
+  padding: 0 6.46% 0 7.08%;
+  min-width: 0;
+}
+.cabai-slide[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.cabai-copy { padding: 6.875em 0 3em; min-width: 0; }
 .cabai .cabai-copy h2 {
-  margin: 11px 0 12px;
-  color: inherit;
-  font: 720 clamp(36px, 4.35vw, 73px)/.99 Manrope, Inter, sans-serif;
-  letter-spacing: -.055em;
-}
-.cabai-copy h2 span { display: block; }
-.cabai-copy h2 span + span { color: #00796e; }
-.cabai .cabai-copy p {
   margin: 0;
-  color: #304b57;
-  font: inherit;
-  font-size: clamp(.8rem, 1vw, 1rem);
+  font-size: 3.75em;
+  font-weight: 700;
+  line-height: 1.055;
+  color: var(--ink);
+  letter-spacing: -.05em;
 }
+.cabai-copy h2 > span { display: block; color: var(--teal); }
+.cabai .cabai-copy p {
+  margin: .76em 0 0 .1em;
+  color: var(--muted);
+  font-size: max(1.1875em, .875rem);
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -.016em;
+}
+.cabai-copy p > span { display: block; }
 .cabai-action {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px clamp(14px, 1.9vw, 32px);
-  margin-top: clamp(13px, 1.3vw, 22px);
-  font-size: .95rem;
-  font-weight: 690;
-  line-height: 1.15;
+  width: min(26.75em, 100%);
+  gap: .65em;
+  margin-top: 2.0625em;
 }
-.cabai-action small { display: block; color: #425d67; font: 500 .73rem/1.5 Manrope, Inter, sans-serif; }
-.cabai-action strong { font-weight: 690; letter-spacing: -.045em; font-size: clamp(28px, 2.4vw, 39px); }
+.cabai-action > div { font-size: max(1.025em, .8125rem); font-weight: 630; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+.cabai-action small { display: block; color: var(--muted); font-size: .88em; font-weight: 400; letter-spacing: -.02em; margin-bottom: .28em; }
+.cabai-action strong { font-size: 2.2em; letter-spacing: -.038em; font-weight: 690; }
 .cabai .cabai-action a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 15px;
-  border-radius: 999px;
-  background: #00766b;
-  box-shadow: inset 0 1px 0 #ffffff35, 0 6px 16px #00766b26;
-  color: #fff;
-  font-size: .85rem;
-  font-weight: 680;
-  line-height: 1.5;
+  min-height: max(3.41em, 44px);
+  width: 56.5%;
+  gap: 1.05em;
+  padding: .45em .7em;
+  border-radius: 99px;
+  background: linear-gradient(110deg, #00887b, #006b63);
+  color: white;
+  font-size: max(1.0625em, .8125rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.03em;
   text-decoration: none;
-  transition: background-color .2s;
+  text-align: center;
 }
-.cabai svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.cabai-action svg { transition: transform .2s; }
-.cabai-action a:hover { background: #005e55; }
-.cabai-action a:hover svg { transform: translate(2px,-2px); }
-.cabai-credit {
+.cabai .cabai-action a:hover { background: #005e55; }
+.cabai :focus-visible { outline: 3px solid #1855c4; outline-offset: 3px; }
+
+/* Product, two message bubbles and the short typing phase. */
+.cabai-scene {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 21em;
+  padding-left: 7.7%;
+  pointer-events: none;
+  user-select: none;
+}
+.cabai-scene::before, .cabai-scene::after {
+  content: "";
   position: absolute;
-  z-index: 2;
-  right: clamp(16px,2.4vw,48px);
-  bottom: 20px;
+  width: 1.3em;
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(50% 0, 62% 32%, 69% 39%, 100% 50%, 69% 61%, 62% 68%, 50% 100%, 38% 68%, 31% 61%, 0 50%, 31% 39%, 38% 32%);
+}
+.cabai-scene::before { left: 4.3%; top: 23%; }
+.cabai-scene::after { right: 5.5%; bottom: 6%; }
+.cabai-art { position: relative; width: 50.6%; }
+.cabai-art::before {
+  content: "";
+  position: absolute;
+  inset: auto 5% -5% 1%;
+  height: 11%;
+  background: radial-gradient(ellipse closest-side, #3267a84d, transparent);
+  filter: blur(4px);
+}
+.cabai-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 .65em .9em #3278bc24);
+}
+.cabai-shop .cabai-art img { width: 92%; margin-inline: auto; rotate: 9deg; }
+.cabai-chat {
+  display: grid;
+  align-content: center;
+  width: 47%;
+  row-gap: 1em;
+  transform: translateY(.75em);
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+.cabai-question {
+  justify-self: end;
+  padding: .67em 1.04em;
+  border-radius: 1.5em 1.5em .22em 1.5em;
+  background: linear-gradient(126deg, #0b8dff, #0553dc 42%, #0651d8);
+  color: white;
+  font-size: 1.4375em;
+}
+.cabai-answer, .cabai-typing {
+  grid-area: 2 / 1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #175454;
-  font-size: .82rem;
-  font-weight: 580;
-  line-height: 1.15;
-  opacity: .56;
-  pointer-events: none;
+  gap: .75em;
+  background: #fffffff5;
+  border-radius: 1.15em 1.15em 1.15em .22em;
 }
-.cabai-credit b { font-size: 1.2em; font-weight: 800; letter-spacing: -.025em; }
-.cabai-credit img { width: 28px; height: auto; }
-.cabai-controls:not([hidden]) {
-  position: absolute;
-  z-index: 2;
-  bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  border-radius: 999px;
-  padding: 0 6px;
-  background: #fff9;
-  box-shadow: 0 2px 10px #16405014, inset 0 0 0 1px #fff9;
+.cabai-answer {
+  padding: .85em .82em;
+  margin-right: .25em;
+  color: var(--ink);
+  font-size: 1.4375em;
+  line-height: 1.24;
+  letter-spacing: -.037em;
 }
-.cabai-controls button {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  cursor: pointer;
-  padding: 0;
-  background: transparent;
-  color: #006b63;
-  border: 0;
-  border-radius: 50%;
+.cabai-answer svg {
+  width: 2.22em;
+  height: 2.22em;
+  padding: .47em;
+  border-radius: .68em;
+  background: linear-gradient(145deg, #defbf8, #bff4ef);
+  color: var(--teal);
 }
-.cabai-controls .cabai-arrow { display: none; }
-.cabai-dot::before { content: ""; width: 19px; height: 3px; border-radius: 3px; background: currentColor; opacity: .48; }
-.cabai-dot:hover::before, .cabai-dot[aria-pressed="true"]::before { opacity: 1; }
-.cabai :focus-visible { outline: 3px solid #175cc9; outline-offset: 2px; }
-.cabai-controls :focus-visible { outline-offset: -3px; }
+.cabai-typing {
+  visibility: hidden;
+  place-self: start;
+  padding: 1.4em 1.65em;
+  gap: .38em;
+  border-radius: 2em 2em 2em .4em;
+}
+.cabai-typing i { width: .58em; height: .58em; border-radius: 50%; background: var(--teal); }
 
+@media (min-width: 801px) and (max-width: 1080px) {
+  .cabai-stage { font-size: 1.235vw; }
+  .cabai-toolbar { margin-left: 4%; }
+  .cabai-slide { padding-inline: 4%; }
+  .cabai-copy { padding-top: 7.7em; }
+  .cabai .cabai-copy p { margin-right: 1em; }
+  .cabai-action { width: 90%; }
+  .cabai .cabai-action a { gap: .55em; width: 59%; }
+  .cabai-controls:not([hidden]) { width: 17em; }
+  .cabai-scene { padding-left: 3%; }
+  .cabai-scene::before { left: 1%; }
+}
 @media (max-width: 800px) {
   .cabit-home .cabai {
-    --travel: .48s;
-    --reveal: .48s;
-    --shop-delay: .34s;
-    --shop-duration: .65s;
-    --art-height: clamp(168px, 40vw, 235px);
-    text-align: center;
+    background:
+      radial-gradient(ellipse 52% 39% at 23% 34%, #aedbff 0%, #cbe8ff99 63%, transparent 100%),
+      radial-gradient(ellipse 58% 36% at 74% 33%, #aff4ed, #e0fbf78a 61%, transparent),
+      linear-gradient(155deg,#f6fcff 5%,#f3fcfb 47%,#fff 77%,#eafdfa 100%);
   }
-  .cabai-slide { background-size: auto 100%; background-position: 76% center; }
-  .cabai-slide::before {
-    width: 58%;
-    height: calc(var(--art-height) + 8px);
-    clip-path: polygon(0 0,100% 0,72.4% 100%,0 100%);
+  .cabai .cabai-waves { height: 58.7%; stroke-width: 1.4; }
+  .cabai .cabai-wide { display: none; }
+  .cabai .cabai-narrow { display: inline; }
+  .cabai-stage { width: min(100%, 34rem); font-size: min(4.10256vw, 1.395rem); }
+  .cabai-toolbar {
+    justify-self: stretch;
+    justify-content: space-between;
+    margin: 1.09em 6.15% 0 5.3%;
+    gap: .7em;
   }
-  .cabai-slide:not(.cabai-shop)::before { clip-path: polygon(0 0,100% 0,100% 100%,27.6% 100%); }
-  .cabai-inner {
-    width: 100%;
-    grid-template-columns: 100%;
-    grid-template-rows: var(--art-height) 1fr;
-    min-height: clamp(385px, 86vw, 485px);
-    padding-bottom: 53px;
+  .cabai-controls:not([hidden]) {
+    width: 12.94em;
+    min-height: 2.5625em;
+    grid-template-columns: 42% 58%;
+    padding: .2em;
   }
-  .cabai-art { width: min(100%,560px); margin-inline: auto; }
-  .cabai-art > div { top: 5%; height: 90%; left: 5%; width: 43%; }
-  .cabai-art > div + div { left: 50%; top: 4%; height: 94%; }
-  .cabai-art img { filter: drop-shadow(0 6px 6px #002e763d); }
-  .cabai-copy { padding: 18px 14px 0; }
-  .cabai-kicker { justify-content: center; gap: 8px; font-size: .8125rem; letter-spacing: .09em; }
-  .cabai .cabai-copy h2 { margin: 5px 0 6px; font-size: clamp(1.55rem, 7.8vw, 1.94rem); }
-  .cabai-copy h2 span { display: inline-block; }
-  .cabai-action { justify-content: center; font-size: .79rem; }
-  .cabai-action > div { text-align: left; }
-  .cabai-action small { font-size: .68rem; }
-  .cabai-action strong { font-size: 1.57rem; }
-  .cabai-credit { gap: 4px; right: 3%; bottom: 15px; text-align: left; font-size: .58rem; }
-  .cabai-credit img { width: 22px; }
-  .cabai-credit b { display: block; }
-  .cabai-controls:not([hidden]) { gap: 12px; bottom: 5px; background: transparent; padding: 0; box-shadow: none; }
-  .cabai-controls .cabai-dot { display: none; }
-  .cabai-controls .cabai-arrow {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    border: 1px solid #c6e5e2;
-    background: #ffffffdc;
-    box-shadow: 0 3px 9px #005b5e12;
+  .cabai-controls button { font-size: .865em; gap: .48em; }
+  .cabai-status { font-size: .81em; gap: .75em; }
+  .cabai-slide {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 3.65em 5.65% 1.625em;
   }
-  .cabai-arrow:active { background: #d5f4ed; }
-  .cabai-arrow svg { width: 19px; height: 19px; }
-}
-@media (min-width: 444px) and (max-width: 800px) {
-  .cabai .cabai-copy h2 { font-size: min(7vw, 46px); }
-}
-@media (max-width: 370px) {
-  .cabai .cabai-action a { font-size: .8rem; padding-inline: 12px; }
+  .cabai-copy { width: 100%; padding: 0; }
+  .cabai .cabai-copy h2 { font-size: 1.9em; line-height: 1.18; }
+  .cabai-copy h2 > span { display: inline; }
+  .cabai .cabai-copy p { margin: .46em 0 0; font-size: .985em; line-height: 1.41; }
+  .cabai-action { margin-top: 1.22em; }
+  .cabai-action > div { font-size: .826em; }
+  .cabai-action small { font-size: .95em; margin-bottom: .42em; }
+  .cabai-action strong { font-size: 2.17em; }
+  .cabai .cabai-action a { width: 59.55%; min-height: max(3.47em,44px); font-size: .954em; gap: 1em; }
+  .cabai-action a svg { width: 1.45em; height: 1.45em; }
+  .cabai-scene { min-height: 11.32em; padding: 0 0 .45em; }
+  .cabai-scene::before { left: 0; top: 12%; width: .72em; }
+  .cabai-scene::after { left: 35.5%; bottom: 12%; width: .68em; }
+  .cabai-art { width: 42%; margin-left: -1%; }
+  .cabai-art::before { bottom: -5%; height: 14%; }
+  .cabai-shop .cabai-art img { width: 85%; }
+  .cabai-chat { width: 59%; row-gap: .625em; transform: none; }
+  .cabai-question { font-size: .948em; padding: .66em .91em; margin-right: .07em; }
+  .cabai-answer { font-size: .943em; padding: .91em .85em; gap: .65em; margin-right: .8em; }
+  .cabai-typing { padding: .98em 1.12em; gap: .32em; }
+  .cabai-typing i { width: .37em; height: .37em; }
 }
 
+/* Only animate incoming messages. A static first frame is immediately readable. */
 @media (prefers-reduced-motion: no-preference) {
-  .cabai-in { z-index: 1; animation: cabai-enter var(--travel) cubic-bezier(.45,0,.2,1) both; }
-  .cabai-out[aria-hidden="true"] { visibility: visible; animation: cabai-exit var(--travel) ease-in-out both; }
-  .cabai-out :is(.cabai-art, .cabai-copy) { animation: cabai-fade .65s ease-out both; }
-  .cabai-in .cabai-art > div { animation: cabai-turn .3s cubic-bezier(.175,.885,.32,1.275) var(--reveal) both; }
-  .cabai-in .cabai-copy { animation: cabai-copy .2s cubic-bezier(.68,-.55,.265,1.55) var(--reveal) both; }
-  .cabai-shop { --entry: 100%; }
-  .cabai-shop.cabai-in .cabai-art > div { animation: cabai-lift 1s ease-out .5s both; }
-  .cabai-shop.cabai-in .cabai-art > div + div { --angle: 45deg; }
-  .cabai-shop.cabai-in .cabai-copy { animation: none; }
-  .cabai-shop.cabai-in :is(.cabai-kicker, h2 span, p, .cabai-action > *) { animation: cabai-swing var(--shop-duration) ease-in-out var(--shop-delay) both; }
-  .cabai-slide:not([aria-hidden]) .cabai-art img { animation: cabai-float 6s ease-in-out 1s infinite alternate; }
-  .cabai:not(.is-running) .cabai-art img { animation-play-state: paused; }
+  .cabai-controls::before { transition: left .34s ease, width .34s ease; }
+  .cabai-action svg { transition: transform .22s ease; }
+  .cabai-action a:hover svg { transform: translate(2px,-2px); }
+  .cabai.is-running .cabai-status::before { animation: cabai-pulse 2s ease-in-out infinite; }
+  .cabai.is-running .cabai-slide:not([aria-hidden]) .cabai-art img { animation: cabai-float 5s ease-in-out infinite; }
+  .cabai-out[aria-hidden="true"] { visibility: visible; animation: cabai-out .18s ease-out both; }
+  .cabai-in .cabai-copy, .cabai-in .cabai-art { animation: cabai-in .32s ease-out both; }
+  .cabai-in .cabai-question { animation: cabai-message .32s .09s ease-out both; }
+  .cabai-in .cabai-typing { animation: cabai-type 1s .39s both; }
+  .cabai-in .cabai-typing i { animation: cabai-dot .55s .39s 2 alternate; }
+  .cabai-in .cabai-typing i:nth-child(2) { animation-delay: .5s; }
+  .cabai-in .cabai-typing i:nth-child(3) { animation-delay: .61s; }
+  .cabai-in .cabai-answer { animation: cabai-message .28s 1.39s ease-out both; }
 }
-@keyframes cabai-enter { from { opacity: 0; transform: translateY(var(--entry,-100%)); } }
-@keyframes cabai-exit { to { opacity: 0; transform: scale(.85); } }
-@keyframes cabai-fade { to { opacity: 0; } }
-@keyframes cabai-turn { from { opacity: 0; transform: rotateY(-180deg); } }
-@keyframes cabai-copy { from { opacity: 0; transform: translateX(max(-65vw,-328px)); } }
-@keyframes cabai-lift { from { opacity: 0; transform: translateY(80%) rotate(var(--angle,-45deg)); } }
-@keyframes cabai-swing { from { opacity: 0; transform: translateX(max(-65vw,-328px)) rotate(-100deg); } }
-@keyframes cabai-float { from { transform: translateY(2.5%); } to { transform: translateY(-2.5%); } }
-@media (prefers-reduced-motion: reduce) {
-  .cabai .cabai-action a, .cabai-action svg { transition: none; }
-  .cabai-action a:hover svg { transform: none; }
+@keyframes cabai-in { from { opacity: 0; } }
+@keyframes cabai-out { to { opacity: 0; } }
+@keyframes cabai-message { from { opacity: 0; transform: translateY(.38em); } }
+@keyframes cabai-type {
+  0%, 100% { opacity: 0; visibility: hidden; }
+  15%, 90% { opacity: 1; visibility: visible; }
 }
+@keyframes cabai-dot { 50% { transform: translateY(-38%); opacity: .35; } }
+@keyframes cabai-pulse { 50% { box-shadow: 0 0 0 .38em #49dccd19; } }
+@keyframes cabai-float { 50% { transform: translateY(-2.5%); } }

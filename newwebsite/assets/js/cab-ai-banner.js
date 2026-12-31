@@ -5,9 +5,12 @@
 
   const slides = [...banner.querySelectorAll('.cabai-slide')];
   const controls = banner.querySelector('.cabai-controls');
-  const dots = [...controls.querySelectorAll('.cabai-dot')];
+  const choices = [...controls.querySelectorAll('button[aria-controls]')];
+  if (!slides.length || choices.length !== slides.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, visible = false, started = false, paused = false, hovering = false;
+  let current = 0, visible = false, paused = false, hovering = false;
+  // The opening frame already shows the answer. Later examples include typing time.
+  let delay = 2700;
   let timer, touch;
 
   function schedule() {
@@ -15,7 +18,7 @@
     const run = visible && !document.hidden && !paused && !hovering &&
       !reduced.matches && !banner.contains(document.activeElement);
     banner.classList.toggle('is-running', run);
-    if (run) timer = setTimeout(() => select(current + 1, false), 6500);
+    if (run) timer = setTimeout(() => select(current + 1, false), delay);
   }
 
   function select(index, manual = true) {
@@ -23,6 +26,7 @@
     if (manual) paused = true;
     if (next !== current) {
       const previous = slides[current];
+      delay = 5000;
       const moveFocus = previous.contains(document.activeElement);
       previous.classList.remove('cabai-in');
       previous.classList.toggle('cabai-out', !reduced.matches);
@@ -34,26 +38,23 @@
       active.inert = false;
       active.classList.remove('cabai-out');
       active.classList.add('cabai-in');
-      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+      choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
       if (moveFocus) active.querySelector('a').focus({ preventScroll: true });
     }
     schedule();
   }
 
   slides.forEach(slide => slide.addEventListener('animationend', event => {
-    if (event.animationName === 'cabai-exit') slide.classList.remove('cabai-out');
+    if (event.animationName === 'cabai-out') slide.classList.remove('cabai-out');
   }));
   controls.hidden = false;
-  dots.forEach((dot, i) => dot.addEventListener('click', () => select(i)));
-  controls.querySelectorAll('.cabai-arrow').forEach((arrow, i) => {
-    arrow.addEventListener('click', () => select(current + (i ? 1 : -1)));
-  });
+  choices.forEach((button, i) => button.addEventListener('click', () => select(i)));
   banner.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       select(current + (event.key === 'ArrowRight' ? 1 : -1));
-      if (dots.includes(event.target)) dots[current].focus({ preventScroll: true });
+      if (choices.includes(event.target)) choices[current].focus({ preventScroll: true });
     }
   });
   banner.addEventListener('pointerdown', event => {
@@ -77,13 +78,10 @@
     slides.forEach(slide => slide.classList.remove('cabai-in', 'cabai-out'));
     schedule();
   });
-  // Start at the first view of the banner, even after a long visit to the hero.
+  // Only rotate while the banner is on screen.
+  if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && !started) {
-      started = true;
-      slides[current].classList.add('cabai-in');
-    }
     schedule();
   });
   observer.observe(banner);
