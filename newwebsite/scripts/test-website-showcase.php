@@ -14,6 +14,9 @@ $path = '/servicii/creare-site-web/';
 $file = dirname(__DIR__).$path.'index.html';
 $source = file_get_contents($file);
 check_showcase(gzdecode(file_get_contents($file.'.gz')) === $source, 'Static page and gzip differ');
+// The preload must select the same capture as the first screen, even on high-DPI phones.
+check_showcase(preg_match('~<img src="[^"]+/arra-wide-home\.webp" srcset="([^"]+)" sizes="([^"]+)"~', $source, $hero) === 1, 'Responsive lead image');
+check_showcase(substr_count($source, 'imagesrcset="'.$hero[1].'" imagesizes="'.$hero[2].'"') === 1, 'Single matching image preload');
 $blocks = cabit_offer_manifest()[cabit_offer_page_file($path)];
 $prices = cms_price_defaults();
 $base = $prices['website'];
