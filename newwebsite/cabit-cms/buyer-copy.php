@@ -7,7 +7,7 @@ function cabit_buyer_titles(): array
     return [
         '/' => 'Creare site, magazin online și SEO în București | CAB-IT',
         '/servicii/' => 'Servicii web, SEO și automatizări pentru firme | CAB-IT',
-        '/servicii/creare-site-web/' => 'Creare site web pentru firme din România | CAB-IT Expert',
+        '/servicii/creare-site-web/' => 'Creare site web pentru firme – preț și exemple | CAB-IT',
         '/servicii/creare-magazin-online/' => 'Creare magazin online, plăți și livrare | CAB-IT Expert',
         '/servicii/seo/' => 'Servicii SEO, GEO și AEO pentru firme din România | CAB-IT',
         '/servicii/seo-local/' => 'SEO local în București și optimizare Google Maps | CAB-IT',

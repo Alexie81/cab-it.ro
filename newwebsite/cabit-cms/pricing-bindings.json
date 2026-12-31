@@ -213,12 +213,12 @@
       {
         "id": "p1",
         "kind": "html",
-        "template": "<meta name=\"description\" content=\"Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.\">"
+        "template": "<meta name=\"description\" content=\"Vezi cât costă un site de prezentare cu până la 5 pagini, ce include și când poate fi gata. Compară proiecte reale și cere o ofertă pentru firma ta.\">"
       },
       {
         "id": "p2",
         "kind": "html",
-        "template": "<meta property=\"og:description\" content=\"Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.\">"
+        "template": "<meta property=\"og:description\" content=\"Vezi cât costă un site de prezentare cu până la 5 pagini, ce include și când poate fi gata. Compară proiecte reale și cere o ofertă pentru firma ta.\">"
       },
       {
         "id": "p3",
@@ -230,8 +230,12 @@
               "@type": "Service",
               "@id": "https://cab-it.ro/servicii/creare-site-web/#service",
               "name": "Creare site web pentru firme din România",
-              "serviceType": "Creare site de prezentare și dezvoltare website custom",
-              "description": "Site de prezentare sau website personalizat pentru firma ta. Vezi prețul de pornire, ce include proiectul și cum lucrăm, de la design la lansare.",
+              "serviceType": [
+                "Creare site de prezentare",
+                "Dezvoltare website personalizat",
+                "Refacere și migrare site web"
+              ],
+              "description": "CAB-IT Expert realizează site-uri de prezentare cu până la 5 pagini, formular de contact, administrare și SEO de bază. Dezvoltarea personalizată și migrarea se evaluează separat.",
               "url": "https://cab-it.ro/servicii/creare-site-web/",
               "provider": {
                 "@id": "https://cab-it.ro/#organization"
@@ -250,7 +254,29 @@
                   "name": "România"
                 }
               ],
-              "telephone": "+40771532949"
+              "image": "https://cab-it.ro/assets/img/case-studies/arra-wide-home.webp",
+              "offers": {
+                "@type": "Offer",
+                "@id": "https://cab-it.ro/servicii/creare-site-web/#site-prezentare",
+                "name": "Site de prezentare cu până la 5 pagini",
+                "url": "https://cab-it.ro/servicii/creare-site-web/#oferta",
+                "seller": {
+                  "@id": "https://cab-it.ro/#organization"
+                },
+                "_cmsPrice": "website"
+              },
+              "subjectOf": [
+                {
+                  "@type": "WebPage",
+                  "url": "https://cab-it.ro/portofoliu/arra-events-by-monica-trif/",
+                  "name": "ARRA Events by Monica Trif"
+                },
+                {
+                  "@type": "WebPage",
+                  "url": "https://cab-it.ro/portofoliu/alin-bughius/",
+                  "name": "AlinBughius.ro"
+                }
+              ]
             },
             {
               "@type": "BreadcrumbList",
@@ -284,7 +310,7 @@
                   "@id": "https://cab-it.ro/#contact-nonstop",
                   "contactType": "customer service",
                   "telephone": "+40771532949",
-                  "email": "contact@cab-it.ro",
+                  "email": "office@cab-it.ro",
                   "availableLanguage": [
                     "ro",
                     "en"
@@ -313,8 +339,7 @@
       },
       {
         "id": "p4",
-        "kind": "html",
-        "template": "<span><strong>{{price:website:full}}</strong> {{price:website:tax}}</span>"
+        "kind": "website-intro"
       },
       {
         "id": "p5",
@@ -371,6 +396,30 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Da. Implementăm structură semantică, metadate, sitemap, robots, canonical, imagini optimizate și layout responsive. Pozițiile în Google depind ulterior și de concurență, conținut și autoritate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Ce costuri mai apar după lansarea site-ului?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Domeniul și găzduirea se reînnoiesc periodic. Licențele, mentenanța și actualizările de conținut se stabilesc separat, în funcție de platformă. Cere în ofertă costul inițial și costurile de reînnoire."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Pot păstra domeniul și adresele de e-mail la refacerea site-ului?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Da, în mod obișnuit poți păstra domeniul și căsuțele de e-mail. Înainte de mutare verificăm accesul la domeniu și înregistrările DNS pentru e-mail. După schimbare se testează trimiterea, primirea și formularele."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Când am nevoie de un site personalizat?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Un site de prezentare este potrivit când clienții citesc despre servicii și cer o ofertă. Dacă trebuie să rezerve intervale disponibile, să încarce documente într-un cont sau să urmărească o comandă, estimăm separat funcțiile și integrările."
               }
             }
           ]

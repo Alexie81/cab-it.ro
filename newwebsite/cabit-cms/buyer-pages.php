@@ -76,7 +76,7 @@ function cabit_buyer_evidence(string $html, string $path): string
         '/servicii/optimizare-conversii/'=>['/portofoliu/gshop-reparatii-trotinete-bucuresti/','G-Shop · Formular de diagnostic și WhatsApp'],
         '/servicii/analiza-digitala/'=>['#exemplu-practic','Vezi exemplul de măsurare'],
     ];
-    if (isset($proof[$path])) {
+    if (isset($proof[$path]) && !str_contains($html, 'class="buyer-proof"')) {
         [$href,$caption] = $proof[$path];
         $link = '<a class="buyer-proof" href="'.$href.'">'.$caption.' <span aria-hidden="true">↗</span></a>';
         // A low-emphasis evidence link keeps the main action visually distinct.

@@ -165,7 +165,9 @@ function cabit_buyer_page(string $html, string $path, string $key): string
     if (str_contains($html, 'id="'.$item['anchor'].'"') && !str_contains($hero[0][0], 'href="#'.$item['anchor'].'"')) {
         $links .= '<a href="#'.$item['anchor'].'">Costuri și ofertă</a>';
     }
-    $html = substr_replace($html,'<nav class="cab-example-jump" aria-label="Repere în pagină">'.$links.'</nav>',$afterHero,0);
+    if (!str_contains($html, 'class="web-jump"')) {
+        $html = substr_replace($html,'<nav class="cab-example-jump" aria-label="Repere în pagină">'.$links.'</nav>',$afterHero,0);
+    }
     $html = str_replace('</head>', '<link rel="stylesheet" href="/assets/css/service-examples.css?v=20261231-2"></head>', $html);
     if ($path === '/servicii/seo-local/') {
         $description = 'Servicii SEO local în București și în țară. Optimizăm profilul Google Maps și site-ul. Vezi exemplul unui atelier și cere o ofertă pentru zona ta.';

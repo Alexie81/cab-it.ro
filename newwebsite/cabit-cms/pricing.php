@@ -81,8 +81,34 @@ function cms_price_schema_values($node,array $catalog)
     foreach($node as $key=>$value)$node[$key]=cms_price_schema_values($value,$catalog);return $node;
 }
 
+/** Keep the prefix separate so both amounts can be converted without repeating it. */
+function cms_price_website_intro(array $price): string
+{
+    $current = $price;
+    unset($current['_offer']);
+    $quoted = $current['mode'] === 'quote';
+    $label = cms_price_tokens('{{price:website:label}}', ['website'=>$current]);
+    if (!$quoted) $current['label'] = '';
+    $amount = static fn(array $p) => cms_price_display_tokens('{{price:website:full}}', ['website'=>$p]);
+    $html = '<div class="web-intro-price">'.($label !== '' ? '<span>'.$label.'</span>' : '')
+        .'<strong>'.$amount($current).'</strong>';
+    $oldAmount = $price['_offer']['old_amount'] ?? null;
+    if (!$quoted && $oldAmount > 0 && $oldAmount > $current['amount']) {
+        $previous = $current;
+        $previous['amount'] = $oldAmount;
+        $percent = round(100 * ($oldAmount - $current['amount']) / $oldAmount, 2);
+        $html .= '<del aria-label="Tarif anterior">'.$amount($previous).'</del>';
+        if ($percent > 0) $html .= '<b>−'.cms_price_number($percent).'%</b>';
+    }
+    $tax = cms_price_tax($price);
+    $note = $quoted ? 'Estimare personalizată' : 'Preț orientativ'.($tax ? ', '.$tax : '');
+    return $html.'</div><div class="web-intro-terms">'.$note
+        .'<a href="#oferta">Detalii ofertă <span aria-hidden="true">↗</span></a></div>';
+}
+
 function cms_price_render_block(array $block,array $catalog): string
 {
+    if ($block['kind'] === 'website-intro') return cms_price_website_intro($catalog['website']);
     if($block['kind']==='schema')return '<script type="application/ld+json">'.json_encode(cms_price_schema_values($block['template'],$catalog),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP).'</script>';
     $html=cms_price_display_tokens($block['template'],$catalog);
     if(preg_match('/\{\{price:([a-z_0-9]+):/',$block['template'],$match)&&preg_match('/^<(p|h3|div)\b/',$html))$html=preg_replace('/^(<[a-z0-9]+)/','$1 data-cms-price-mode="'.$catalog[$match[1]]['mode'].'"',$html,1);

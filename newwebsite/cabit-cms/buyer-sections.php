@@ -98,6 +98,8 @@ function cabit_buyer_answers(string $html, string $path, array $prices): string
         $html = preg_replace_callback('~(<div class="seo-faq-group"[^>]*>)(.*?)(</details>\s*</div>)~is',
             static fn($m)=>$m[1].$m[2].'</details>'.$answer($q[$topic],0,$arrow).'</div>',$html,1);
     }
+    // The website page includes the delivery and handover steps in its own timeline.
+    if ($slug === 'creare-site-web' && str_contains($html, 'id="proces"')) return $html;
     $block = cabit_buyer_steps($slug);
     $at = preg_match('~<section[^>]*class="[^"]*(?:seo-faq |cabit-service-faq-section|out-faq)[^"]*"~i', $html,$match,PREG_OFFSET_CAPTURE)
         ? $match[0][1] : strpos($html,'</main>');
