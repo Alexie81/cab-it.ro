@@ -1022,7 +1022,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Ce include tariful de {{price:ads:full}}?",
+                  "name": "Ce include tariful {{price:ads:full}}?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Este tariful de pornire pentru administrare, {{price:ads:tax}}. Acoperă strategie și configurare, obiective și tracking, optimizare și raportare. Canalele, volumul de lucru și materialele se precizează în ofertă."
@@ -1096,7 +1096,7 @@
       {
         "id": "p9",
         "kind": "html",
-        "template": "<summary>Ce include tariful de {{price:ads:full}}?<svg class=\"seo-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg></summary>"
+        "template": "<summary>Ce include tariful {{price:ads:full}}?<svg class=\"seo-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg></summary>"
       },
       {
         "id": "p10",

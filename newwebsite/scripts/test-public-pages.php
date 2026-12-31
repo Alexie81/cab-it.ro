@@ -49,7 +49,37 @@ foreach ($paths as $path) {
     check_public_page($byId[CABIT_NETWORK]['hasPart'][0]['@id'] === CABIT_PRODUCT_SITE, $path.' publisher network');
     check_public_page($byId[CABIT_PRODUCT_SITE]['isPartOf']['@id'] === CABIT_NETWORK, $path.' inverse link');
     check_public_page(count($faq) === 1 && count($faq[0]) > 0 && $faq[0] === cabit_visible_questions($html), $path.' FAQ mismatch');
+    if (str_starts_with($path,'/servicii/') && str_contains($html,'class="seo-faq-group"')) {
+        preg_match_all('~<div class="seo-faq-group">.*?</details>\s*</div>~is',$html,$groups);
+        foreach ($groups[0] as $group) {
+            preg_match_all('~<summary>(.*?)</summary>~is',$group,$questions);
+            foreach ($questions[1] as $question) {
+                check_public_page(substr_count($question,'<svg class="seo-icon"') === 1, $path.' missing or duplicate FAQ arrow');
+                check_public_page(!str_contains($question,'cabit-offer-note'), $path.' campaign note in question');
+            }
+        }
+    }
     $total += count($faq[0]);
+}
+// Check the CMS price template with and without a campaign, independently of today's offers.
+$adsPath = '/servicii/reclame-platite/';
+$adsSource = file_get_contents(dirname(__DIR__).$adsPath.'index.html');
+foreach (['', 'prima perioadă de facturare', 'primele 2 perioade de facturare'] as $periods=>$term) {
+    $prices = cms_price_defaults();
+    if ($periods) {
+        $prices['ads']['_offer'] = ['old_amount'=>$prices['ads']['amount'], 'cap_ron'=>500, 'periods'=>$periods, 'ends_at'=>''];
+        $prices['ads']['amount'] = round($prices['ads']['amount'] * .9, 2);
+    }
+    $fragments = [];
+    foreach (cabit_offer_manifest()[cabit_offer_page_file($adsPath)] as $block) {
+        $fragments[$block['id']] = cms_price_render_block($block,$prices);
+    }
+    $adsPage = cabit_buyer_answers(cabit_offer_replace_blocks($adsSource,$fragments),$adsPath,$prices);
+    $question = cabit_visible_questions($adsPage)[0];
+    check_public_page($question['name'] === 'Ce include tariful '.cms_price_text($prices['ads']).'?', 'Ads question must contain only the current price');
+    $text = $question['acceptedAnswer']['text'];
+    check_public_page(substr_count($text,'Reducere plafonată') === ($periods ? 1 : 0), 'Ads conditions belong in the answer');
+    if ($periods) check_public_page(str_contains($text,$term), 'Ads billing period');
 }
 check_public_page(count(array_unique($titles)) === count($paths), 'Duplicate title');
 check_public_page(count(array_unique($descriptions)) === count($paths), 'Duplicate description');

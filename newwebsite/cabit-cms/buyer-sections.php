@@ -64,10 +64,10 @@ function cabit_buyer_answers(string $html, string $path, array $prices): string
             },$html,1);
     }
     $q = cabit_purchase_questions($prices);
-    $answer = static function(array $pair, int $number=0):string {
+    $answer = static function(array $pair, int $number=0, string $toggle=''):string {
         [$name,$text]=$pair;
         $index = $number ? '<span aria-hidden="true">'.sprintf('%02d',$number).'</span>' : '';
-        return '<details><summary>'.$index.htmlspecialchars($name).($number ? '<i></i>' : '').'</summary><p>'.htmlspecialchars($text).'</p></details>';
+        return '<details><summary>'.$index.htmlspecialchars($name).($number ? '<i></i>' : $toggle).'</summary><p>'.htmlspecialchars($text).'</p></details>';
     };
     if ($path === '/') {
         // Leave the original delivery-time question and its response in place.
@@ -93,10 +93,10 @@ function cabit_buyer_answers(string $html, string $path, array $prices): string
     if (!isset(cabit_buyer_services()[$slug])) return $html;
     $topic = ['seo'=>'search','integrari-digitale'=>'ai','reclame-platite'=>'ads','seo-local'=>'country',
         'social-media'=>'ads'][$slug] ?? '';
-    if ($slug === 'reclame-platite') $html = str_replace('Ce include tariful de <span class="cabit-offer-price">','Ce include tariful <span class="cabit-offer-price">',$html);
     if ($topic) {
+        $arrow = '<svg class="seo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
         $html = preg_replace_callback('~(<div class="seo-faq-group"[^>]*>)(.*?)(</details>\s*</div>)~is',
-            static fn($m)=>$m[1].$m[2].'</details>'.$answer($q[$topic]).'</div>',$html,1);
+            static fn($m)=>$m[1].$m[2].'</details>'.$answer($q[$topic],0,$arrow).'</div>',$html,1);
     }
     $block = cabit_buyer_steps($slug);
     $at = preg_match('~<section[^>]*class="[^"]*(?:seo-faq |cabit-service-faq-section|out-faq)[^"]*"~i', $html,$match,PREG_OFFSET_CAPTURE)
