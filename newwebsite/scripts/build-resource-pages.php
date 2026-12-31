@@ -35,7 +35,7 @@ foreach (cabit_resource_pages() as $path=>$item) {
     ];
     if ($video) {
         $main = ['@type'=>'VideoObject','@id'=>$url.'#video','name'=>$name,'description'=>$description,
-            'contentUrl'=>$base.$media.'.mp4','thumbnailUrl'=>[$cover],'inLanguage'=>'ro',
+            'contentUrl'=>$base.$media.'.mp4','sameAs'=>$item['youtube'],'thumbnailUrl'=>[$cover],'inLanguage'=>'ro',
             'uploadDate'=>'2026-12-31','duration'=>'PT25S','publisher'=>['@id'=>$base.'/#organization']];
     }
     $schema = ['@context'=>'https://schema.org','@graph'=>[
@@ -64,7 +64,7 @@ foreach (cabit_resource_pages() as $path=>$item) {
   <link rel="icon" type="image/png" href="/assets/img/brand/favicon-48.png">
   <link rel="stylesheet" href="/assets/css/site.min.css?v=20260819-4">
   <link rel="stylesheet" href="/assets/css/cabit-next.min.css?v=20260926-17">
-  <link rel="stylesheet" href="/assets/css/cab-lab.css?v=1">
+  <link rel="stylesheet" href="/assets/css/cab-lab.css?v=2">
   <script type="application/ld+json"><?=json_encode($schema,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
 </head>
 <body class="cabit-theme-2026 cabit-inner-page">
@@ -87,7 +87,7 @@ foreach (cabit_resource_pages() as $path=>$item) {
   <h1><?=esc($name)?></h1>
   <div class="lab-stage">
     <div><video controls playsinline preload="none" width="1600" height="900" poster="<?=$media?>.jpg" aria-label="<?=esc($name)?>" src="<?=$media?>.mp4"><a href="<?=$media?>.mp4">Descarcă demonstrația MP4</a></video>
-    <p class="lab-note">25 de secunde · Simulare cu date fictive · <a href="#explicatie">Citește pașii</a></p></div>
+    <p class="lab-note">25 de secunde · Simulare cu date fictive · <a href="#explicatie">Citește pașii</a> · <a href="<?=esc($item['youtube'])?>" rel="noreferrer">Vezi pe YouTube</a></p></div>
     <section class="lab-test" data-lab="<?=$item['id']?>" hidden>
       <small>Încearcă aici · Date fictive</small><h2><?=esc($item['exercise'])?></h2>
 <?php if ($item['id']==='excel'): ?>
@@ -148,7 +148,7 @@ foreach (cabit_resource_pages() as $path=>$item) {
 <script src="/assets/js/cab-lab-consent.js?v=1"></script>
 <script src="/assets/js/site-enhancements.js?v=20260819-4"></script>
 <script defer src="/assets/js/cabit-next.min.js?v=20260927-1"></script>
-<script defer src="/assets/js/cab-resource-events.js?v=1"></script>
+<script defer src="/assets/js/cab-resource-events.js?v=2"></script>
 <?php if ($video): ?><script defer src="/assets/js/cab-lab.js?v=1"></script>
 <?php endif; ?></body></html>
 <?php

@@ -125,9 +125,9 @@ function cabit_practical_article(string $html): string
         'cereri-crm' => '<a href="/resurse/cereri-duplicate-crm/">Testează retrimiterea</a>',
         default => '<a href="/resurse/#'.$id.'">Vezi toate fișele</a>',
     };
-    $box = '<aside class="cab-practice" id="fisa-practica" aria-labelledby="titlu-fisa"><strong id="titlu-fisa">'.$title.'</strong>'
+    $box = '<aside class="cab-practice" id="fisa-practica" data-resource="'.$id.'" aria-labelledby="titlu-fisa"><strong id="titlu-fisa">'.$title.'</strong>'
         .'<p>'.$copy.'</p><div><a download href="'.$download.'">'.$name.($excel ? ' (TXT)' : ' (CSV)').'</a>'
         .'<a href="'.$url.'">'.$label.' <span aria-hidden="true">→</span></a>'.$extra.'</div></aside>';
     $html = substr_replace($html, $box, $matches[0][1][1], 0);
-    return str_replace('</head>', '<link rel="stylesheet" href="/assets/css/cab-practice.css?v=20261231"><script defer src="/assets/js/cab-resource-events.js?v=1"></script></head>', $html);
+    return str_replace('</head>', '<link rel="stylesheet" href="/assets/css/cab-practice.css?v=20261231"><script defer src="/assets/js/cab-resource-events.js?v=2"></script></head>', $html);
 }

@@ -15,9 +15,10 @@
     const link = event.target.closest('a[href]');
     if (!link || link.origin !== location.origin) return;
     const sheet = link.pathname.match(/^\/assets\/cab-it-([a-z-]+)\.csv$/);
-    if (link.hasAttribute('download')) track('worksheet_click', sheet ? sheet[1] : page);
+    const resource = link.closest('.cab-practice')?.dataset.resource || page;
+    if (link.hasAttribute('download')) track('worksheet_click', sheet ? sheet[1] : resource);
     else if (link.closest('.cab-practice,.lab')) {
-      if (/^\/(?:contact|preturi|servicii)\//.test(link.pathname)) track('resource_offer_click', page);
+      if (/^\/(?:contact|preturi|servicii)\//.test(link.pathname)) track('resource_offer_click', resource);
       else if (link.pathname.startsWith('/resurse/')) track('resource_open',link.pathname.split('/').filter(Boolean).pop());
     }
   });

@@ -6,7 +6,7 @@ function cabit_demos(): array
 {
     return [
         'reconciliere-excel' => [
-            'id' => 'excel', 'topic' => 'Excel', 'title' => 'Cum verifici în Excel dacă ai încasat toate comenzile',
+            'id' => 'excel', 'youtube' => 'https://www.youtube.com/watch?v=W5Sp53NIGYk', 'topic' => 'Excel', 'title' => 'Cum verifici în Excel dacă ai încasat toate comenzile',
             'summary' => 'Compară două liste după ID. Identifică plata care lipsește, încasarea dublă și diferența de 30 lei din exemplul cu patru comenzi.',
             'exercise' => 'Cât ai încasat pentru C102?',
             'steps' => [
@@ -19,7 +19,7 @@ function cabit_demos(): array
             'related' => '/blog/automatizare-centralizare-fisiere-excel/', 'label' => 'Cum centralizezi fișierele mai multor echipe',
         ],
         'cereri-duplicate-crm' => [
-            'id' => 'crm', 'topic' => 'Magazin online și CRM', 'title' => 'O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?',
+            'id' => 'crm', 'youtube' => 'https://www.youtube.com/watch?v=jHUQuQ59vxY', 'topic' => 'Magazin online și CRM', 'title' => 'O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?',
             'summary' => 'Repetă trimiterea unei comenzi și a returului. Verifică dacă magazinul rezervă o singură piesă și o repune în stoc o singură dată.',
             'exercise' => 'Trimite aceeași comandă de două ori',
             'steps' => [
@@ -32,7 +32,7 @@ function cabit_demos(): array
             'related' => '/portofoliu/g-trots-platforma-service-magazin-automatizari/#proba-publica', 'label' => 'G-Trots · cum se leagă magazinul de atelier',
         ],
         'programari-cab-ai' => [
-            'id' => 'calendar', 'topic' => 'CAB AI', 'title' => 'Cum alegi un interval pentru o programare cu CAB AI',
+            'id' => 'calendar', 'youtube' => 'https://www.youtube.com/watch?v=EOlmW-1AfmE', 'topic' => 'CAB AI', 'title' => 'Cum alegi un interval pentru o programare cu CAB AI',
             'summary' => 'Încearcă o simulare cu două servicii de salon. Vezi cum se schimbă orele disponibile când durata crește de la 30 la 75 de minute.',
             'exercise' => 'Ce serviciu dorești joi?',
             'steps' => [
@@ -69,6 +69,7 @@ function cabit_resource_list(array $documents): array
             'summary'=>$item['summary'], 'updated'=>'2026-12-31', 'language'=>'ro',
             'content'=>implode("\n", $item['steps'] ?? [$item['summary']])];
         if (isset($item['id'])) $record['video'] = 'https://cab-it.ro/assets/demonstratii/'.basename($path).'.mp4';
+        if (isset($item['youtube'])) $record['youtube'] = $item['youtube'];
         $documents[] = $record;
     }
     return array_values($documents);

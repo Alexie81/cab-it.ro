@@ -138,7 +138,7 @@ function cabit_decision_page(string $html, string $path, string $key): string
         $html = preg_replace('~<title>[^<]*</title>~i', '<title>'.$title.'</title>', $html, 1) ?? $html;
         $html = preg_replace('~(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"~i', '$1'.$title.'"', $html) ?? $html;
     }
-    $assets = '<script defer src="/assets/js/cab-resource-events.js?v=1"></script><link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-3">';
+    $assets = '<script defer src="/assets/js/cab-resource-events.js?v=2"></script><link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-3">';
     if (str_contains($block, 'data-estimator')) $assets .= '<script defer src="/assets/js/service-decision.js?v=20261221-3"></script>';
     return str_replace('</head>', $assets.'</head>', $html);
 }
