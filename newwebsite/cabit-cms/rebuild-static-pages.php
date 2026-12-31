@@ -176,7 +176,7 @@ $aboutSchema = (string) json_encode([
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => 'Intrarea Humulești 6A',
-                'postalCode' => '052034',
+                'postalCode' => '052267',
                 'addressLocality' => 'București',
                 'addressCountry' => 'RO',
             ],
@@ -236,9 +236,10 @@ $aboutPage = shell('Despre CAB-IT Expert | Agenție de dezvoltare web din Bucure
 $aboutAssets = '<link rel="stylesheet" href="/assets/css/cabit-about.css?v=20261201-7"><script defer src="/assets/js/cabit-about.js?v=20261201-5"></script>';
 writePage('despre-noi', str_replace('</head>', $aboutAssets . "\n</head>", $aboutPage));
 
+require_once __DIR__ . '/contact-identity.php';
 $contactMain = breadcrumbNav('Contact') . "\n" . file_get_contents(__DIR__ . '/contact-main.html');
 $contactDescription = 'Sună la +40 771 532 949 pentru creare website, SEO, campanii sau automatizări. Echipa CAB-IT Expert din București este disponibilă telefonic și online, 24/7.';
-$contactPage = shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription));
+$contactPage = shell('Contact Agenție Marketing București | CAB-IT Expert', $contactDescription, 'contact/', 'cabit-page-contact', $contactMain, json_encode(cabit_contact_graph(json_decode(hubSchema('ContactPage', 'contact', 'Contact CAB-IT Expert', $contactDescription), true, 512, JSON_THROW_ON_ERROR)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 $contactStylesheet = '  <link rel="stylesheet" href="../assets/css/cabit-contact-page.css?v=20261130-2">';
 writePage('contact', str_replace('</head>', $contactStylesheet . "\n</head>", $contactPage));
 

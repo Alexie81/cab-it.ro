@@ -1993,7 +1993,7 @@ function cms_update_sitemap(PDO $pdo): void
         . "- Telefon și WhatsApp: +40 771 532 949\n"
         . "- Email: contact@cab-it.ro\n"
         . "- Sediu social: Str. Humulești 131-135, cod poștal 052262, București, România.\n"
-        . "- Primire clienți (cu programare): Intrarea Humulești 6A, 052034 București, România.\n"
+        . "- Primire clienți (cu programare): Intrarea Humulești 6A, 052267 București, România.\n"
         . "- Întâlniri online, la sediul nostru sau la client, cu programare.\n"
         . "- Disponibilitate telefonică și online: NONSTOP, 24/7, luni–duminică, inclusiv în weekend. Întâlnirile și termenele intervențiilor se stabilesc împreună; disponibilitatea nu reprezintă o garanție de răspuns instantaneu.\n\n"
         . "## Descoperire și indexare\n\n"
