@@ -53,6 +53,14 @@ foreach ($paths as $path) {
 }
 check_public_page(count(array_unique($titles)) === count($paths), 'Duplicate title');
 check_public_page(count(array_unique($descriptions)) === count($paths), 'Duplicate description');
+$image = '<img src="/assets/img/blog/editorial-december-2026/program-sarbatori.webp" width="1200" alt="Program">';
+$card = cabit_listing_images($image, false, dirname(__DIR__));
+check_public_page(str_contains($card, '480w, ') && str_contains($card, 'alt="Program"'), 'Blog cover variants');
+check_public_page(cabit_listing_images($card, false, dirname(__DIR__)) === $card, 'Duplicate srcset');
+foreach (['/uploads/editorial/preview.gif', 'https://other.invalid/poster.jpg', '/uploads/editorial/../test.jpg'] as $src) {
+    $external = '<img src="'.$src.'" width="1200">';
+    check_public_page(cabit_listing_images($external, true, dirname(__DIR__)) === $external, 'Unsupported cover modified');
+}
 http_response_code(404);
 check_public_page(cabit_render_search_page($input, '/') === $input, 'Error page rewritten');
 printf("OK %d public templates and %d visible FAQ answers\n", count($paths), $total);

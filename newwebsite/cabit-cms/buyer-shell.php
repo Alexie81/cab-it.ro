@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/display-modes.php';
 require_once __DIR__.'/offers-public.php';
+require_once __DIR__.'/public-images.php';
 
 /** Same public projection as display-mode.php. The browser refreshes at the next transition. */
 function cabit_public_mode(): array
@@ -119,7 +120,7 @@ function cabit_public_shell(string $html, string $path, array $state): string
     $html = preg_replace('~assets/js/cabit-next\.min\.js(?:\?[^"\']*)?~','assets/js/cabit-next.min.js?v=20261231-4',$html);
     $html = preg_replace('~assets/js/(site-enhancements|cabit-home-showcase)\.js(?:\?[^"\']*)?~','assets/js/$1.js?v=20261231-4',$html);
     // Head discovery lets the browser fetch these in parallel with the shared navigation.
-    $head .= '<link rel="stylesheet" href="/assets/css/buyer.css?v=20261231-5">'
+    $head .= '<link rel="stylesheet" href="/assets/css/buyer.css?v=20261231-7">'
         .'<script defer data-display-mode-runtime src="/assets/js/display-mode.js?v=20261231-4"></script>'
         .'<script defer data-offers-runtime src="/assets/js/offers.js?v=20261231-4"></script>';
     $html = preg_replace('~(<meta\b[^>]*charset=[^>]+>)~i','$1'.$hints,$html,1);
@@ -135,6 +136,9 @@ function cabit_public_shell(string $html, string $path, array $state): string
     if ($path === '/') {
         $html = preg_replace('~<img src="(assets/img/cab-ai/(asistent|magazin|programari|demo-headphones)\.webp)" width="(\d+)"~',
             '<img src="$1" width="$3" srcset="/assets/img/cards/$2-360.webp 360w, /$1 $3w" sizes="(max-width: 700px) 140px, 220px"',$html);
+    }
+    if ($path === '/blog/' || $path === '/stiri/') {
+        $html = cabit_listing_images($html, $path === '/stiri/', dirname(__DIR__));
     }
     return str_ireplace('</head>',$head.'</head>',$html);
 }

@@ -41,3 +41,40 @@ function cabit_news_card_url(string $url, string $root): string
         return $url;
     }
 }
+
+/** Only raster covers published by these local editorial catalogues. Never resolve a remote URL. */
+function cabit_listing_cover(string $path, bool $news, string $root, bool $build): ?array
+{
+    if (!preg_match('~^/(?:uploads/editorial/[a-f0-9]{32}\.(?:jpe?g|png|webp)|(?:assets/img/blog/editorial-december-2026|uploads/editorial-dec10-growth)/[a-z0-9-]+\.webp)$~D', $path)) return null;
+    $width = $news ? 768 : 480;
+    $card = '/assets/img/cards/'.substr(hash('sha256',$path),0,24).'-'.$width.'.webp';
+    if (!is_file($root.$card) && $build && is_writable($root.'/assets/img/cards')) {
+        try {
+            if (!cabit_webp_variant($root.$path,$root.$card,$width,83)) return null;
+        } catch (Throwable $e) { return null; }
+    }
+    if (!is_file($root.$card)) return null;
+    $size = @getimagesize($root.$card);
+    return $size && $size[0] === $width ? [$card,$width] : null;
+}
+
+/** Keep the full image and CMS alt text. Limit work on a cache miss to one new cover per page view. */
+function cabit_listing_images(string $html, bool $news, string $root): string
+{
+    $built = false;
+    return preg_replace_callback('~<img\b[^>]*>~i',static function ($m) use ($news, $root, &$built) {
+        $img = $m[0];
+        if (str_contains($img,'srcset=') || !str_contains($img,'width="1200"')
+            || !preg_match('~\ssrc="(?:https://cab-it\.ro)?(/[^"]+)"~',$img,$url)) return $img;
+        $cover = cabit_listing_cover($url[1],$news,$root,false);
+        if (!$cover && !$built && str_starts_with($url[1],'/uploads/editorial/')) {
+            $built = true;
+            $cover = cabit_listing_cover($url[1],$news,$root,true);
+        }
+        if (!$cover) return $img;
+        [$card,$width] = $cover;
+        $sizes = $news ? '(max-width: 760px) 94vw, (max-width: 1240px) 43vw, 504px'
+                       : '(max-width: 680px) 22vw, (max-width: 1150px) 20vw, 230px';
+        return str_replace('<img ', '<img sizes="'.$sizes.'" srcset="'.$card.' '.$width.'w, '.$url[1].' 1200w" ', $img);
+    },$html) ?? $html;
+}
