@@ -53,9 +53,9 @@ function cabit_public_shell(string $html, string $path, array $state): string
         $html = str_replace('assets/css/site.min.css?v=20260819-4"', 'assets/css/service-base.css?v=20261231-1"', $html);
     }
     if (!str_contains($html,'data-cabit-editorial-contact-style')) {
-        $head .= '<link rel="stylesheet" data-cabit-editorial-contact-style href="/assets/css/cabit-editorial-contact.css?v=20261203-header-offset">';
+        $head .= '<link rel="stylesheet" data-cabit-editorial-contact-style href="/assets/css/cabit-editorial-contact.css?v=20261231-menu2">';
     } else {
-        $html = preg_replace('~assets/css/cabit-editorial-contact\.css(?:\?[^"\']*)?~','assets/css/cabit-editorial-contact.css?v=20261203-header-offset',$html);
+        $html = preg_replace('~assets/css/cabit-editorial-contact\.css(?:\?[^"\']*)?~','assets/css/cabit-editorial-contact.css?v=20261231-menu2',$html);
     }
     $mode = cabit_public_mode();
     $theme = $mode['mode'] ?? 'standard';
@@ -117,7 +117,7 @@ function cabit_public_shell(string $html, string $path, array $state): string
             $html = str_ireplace('</body>',$footer.'</body>',$html);
         }
     }
-    $html = preg_replace('~assets/js/cabit-next\.min\.js(?:\?[^"\']*)?~','assets/js/cabit-next.min.js?v=20261231-4',$html);
+    $html = preg_replace('~assets/js/cabit-next\.min\.js(?:\?[^"\']*)?~','assets/js/cabit-next.min.js?v=20261231-6',$html);
     $html = preg_replace('~assets/js/(site-enhancements|cabit-home-showcase)\.js(?:\?[^"\']*)?~','assets/js/$1.js?v=20261231-4',$html);
     // Head discovery lets the browser fetch these in parallel with the shared navigation.
     $head .= '<link rel="stylesheet" href="/assets/css/buyer.css?v=20261231-7">'

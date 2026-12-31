@@ -147,10 +147,10 @@
         '<nav class="next-nav" aria-label="Navigare principală">' +
           '<a href="/">Acasă</a>' +
           '<div class="next-nav-dropdown"><button type="button" aria-expanded="false">Servicii <span class="nav-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></button><div class="next-nav-menu">' +
-            '<a href="/servicii/creare-site-web/"><span class="nav-menu-icon is-web" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><strong>Creare website</strong><small>Site-uri rapide și magazine online</small></a>' +
-            '<a href="/servicii/seo/"><span class="nav-menu-icon is-seo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><strong>Optimizare SEO</strong><small>Vizibilitate organică relevantă</small></a>' +
-            '<a href="/servicii/reclame-platite/"><span class="nav-menu-icon is-ads" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13V9l12-5v14L4 13Z"/><path d="m7 14 1.5 6h3L10 15M19 8v6"/></svg></span><strong>Google &amp; Social Ads</strong><small>Campanii orientate spre conversii</small></a>' +
-            '<a href="/servicii/integrari-digitale/"><span class="nav-menu-icon is-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M9 2v4m6-4v4M2 10h3m14 0h3M9 12h.01M15 12h.01M9 15h6"/></svg></span><strong>Automatizări AI</strong><small>Procese mai simple și mai rapide</small></a>' +
+            '<a href="/servicii/creare-site-web/"><span class="nav-menu-icon is-web" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><strong>Creare website</strong><small>Site-uri și magazine online</small></a>' +
+            '<a href="/servicii/seo/"><span class="nav-menu-icon is-seo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><strong>Optimizare SEO</strong><small>Vizibilitate în Google</small></a>' +
+            '<a href="/servicii/reclame-platite/"><span class="nav-menu-icon is-ads" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13V9l12-5v14L4 13Z"/><path d="m7 14 1.5 6h3L10 15M19 8v6"/></svg></span><strong>Google &amp; Social Ads</strong><small>Campanii pentru vânzări</small></a>' +
+            '<a href="/servicii/integrari-digitale/"><span class="nav-menu-icon is-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M9 2v4m6-4v4M2 10h3m14 0h3M9 12h.01M15 12h.01M9 15h6"/></svg></span><strong>Automatizări AI</strong><small>Mai puțină muncă manuală</small></a>' +
             '<a href="https://ai.cab-it.ro/"><span class="nav-menu-icon is-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zm4 5h8M8 13h5"/></svg></span><strong>CAB AI</strong><small>Chatboți și agenți AI pentru firme</small></a>' +
           '</div></div>' +
           '<a href="/portofoliu/">Proiecte</a><a href="/despre-noi/">Despre noi</a>' +
@@ -181,7 +181,7 @@
 
   function ensureShell() {
     var contactStyle = doc.querySelector("[data-cabit-editorial-contact-style]");
-    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261203-header-offset", siteRootUrl).href;
+    var contactStyleUrl = new URL("assets/css/cabit-editorial-contact.css?v=20261231-menu2", siteRootUrl).href;
     if (!contactStyle) {
       contactStyle = doc.createElement("link");
       contactStyle.rel = "stylesheet";
