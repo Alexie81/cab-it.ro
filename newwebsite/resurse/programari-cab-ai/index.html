@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro-RO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cum alegi un interval pentru o programare cu CAB AI | CAB-IT Expert</title>
+  <meta name="description" content="Încearcă o simulare cu două servicii de salon. Vezi cum se schimbă orele disponibile când durata crește de la 30 la 75 de minute.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://cab-it.ro/resurse/programari-cab-ai/">
+  <meta property="og:url" content="https://cab-it.ro/resurse/programari-cab-ai/">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Cum alegi un interval pentru o programare cu CAB AI">
+  <meta property="og:description" content="Încearcă o simulare cu două servicii de salon. Vezi cum se schimbă orele disponibile când durata crește de la 30 la 75 de minute.">
+  <meta property="og:image" content="https://cab-it.ro/assets/demonstratii/programari-cab-ai.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/img/brand/favicon-48.png">
+  <link rel="stylesheet" href="/assets/css/site.min.css?v=20260819-4">
+  <link rel="stylesheet" href="/assets/css/cabit-next.min.css?v=20260926-17">
+  <link rel="stylesheet" href="/assets/css/cab-lab.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Cum alegi un interval pentru o programare cu CAB AI","url":"https://cab-it.ro/resurse/programari-cab-ai/","inLanguage":"ro-RO","description":"Încearcă o simulare cu două servicii de salon. Vezi cum se schimbă orele disponibile când durata crește de la 30 la 75 de minute.","mainEntity":{"@type":"VideoObject","@id":"https://cab-it.ro/resurse/programari-cab-ai/#video","name":"Cum alegi un interval pentru o programare cu CAB AI","description":"Încearcă o simulare cu două servicii de salon. Vezi cum se schimbă orele disponibile când durata crește de la 30 la 75 de minute.","contentUrl":"https://cab-it.ro/assets/demonstratii/programari-cab-ai.mp4","thumbnailUrl":["https://cab-it.ro/assets/demonstratii/programari-cab-ai.jpg"],"inLanguage":"ro","uploadDate":"2026-12-31","duration":"PT25S","publisher":{"@id":"https://cab-it.ro/#organization"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://cab-it.ro/"},{"@type":"ListItem","position":2,"name":"Resurse","item":"https://cab-it.ro/resurse/"},{"@type":"ListItem","position":3,"name":"Cum alegi un interval pentru o programare cu CAB AI","item":"https://cab-it.ro/resurse/programari-cab-ai/"}]}},{"@type":"Organization","@id":"https://cab-it.ro/#organization","name":"CAB-IT Expert","url":"https://cab-it.ro/"}]}</script>
+</head>
+<body class="cabit-theme-2026 cabit-inner-page">
+<main class="lab" id="continut">
+  <nav aria-label="Navigare ierarhică"><a href="/">Acasă</a> / <a href="/resurse/">Resurse</a> / CAB AI</nav>
+  <h1>Cum alegi un interval pentru o programare cu CAB AI</h1>
+  <div class="lab-stage">
+    <div><video controls playsinline preload="none" width="1600" height="900" poster="/assets/demonstratii/programari-cab-ai.jpg" aria-label="Cum alegi un interval pentru o programare cu CAB AI" src="/assets/demonstratii/programari-cab-ai.mp4"><a href="/assets/demonstratii/programari-cab-ai.mp4">Descarcă demonstrația MP4</a></video>
+    <p class="lab-note">25 de secunde · Simulare cu date fictive · <a href="#explicatie">Citește pașii</a></p></div>
+    <section class="lab-test" data-lab="calendar" hidden>
+      <small>Încearcă aici · Date fictive</small><h2>Ce serviciu dorești joi?</h2>
+      <label>Serviciu <select><option value="30">Tuns · 30 min</option><option value="75">Tuns și coafat · 75 min</option></select></label>
+      <div><button type="button" data-time="16:30">16:30</button> <button type="button" data-time="18:00">18:00</button></div>
+      <button type="button" data-action="save" disabled>Confirmă în simulare</button>
+      <p role="status" aria-live="polite"></p>
+      <button type="button" data-action="reset">Reia testul</button>
+    </section>
+  </div>
+  <section class="lab-copy" id="explicatie">
+    <small>Cum verifici rezultatul</small><h2>Ce serviciu dorești joi?</h2>
+    <ol><li>La 16:30 agenda are o fereastră liberă de 75 de minute, iar la 18:00 rămân doar 30 de minute. Un tuns de jumătate de oră încape în ambele.</li><li>Adaugă un coafat. Serviciul de 75 de minute încape doar între 16:30 și 17:45. CAB AI poate cere disponibilitatea de la aplicația în care îți gestionezi programările.</li><li>Alege 16:30 și confirmă. La o nouă căutare, intervalul ocupat trebuie exclus. Într-o integrare reală, agenda reverifică disponibilitatea la salvare, inclusiv dacă doi clienți au ales aceeași oră.</li><li>Dacă agenda respinge cererea, oferă o altă oră. Confirmarea către client trebuie să urmeze salvării. Aici folosești o simulare locală cu date fictive, fără conectare la un salon.</li></ol>
+    <p>Funcțiile <code>bookingAvailability</code> și <code>createBooking</code> permit conectarea la agenda firmei. <a href="https://ai.cab-it.ro/ro/documentatie/sdk-node-js">Consultă documentația CAB AI pentru Node.js</a>.</p>
+    <p><a href="https://ai.cab-it.ro/ro/solutii/programari">Vezi exemplul pe platforma CAB AI →</a></p>
+    <a class="lab-primary" href="/contact/?serviciu=automatizare#formular">Discută conectarea agendei tale →</a>
+  </section>
+  <section>
+    <small>Video · 25 secunde fiecare</small><h2>Încearcă și celelalte teste</h2>
+    <div class="lab-videos">
+      <a href="/resurse/reconciliere-excel/"><img src="/assets/demonstratii/reconciliere-excel.jpg" alt="" width="1600" height="900" loading="lazy"><strong>Cum verifici în Excel dacă ai încasat toate comenzile</strong><span>Vezi testul →</span></a>
+      <a href="/resurse/cereri-duplicate-crm/"><img src="/assets/demonstratii/cereri-duplicate-crm.jpg" alt="" width="1600" height="900" loading="lazy"><strong>O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?</strong><span>Vezi testul →</span></a>
+    </div>
+  </section>
+<a href="/resurse/#fise">Toate fișele de lucru gratuite →</a>
+  <p class="lab-note"><label><input id="lab-measure" type="checkbox" autocomplete="off"> Permit măsurarea interacțiunilor pe această pagină cu Google Analytics. Pot debifa oricând.</label> <a href="/politica-de-confidentialitate/">Confidențialitate</a></p>
+</main>
+<script src="/assets/js/cab-lab-consent.js?v=1"></script>
+<script src="/assets/js/site-enhancements.js?v=20260819-4"></script>
+<script defer src="/assets/js/cabit-next.min.js?v=20260927-1"></script>
+<script defer src="/assets/js/cab-resource-events.js?v=1"></script>
+<script defer src="/assets/js/cab-lab.js?v=1"></script>
+</body></html>

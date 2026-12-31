@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro-RO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cum verifici în Excel dacă ai încasat toate comenzile | CAB-IT Expert</title>
+  <meta name="description" content="Compară două liste după ID. Identifică plata care lipsește, încasarea dublă și diferența de 30 lei din exemplul cu patru comenzi.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://cab-it.ro/resurse/reconciliere-excel/">
+  <meta property="og:url" content="https://cab-it.ro/resurse/reconciliere-excel/">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Cum verifici în Excel dacă ai încasat toate comenzile">
+  <meta property="og:description" content="Compară două liste după ID. Identifică plata care lipsește, încasarea dublă și diferența de 30 lei din exemplul cu patru comenzi.">
+  <meta property="og:image" content="https://cab-it.ro/assets/demonstratii/reconciliere-excel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/img/brand/favicon-48.png">
+  <link rel="stylesheet" href="/assets/css/site.min.css?v=20260819-4">
+  <link rel="stylesheet" href="/assets/css/cabit-next.min.css?v=20260926-17">
+  <link rel="stylesheet" href="/assets/css/cab-lab.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Cum verifici în Excel dacă ai încasat toate comenzile","url":"https://cab-it.ro/resurse/reconciliere-excel/","inLanguage":"ro-RO","description":"Compară două liste după ID. Identifică plata care lipsește, încasarea dublă și diferența de 30 lei din exemplul cu patru comenzi.","mainEntity":{"@type":"VideoObject","@id":"https://cab-it.ro/resurse/reconciliere-excel/#video","name":"Cum verifici în Excel dacă ai încasat toate comenzile","description":"Compară două liste după ID. Identifică plata care lipsește, încasarea dublă și diferența de 30 lei din exemplul cu patru comenzi.","contentUrl":"https://cab-it.ro/assets/demonstratii/reconciliere-excel.mp4","thumbnailUrl":["https://cab-it.ro/assets/demonstratii/reconciliere-excel.jpg"],"inLanguage":"ro","uploadDate":"2026-12-31","duration":"PT25S","publisher":{"@id":"https://cab-it.ro/#organization"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://cab-it.ro/"},{"@type":"ListItem","position":2,"name":"Resurse","item":"https://cab-it.ro/resurse/"},{"@type":"ListItem","position":3,"name":"Cum verifici în Excel dacă ai încasat toate comenzile","item":"https://cab-it.ro/resurse/reconciliere-excel/"}]}},{"@type":"Organization","@id":"https://cab-it.ro/#organization","name":"CAB-IT Expert","url":"https://cab-it.ro/"}]}</script>
+</head>
+<body class="cabit-theme-2026 cabit-inner-page">
+<main class="lab" id="continut">
+  <nav aria-label="Navigare ierarhică"><a href="/">Acasă</a> / <a href="/resurse/">Resurse</a> / Excel</nav>
+  <h1>Cum verifici în Excel dacă ai încasat toate comenzile</h1>
+  <div class="lab-stage">
+    <div><video controls playsinline preload="none" width="1600" height="900" poster="/assets/demonstratii/reconciliere-excel.jpg" aria-label="Cum verifici în Excel dacă ai încasat toate comenzile" src="/assets/demonstratii/reconciliere-excel.mp4"><a href="/assets/demonstratii/reconciliere-excel.mp4">Descarcă demonstrația MP4</a></video>
+    <p class="lab-note">25 de secunde · Simulare cu date fictive · <a href="#explicatie">Citește pașii</a></p></div>
+    <section class="lab-test" data-lab="excel" hidden>
+      <small>Încearcă aici · Date fictive</small><h2>Cât ai încasat pentru C102?</h2>
+      <label>Suma în lei <input type="number" step="0.01" value="210" min="0" max="9999" required inputmode="decimal"></label>
+      <table><caption>Exemplu de reconciliere</caption><thead><tr><th>ID</th><th>Comandă</th><th>Încasat</th><th>Rezultat</th></tr></thead><tbody></tbody></table>
+      <p role="status" aria-live="polite"></p>
+      <button type="button" data-action="reset">Reia testul</button>
+    </section>
+  </div>
+  <section class="lab-copy" id="explicatie">
+    <small>Cum verifici rezultatul</small><h2>Cât ai încasat pentru C102?</h2>
+    <ol><li>Copiază comenzile și încasările în două tabele. În fișierul de mai jos, coloanele A și B conțin comanda și suma datorată, iar D și E conțin referința plății și suma primită.</li><li>Compară identificatorii, chiar dacă tabelele sunt sortate diferit. C101 are o singură plată de 180 lei. Pentru C102 apar 210 lei în loc de 240 lei.</li><li>C103 nu are nicio plată. Pentru C104 există două înregistrări de 120 lei. Verifică extrasul înainte să marchezi o încasare dublă. Poate fi un import repetat.</li><li>În exemplu, o comandă trebuie să aibă o singură încasare. Dacă accepți rate, avansuri sau rambursări parțiale, grupează mai întâi tranzacțiile distincte și compară soldul.</li></ol>
+    <p><a download href="/assets/demonstratii/comenzi-incasari.txt">Descarcă datele pentru Excel (TXT cu tabulatoare) ↓</a></p>
+    <p>Copiază textul în celula A1. Dacă Excel folosește denumirile în engleză și separatorul punct și virgulă, scrie în F2 <code>=COUNTIF($D$2:$D$5;A2)</code>. În G2 folosește <code>=IF(F2=1;SUMIF($D$2:$D$5;A2;$E$2:$E$5)-B2;"Verifică")</code>. Copiază formulele până la rândul 5. Pentru C102 vei obține −30. Dacă Excel cere virgulă, schimbă separatorul argumentelor.</p>
+    <p><a href="/blog/automatizare-centralizare-fisiere-excel/">Cum centralizezi fișierele mai multor echipe →</a></p>
+    <a class="lab-primary" href="/contact/?serviciu=automatizare#formular">Discută automatizarea raportului →</a>
+  </section>
+  <section>
+    <small>Video · 25 secunde fiecare</small><h2>Încearcă și celelalte teste</h2>
+    <div class="lab-videos">
+      <a href="/resurse/cereri-duplicate-crm/"><img src="/assets/demonstratii/cereri-duplicate-crm.jpg" alt="" width="1600" height="900" loading="lazy"><strong>O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?</strong><span>Vezi testul →</span></a>
+      <a href="/resurse/programari-cab-ai/"><img src="/assets/demonstratii/programari-cab-ai.jpg" alt="" width="1600" height="900" loading="lazy"><strong>Cum alegi un interval pentru o programare cu CAB AI</strong><span>Vezi testul →</span></a>
+    </div>
+  </section>
+<a href="/resurse/#fise">Toate fișele de lucru gratuite →</a>
+  <p class="lab-note"><label><input id="lab-measure" type="checkbox" autocomplete="off"> Permit măsurarea interacțiunilor pe această pagină cu Google Analytics. Pot debifa oricând.</label> <a href="/politica-de-confidentialitate/">Confidențialitate</a></p>
+</main>
+<script src="/assets/js/cab-lab-consent.js?v=1"></script>
+<script src="/assets/js/site-enhancements.js?v=20260819-4"></script>
+<script defer src="/assets/js/cabit-next.min.js?v=20260927-1"></script>
+<script defer src="/assets/js/cab-resource-events.js?v=1"></script>
+<script defer src="/assets/js/cab-lab.js?v=1"></script>
+</body></html>

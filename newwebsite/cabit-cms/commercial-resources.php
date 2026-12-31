@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/resource-library.php';
 
 /** Public, reproducible examples. This catalog is also used to build the service and article links. */
 function cabit_public_templates(): array
@@ -19,6 +20,8 @@ function cabit_public_templates(): array
 function cabit_practical_examples(): array
 {
     return [
+        'automatizare-centralizare-fisiere-excel' => ['reconciliere', 'Patru comenzi și patru încasări. Câte se potrivesc?', 'În exemplul de test, C102 are 30 lei în minus, pentru C103 lipsește plata, iar C104 apare de două ori. Schimbă suma încasată pentru C102 și verifică ce rămâne de clarificat.'],
+        'automatizare-rambursuri-curieri-reconciliere' => ['reconciliere', 'De ce încasările trebuie verificate după referință', 'Dacă o rambursare apare în două fișiere și alta lipsește, numărul de rânduri pare corect. Verifică întâi aparițiile fiecărei referințe. Compară abia apoi suma comenzii cu plata.'],
         'cat-costa-seo-in-romania-in-2026' => ['buget-seo', 'Când oferta lunară mai mică ajunge să coste mai mult', 'La 900 lei pe lună și 1.200 lei pentru implementare, totalul pe trei luni este 3.900 lei. Un abonament de 1.200 lei pe lună cu aceeași implementare inclusă ajunge la 3.600 lei. Diferența de 300 lei are sens numai dacă ambele oferte acoperă aceleași pagini, aceeași perioadă și același regim de TVA. Exemplu de calcul cu sume fictive.'],
         'creare-site-prezentare-pret-ce-include-oferta' => ['oferta-website', 'Cinci pagini pot însemna două proiecte diferite', 'Un cabinet cu trei specialități poate folosi o pagină principală, câte una pentru fiecare specialitate și o pagină de contact. Dacă vrei să alegi medicul și ora pe fiecare pagină, cere separat costul calendarului, al confirmării și al anulării. Numărul paginilor rămâne cinci.'],
         'seo-local-bucuresti-pret-strategie' => ['seo-local', 'Cum verifici dacă harta aduce clienții la intrarea corectă', 'Trimite unui coleg linkul public al locației și roagă-l să ceară un traseu de pe telefon. Notează unde se oprește traseul, ce firmă vede la intrare și dacă poate suna direct. Dacă traseul duce la sediul social în locul atelierului, corectează punctul de lucru înainte să investești în pagini pentru alte sectoare.'],
@@ -58,6 +61,15 @@ function cabit_resource_discovery(string $path, string $source): string
         // Old static posts use a SQL date and time with no zone. Keep their known calendar day.
         $xml = preg_replace('~<lastmod>(\d{4}-\d\d-\d\d) \d\d:\d\d:\d\d</lastmod>~', '<lastmod>$1</lastmod>', $source) ?? $source;
         if ($path === '/sitemap-articles.xml') return $xml;
+        if ($path === '/sitemap.xml') {
+            $entries = '';
+            foreach (cabit_resource_pages() as $slug => $info) {
+                if (!str_contains($xml, '<loc>https://cab-it.ro'.$slug.'</loc>')) {
+                    $entries .= '  <url><loc>https://cab-it.ro'.$slug.'</loc><lastmod>2026-12-31</lastmod></url>'."\n";
+                }
+            }
+            $xml = str_replace('</urlset>', $entries.'</urlset>', $xml);
+        }
         return preg_replace_callback('~(<loc>https://cab-it\.ro(/(?:contact/|preturi/|servicii/[a-z-]+/|sitemap-pages\.xml))</loc>\s*<lastmod>)([^<]+)~',
             static fn($m) => $m[1].cabit_decision_revision($m[2], $m[3]), $xml) ?? $xml;
     }
@@ -71,6 +83,8 @@ function cabit_resource_discovery(string $path, string $source): string
         $data['organization']['registered_office'] = $legal;
         $data['organization']['meeting_location'] = ['address'=>$visits,'by_appointment'=>true,
             'map'=>'https://www.google.com/maps?cid=11937919600482450171'];
+        $data['documents'] = cabit_resource_list($data['documents']);
+        $data['count'] = count($data['documents']);
         $data['worksheets'] = [];
         foreach (cabit_public_templates() as $id=>[$title,$target]) {
             $data['worksheets'][] = ['title'=>$title, 'download'=>'https://cab-it.ro'.cabit_template_url($id),
@@ -85,6 +99,9 @@ function cabit_resource_discovery(string $path, string $source): string
     foreach (cabit_public_templates() as $id=>[$title,$target]) {
         $intro .= '- ['.$title.'](https://cab-it.ro'.$target.') · [Fișier CSV](https://cab-it.ro'.cabit_template_url($id).")\n";
     }
+    foreach (cabit_resource_pages() as $slug => $info) {
+        $intro .= '- ['.$info['title'].'](https://cab-it.ro'.$slug.")\n";
+    }
     $at = strpos($source, "\n## ");
     return $at === false ? $source : substr_replace($source, "\n".$intro, $at, 0);
 }
@@ -96,12 +113,21 @@ function cabit_practical_article(string $html): string
     $example = cabit_practical_examples()[$m[1]] ?? null;
     if (!$example) return $html;
     [$id, $title, $copy] = $example;
-    [$name, $url, $label] = cabit_public_templates()[$id];
+    $excel = $id === 'reconciliere';
+    [$name, $url, $label] = $excel
+        ? ['Descarcă datele pentru Excel', '/resurse/reconciliere-excel/', 'Repetă testul']
+        : cabit_public_templates()[$id];
+    $download = $excel ? '/assets/demonstratii/comenzi-incasari.txt' : cabit_template_url($id);
     $start = strpos($html, 'cabit-content-card cabit-article-content');
     if ($start === false || !preg_match_all('~<h2\b~i', $html, $matches, PREG_OFFSET_CAPTURE, $start) || count($matches[0]) < 2) return $html;
+    $extra = match ($id) {
+        'reconciliere' => '<a href="/servicii/integrari-digitale/">Automatizări Excel</a>',
+        'cereri-crm' => '<a href="/resurse/cereri-duplicate-crm/">Testează retrimiterea</a>',
+        default => '<a href="/resurse/#'.$id.'">Vezi toate fișele</a>',
+    };
     $box = '<aside class="cab-practice" id="fisa-practica" aria-labelledby="titlu-fisa"><strong id="titlu-fisa">'.$title.'</strong>'
-        .'<p>'.$copy.'</p><div><a download href="'.cabit_template_url($id).'">'.$name.' (CSV)</a>'
-        .'<a href="'.$url.'">'.$label.' <span aria-hidden="true">→</span></a></div></aside>';
+        .'<p>'.$copy.'</p><div><a download href="'.$download.'">'.$name.($excel ? ' (TXT)' : ' (CSV)').'</a>'
+        .'<a href="'.$url.'">'.$label.' <span aria-hidden="true">→</span></a>'.$extra.'</div></aside>';
     $html = substr_replace($html, $box, $matches[0][1][1], 0);
-    return str_replace('</head>', '<link rel="stylesheet" href="/assets/css/cab-practice.css?v=20261231"></head>', $html);
+    return str_replace('</head>', '<link rel="stylesheet" href="/assets/css/cab-practice.css?v=20261231"><script defer src="/assets/js/cab-resource-events.js?v=1"></script></head>', $html);
 }

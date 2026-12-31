@@ -1,0 +1,5 @@
+ID comandă	Valoare lei		ID încasare	Încasat lei
+C101	180		C104	120
+C102	240		C102	210
+C103	90		C101	180
+C104	120		C104	120

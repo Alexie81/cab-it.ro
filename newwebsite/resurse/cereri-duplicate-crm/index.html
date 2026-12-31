@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro-RO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul? | CAB-IT Expert</title>
+  <meta name="description" content="Repetă trimiterea unei comenzi și a returului. Verifică dacă magazinul rezervă o singură piesă și o repune în stoc o singură dată.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://cab-it.ro/resurse/cereri-duplicate-crm/">
+  <meta property="og:url" content="https://cab-it.ro/resurse/cereri-duplicate-crm/">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?">
+  <meta property="og:description" content="Repetă trimiterea unei comenzi și a returului. Verifică dacă magazinul rezervă o singură piesă și o repune în stoc o singură dată.">
+  <meta property="og:image" content="https://cab-it.ro/assets/demonstratii/cereri-duplicate-crm.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/img/brand/favicon-48.png">
+  <link rel="stylesheet" href="/assets/css/site.min.css?v=20260819-4">
+  <link rel="stylesheet" href="/assets/css/cabit-next.min.css?v=20260926-17">
+  <link rel="stylesheet" href="/assets/css/cab-lab.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?","url":"https://cab-it.ro/resurse/cereri-duplicate-crm/","inLanguage":"ro-RO","description":"Repetă trimiterea unei comenzi și a returului. Verifică dacă magazinul rezervă o singură piesă și o repune în stoc o singură dată.","mainEntity":{"@type":"VideoObject","@id":"https://cab-it.ro/resurse/cereri-duplicate-crm/#video","name":"O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?","description":"Repetă trimiterea unei comenzi și a returului. Verifică dacă magazinul rezervă o singură piesă și o repune în stoc o singură dată.","contentUrl":"https://cab-it.ro/assets/demonstratii/cereri-duplicate-crm.mp4","thumbnailUrl":["https://cab-it.ro/assets/demonstratii/cereri-duplicate-crm.jpg"],"inLanguage":"ro","uploadDate":"2026-12-31","duration":"PT25S","publisher":{"@id":"https://cab-it.ro/#organization"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://cab-it.ro/"},{"@type":"ListItem","position":2,"name":"Resurse","item":"https://cab-it.ro/resurse/"},{"@type":"ListItem","position":3,"name":"O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?","item":"https://cab-it.ro/resurse/cereri-duplicate-crm/"}]}},{"@type":"Organization","@id":"https://cab-it.ro/#organization","name":"CAB-IT Expert","url":"https://cab-it.ro/"}]}</script>
+</head>
+<body class="cabit-theme-2026 cabit-inner-page">
+<main class="lab" id="continut">
+  <nav aria-label="Navigare ierarhică"><a href="/">Acasă</a> / <a href="/resurse/">Resurse</a> / Magazin online și CRM</nav>
+  <h1>O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?</h1>
+  <div class="lab-stage">
+    <div><video controls playsinline preload="none" width="1600" height="900" poster="/assets/demonstratii/cereri-duplicate-crm.jpg" aria-label="O comandă trimisă de două ori în CRM. Ce se întâmplă cu stocul?" src="/assets/demonstratii/cereri-duplicate-crm.mp4"><a href="/assets/demonstratii/cereri-duplicate-crm.mp4">Descarcă demonstrația MP4</a></video>
+    <p class="lab-note">25 de secunde · Simulare cu date fictive · <a href="#explicatie">Citește pașii</a></p></div>
+    <section class="lab-test" data-lab="crm" hidden>
+      <small>Încearcă aici · Date fictive</small><h2>Trimite aceeași comandă de două ori</h2>
+      <dl><div><dt>Comenzi în CRM</dt><dd data-total>0</dd></div><div><dt>Piese în stoc</dt><dd data-stock>1</dd></div><div><dt>Retururi</dt><dd data-back>0</dd></div></dl>
+      <button type="button" data-action="send">Trimite C101</button>
+      <button type="button" data-action="return" disabled>Confirmă returul</button>
+      <p role="status" aria-live="polite">O piesă disponibilă. Nicio comandă.</p>
+      <button type="button" data-action="reset">Reia testul</button>
+    </section>
+  </div>
+  <section class="lab-copy" id="explicatie">
+    <small>Cum verifici rezultatul</small><h2>Trimite aceeași comandă de două ori</h2>
+    <ol><li>Un client comandă ultima piesă. Magazinul trimite comanda C101 către CRM. După prima salvare, stocul disponibil scade de la o bucată la zero.</li><li>Conexiunea se întrerupe înainte să ajungă confirmarea. La reîncercare, conectorul trimite același ID. Sistemul recunoaște operațiunea și păstrează o singură comandă.</li><li>După verificarea returului, piesa reintră în stoc. Repetă notificarea de retur. Dacă în stoc apar două bucăți, integrarea a numărat de două ori aceeași piesă.</li><li>Într-un sistem real, salvează identificatorul operațiunii și mișcarea de stoc în aceeași tranzacție. Testează și două cereri simultane, plus o comandă nouă de la același cumpărător cu un ID diferit.</li></ol>
+    <p><a download href="/assets/cab-it-cereri-crm.csv">Descarcă fișa de test CRM (CSV) ↓</a></p>
+    <p><a href="/portofoliu/g-trots-platforma-service-magazin-automatizari/#proba-publica">G-Trots · cum se leagă magazinul de atelier →</a></p>
+    <a class="lab-primary" href="/contact/?serviciu=crm#formular">Discută integrarea cu CRM-ul tău →</a>
+  </section>
+  <section>
+    <small>Video · 25 secunde fiecare</small><h2>Încearcă și celelalte teste</h2>
+    <div class="lab-videos">
+      <a href="/resurse/reconciliere-excel/"><img src="/assets/demonstratii/reconciliere-excel.jpg" alt="" width="1600" height="900" loading="lazy"><strong>Cum verifici în Excel dacă ai încasat toate comenzile</strong><span>Vezi testul →</span></a>
+      <a href="/resurse/programari-cab-ai/"><img src="/assets/demonstratii/programari-cab-ai.jpg" alt="" width="1600" height="900" loading="lazy"><strong>Cum alegi un interval pentru o programare cu CAB AI</strong><span>Vezi testul →</span></a>
+    </div>
+  </section>
+<a href="/resurse/#fise">Toate fișele de lucru gratuite →</a>
+  <p class="lab-note"><label><input id="lab-measure" type="checkbox" autocomplete="off"> Permit măsurarea interacțiunilor pe această pagină cu Google Analytics. Pot debifa oricând.</label> <a href="/politica-de-confidentialitate/">Confidențialitate</a></p>
+</main>
+<script src="/assets/js/cab-lab-consent.js?v=1"></script>
+<script src="/assets/js/site-enhancements.js?v=20260819-4"></script>
+<script defer src="/assets/js/cabit-next.min.js?v=20260927-1"></script>
+<script defer src="/assets/js/cab-resource-events.js?v=1"></script>
+<script defer src="/assets/js/cab-lab.js?v=1"></script>
+</body></html>

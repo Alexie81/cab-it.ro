@@ -88,7 +88,11 @@ function cabit_discovery_services(array &$documents): void
                 'url' => $document['url'].'#'.($item['anchor'] ?? 'proba-publica'),
                 'reference' => $isService ? 'https://cab-it.ro'.cabit_evidence_url($item) : $item['source'],
             ];
-            if (!$isService) $document['evidence']['observed'] = '2026-12-21';
+            if (!$isService) {
+                $document['evidence']['observed'] = '2026-12-21';
+                $document['evidence']['test'] = $item['test'];
+                $document['evidence']['metric'] = $item['metric'];
+            }
             continue;
         }
         if (!preg_match('~^https://cab-it\.ro/blog/([a-z0-9-]+)/$~D', $document['url'] ?? '', $m)) continue;

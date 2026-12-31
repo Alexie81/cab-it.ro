@@ -1807,6 +1807,12 @@ function cms_update_sitemap(PDO $pdo): void
             $staticUrls[$url] = max($storedLastmod, CABIT_SEO_RELEASE_DATE);
         }
     }
+    require_once __DIR__.'/resource-library.php';
+    foreach (cabit_resource_pages() as $resourcePath => $item) {
+        if (is_file(CABIT_PUBLIC_ROOT.$resourcePath.'index.html')) {
+            $staticUrls[CABIT_SITE_URL.$resourcePath] = '2026-12-31';
+        }
+    }
     foreach (['servicii/creare-magazin-online', 'blog/arhiva'] as $staticPath) {
         $staticFile = CABIT_PUBLIC_ROOT . '/' . $staticPath . '/index.html';
         if (is_file($staticFile)) {

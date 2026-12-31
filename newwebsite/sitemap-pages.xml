@@ -1,71 +1,152 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cab-it.ro/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-expert-preview-v1.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/blog/</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cab-it.ro/blog/arhiva/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/contact/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/despre-noi/</loc>
     <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/glosar-seo/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/img/logo.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/portofoliu/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/case-studies/portfolio-hero-showcase.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/preturi/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/services/catalog-servicii-cover.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/analiza-digitala/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/services/analiza-digitala-cover.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cab-it.ro/servicii/creare-magazin-online/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/case-studies/ify-ro.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/creare-site-web/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/case-studies/maison-bebe.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/integrari-digitale/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/services/automatizari-ai-cover.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/optimizare-conversii/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/services/optimizare-conversii-cover.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/reclame-platite/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/services/google-social-ads-cover.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/seo-local/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/seo/seo-local-google-maps.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/seo/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/case-studies/g-trots-ecosistem-automatizare-cover.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/servicii/social-media/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/services/social-media-cover.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://cab-it.ro/termeni-si-conditii/</loc>
     <lastmod>2026-08-19</lastmod>
+    <image:image>
+      <image:loc>https://cab-it.ro/assets/img/brand/cab-it-c-symbol-app-v7.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cab-it.ro/resurse/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://cab-it.ro/resurse/reconciliere-excel/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://cab-it.ro/resurse/cereri-duplicate-crm/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://cab-it.ro/resurse/programari-cab-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>

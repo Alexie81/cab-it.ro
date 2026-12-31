@@ -75,6 +75,11 @@ function cabit_decision_markup(array $item, string $key): string
     $fields = cabit_decision_fields($id);
     if ($fields !== '') return cabit_calculator($item, $key, $fields, $steps);
     $interactive = cabit_service_extra($id).cabit_template_link($id);
+    if ($id === 'proba-integrare') {
+        $interactive .= '<p><a href="/resurse/cereri-duplicate-crm/">Testează comanda în CRM</a> · '
+            .'<a href="/resurse/reconciliere-excel/">Compară încasările în Excel</a> · '
+            .'<a href="/resurse/programari-cab-ai/">Simulează o programare</a></p>';
+    }
     return '<section class="cabit-decision" id="'.$id.'" aria-labelledby="'.$id.'-title">'
         .'<div class="ds-copy"><span class="ds-kicker">'.$item['label'].'</span>'
         .'<h2 id="'.$id.'-title">'.$item['heading'].'</h2><p>'.$item['answer'].'</p><dl>'.$steps.'</dl>'
@@ -85,12 +90,18 @@ function cabit_decision_markup(array $item, string $key): string
 function cabit_case_markup(array $case): string
 {
     $service = cabit_service_evidence()[$case['service']];
+    $material = match ($case['name']) {
+        'G-Trots' => '<a href="/resurse/cereri-duplicate-crm/">Încearcă testul cu o comandă și un retur →</a>',
+        'Auto La Domiciliu' => '<a href="/resurse/#seo-local">Fișă de verificare a prezenței locale →</a>',
+        'Uncle Shu' => '<a href="/resurse/#control-ga4">Testează măsurarea apelurilor →</a>',
+        default => '',
+    };
     return '<section class="cabit-decision" id="proba-publica" aria-labelledby="ds-case-title"><div class="ds-copy">'
         .'<span class="ds-kicker">Verificare CAB-IT Expert · <time datetime="2026-12-21">21 decembrie 2026</time></span>'
         .'<h2 id="ds-case-title">'.$case['title'].'</h2><p>'.$case['finding'].'</p>'
         .'<dl><div><dt>Metodă și limite</dt><dd>'.$case['method'].' Observația privește o singură pagină la data indicată. Nu măsoară comenzi sau venituri.</dd></div></dl>'
         .'<a href="'.$case['source'].'">'.$case['label'].' <span aria-hidden="true">↗</span></a></div>'
-        .'<div class="ds-panel"><h3>Probă de lucru</h3><p>'.$case['test'].'</p><h3>Ce merită măsurat</h3><p>'.$case['metric'].'</p>'
+        .'<div class="ds-panel"><h3>Probă de lucru</h3><p>'.$case['test'].'</p><h3>Ce merită măsurat</h3><p>'.$case['metric'].'</p>'.$material
         .'<a class="ds-quote" href="/servicii/'.$case['service'].'/#'.$service['anchor'].'">'.$case['action'].' <span aria-hidden="true">→</span></a></div></section>';
 }
 
@@ -127,7 +138,7 @@ function cabit_decision_page(string $html, string $path, string $key): string
         $html = preg_replace('~<title>[^<]*</title>~i', '<title>'.$title.'</title>', $html, 1) ?? $html;
         $html = preg_replace('~(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"~i', '$1'.$title.'"', $html) ?? $html;
     }
-    $assets = '<link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-3">';
+    $assets = '<script defer src="/assets/js/cab-resource-events.js?v=1"></script><link rel="stylesheet" href="/assets/css/service-decision.css?v=20261221-3">';
     if (str_contains($block, 'data-estimator')) $assets .= '<script defer src="/assets/js/service-decision.js?v=20261221-3"></script>';
     return str_replace('</head>', $assets.'</head>', $html);
 }

@@ -8,7 +8,7 @@ function cabit_decision_revision(string $path, string $previous): string
     if ($published === null) {
         $published = [];
         foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2026-12-21';
-        foreach (array_keys(cabit_case_observations()) as $slug) $published['/portofoliu/'.$slug.'/'] = '2026-12-21';
+        foreach (array_keys(cabit_case_observations()) as $slug) $published['/portofoliu/'.$slug.'/'] = '2026-12-31';
         foreach (['/sitemap-pages.xml','/contact/','/preturi/','/servicii/creare-site-web/','/servicii/seo/',
             '/servicii/seo-local/','/servicii/analiza-digitala/','/servicii/integrari-digitale/','/servicii/reclame-platite/'] as $url) {
             $published[$url] = '2026-12-31';
@@ -44,7 +44,7 @@ function cabit_case_observations(): array
             'source' => 'https://g-trots.ro/magazin', 'label' => 'Catalogul public G-Trots',
             'finding' => 'Pe prima pagină a magazinului G-Trots am identificat 24 de fișe de produs și 3 legături de apel. G-Trots este un proiect operat de CAB IT EXPERT SRL.',
             'method' => 'Am numărat elementele live-product-card și legăturile tel: din prima pagină HTML a catalogului, fără filtre. Acest eșantion nu reprezintă stocul sau numărul de produse din gestiune.',
-            'test' => 'Într-un mediu de test, rezervă ultima piesă pentru o reparație. Verifică disponibilitatea în magazin, apoi anulează rezervarea și urmărește revenirea în stoc o singură dată.',
+            'test' => 'Am separat logica rezervării într-un exemplu cu date fictive. La două mesaje pentru comanda C101 rămâne o singură comandă și zero piese libere. După două notificări pentru același retur, stocul revine la o piesă. Rezultatul aparține simulării.',
             'metric' => 'Pentru comenzi comparabile urmărește durata mediană de la acceptare la pregătire, intervențiile manuale pe comandă și corecțiile de stoc la 100 de poziții.',
             'service' => 'integrari-digitale', 'action' => 'Vezi cum testezi o integrare',
         ],
