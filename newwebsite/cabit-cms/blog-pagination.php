@@ -13,6 +13,12 @@ function cabit_blog_escape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+// CMS posts already have absolute URLs. Older archive entries use site paths.
+function cabit_blog_schema_url(string $url): string
+{
+    return preg_match('~^https?://~i', $url) ? $url : 'https://cab-it.ro/' . ltrim($url, '/');
+}
+
 function cabit_blog_page_href(int $page, int $perPage = CABIT_BLOG_PAGE_SIZE): string
 {
     $parameters = [];
@@ -102,9 +108,9 @@ function cabit_blog_render_page(string $template, array $articles, int $page = 1
     $title = 'Blog Marketing Digital, SEO și Website' . ($page > 1 ? ' – Pagina ' . $page : '') . ' | CAB-IT Expert';
     $schema = ['@context' => 'https://schema.org', '@type' => 'Blog', 'name' => 'Blog CAB-IT Expert', 'url' => $canonical, 'publisher' => ['@id' => 'https://cab-it.ro/#organization'], 'inLanguage' => 'ro-RO', 'blogPost' => []];
     foreach ($visible as $article) {
-        $post = ['@type' => 'BlogPosting', 'headline' => $article['title'], 'url' => 'https://cab-it.ro' . $article['url'], 'datePublished' => $article['date'], 'author' => ['@id' => 'https://cab-it.ro/despre-noi/#alexie-popescu']];
+        $post = ['@type' => 'BlogPosting', 'headline' => $article['title'], 'url' => cabit_blog_schema_url($article['url']), 'datePublished' => $article['date'], 'author' => ['@id' => 'https://cab-it.ro/despre-noi/#alexie-popescu']];
         if (!empty($article['image'])) {
-            $post['image'] = str_starts_with($article['image'], 'http') ? $article['image'] : 'https://cab-it.ro' . $article['image'];
+            $post['image'] = cabit_blog_schema_url($article['image']);
         }
         $schema['blogPost'][] = $post;
     }
