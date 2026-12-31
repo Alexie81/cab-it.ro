@@ -32,12 +32,16 @@
   function showModal(o){
     if(modal?.open)return;
     origin=document.activeElement;modal=document.createElement('dialog');decorate(modal,o);modal.classList.add('co-dialog');modal.classList.toggle('co-has-poster',!!o.image);modal.setAttribute('aria-labelledby','co-dialog-title');
-    const end=o.ends_at?date(o.ends_at):'Până la dezactivare';
+    // The CMS uses an exclusive end. Show the final valid calendar day for midnight cutoffs.
+    const midnight=o.ends_at?.endsWith('T00:00') && Number.isFinite(o.ends_timestamp);
+    const end=midnight
+      ? new Intl.DateTimeFormat('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Bucharest'}).format(o.ends_timestamp*1000-1)
+      : o.ends_at?date(o.ends_at):'Până la dezactivare';
     modal.innerHTML=`<button class="co-close" type="button" aria-label="Închide oferta">×</button><div class="co-modal-scroll">
       ${o.image?'<button type="button" class="co-poster" aria-label="Mărește afișul" aria-haspopup="dialog"><img class="co-image" src="'+esc(o.image)+'" alt="'+esc(o.image_alt)+'"><span class="co-poster-expand" aria-hidden="true">'+expandIcon+'</span></button>':'<div class="co-art" aria-hidden="true"><span class="co-season-art">'+seasonalArt(o)+'</span><strong>−'+number(o.percent)+'%</strong><span>'+esc(themeName(theme(o)))+'</span></div>'}
       <div class="co-copy"><span class="co-eyebrow">${esc(o.subtitle)}</span><h2 id="co-dialog-title" tabindex="-1">${esc(o.title)}</h2>${o.description_html?'<div class="co-rich-content co-description">'+o.description_html+'</div>':'<p class="co-description">'+esc(o.description)+'</p>'}
       <div class="co-facts"><div class="co-discount"><small>Reducerea ta</small><strong>−${number(o.percent)}<span>%</span></strong></div><div class="co-cap">${uiIcon('shield')}<span>${o.cap_ron!==null?'<strong>Maximum '+number(o.cap_ron)+' lei</strong><small>reducere, o singură dată pe proiect</small>':'<strong>Pe proiectul tău</strong><small>Reducere aplicată o singură dată.</small>'}</span></div></div>
-      <div class="co-dates"><div>${uiIcon('calendar')}<span><small>Începe</small><strong>${esc(date(o.starts_at))}</strong></span></div><div>${uiIcon('calendar')}<span><small>${o.ends_at?'Se încheie':'Valabilitate'}</small><strong>${esc(end)}</strong></span></div><small class="co-timezone">Date și ore în fusul României</small></div>
+      <div class="co-dates"><div>${uiIcon('calendar')}<span><small>Începe</small><strong>${esc(date(o.starts_at))}</strong></span></div><div>${uiIcon('calendar')}<span><small>${midnight?'Până la (inclusiv)':o.ends_at?'Se încheie':'Valabilitate'}</small><strong>${esc(end)}</strong></span></div><small class="co-timezone">Date și ore în fusul României</small></div>
       <details class="co-services"><summary>${uiIcon('services')}<span>Servicii eligibile</span><b>${o.eligible.length}</b>${uiIcon('chevron')}</summary><ul>${o.eligible.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></details>
       <p class="co-subscription">Abonamente: ${Number(o.subscription_periods)===1?'prima perioadă':'primele '+Number(o.subscription_periods)+' perioade'} de facturare. Ulterior se aplică tariful de bază. Politica TVA a fiecărui serviciu se păstrează.</p>${o.terms_html?'<div class="co-rich-content co-terms">'+o.terms_html+'</div>':'<p class="co-terms">'+esc(o.terms)+'</p>'}<p class="co-terms">${esc(o.exclusions)}</p></div></div>
       <div class="co-modal-actions"><a class="co-button" href="${esc(o.primary_url)}">${o.primary_url.startsWith('tel:')?uiIcon('phone'):''}<span>${esc(o.primary_text)}</span></a>${o.secondary_enabled?'<a class="co-secondary" href="'+esc(o.secondary_url)+'">'+esc(o.secondary_text)+'<span aria-hidden="true"> ›</span></a>':''}</div>`;
@@ -136,7 +140,7 @@
   function resume(){if(state?.expires&&Date.now()+clockOffset>=state.expires*1000){clear();signature='';applyFragments(state.base_fragments);document.dispatchEvent(new CustomEvent('cabit:prices-catalog',{detail:state.base_prices}));}refresh();}
   window.CabitOffers={render,showModal,closeModal,resolveTheme:theme};
   window.addEventListener('cabit:display-mode',()=>{if(state)render(state,{preview:!!window.__CABIT_OFFER_PREVIEW__,path:window.__CABIT_OFFER_PREVIEW_PATH__||location.pathname});});
-  const offerStyles=document.querySelector('link[href*="/offers.css"]');if(!offerStyles){const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/offers.css?v=20261203-poster2';document.head.append(style);}
+  const offerStyles=document.querySelector('link[href*="/offers.css"]');if(!offerStyles){const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/offers.css?v=20261231-ny1';document.head.append(style);}
   if(window.__CABIT_OFFER_PREVIEW__){render(window.__CABIT_OFFER_PREVIEW__,{preview:true,path:window.__CABIT_OFFER_PREVIEW_PATH__||'/'});return;}
   const initial=document.querySelector('#cabit-offers-state');if(initial){try{firstPaint=JSON.parse(initial.textContent);render(firstPaint);firstPaint=null;}catch(_){}}
   if(!state)refresh();setInterval(()=>{if(!document.hidden)refresh();},15000);

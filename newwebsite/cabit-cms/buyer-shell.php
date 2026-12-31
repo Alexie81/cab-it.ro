@@ -31,7 +31,7 @@ function cabit_public_banner(array $offers, string $path, string $mode): string
         $escape = static fn($s)=>htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
         $rate = '−'.$escape($offer['percent']).'%';
         return '<section data-offer-space class="cabit-offer co-banner" data-offer-theme="'.$escape($theme).'" aria-label="Ofertă CAB-IT Expert">'
-            .'<div class="co-symbol" aria-hidden="true">'.$rate.'</div><div class="co-banner-copy"><div class="co-banner-meta"><span class="co-eyebrow">'.$label
+            .'<div class="co-symbol" aria-hidden="true">'.($theme==='new-year'?'✦':$rate).'</div><div class="co-banner-copy"><div class="co-banner-meta"><span class="co-eyebrow">'.$label
             .'</span><span class="co-rate">'.$rate.'</span></div><p>'.$escape($offer['banner_text']).'</p></div>'
             .'<a href="/preturi/" class="co-button">'.$escape($offer['banner_button']).'</a></section>';
     }
@@ -93,7 +93,7 @@ function cabit_public_shell(string $html, string $path, array $state): string
             }
         } catch (Throwable $e) { error_log('Campaign will be loaded by the browser'); }
     }
-    if (!str_contains($html,'/offers.css')) $head .= '<link rel="stylesheet" href="/assets/css/offers.css?v=20261203-poster2">';
+    if (!str_contains($html,'/offers.css')) $head .= '<link rel="stylesheet" href="/assets/css/offers.css?v='.CABIT_OFFERS_ASSET_VERSION.'">';
     $banner = cabit_public_banner($state['offers'] ?? [],$path,$theme);
     $header = trim(file_get_contents(__DIR__.'/public-header.html'));
     if ($path === '/') {
@@ -122,7 +122,7 @@ function cabit_public_shell(string $html, string $path, array $state): string
     // Head discovery lets the browser fetch these in parallel with the shared navigation.
     $head .= '<link rel="stylesheet" href="/assets/css/buyer.css?v=20261231-7">'
         .'<script defer data-display-mode-runtime src="/assets/js/display-mode.js?v=20261231-4"></script>'
-        .'<script defer data-offers-runtime src="/assets/js/offers.js?v=20261231-4"></script>';
+        .'<script defer data-offers-runtime src="/assets/js/offers.js?v='.CABIT_OFFERS_ASSET_VERSION.'"></script>';
     $html = preg_replace('~(<meta\b[^>]*charset=[^>]+>)~i','$1'.$hints,$html,1);
     $html = str_replace('<img src="img/logo_home.png"','<img loading="lazy" decoding="async" src="img/logo_home.png"',$html);
     if ($path === '/servicii/creare-site-web/' || $path === '/servicii/creare-magazin-online/') {

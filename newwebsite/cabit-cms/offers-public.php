@@ -4,6 +4,8 @@ require_once __DIR__.'/offers.php';
 require_once __DIR__.'/pricing-runtime.php';
 require_once __DIR__.'/config.php';
 
+const CABIT_OFFERS_ASSET_VERSION = '20261231-ny1';
+
 function cabit_offer_phone():string {return defined('CABIT_CONTACT_PHONE')?CABIT_CONTACT_PHONE:'+40771532949';}
 function cabit_offer_public_rows(?int $now=null):array
 {
@@ -61,7 +63,7 @@ function cabit_offer_render_page(string $html,string $path):string
     try{$payload=cabit_offer_payload($path);$html=cabit_offer_replace_blocks($html,$payload['fragments']);
         $json=json_encode($payload,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_THROW_ON_ERROR);
         $schema=$payload['structured_data']?'<script type="application/ld+json" id="cabit-offers-schema">'.json_encode($payload['structured_data'],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_THROW_ON_ERROR).'</script>':'';
-        $html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/offers.css?v=20261203-rich1"><script type="application/json" id="cabit-offers-state">'.$json.'</script>'.$schema.'</head>',$html);
+        $html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/offers.css?v='.CABIT_OFFERS_ASSET_VERSION.'"><script type="application/json" id="cabit-offers-state">'.$json.'</script>'.$schema.'</head>',$html);
     }catch(Throwable $e){error_log('Offer rendering unavailable: '.$e->getMessage());}
     return $html;
 }

@@ -137,3 +137,52 @@ html body .next-header[data-site-header].co-bar-visible{border-top-left-radius:0
 .co-image-dialog.is-zoomed .co-image-stage img{width:auto;height:auto;max-width:none;max-height:none}
 @media(min-width:621px){.co-has-poster .co-poster{position:sticky;top:0}.co-has-poster .co-poster .co-image{max-height:calc(90dvh - 136px)}}
 @media(max-width:620px){.cabit-offer.co-dialog.co-has-poster{width:100%}.co-has-poster .co-modal-scroll{display:block}.cabit-offer .co-poster{padding:14px}.cabit-offer .co-poster-expand{right:24px;bottom:24px}.cabit-offer.co-image-dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.co-image-toolbar{height:calc(64px + env(safe-area-inset-top));padding-top:calc(10px + env(safe-area-inset-top))}.co-image-stage{height:calc(100% - 64px - env(safe-area-inset-top));padding:10px 10px calc(10px + env(safe-area-inset-bottom))}}
+
+/* The server placeholder and the interactive strip share this layout.
+   The footer promotion, sticky navigation and poster keep their own sizing. */
+.cabit-offer.co-banner:not(.co-footer){
+  --badge-size:46px;
+  grid-template-columns:var(--badge-size) minmax(0,1fr) fit-content(32%);
+  gap:14px;padding:12px 18px;margin-block:12px;border-radius:19px;
+}
+.cabit-offer.co-banner:not(.co-footer) .co-symbol{
+  width:var(--badge-size);height:var(--badge-size);border-radius:14px;font-size:13px;
+}
+.cabit-offer.co-banner:not(.co-footer) .co-banner-copy p{
+  font-size:clamp(14px,1.22vw,16px);line-height:1.32;margin:2px 0 0;text-wrap:pretty;
+}
+.cabit-offer.co-banner:not(.co-footer) .co-rate{min-height:20px;padding:1px 7px;border-radius:7px}
+.cabit-offer.co-banner:not(.co-footer)>.co-button{
+  grid-column:3;width:auto;min-width:0;min-height:44px;padding:9px 17px;
+  line-height:1.25;border-radius:13px;overflow-wrap:anywhere;
+}
+.cabit-offer.co-banner:not(.co-footer) .co-christmas-discount{font-size:17px}
+.cabit-offer.co-banner:not(.co-footer)[data-offer-theme=new-year]{
+  --co-ink:#fff;--co-accent:#ffe1a0;--co-border:#ffffff36;
+  background:radial-gradient(ellipse at 86% 0%,#254679 0%,transparent 55%),linear-gradient(112deg,#091c38,#122f59);
+  border-color:#223f63;box-shadow:0 4px 14px #0e294514,inset 0 1px #ffffff18;
+}
+.co-banner:not(.co-footer)[data-offer-theme=new-year] .co-scene{background:none}
+.co-banner:not(.co-footer)[data-offer-theme=new-year] .co-symbol{background:#ffffff0a;padding:3px}
+.co-banner:not(.co-footer)[data-offer-theme=new-year] .co-scene-art{opacity:.09;right:20%;top:-37px}
+.co-banner:not(.co-footer)[data-offer-theme=new-year] .co-scene-spark{right:12%;top:-30px}
+.co-banner:not(.co-footer)[data-offer-theme=new-year] .co-rate{background:#ffd7841a;border-color:#ffd78459}
+.co-banner:not(.co-footer)[data-offer-theme=new-year]>.co-button{
+  background:linear-gradient(110deg,#fff1ce,#f4c778)!important;color:#10243f!important;
+}
+.co-banner:not(.co-footer)[data-offer-theme=new-year]>.co-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:620px){
+  .cabit-offer.co-banner:not(.co-footer){
+    --badge-size:38px;gap:9px;padding:10px 11px;margin-block:8px;border-radius:16px;
+  }
+  .cabit-offer.co-banner:not(.co-footer) .co-banner-copy p{font-size:13px;line-height:1.3}
+  .cabit-offer.co-banner:not(.co-footer) .co-banner-meta{gap:4px 6px}
+  .cabit-offer.co-banner:not(.co-footer)>.co-button{padding:8px 11px;font-size:13px;border-radius:11px}
+  .cabit-offer.co-banner:not(.co-footer) .co-christmas-discount{font-size:14px}
+  .co-banner:not(.co-footer)[data-offer-theme=new-year] .co-scene-art{right:0}
+}
+@media(max-width:379px){
+  .cabit-offer.co-banner:not(.co-footer){--badge-size:32px;gap:7px;padding:9px 8px}
+  .cabit-offer.co-banner:not(.co-footer)>.co-button{padding-inline:8px}
+  .cabit-offer.co-banner:not(.co-footer) .co-rate{padding-inline:4px}
+}
