@@ -3,11 +3,12 @@ declare(strict_types=1);
 require_once __DIR__.'/editorial-seo.php';
 require_once __DIR__.'/editorial-presentation.php';
 require_once __DIR__.'/article-sources.php';
+require_once __DIR__.'/editorial-images.php';
 require_once __DIR__.'/article-commercial.php';
 require_once __DIR__.'/commercial-resources.php';
 function cabit_article_runtime(string $html): string
 {
-    $html=cabit_compiled_dates($html);
+    $html=cabit_editorial_cover_markup(cabit_compiled_dates($html));
     $html=cabit_article_rates(cabit_wide_article($html));
     $html=cabit_article_sources_view(cabit_related_reading($html));
     $html=cabit_practical_article(cabit_article_commercial($html));
