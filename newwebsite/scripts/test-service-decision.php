@@ -68,7 +68,7 @@ $updated = $documents;
 cabit_discovery_services($documents);
 checkDecision($updated === $documents, 'Repeat discovery');
 foreach ($documents as $doc) {
-    checkDecision($doc['updated'] === '2026-12-21', 'Missing revision for '.$doc['url']);
+    checkDecision($doc['updated'] === '2026-12-31', 'Missing revision for '.$doc['url']);
     checkDecision(str_contains($doc['content'], 'Existing copy') && isset($doc['evidence']['url']), 'Existing content');
     foreach ($doc['evidence'] as $url) {
         if (!str_starts_with($url, 'https://cab-it.ro/')) continue;

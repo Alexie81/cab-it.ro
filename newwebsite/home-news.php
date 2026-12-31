@@ -108,6 +108,9 @@ if (PHP_SAPI !== 'cli') {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
         require_once __DIR__.'/cabit-cms/article-public-view.php';
         require_once __DIR__.'/cabit-cms/offers-public.php';
-        echo cabit_offer_render_page(cabit_article_runtime($page),'/');
+        require_once __DIR__.'/cabit-cms/discovery-identity.php';
+        $page = cabit_offer_render_page(cabit_article_runtime($page),'/');
+        $page = str_replace(['mailto:contact@cab-it.ro','>contact@cab-it.ro<'],['mailto:office@cab-it.ro','>office@cab-it.ro<'],$page);
+        echo cabit_business_identity($page,'/');
     }
 }

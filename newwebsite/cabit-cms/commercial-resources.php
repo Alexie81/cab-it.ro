@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/resource-library.php';
+require_once __DIR__.'/service-examples.php';
 
 /** Public, reproducible examples. This catalog is also used to build the service and article links. */
 function cabit_public_templates(): array
@@ -57,9 +58,14 @@ function cabit_template_link(string $anchor): string
 /** When the service copy or the worksheet changes, update only the affected records. */
 function cabit_resource_discovery(string $path, string $source): string
 {
-    if (in_array($path, ['/sitemap.xml','/sitemap-articles.xml','/sitemap-index.xml'], true)) {
+    if (in_array($path, ['/sitemap.xml','/sitemap-articles.xml','/sitemap-projects.xml','/sitemap-index.xml'], true)) {
         // Old static posts use a SQL date and time with no zone. Keep their known calendar day.
         $xml = preg_replace('~<lastmod>(\d{4}-\d\d-\d\d) \d\d:\d\d:\d\d</lastmod>~', '<lastmod>$1</lastmod>', $source) ?? $source;
+        if ($path === '/sitemap-articles.xml' || $path === '/sitemap.xml') {
+            $guides = cabit_practical_examples();
+            $xml = preg_replace_callback('~(<loc>https://cab-it\.ro/blog/([a-z0-9-]+)/</loc>\s*<lastmod>)([^<]+)~',
+                static fn($m)=>isset($guides[$m[2]]) ? $m[1].max($m[3],'2026-12-31') : $m[0],$xml) ?? $xml;
+        }
         if ($path === '/sitemap-articles.xml') return $xml;
         if ($path === '/sitemap.xml') {
             $entries = '';
@@ -70,7 +76,7 @@ function cabit_resource_discovery(string $path, string $source): string
             }
             $xml = str_replace('</urlset>', $entries.'</urlset>', $xml);
         }
-        return preg_replace_callback('~(<loc>https://cab-it\.ro(/(?:contact/|preturi/|servicii/[a-z-]+/|sitemap-pages\.xml))</loc>\s*<lastmod>)([^<]+)~',
+        return preg_replace_callback('~(<loc>https://cab-it\.ro(/(?:contact/|preturi/|servicii/[a-z-]+/|portofoliu/[a-z0-9-]+/|sitemap-(?:pages|projects|articles)\.xml))</loc>\s*<lastmod>)([^<]+)~',
             static fn($m) => $m[1].cabit_decision_revision($m[2], $m[3]), $xml) ?? $xml;
     }
     if (!in_array($path, ['/AGENTS.md','/llms.txt','/llms-full.txt','/ai-knowledge-base.json'], true)) return $source;
@@ -84,6 +90,20 @@ function cabit_resource_discovery(string $path, string $source): string
         $data['organization']['meeting_location'] = ['address'=>$visits,'by_appointment'=>true,
             'map'=>'https://www.google.com/maps?cid=11937919600482450171'];
         $data['documents'] = cabit_resource_list($data['documents']);
+        $data['organization']['same_as'] = array_values(array_unique(array_merge(cabit_public_profiles(),
+            array_diff($data['organization']['same_as'] ?? [], ['https://www.youtube.com/@cabitexpert']))));
+        $examples = cabit_buyer_examples();
+        foreach ($data['documents'] as &$doc) {
+            if (!preg_match('~^https://cab-it\.ro/(?:preturi|servicii/[a-z-]+)/$~D', $doc['url'] ?? '')
+                || ($doc['type'] ?? '') === 'offer') continue;
+            $sample = $examples[basename($doc['url'])] ?? null;
+            if (!$sample) continue;
+            $doc['updated'] = max($doc['updated'] ?? '', '2026-12-31');
+            $doc['buying_guide'] = ['url'=>$doc['url'].'#exemplu-practic','question'=>$sample['question'],
+                'answer'=>$sample['answer'],'example'=>$sample['rows']];
+            $doc['price_reference'] = $doc['url'].'#'.$sample['anchor'];
+        }
+        unset($doc);
         $data['count'] = count($data['documents']);
         $data['worksheets'] = [];
         foreach (cabit_public_templates() as $id=>[$title,$target]) {

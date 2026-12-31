@@ -7,10 +7,9 @@ function cabit_decision_revision(string $path, string $previous): string
     static $published = null;
     if ($published === null) {
         $published = [];
-        foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2026-12-21';
+        foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2026-12-31';
         foreach (array_keys(cabit_case_observations()) as $slug) $published['/portofoliu/'.$slug.'/'] = '2026-12-31';
-        foreach (['/sitemap-pages.xml','/contact/','/preturi/','/servicii/creare-site-web/','/servicii/seo/',
-            '/servicii/seo-local/','/servicii/analiza-digitala/','/servicii/integrari-digitale/','/servicii/reclame-platite/'] as $url) {
+        foreach (['/sitemap-pages.xml','/sitemap-projects.xml','/sitemap-articles.xml','/contact/','/preturi/'] as $url) {
             $published[$url] = '2026-12-31';
         }
     }
@@ -81,7 +80,7 @@ function cabit_service_evidence(): array
             'resource' => '/blog/creare-website-jibou-firme-de-constructii/', 'link' => 'Exemplu revizuit pentru devize de construcții', 'cta' => 'Cere analiza site-ului',
         ],
         'seo-local' => [
-            'title' => 'Servicii SEO local și optimizare Google Maps | CAB-IT Expert',
+            'title' => 'Servicii SEO local în București și Google Maps | CAB-IT Expert',
             'anchor' => 'plan-local', 'label' => 'Prima lună de SEO local', 'heading' => 'Unde îți întâlnești clienții?',
             'answer' => 'Un punct de lucru, mai multe sedii și intervențiile la domiciliu cer informații diferite. În prima lună verificăm profilul Google, paginile de destinație și modul în care poți identifica solicitările din aria deservită.',
             'steps' => [
