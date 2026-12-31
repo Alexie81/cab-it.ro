@@ -91,3 +91,5 @@ Disallow: /ai/models/
 Disallow: /ai/data/
 
 Sitemap: https://cab-it.ro/sitemap-index.xml
+Sitemap: https://cab-it.ro/sitemap-news.xml
+Sitemap: https://cab-it.ro/sitemap-stiri.xml

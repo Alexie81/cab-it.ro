@@ -52,7 +52,7 @@ function cms_news_discovery(string $path,string $baseline,?array $posts=null,?in
     }
     if($path==='/sitemap-index.xml'){
         $baseline=preg_replace('~<sitemap>\s*<loc>https://cab-it\.ro/sitemap-(?:news|stiri)\.xml</loc>.*?</sitemap>~s','',$baseline);
-        return str_replace('</sitemapindex>','<sitemap><loc>https://cab-it.ro/sitemap-news.xml</loc></sitemap><sitemap><loc>https://cab-it.ro/sitemap-stiri.xml</loc></sitemap></sitemapindex>',$baseline);
+        return str_replace('</sitemapindex>',cms_news_map_index($posts, $now).'</sitemapindex>',$baseline);
     }
     if($path==='/sitemap.xml'){
         $baseline=preg_replace('~<url>\s*<loc>https://cab-it\.ro/stiri/[^<]*</loc>.*?</url>~s','',$baseline);
@@ -60,16 +60,80 @@ function cms_news_discovery(string $path,string $baseline,?array $posts=null,?in
     }
     return $baseline;
 }
-function cms_news_sitemap(bool $recent=true,?array $posts=null,?int $now=null): string
+/** The source calendar drives both XML feeds. Never refresh a story's age on edit. */
+function cms_news_public_maps(array $posts, int $now, bool $recent): array
 {
-    $now??=time();$posts??=cms_news_posts($now);$xml=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_XML1,'UTF-8');$items=[];
-    if(!$recent)$items[]='<url><loc>https://cab-it.ro/stiri/</loc></url><url><loc>https://cab-it.ro/stiri/politica-editoriala/</loc></url><url><loc>https://cab-it.ro/politica-de-confidentialitate/</loc></url>';
-    foreach($posts as $post){if(!cabit_editorial_visible($post,$now)||!($post['indexable']??true)||$recent&&$post['publish_at']<$now-172800)continue;
-        if($recent){$items[]='<url><loc>'.$xml($post['search']['url']).'</loc><news:news><news:publication><news:name>CAB-IT Expert</news:name><news:language>ro</news:language></news:publication><news:publication_date>'.$xml($post['record']['date_published']).'</news:publication_date><news:title>'.$xml($post['record']['title']).'</news:title></news:news></url>';}else $items[]=$post['sitemap'];
-        if($recent&&count($items)>=1000)break;
+    $eligible = [];
+    foreach ($posts as $post) {
+        if (!cabit_editorial_visible($post, $now) || !($post['indexable'] ?? true)) continue;
+        if ($recent && (int)$post['publish_at'] <= $now - 172800) continue;
+        $eligible[] = $post;
     }
-    return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'.implode('',$items).'</urlset>';
+    usort($eligible, static fn($a, $b) => $b['publish_at'] <=> $a['publish_at']);
+    return $recent ? array_slice($eligible, 0, 1000) : $eligible;
 }
+
+function cms_news_map_index(array $posts, int $now): string
+{
+    $archive = $rolling = 0;
+    foreach (cms_news_public_maps($posts, $now, false) as $post) {
+        $published = (int)$post['publish_at'];
+        $edited = strtotime($post['record']['updated_at'] ?? '') ?: 0;
+        $changed = $edited <= $now ? max($published, $edited) : $published;
+        $archive = max($archive, $changed);
+        // Expiration changes the rolling XML even when no new story is published.
+        $expires = $published + 172800;
+        $rolling = max($rolling, $expires <= $now ? $expires : $changed);
+    }
+    $links = '';
+    foreach (['news'=>$rolling, 'stiri'=>$archive] as $name=>$stamp) {
+        $links .= '<sitemap><loc>https://cab-it.ro/sitemap-'.$name.'.xml</loc>';
+        if ($stamp) $links .= '<lastmod>'.gmdate('Y-m-d\TH:i:s\Z', $stamp).'</lastmod>';
+        $links .= "</sitemap>\n";
+    }
+    return $links;
+}
+
+function cms_news_map_cover(array $post): string
+{
+    // Only an explicit, local editorial image. No default category logos or remote requests.
+    $path = '/'.ltrim(trim((string)($post['record']['cover_image'] ?? '')), '/');
+    if (!preg_match('~^/(?:uploads|assets|img)/[a-zA-Z0-9_./-]+\.(?:avif|gif|jpe?g|png|webp)$~iD', $path)
+        || str_contains($path, '..') || !is_file(dirname(__DIR__).$path)) return '';
+    return '<image:image><image:loc>https://cab-it.ro'.$path.'</image:loc></image:image>';
+}
+
+function cms_news_sitemap(bool $recent=true, ?array $posts=null, ?int $now=null): string
+{
+    $now ??= time();
+    $posts ??= cms_news_posts($now);
+    $xml = static fn($v)=>htmlspecialchars((string)$v, ENT_QUOTES|ENT_XML1|ENT_SUBSTITUTE, 'UTF-8');
+    $items = [];
+    if (!$recent) {
+        foreach (['/stiri/','/stiri/politica-editoriala/','/politica-de-confidentialitate/'] as $path) {
+            $items[] = '<url><loc>https://cab-it.ro'.$path.'</loc></url>';
+        }
+    }
+    foreach (cms_news_public_maps($posts, $now, $recent) as $post) {
+        $image = cms_news_map_cover($post);
+        if (!$recent) {
+            $items[] = str_replace('</url>', $image.'</url>', $post['sitemap']);
+            continue;
+        }
+        $record = $post['record'];
+        $published = $record['date_published'];
+        $revision = cabit_public_revision($published, (string)($record['updated_at'] ?? ''));
+        if (strtotime($revision) > $now) $revision = $published;
+        $items[] = '<url><loc>'.$xml($post['search']['url']).'</loc><lastmod>'.$xml($revision).'</lastmod>'
+            .'<news:news><news:publication><news:name>CAB-IT Expert</news:name><news:language>ro</news:language></news:publication>'
+            .'<news:publication_date>'.$xml($published).'</news:publication_date>'
+            .'<news:title>'.$xml($record['title']).'</news:title></news:news>'.$image.'</url>';
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+        .' xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+        .implode("\n", $items).'</urlset>';
+}
+
 function cms_news_assistant_rows(array $rows,?array $schedule=null,?int $now=null): array
 {
     $now??=time();$schedule??=cabit_editorial_schedule(CABIT_NEWS_DIR);
