@@ -5,6 +5,7 @@ require_once __DIR__.'/editorial-presentation.php';
 require_once __DIR__.'/article-sources.php';
 require_once __DIR__.'/editorial-images.php';
 require_once __DIR__.'/article-commercial.php';
+require_once __DIR__.'/article-purchase-evidence.php';
 require_once __DIR__.'/commercial-resources.php';
 function cabit_article_runtime(string $html): string
 {
@@ -12,6 +13,7 @@ function cabit_article_runtime(string $html): string
     $html=cabit_article_rates(cabit_wide_article($html));
     $html=cabit_article_sources_view(cabit_related_reading($html));
     $html=cabit_practical_article(cabit_article_commercial($html));
+    $html=cabit_article_purchase_evidence($html);
     if(!str_contains($html,'/assets/css/content-pins.css'))$html=str_replace('</head>','<link rel="stylesheet" href="/assets/css/content-pins.css?v=20261202-3"></head>',$html);
     $html=str_replace(['article-engagement.js?v=20261202-news1','article-engagement.js?v=20261221-conversions1'],'article-engagement.js?v=20261221-conversions2',$html);
     return str_contains($html,'article-engagement.js')?$html:str_replace('</body>','<script defer src="/assets/js/article-engagement.js?v=20261221-conversions2"></script></body>',$html);

@@ -1,0 +1,197 @@
+.cab-proof-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+.cab-proof-projects li {
+  margin: 0;
+  min-width: 0;
+}
+
+.cab-proof-projects a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: start;
+  gap: 4px 12px;
+  min-height: 100%;
+  padding: 16px 18px;
+  border: 1px solid #cce3e0;
+  border-radius: 17px;
+  background: linear-gradient(130deg, #eff9f7, #fff 75%);
+  color: #355361;
+  text-decoration: none;
+  line-height: 1.48;
+  font-size: 15px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cab-proof-projects strong {
+  grid-column: 1;
+  color: #102734;
+  font-size: 1.12em;
+  letter-spacing: -.025em;
+}
+
+.cab-proof-projects a > span:first-of-type {
+  grid-column: 1;
+}
+
+.cab-proof-projects [aria-hidden] {
+  grid-area: 1 / 2 / span 2 / 3;
+  align-self: center;
+  color: #006a60;
+  font-size: 1.3em;
+}
+
+.cab-proof-maps {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 11px;
+  min-height: 53px;
+  max-width: 100%;
+  border: 1px solid #cce3e0;
+  border-radius: 16px;
+  padding: 10px 15px;
+  background: #fff;
+  color: #005950;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cab-proof-maps small {
+  display: block;
+  margin-top: 2px;
+  color: #435d69;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.cab-proof-maps img {
+  flex: none;
+}
+
+.cab-proof-maps [aria-hidden] {
+  margin-left: auto;
+  font-size: 19px;
+}
+
+.cab-proof-maps:hover, .cab-proof-projects a:hover {
+  border-color: #479f93;
+  box-shadow: 0 5px 18px #133e5310;
+}
+
+.cab-proof-maps:focus-visible, .cab-proof-projects a:focus-visible, .cab-proof-site-reviews:focus-visible {
+  outline: 3px solid #007467;
+  outline-offset: 3px;
+}
+
+#recenzii-clienti {
+  scroll-margin-top: 140px;
+}
+
+.cab-portfolio-proof {
+  margin-block: clamp(30px, 5vw, 72px);
+}
+
+.cab-portfolio-proof header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.cab-portfolio-proof h2 {
+  margin: 0;
+  color: #102734;
+  font-size: clamp(25px, 3vw, 37px);
+  letter-spacing: -.04em;
+  line-height: 1.13;
+  font-weight: 760;
+}
+
+.cab-proof-site-reviews {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: #005f56;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cabit-article-content .cabit-purchase-evidence {
+  display: block;
+  margin: 1.65rem 0;
+  padding: clamp(17px, 3vw, 27px);
+  border: 1px solid #cde3df;
+  border-left: 4px solid #008276;
+  border-radius: 14px;
+  background: #f0faf7;
+  color: #173441;
+}
+
+.cabit-article-content .cabit-purchase-evidence h3 {
+  margin: 0 0 .45rem;
+  color: #102734;
+  font-size: clamp(19px, 2.4vw, 24px);
+  letter-spacing: -.025em;
+}
+
+.cabit-article-content .cabit-purchase-evidence p {
+  margin: 0;
+  color: #355461;
+}
+
+.cabit-article-content .cabit-purchase-evidence .cabit-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: .35rem;
+  color: #00675c;
+  font-weight: 720;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cabit-purchase-evidence .cabit-project-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+}
+
+@media (max-width: 740px) {
+  .cab-proof-projects {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .cab-proof-projects a {
+    padding: 12px 14px;
+  }
+
+  #recenzii-clienti .section-heading {
+    gap: 10px;
+  }
+
+  .cab-portfolio-proof header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

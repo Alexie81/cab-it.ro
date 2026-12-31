@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/buyer-sections.php';
 require_once __DIR__.'/buyer-shell.php';
 require_once __DIR__.'/buyer-cases.php';
+require_once __DIR__.'/customer-proof.php';
 
 /** Change only page-level markup. Avoid interpreting snippets in a CMS article as metadata. */
 function cabit_buyer_metadata(string $html, string $path, bool $editorial, string &$title, string &$description): string
@@ -61,6 +62,9 @@ function cabit_buyer_evidence(string $html, string $path): string
             $html = preg_replace_callback('~(<section\b[^>]*cabit-case-hero[^>]*>.*?</h1>\s*<p\b[^>]*>).*?(</p>)~is',
                 static fn($m)=>$m[1].htmlspecialchars($lead).$m[2],$html,1);
         }
+    }
+    if (!str_contains($html, 'class="cab-proof-maps"')) {
+        $html = cabit_customer_proof($html, $path);
     }
     $proof = [
         '/'=>['/portofoliu/','Vezi proiectele livrate'],
