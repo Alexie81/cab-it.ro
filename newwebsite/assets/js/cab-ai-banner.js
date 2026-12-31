@@ -9,8 +9,6 @@
   if (!slides.length || choices.length !== slides.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0, visible = false, paused = false, hovering = false;
-  // The opening frame already shows the answer. Later examples include typing time.
-  let delay = 2700;
   let timer, touch;
 
   function schedule() {
@@ -18,15 +16,17 @@
     const run = visible && !document.hidden && !paused && !hovering &&
       !reduced.matches && !banner.contains(document.activeElement);
     banner.classList.toggle('is-running', run);
-    if (run) timer = setTimeout(() => select(current + 1, false), delay);
+    if (run) timer = setTimeout(() => select(current + 1, false), 5000);
   }
 
   function select(index, manual = true) {
     const next = (index + slides.length) % slides.length;
-    if (manual) paused = true;
+    if (manual) {
+      paused = true;
+      banner.dataset.chat = 'playing';
+    }
     if (next !== current) {
       const previous = slides[current];
-      delay = 5000;
       const moveFocus = previous.contains(document.activeElement);
       previous.classList.remove('cabai-in');
       previous.classList.toggle('cabai-out', !reduced.matches);
@@ -78,11 +78,23 @@
     slides.forEach(slide => slide.classList.remove('cabai-in', 'cabai-out'));
     schedule();
   });
-  // Only rotate while the banner is on screen.
+  // Wait for the messages themselves, not the top edge of the banner.
+  // Re-arm only on a full exit so small scroll movements never restart a reply.
   if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    schedule();
-  });
+  banner.dataset.chat = 'waiting';
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === banner && !entry.isIntersecting) {
+        visible = false;
+        banner.dataset.chat = 'waiting';
+        schedule();
+      } else if (entry.target !== banner && !visible && entry.intersectionRatio >= .65) {
+        visible = true;
+        banner.dataset.chat = 'playing';
+        schedule();
+      }
+    }
+  }, { threshold: [0, .65] });
   observer.observe(banner);
+  banner.querySelectorAll('.cabai-chat').forEach(chat => observer.observe(chat));
 })();
