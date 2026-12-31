@@ -295,3 +295,34 @@
 @media (min-width:1000px) {
   .web-call-main #oferta .web-offer-grid:has(del) .web-offer-price { min-height:132px }
 }
+
+/* Reserve the first carousel row before the interactive controls are initialized. */
+.web-motion-ready #proiecte .web-project-carousel:not(.is-loop-ready) .web-project-track {
+  display:flex;
+  gap:22px;
+}
+.web-motion-ready #proiecte .web-project-carousel:not(.is-loop-ready) .web-project {
+  flex:0 0 calc((100% - 44px) / 3);
+}
+.web-motion-ready #proiecte .web-project-carousel:not(.is-loop-ready) .web-carousel-navigation {
+  display:flex; visibility:hidden; min-height:44px;
+}
+@media (max-width:1150px) {
+  .web-motion-ready #proiecte .web-project-carousel:not(.is-loop-ready) .web-project { flex-basis:calc((100% - 22px) / 2) }
+}
+@media (max-width:740px) {
+  .web-motion-ready #proiecte .web-project-carousel:not(.is-loop-ready) .web-project { flex-basis:100% }
+}
+@media screen {
+  .web-call-main > :is(.web-road,.web-transfer,.cab-example,.web-section[id="intrebari"],.web-final-call) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 440px;
+  }
+  .web-call-main > #intrebari { contain-intrinsic-block-size:auto 1260px }
+  .web-call-main > .web-transfer { contain-intrinsic-block-size:auto 300px }
+  @media (max-width:820px) {
+    .web-call-main > #intrebari { contain-intrinsic-block-size:auto 1600px }
+    .web-call-main > :is(.web-road,.cab-example) { contain-intrinsic-block-size:auto 780px }
+    .web-call-main > .web-transfer { contain-intrinsic-block-size:auto 540px }
+  }
+}

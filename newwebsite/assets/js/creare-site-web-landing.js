@@ -9,6 +9,19 @@
   var currentLabel = documentRoot.querySelector("[data-project-current]");
   var cards = track ? Array.prototype.slice.call(track.querySelectorAll(".web-project")) : [];
   if (track && cards.length) {
+    if (track.hasAttribute("data-defer-projects") && "IntersectionObserver" in window) {
+      var nearby = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        nearby.disconnect();
+        setupCarousel();
+      }, { rootMargin: "540px 0px" });
+      nearby.observe(track.closest(".web-project-carousel"));
+    } else {
+      setupCarousel();
+    }
+  }
+
+  function setupCarousel() {
     var carousel = track.closest(".web-project-carousel");
     var viewport = carousel.querySelector(".web-project-viewport");
     var dotsHost = carousel.querySelector("[data-project-dots]");
@@ -84,9 +97,8 @@
       }
     }
 
-    function layoutCarousel() {
+    function layoutCarousel(width) {
       finishMove();
-      var width = viewport.clientWidth;
       var columns = width >= 1000 ? 3 : width >= 620 ? 2 : 1;
       visibleCount = Math.min(columns, Math.max(1, count - 1));
       var gap = parseFloat(window.getComputedStyle(track).gap) || 0;
@@ -145,9 +157,21 @@
       if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); }
     }, true);
     viewport.addEventListener("dragstart", function (event) { event.preventDefault(); });
-    if ("ResizeObserver" in window) new ResizeObserver(layoutCarousel).observe(viewport);
-    else window.addEventListener("resize", layoutCarousel, { passive: true });
-    layoutCarousel();
+    // Measure after layout, without a synchronous width read after cloning the slides.
+    if ("ResizeObserver" in window) {
+      var measuredWidth = 0;
+      new ResizeObserver(function (entries) {
+        var width = entries[0].contentRect.width;
+        if (width > 0 && measuredWidth !== width) {
+          measuredWidth = width;
+          layoutCarousel(width);
+        }
+      }).observe(viewport);
+    } else {
+      var resize = function () { layoutCarousel(viewport.clientWidth); };
+      window.addEventListener("resize", resize, { passive: true });
+      resize();
+    }
   }
 
   var revealItems = documentRoot.querySelectorAll("[data-web-reveal]");
