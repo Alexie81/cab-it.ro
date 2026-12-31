@@ -57,3 +57,34 @@ foreach (['', '/uploads/../storage/a.jpg','//example.org/file.webp','/assets/mis
     $entry['record']['cover_image']=$image;
     news_expect(cms_news_map_cover($entry)==='', 'No invented or unsafe image reference');
 }
+
+$manualItem = $entry['record']+['slug'=>'calendar-stiri-test','state'=>'scheduled','seo_title'=>'Variantă SEO',
+    'seo_metadata'=>json_encode(['kind'=>'news','author'=>['name'=>'Redacția CAB-IT Expert'],
+        'sources'=>['https://example.org/'],'image_alt'=>'Vizual editorial'])];
+$report = cms_news_readiness($manualItem,$at-1);
+news_expect($report['news_sitemap']['window']==='scheduled' && $report['news_sitemap']['from']===$date &&
+    $report['news_sitemap']['until_exclusive']==='2027-03-30T00:15:00+03:00','API returns the Bucharest calendar including daylight saving');
+news_expect(cms_news_readiness($manualItem,$at)['news_sitemap']['window']==='active','Public exactly on time');
+news_expect(cms_news_readiness($manualItem,$at+172800)['news_sitemap']['window']==='archive','Archive at the 48 hour boundary');
+news_expect(cms_news_readiness(['state'=>'draft']+$manualItem,$at)['news_sitemap']['from']===null,'Draft has no public date window');
+news_expect(cms_news_readiness(['indexable'=>false]+$manualItem,$at)['news_sitemap']['window']==='noindex','API explains exclusion');
+news_expect(!empty($report['editorial_notes']) && !$report['large_image'],'API warns for missing images');
+$manualItem['slug']='shopify-payments-alaturi-procesator-tert-checkout';
+$manualItem['cover_image']='/uploads/news/decembrie-2026-lot2/shopify-brand.svg';
+$resolved = cms_news_archive_photo($manualItem);
+news_expect(str_ends_with($resolved['cover_image'],'plata-online-card.webp') && $resolved['date_published']===$date,'Legacy logo replacement preserves time');
+$manualItem['cover_image']=$cover;
+news_expect(cms_news_archive_photo($manualItem)===$manualItem,'An editor’s new cover always wins');
+$manualItem['content']='<p>Exemplu de text pentru verificarea paginii.</p>';
+$manualItem['excerpt']='Descriere exemplu';
+$manualItem['meta_description']='Descriere exemplu';
+$render=cms_article_page($manualItem);
+$doc=new DOMDocument();
+@$doc->loadHTML('<?xml encoding="utf-8" ?>'.$render);
+$xpath=new DOMXPath($doc);
+$story=json_decode($xpath->evaluate("string(//script[@type='application/ld+json'])"),true,512,JSON_THROW_ON_ERROR)['@graph'][0];
+news_expect($story['headline']===$title && $xpath->evaluate("string(//title)")===$title &&
+    $xpath->evaluate("string(//h1)")===$title && $xpath->evaluate("string(//meta[@property='og:title']/@content)")===$title,
+    'Headline, title, social preview and NewsArticle match without changing stored SEO fields');
+news_expect($story['isAccessibleForFree']===true && $xpath->evaluate("string(//a[@rel='author'])")===$story['author']['name'] &&
+    $story['publisher']['publishingPrinciples']==='https://cab-it.ro/stiri/politica-editoriala/', 'Author and editorial policy match visible attribution');

@@ -32,12 +32,43 @@ function cms_news_enrich(array $record,array $input): array
     $record['seo_metadata']=json_encode($meta,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     return $record;
 }
+/** Two archive imports used the same SVG logo. Show relevant library photos only while that placeholder is selected. */
+function cms_news_archive_photo(array $record): array
+{
+    if (($record['cover_image'] ?? '') !== '/uploads/news/decembrie-2026-lot2/shopify-brand.svg') return $record;
+    $photo = match ($record['slug'] ?? '') {
+        'shopify-payments-alaturi-procesator-tert-checkout' =>
+            ['plata-online-card.webp','Plată online cu un card și un telefon mobil. Fotografie de context.'],
+        'shopify-puncte-ridicare-dhl-chronopost-germania-franta' =>
+            ['ambalaj-comanda.webp','Pregătirea unui colet pentru expediere. Fotografie de context.'],
+        default => null,
+    };
+    if (!$photo) return $record;
+    $path = '/assets/img/blog/editorial-december-2026/'.$photo[0];
+    if (!is_file(dirname(__DIR__).$path)) return $record;
+    $meta = json_decode($record['seo_metadata'] ?? '{}', true, 512, JSON_THROW_ON_ERROR);
+    $meta['image_alt'] = $photo[1];
+    $record['cover_image'] = $path;
+    $record['seo_metadata'] = json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+    return $record;
+}
+
 function cms_news_posts(?int $now=null,string $directory=CABIT_NEWS_DIR): array
 {
     $now??=time();$out=[];
     foreach(cabit_editorial_schedule($directory) as $post){
         if(!cabit_editorial_visible($post,$now))continue;
-        if(isset($post['record'])){$effective=cabit_article_category_cover($post['record'],cms_news_db());$post['search']['image']=$effective['cover_image']??'';}
+        if (isset($post['record'])) {
+            $record = cms_news_archive_photo($post['record']);
+            if ($record !== $post['record']) {
+                $post['record'] = $record;
+                $post['search']['image_alt'] = json_decode($record['seo_metadata'], true)['image_alt'];
+                [$post['search']['image_width'], $post['search']['image_height']] =
+                    getimagesize(dirname(__DIR__).$record['cover_image']) ?: [0,0];
+            }
+            $effective = cabit_article_category_cover($record, cms_news_db());
+            $post['search']['image'] = $effective['cover_image'] ?? '';
+        }
         $out[$post['slug']]=cabit_public_post($post);
     }
     uasort($out,static fn($a,$b)=>$b['publish_at']<=>$a['publish_at']);return $out;
@@ -140,8 +171,53 @@ function cms_news_assistant_rows(array $rows,?array $schedule=null,?int $now=nul
     $rows=array_values(array_filter($rows,static fn($r)=>!str_contains($r['url']??'','/stiri/')));
     foreach($schedule as $post){if(!cabit_editorial_visible($post,$now)||!($post['indexable']??true)||!($post['ai_visible']??true))continue;$k=$post['knowledge'];$rows[]=['title'=>$k['title'],'heading'=>$k['title'],'content'=>mb_substr($k['content'],0,12000),'url'=>$k['url'],'source_type'=>'cab_it_news','priority'=>95,'rank'=>0];}return $rows;
 }
-function cms_news_readiness(array $item): array
+/** Local editorial checks, not a Google inclusion or ranking prediction. */
+function cms_news_readiness(array $item, ?int $now=null): array
 {
-    $effective=cabit_article_category_cover($item,cms_news_db());[$w,$h]=cms_asset_image_dimensions($effective['cover_image']??'',[0,0]);$meta=cms_article_metadata($item);
-    return ['cover'=>(bool)trim($effective['cover_image']??''),'large_image'=>!empty($effective['cover_image'])&&$w>=1200,'width'=>$w,'height'=>$h,'author'=>!empty($meta['author']['name']),'sources'=>count($meta['sources']??[])];
+    $now ??= time();
+    $effective = cabit_article_category_cover(cms_news_archive_photo($item), cms_news_db());
+    $meta = cms_article_metadata($effective);
+    $path = trim((string)($effective['cover_image'] ?? ''));
+    [$width, $height] = cms_asset_image_dimensions($path, [0,0]);
+    $large = $width >= 1200 && $height > 0;
+    $landscape = $large && abs($width / $height - 16 / 9) < 0.02;
+    $date = strtotime((string)($item['date_published'] ?? ''));
+    $indexable = (bool)($item['indexable'] ?? true);
+    $private = in_array($item['state'] ?? 'published', ['draft','deleted'], true);
+    $start = !$private && $indexable && $date !== false ? $date : null;
+    $end = $start !== null ? $start + 172800 : null;
+    $zone = new DateTimeZone('Europe/Bucharest');
+    $local = static fn(?int $stamp)=>$stamp===null ? null : (new DateTimeImmutable('@'.$stamp))->setTimezone($zone)->format('c');
+    $title = trim((string)($item['title'] ?? ''));
+    $words = count(preg_split('/\s+/u', $title, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+    $author = trim((string)($meta['author']['name'] ?? '')) !== '';
+    $sources = count($meta['sources'] ?? []);
+    $alt = trim((string)($meta['image_alt'] ?? ''));
+    $notes = [];
+    if (!$indexable) $notes[] = 'Indexarea este dezactivată pentru această știre.';
+    if (!$author) $notes[] = 'Verifică autorul afișat în știre.';
+    if (!$sources) $notes[] = 'Adaugă sursa primară și verifică informațiile.';
+    if (mb_strlen($title)<10 || mb_strlen($title)>110 || $words<2 || $words>22) {
+        $notes[] = 'Verifică titlul principal. Google News recomandă 10–110 caractere și 2–22 de cuvinte.';
+    }
+    if (trim((string)($item['cover_image'] ?? '')) === '') $notes[] = 'Alege o imagine specifică știrii.';
+    if (!$large || $width*$height<=300000) $notes[] = 'Verifică imaginea. Alege minimum 1.200 px lățime și peste 300.000 de pixeli.';
+    elseif (!$landscape) $notes[] = 'Verifică încadrarea în formatul 16:9, fără să tai subiectul.';
+    if ($path !== '' && $alt === '') $notes[] = 'Descrie imaginea principală în textul alternativ.';
+    if (preg_match('~(?:schemă editorială|sigl[aă] (?:oficială|reprezentativă)|logo oficial)~iu', $alt)) {
+        $notes[] = 'Verifică dacă există o fotografie relevantă sau o captură oficială, fără text suprapus ori o siglă izolată.';
+    }
+    return [
+        'cover'=>$path !== '', 'large_image'=>$large, 'width'=>$width, 'height'=>$height,
+        'author'=>$author, 'sources'=>$sources,
+        'news_sitemap'=>[
+            'window'=>match(true) {
+                $private => 'private', !$indexable => 'noindex', $start===null => 'missing_date',
+                $now<$start => 'scheduled', $now<$end => 'active', default => 'archive',
+            },
+            'from'=>$local($start), 'until_exclusive'=>$local($end),
+        ],
+        'headline'=>$title, 'public_cover'=>$path, 'image_16_9'=>$landscape,
+        'image_over_300k'=>$width*$height>300000, 'editorial_notes'=>$notes,
+    ];
 }

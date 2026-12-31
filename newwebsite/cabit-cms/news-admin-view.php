@@ -10,6 +10,8 @@ $view=strtr($view,['section=articles'=>'section=news','value="articles"'=>'value
 $view=strtr($view,['Un știre nou.'=>'O știre nouă.','Niciun știre găsit.'=>'Nicio știre găsită.','Știre nou<'=>'Știre nouă<','știre nou.'=>'știre nouă.','Știrea tău'=>'Știrea ta','știreul'=>'știrea','Știreul'=>'Știrea']);
 $fields='<div class="writer-setting-grid"><label>Autor<input name="author_name" maxlength="120" value="Alexie Popescu" autocomplete="name"></label><div class="writer-note">Autorul apare public, împreună cu data și ora publicării.</div></div><label>Surse · o adresă HTTPS pe rând<textarea name="sources" rows="3" placeholder="https://…"></textarea><small>Include documentele, anunțurile și informațiile originale pe care se bazează știrea.</small></label><p class="writer-note" data-news-image-note>Discover: alege o copertă relevantă de minimum 1.200 px lățime, ideal 16:9. Evită titlurile înșelătoare și imaginile folosite fără drept.</p>';
 $view=str_replace('<label>Rezumat scurt',$fields.'<label>Rezumat scurt',$view);
+$view=str_replace('<label>Titlu SEO<input', '<p class="writer-note">Pentru Google News, titlul principal apare și în fila browserului, în linkurile din Știri și în sitemap. Câmpul SEO separat rămâne salvat în CMS.</p><label>Titlu SEO<input', $view);
+$view=str_replace('<p class="writer-note" data-news-image-note>', '<p class="writer-note">Știrile cu indexare activă intră în sitemapul News la publicare și rămân acolo 48 de ore. Verifică sursele, autorul și titlul înainte de programare.</p><p class="writer-note" data-news-image-note>', $view);
 $view=str_replace('Sitemap, RSS și date structurate','Sitemap News, RSS și date structurate',$view);
 echo $view;
 ?>
