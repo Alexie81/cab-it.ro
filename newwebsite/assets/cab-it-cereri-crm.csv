@@ -1,0 +1,7 @@
+﻿ID fictiv;Situație;Înregistrări noi așteptate;Notificări noi așteptate;Verificare;Rezultat
+TEST-01;Cerere validă;1;1;Responsabil și termen atribuite;
+TEST-01;Se retrimite aceeași cerere;0;0;Se regăsește dosarul inițial;
+TEST-02;Același contact solicită un alt serviciu;1;1;Se păstrează ambele cereri;
+TEST-03;Câmp obligatoriu gol;0;0;Formularul explică ce lipsește;
+TEST-04;CRM indisponibil temporar;0;0;Cererea este păstrată pentru reîncercare;
+TEST-04;Reîncercare după revenirea CRM;1;1;Există o singură cerere validă;

@@ -42,7 +42,7 @@ ErrorDocument 404 /404/index.html
 
     # Blogul și indexurile includ numai articolele a căror oră de publicare a trecut.
     RewriteRule ^blog/$ blog/archive.php [END]
-    RewriteRule ^(?:blog/arhiva/|blog-search-index\.json|ai-knowledge-base\.json|sitemap-(?:articles|projects|index)\.xml|sitemap\.xml|feed\.xml|llms(?:-full)?\.txt|AGENTS\.md)$ blog/publication.php [END]
+    RewriteRule ^(?:blog/arhiva/|blog-search-index\.json|ai-knowledge-base\.json|sitemap-(?:articles|projects|index)\.xml|sitemap\.xml|feed\.xml|llms(?:-full)?\.txt|AGENTS\.md|agents\.md)$ blog/publication.php [END]
     RewriteRule ^blog/[a-z0-9][a-z0-9-]*/?$ blog/publication.php [END]
 
     # Nu rescrie fișierele și directoarele existente.

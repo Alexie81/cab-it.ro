@@ -1,0 +1,6 @@
+﻿URL vechi exemplu;URL final așteptat;Primul cod HTTP;Cod final;Destinație efectivă;Canonical;Test comercial;Responsabil
+/servicii-vechi/;/servicii/;301;200;;;Conținut relevant și navigare;
+/pachete/;/preturi/;301;200;;;Preț și cerere de ofertă;
+/contact/;/contact/;200;200;;;Formular confirmat pe mobil;
+/oferta-expirata/;Fără echivalent;410;410;;;Eliminare din sitemap și din navigare;
+Instrucțiuni;Înlocuiește exemplele cu adresele site-ului;;;;;Verifică linkurile interne și evită lanțurile de redirecționare;

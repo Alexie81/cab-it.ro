@@ -67,6 +67,12 @@ function cabit_discovery_services(array &$documents): void
             $item = ($isService ? $services : $cases)[$route[2]] ?? null;
             if (!$item) continue;
             $document['updated'] = cabit_decision_revision((string) parse_url($document['url'], PHP_URL_PATH), (string) ($document['updated'] ?? ''));
+            if ($isService && isset($item['title'])) {
+                $document['title'] = preg_replace('~\s*\| CAB-IT(?: Expert)?$~', '', $item['title']);
+            }
+            if ($isService && $route[2] === 'integrari-digitale') {
+                $document['summary'] = 'Automatizăm rapoarte Excel, cereri de ofertă și comenzi. Vezi cum conectăm site-ul cu CRM sau ERP, testele de integrare și exemplul G-Shop App.';
+            }
             // The static discovery export can predate the removal of the restaurant offer.
             if ($isService && $route[2] === 'creare-site-web') {
                 $document['summary'] = $item['summary'];

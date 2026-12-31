@@ -1,0 +1,8 @@
+﻿Probă în mediul de test;Condiție;Rezultat așteptat;Număr observat;Rezultat în CRM;Acțiune
+Formular invalid;Câmp obligatoriu lipsă;Zero evenimente de succes;;;
+Formular valid;Acord pentru analiză și salvare confirmată;Un singur eveniment de succes;;;
+Reîncărcare;Pagina de confirmare vizitată din nou;Zero evenimente de succes noi;;;
+Telefon;Clic fără apel confirmat;Interacțiune distinctă de cererea salvată;;;
+Refuzul analizei;Formular valid;Cererea ajunge la echipă chiar fără urmărirea utilizatorului;;;
+Control date;Parametrii evenimentului de test;Fără nume, telefon, e-mail sau textul mesajului;;;
+Comparație;Aceeași perioadă și același serviciu;Explică diferența dintre rapoarte și cererile distincte;;;

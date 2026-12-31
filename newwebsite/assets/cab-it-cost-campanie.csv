@@ -1,0 +1,5 @@
+﻿Perioadă;Media lei;Administrare lei;Alte costuri lei;Cereri distincte;Cereri acceptate;Contracte;Cost pe cerere lei;Cost pe cerere acceptată lei;Observații
+Exemplu;2400;600;0;30;12;3;100;250;Toate costurile sunt exprimate pe aceeași bază de TVA
+Luna 1;;;;;;;;;Adună media, administrarea și celelalte costuri
+Luna 2;;;;;;;;;Împarte totalul la numărul de cereri distincte și separat la cele acceptate
+Luna 3;;;;;;;;;Dacă numărul de cereri este zero lasă valoarea necalculată

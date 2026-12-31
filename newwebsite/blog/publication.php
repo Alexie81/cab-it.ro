@@ -13,6 +13,7 @@ if (!in_array($method, ['GET', 'HEAD'], true)) {
 
 $root = dirname(__DIR__);
 $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+if ($path === '/agents.md') $path = '/AGENTS.md';
 header('Cache-Control: public, max-age=0, must-revalidate');
 
 try {
@@ -91,7 +92,10 @@ try {
     } else {
         require_once $root.'/cabit-cms/news.php';
         require_once $root.'/cabit-cms/offers-discovery.php';
-        echo cabit_offer_discovery($path,cms_news_discovery($path,cabit_editorial_project($path,$baseline,$posts,$schedule)));
+        require_once $root.'/cabit-cms/commercial-resources.php';
+        require_once $root.'/cabit-cms/service-evidence.php';
+        $projection = cms_news_discovery($path,cabit_editorial_project($path,$baseline,$posts,$schedule));
+        echo cabit_offer_discovery($path,cabit_resource_discovery($path,$projection));
     }
 } catch (Throwable $error) {
     error_log('CAB-IT editorial publication: ' . $error->getMessage());

@@ -1,0 +1,9 @@
+.cab-practice{margin:2rem 0;padding:clamp(1rem,3vw,1.65rem);border:1px solid #b9ded5;border-left:4px solid #08786c;border-radius:0 1rem 1rem 0;background:linear-gradient(118deg,#f1fcf8,#f7fbff);color:#152f42;overflow-wrap:anywhere}
+.cab-practice>strong{display:block;color:#093e38;font-size:clamp(1.09rem,2vw,1.34rem);letter-spacing:-.02em;line-height:1.35}
+.cab-practice>p{margin:.65rem 0 .9rem;line-height:1.65;color:#304e59}
+.cab-practice>div{display:flex;align-items:center;gap:.45rem 1.15rem;flex-wrap:wrap}
+.cab-practice>div>a{display:inline-block;font-size:.95rem;font-weight:700;color:#006157;line-height:1.45;text-underline-offset:.2em;text-decoration:underline}
+.cab-practice>div>a[download]{border-radius:.7rem;padding:.7rem .95rem;background:#105a50;color:#fff;text-decoration:none}
+.cab-practice a:focus-visible{outline:3px solid #2079a6;outline-offset:4px}
+.cab-practice a[download]:hover{background:#053d37;color:#fff}
+@media(max-width:540px){.cab-practice>div>a{padding:.45rem 0}.cab-practice>div{align-items:flex-start;flex-direction:column}}

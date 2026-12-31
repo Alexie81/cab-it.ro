@@ -9,6 +9,10 @@ function cabit_decision_revision(string $path, string $previous): string
         $published = [];
         foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2026-12-21';
         foreach (array_keys(cabit_case_observations()) as $slug) $published['/portofoliu/'.$slug.'/'] = '2026-12-21';
+        foreach (['/sitemap-pages.xml','/contact/','/preturi/','/servicii/creare-site-web/','/servicii/seo/',
+            '/servicii/seo-local/','/servicii/analiza-digitala/','/servicii/integrari-digitale/','/servicii/reclame-platite/'] as $url) {
+            $published[$url] = '2026-12-31';
+        }
     }
     return max($previous, $published[$path] ?? '');
 }
@@ -66,7 +70,7 @@ function cabit_service_evidence(): array
             'case' => 'g-trots-platforma-service-magazin-automatizari', 'link' => 'Cum se leagă magazinul G-Trots de atelier', 'cta' => 'Cere oferta pentru catalog',
         ],
         'seo' => [
-            'title' => 'Servicii SEO pentru firme | Audit și buget pe 3 luni | CAB-IT',
+            'title' => 'Servicii SEO pentru firme – prețuri, audit și abonamente | CAB-IT',
             'anchor' => 'raport-seo', 'label' => 'Raport din arhiva CAB-IT', 'heading' => 'Cum verificăm o intervenție SEO',
             'answer' => 'Am analizat 1.613 articole CAB-IT publicate în cele 90 de zile dintre 1 august și 29 octombrie 2026. Am găsit 221 cu aceeași formulă de exemplu și am refăcut proba practică pentru fiecare activitate.',
             'steps' => [
@@ -77,7 +81,7 @@ function cabit_service_evidence(): array
             'resource' => '/blog/creare-website-jibou-firme-de-constructii/', 'link' => 'Exemplu revizuit pentru devize de construcții', 'cta' => 'Cere analiza site-ului',
         ],
         'seo-local' => [
-            'title' => 'Servicii SEO local și Google Maps pentru firme | CAB-IT',
+            'title' => 'Servicii SEO local și optimizare Google Maps | CAB-IT Expert',
             'anchor' => 'plan-local', 'label' => 'Prima lună de SEO local', 'heading' => 'Unde îți întâlnești clienții?',
             'answer' => 'Un punct de lucru, mai multe sedii și intervențiile la domiciliu cer informații diferite. În prima lună verificăm profilul Google, paginile de destinație și modul în care poți identifica solicitările din aria deservită.',
             'steps' => [
@@ -98,7 +102,7 @@ function cabit_service_evidence(): array
             'resource' => '/servicii/analiza-digitala/#masurare', 'link' => 'Cum verifici o cerere în GA4', 'cta' => 'Discută bugetul de promovare',
         ],
         'integrari-digitale' => [
-            'title' => 'Automatizări AI și integrări CRM, ERP și magazin | CAB-IT',
+            'title' => 'Automatizări Excel și AI, integrări CRM și ERP | CAB-IT',
             'anchor' => 'proba-integrare', 'label' => 'Probă de integrare', 'heading' => 'Ce se întâmplă dacă aceeași comandă ajunge de două ori?',
             'answer' => 'Înainte de conectarea unui magazin la CRM sau ERP, identifică sistemul care stabilește stocul. O comandă retransmisă după o întrerupere trebuie să producă o singură rezervare.',
             'steps' => [

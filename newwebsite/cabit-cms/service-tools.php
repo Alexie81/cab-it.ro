@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/service-evidence.php';
+require_once __DIR__.'/commercial-resources.php';
 
 function cabit_decision_fields(string $id): string
 {
@@ -45,7 +46,7 @@ function cabit_calculator(array $item, string $key, string $fields, string $step
         .'<output aria-live="polite" aria-atomic="true"></output></div>'
         .'<noscript>Activează JavaScript pentru calculul interactiv sau cere direct o estimare.</noscript>'
         .'<div class="ds-footer"><details class="ds-info"><summary>'.$help.'</summary>'
-        .'<div class="ds-explanation"><h3>'.$item['heading'].'</h3><p>'.$item['answer'].'</p><dl>'.$steps.'</dl>'
+        .'<div class="ds-explanation"><h3>'.$item['heading'].'</h3><p>'.$item['answer'].'</p><dl>'.$steps.'</dl>'.cabit_template_link($id)
         .'<a href="'.cabit_evidence_url($item).'">'.$item['link'].' <span aria-hidden="true">→</span></a></div></details>'
         .'<a class="ds-quote" href="'.cabit_quote_url($key).'">'.$item['cta'].' <span aria-hidden="true">→</span></a></div></section>';
 }
@@ -73,7 +74,7 @@ function cabit_decision_markup(array $item, string $key): string
     }
     $fields = cabit_decision_fields($id);
     if ($fields !== '') return cabit_calculator($item, $key, $fields, $steps);
-    $interactive = cabit_service_extra($id);
+    $interactive = cabit_service_extra($id).cabit_template_link($id);
     return '<section class="cabit-decision" id="'.$id.'" aria-labelledby="'.$id.'-title">'
         .'<div class="ds-copy"><span class="ds-kicker">'.$item['label'].'</span>'
         .'<h2 id="'.$id.'-title">'.$item['heading'].'</h2><p>'.$item['answer'].'</p><dl>'.$steps.'</dl>'
