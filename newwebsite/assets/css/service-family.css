@@ -1,59 +1,76 @@
 /* Service pages use the same surfaces, typography and contact actions as Creare website. */
 main[data-service-family] {
   --family-ink: #102734;
-  --family-accent: #007468;
-  --family-copy: #3e5867;
-  --family-line: #d3e6e3;
+  --family-accent: #007b70;
+  --family-copy: #475f6d;
+  --family-line: #d7e6e5;
   --family-light: #e6f8f3;
   --family-shell: min(1200px, 91%);
-  --family-space: clamp(42px, 5.2vw, 78px);
-  --family-dark: linear-gradient(112deg, #0d293e, #0d454c 68%, #095652);
+  --family-space: clamp(44px, 5.4vw, 82px);
+  --family-dark: linear-gradient(112deg, #0c283d, #0d3a49 53%, #075450);
+  --family-hero-surface:
+    radial-gradient(ellipse 32% 62% at 80% 66%, #c3f5ed 1%, transparent 72%),
+    radial-gradient(ellipse 40% 72% at 58% 67%, #d1ebfa, transparent 74%),
+    radial-gradient(ellipse 50% 77% at 92% 9%, #fdf3da, transparent 82%),
+    radial-gradient(ellipse 40% 63% at 5% 90%, #effbfa, transparent),
+    linear-gradient(110deg, #fefefe, #f8fbfb 43%, #effaf8);
 }
 
 .cabit-web-call-page main[data-service-family] > [data-service-hero] {
-  --family-warm: #fbf1db;
-  --family-glow: #c9efeb;
+  position: relative;
   isolation: isolate;
   overflow: hidden;
   width: min(1480px, calc(100% - 32px));
   max-width: none;
   margin: 14px auto 0;
   border: 1px solid var(--family-line);
-  border-radius: 35px;
-  background:
-    radial-gradient(ellipse at 87% 90%, var(--family-glow), transparent 49%),
-    radial-gradient(ellipse at 94% 2%, var(--family-warm), transparent 48%),
-    linear-gradient(125deg, #fff, #f3f8fa 74%, #ebf8f6);
+  border-radius: 36px;
+  background: var(--family-hero-surface);
   box-shadow: none;
 }
 
+html[data-display-mode="new-year"] .cabit-web-call-page main[data-service-family] > [data-service-hero] {
+  background: var(--family-hero-surface) !important;
+}
+
 .cabit-web-call-page main[data-service-family] > [data-service-hero]:is(.seo-hero, .out-hero) {
-  padding: clamp(28px, 4.65vw, 70px);
-  gap: clamp(26px, 4.4vw, 68px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  padding: min(5vw, 76px) min(5.1vw, 77px);
+  gap: clamp(26px, 4.6vw, 68px);
 }
 
 .cabit-web-call-page main[data-service-family] .cro-hero > .cro-wrap,
 .cabit-web-call-page main[data-service-family] .web-call-hero > .web-call-hero__grid {
   width: 100%;
   max-width: none;
-  padding: clamp(28px, 4.65vw, 70px);
-  gap: clamp(26px, 4.4vw, 68px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  padding: min(5vw, 76px) min(5.1vw, 77px);
+  gap: clamp(26px, 4.6vw, 68px);
   min-height: 0;
 }
 
 .cabit-web-call-page main[data-service-family] [data-service-hero] h1 {
   max-width: 20ch;
   color: var(--family-ink);
-  font-size: clamp(38px, 4.3vw, 64px);
-  font-weight: 790;
-  letter-spacing: -.06em;
-  line-height: 1.07;
+  font-size: clamp(36px, 4.45vw, 67px);
+  font-weight: 800;
+  letter-spacing: -.061em;
+  line-height: 1.085;
   text-wrap: initial;
 }
 
 .cabit-web-call-page main[data-service-family] [data-service-hero] h1 em {
+  display: block;
   color: var(--family-accent);
   font: inherit;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-hero] h1 br:has(+ em) {
+  display: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-hero] h1:has(em) > em br {
+  display: none;
 }
 
 .cabit-web-call-page main[data-service-family] [data-service-hero] h1::before {
@@ -66,10 +83,11 @@ main[data-service-family] [data-service-hero] :is(.seo-crumbs, .web-breadcrumbs)
 
 .cabit-web-call-page main[data-service-family] [data-service-hero]
 :is(.seo-hero-copy, .out-hero-copy, .cro-copy) > p:not([class*="price"]) {
-  max-width: 50ch;
+  max-width: 39em;
   color: var(--family-copy);
   font-size: clamp(16px, 1.35vw, 19px);
-  line-height: 1.53;
+  letter-spacing: -.018em;
+  line-height: 1.54;
   text-wrap: pretty;
 }
 
@@ -82,13 +100,61 @@ main[data-service-family] [data-service-hero] :is(.seo-demo, .out-experiment, .c
   min-width: 0;
   max-width: 100%;
   border: 1px solid #c9e2e0;
-  border-radius: clamp(17px, 2vw, 27px);
-  background: linear-gradient(150deg, #fefefe, #eef7fa 65%, #dff3ef);
-  box-shadow: 0 16px 40px -28px #16475666;
+  border-radius: clamp(17px, 1.9vw, 28px);
+  background: linear-gradient(150deg, #fff, #f3f9f9);
+  box-shadow: 0 12px 35px -22px #16475666;
 }
 
 main[data-service-family] [data-service-hero] .seo-demo::before {
   content: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-hero] :is(.seo-demo, .out-experiment, .cro-demo, .shop-preview, .directory-photo) {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(38px, 4vw, 54px);
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-hero] :is(.seo-demo, .out-experiment, .cro-demo, .shop-preview, .directory-photo)::before {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: auto;
+  height: clamp(25px, 2.45vw, 35px);
+  aspect-ratio: auto;
+  border-bottom: 1px solid var(--family-line);
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #ef9272 3px, transparent 3.6px) 13px center / 10px 10px no-repeat,
+    radial-gradient(circle, #eab656 3px, transparent 3.6px) 25px center / 10px 10px no-repeat,
+    radial-gradient(circle, #36a77d 3px, transparent 3.6px) 37px center / 10px 10px no-repeat,
+    linear-gradient(#e9eeee, #e9eeee) center / 49% 38% no-repeat,
+    #f7f9f9;
+  content: "";
+  box-shadow: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-hero] :is(.shop-preview, .directory-photo) {
+  padding-top: clamp(25px, 2.45vw, 35px);
+}
+
+main[data-service-family] [data-service-hero] :is(.studio-price, .studio-estimate, .ads-rate, .out-hero-price, .cro-price) {
+  width: fit-content;
+  max-width: 100%;
+  padding: 13px clamp(14px, 1.4vw, 22px);
+  border: 1px solid #cce5e2;
+  border-radius: 20px;
+  background: linear-gradient(112deg, #eefcf8, #fffffffa 45%, #ffffffea);
+  box-shadow: 0 6px 20px #133e5309;
+}
+
+main[data-service-family] [data-service-hero] :is(.studio-price, .studio-estimate, .ads-rate, .out-hero-price, .cro-price) strong {
+  color: var(--family-ink);
+  font-weight: 800;
+  letter-spacing: -.045em;
 }
 
 main[data-service-family] [data-service-hero] :is(.seo-actions, .out-actions, .cro-actions) {
@@ -110,18 +176,48 @@ main[data-service-family] [data-service-hero] :is(.seo-actions, .cro-actions, .o
   background: #12355f;
 }
 
-main[data-service-family] [data-service-hero] .out-actions > .out-secondary[href^="/contact/"] {
-  color: #fff !important;
+main[data-service-family] [data-service-hero] :is(.seo-actions, .out-actions, .cro-actions) > :is(a.seo-link, a[href^="tel:"]) {
+  min-height: 48px;
+  padding: 9px 16px;
+  border: 1px solid #c7dddd;
+  border-radius: 99px;
+  box-shadow: none;
+}
+
+main[data-service-family] [data-service-hero] :is(.out-actions, .cro-actions) > a[href^="tel:"] {
+  border-color: #163d69;
+  color: #fff;
+  background: linear-gradient(112deg, #163d69, #224f83);
+}
+
+main[data-service-family] [data-service-hero] :is(.out-actions, .cro-actions):has(> a[href^="tel:"]) > a[href^="/contact/"] {
+  border-color: #c7dddd;
+  color: var(--family-ink) !important;
+  background: #ffffffd9;
+}
+
+main[data-service-family] [data-service-hero] :is(.out-actions, .cro-actions):has(> a[href^="tel:"]) > a[href^="/contact/"]:hover {
+  background: var(--family-light);
+}
+
+.cab-family-icon {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 main[data-service-family] .cab-service-nav {
   display: flex;
   width: var(--family-shell);
   margin: clamp(12px, 2vw, 22px) auto 0;
-  padding: 6px;
+  padding: 7px;
   gap: 3px;
   border: 1px solid var(--family-line);
-  border-radius: 19px;
+  border-radius: 20px;
   background: #ffffffeb;
   box-shadow: 0 6px 21px #133e5309;
 }
@@ -131,8 +227,9 @@ main[data-service-family] .cab-service-nav a {
   flex: 1;
   align-items: center;
   justify-content: center;
+  gap: clamp(7px, .68vw, 11px);
   min-width: 0;
-  min-height: 45px;
+  min-height: 48px;
   padding: 6px;
   border-radius: 12px;
   color: var(--family-ink);
@@ -142,6 +239,12 @@ main[data-service-family] .cab-service-nav a {
   text-align: center;
   text-decoration: none;
   transition: background .2s, color .2s;
+}
+
+main[data-service-family] .cab-service-nav .cab-family-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--family-accent);
 }
 
 main[data-service-family] .cab-service-nav a + a {
@@ -171,7 +274,8 @@ main[data-service-family] > :is(.seo-section, .web-section, .cro-wrap) > .web-sh
 
 .cabit-web-call-page main[data-service-family] > :is(section, aside)
 :where(.seo-centered, .seo-faq-header, .web-section-head, .out-section-head, .cabit-service-section-head) > h2,
-.cabit-web-call-page main[data-service-family] > :is(.seo-section, .cro-wrap:not(.cro-final)):not([data-service-process]) > h2 {
+.cabit-web-call-page main[data-service-family] > :is(.seo-section, .cro-wrap:not(.cro-final)):not([data-service-process]) > h2,
+.cabit-web-call-page main[data-service-family] [data-service-panel] h2:has(> .cab-family-heading-icon) {
   color: var(--family-ink);
   font-size: clamp(27px, 3.2vw, 47px);
   font-weight: 780;
@@ -179,9 +283,103 @@ main[data-service-family] > :is(.seo-section, .web-section, .cro-wrap) > .web-sh
   line-height: 1.13;
 }
 
-main[data-service-family] :is(.seo-centered, .seo-faq-header, .web-section-head, .out-section-head) > h2 em {
+main[data-service-family] :is(.seo-centered, .seo-faq-header, .web-section-head, .out-section-head, [data-service-panel]) h2 em {
   color: var(--family-accent);
   font-style: normal;
+}
+
+main[data-service-family] [data-service-panel] h2:has(> .cab-family-heading-icon) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(12px, 1.65vw, 23px);
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+}
+
+main[data-service-family] [data-service-panel] h2:has(> .cab-family-heading-icon)::before,
+main[data-service-family] :is(#seo-price-title, #seo-process-title)::before {
+  content: none;
+}
+
+main[data-service-family] [data-service-panel="price"] .seo-heading {
+  display: grid;
+  justify-content: start;
+  gap: 12px;
+}
+
+main[data-service-family] [data-service-panel="price"] .seo-heading p {
+  max-width: 62ch;
+}
+
+main[data-service-family] :is([data-service-panel="price"], [data-service-hero]) .cabit-currency {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+main[data-service-family] :is([data-service-panel="price"], [data-service-hero]) .cabit-currency-main {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 9px;
+}
+
+main[data-service-family] :is([data-service-panel="price"], [data-service-hero]) .cabit-currency-switch {
+  padding: 3px;
+  border: 1px solid #c9dedc;
+  border-radius: 99px;
+  background: white;
+}
+
+main[data-service-family] :is([data-service-panel="price"], [data-service-hero]) .cabit-currency-switch button {
+  min-width: 48px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 99px;
+  color: #325461;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+main[data-service-family] :is([data-service-panel="price"], [data-service-hero]) .cabit-currency-switch button[aria-pressed="true"] {
+  color: white;
+  background: #007366;
+  box-shadow: none;
+}
+
+main[data-service-family] :is([data-service-panel="price"], [data-service-hero]) .cabit-currency.has-currency-error .cabit-currency-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+main[data-service-family] [data-service-panel] h2 > .cab-family-heading-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 4.65vw, 64px);
+  aspect-ratio: 1;
+  border: 1px solid #e6fff6;
+  border-radius: 24%;
+  color: #e8fff8;
+  background: linear-gradient(145deg, #1d5a89 4%, #007d70 84%);
+  box-shadow: 0 7px 17px -8px #1248579c, inset 0 1px 0 #e7fff78a;
+}
+
+.cab-family-heading-icon .cab-family-icon {
+  width: 52%;
+  height: auto;
+}
+
+main[data-service-family] [data-service-panel="projects"] .cab-family-heading-icon {
+  background: linear-gradient(145deg, #3272a0, #164677);
 }
 
 main[data-service-family] :is(.seo-centered, .seo-faq-header, .web-section-head, .out-section-head) > h2::before {
@@ -207,11 +405,90 @@ main[data-service-family] :is(.seo-card, .out-card, .directory-card, .web-offer-
   color: var(--family-copy);
 }
 
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"]
+:is(.seo-price, .seo-offer-card, .web-offer-card, .out-offer-grid > div, .cro-offer > div:first-child) {
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 36px);
+  border: 1px solid var(--family-line);
+  border-radius: 26px;
+  color: var(--family-ink);
+  background: linear-gradient(145deg, #fff, #f3fbfa);
+  box-shadow: none;
+}
+
+.cabit-web-call-page main[data-service-family] #oferta[data-service-panel="price"] .web-offer-card {
+  border-color: var(--family-line);
+  background: linear-gradient(145deg, #fff, #f3fbfa);
+}
+
+.cabit-web-call-page main[data-service-family] #oferta[data-service-panel="price"] .web-offer-card.is-featured {
+  border-color: #b3dfd8;
+  background: linear-gradient(150deg, #e1f8f2, #fff 62%);
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"]
+:is(.seo-price:first-child, .web-offer-card.is-featured, .seo-offer-card:only-of-type) {
+  border-color: #b3dfd8;
+  background: linear-gradient(150deg, #e1f8f2, #fff 62%);
+}
+
+/* Seasonal styles tint the original offer banner dark. These cards follow the light pricing design. */
+html[data-display-mode] .cabit-web-call-page main[data-service-family]
+[data-service-panel="price"] .seo-offer-card {
+  background: linear-gradient(150deg, #e1f8f2, #fff 62%) !important;
+}
+
+.cabit-web-call-page main[data-service-family] :is(#oferta, #tarife)[data-service-panel="price"]
+.seo-offer-card :is(.studio-tariff, .studio-inclusions li, .seo-offer-copy, .seo-link, .seo-offer-actions .seo-link) {
+  color: var(--family-ink);
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"] .seo-offer-card
+:is(.studio-inclusions svg, .seo-link svg) {
+  color: #00766a;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"]
+:is(.seo-price, .seo-offer-card, .web-offer-card, .out-offer-grid > div, .cro-offer > div:first-child) :is(h3, p, li) {
+  color: inherit;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"] :is(.seo-amount, .web-offer-price, .studio-tariff) strong {
+  color: var(--family-ink);
+  font-weight: 800;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"]
+:is(.seo-price, .seo-offer-card, .web-offer-card, .out-offer-grid > div, .cro-offer > div)
+:is(a.seo-button, a.web-offer-action, a.cro-secondary) {
+  min-height: 50px;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #184577;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"]
+:is(.seo-price:first-child, .web-offer-card.is-featured) :is(a.seo-button, a.web-offer-action) {
+  background: #00766a;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-panel="price"]
+:is(.seo-price, .seo-offer-card, .web-offer-card, .out-offer-grid > div, .cro-offer > div)
+:is(a.seo-button, a.web-offer-action, a.cro-secondary):hover {
+  filter: brightness(.9);
+}
+
 .cabit-web-call-page main[data-service-family] > [data-service-process] {
+  position: relative;
+  z-index: 1;
   width: var(--family-shell);
   padding: clamp(23px, 4vw, 52px);
   border: 1px solid #164c53;
-  border-radius: 28px;
+  border-radius: 30px;
   background: var(--family-dark);
   color: white;
 }
@@ -222,10 +499,19 @@ main[data-service-family] [data-service-process] > :is(.seo-wrap, .web-shell) {
   padding-inline: 0;
 }
 
+body.cabit-web-call-page main[data-service-family] > [data-service-process] :is(.seo-centered, .out-section-head, .web-section-head) {
+  margin-inline: 0;
+  text-align: left;
+}
+
 body.cabit-web-call-page main[data-service-family] > [data-service-process] h2 {
   color: #fff;
   font-size: clamp(27px, 3.2vw, 47px);
   letter-spacing: -.048em;
+}
+
+body.cabit-web-call-page main[data-service-family] > [data-service-process] h2::before {
+  content: none;
 }
 
 main[data-service-family] [data-service-process] :is(h2 em, .web-section-kicker) {
@@ -236,69 +522,342 @@ body main[data-service-family] :is([data-service-process], [data-service-final])
   color: #a4f0dc !important;
 }
 
-main[data-service-family] [data-service-process] :is(.seo-step-card, .web-process li),
-main[data-service-family] > [data-service-process].cro-method > ol > li {
-  border-color: #b6f8eb50;
-  border-radius: 18px;
-  background: #ffffff13;
+/* Same icon, number and connector as the website delivery steps. */
+main[data-service-family] [data-service-process] :is(ol.seo-timeline, .seo-timeline > ol, ol.web-process),
+main[data-service-family] .cro-method[data-service-process] > ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+  width: 100%;
+  max-width: none;
+  margin: clamp(26px, 3vw, 42px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main[data-service-family] [data-service-process] :is(.seo-timeline, .seo-step-card)::before,
+main[data-service-family] [data-service-process] :is(.seo-timeline, .seo-step-card)::after,
+main[data-service-family] [data-service-process] .seo-timeline-rail {
+  display: none;
+}
+
+main[data-service-family] #proces[data-service-process] ol > li:has(> .cab-family-step) {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   box-shadow: none;
 }
 
-main[data-service-family] > [data-service-process].cro-method > ol {
-  gap: 12px;
+main[data-service-family] #proces[data-service-process] ol > li:has(> .cab-family-step)::before,
+main[data-service-family] [data-service-process] li:has(> .cab-family-step) > :is(.seo-step-node, .studio-tile, span[aria-hidden]:not(.cab-family-step)),
+main[data-service-family] .cro-method li:has(> .cab-family-step) > span:not(.cab-family-step),
+main[data-service-family] [data-service-process] .seo-step-card .seo-tile {
+  display: none;
 }
 
-main[data-service-family] > [data-service-process].cro-method > ol > li {
-  padding: clamp(14px, 1.65vw, 24px);
-  border: 1px solid #b6f8eb50;
+main[data-service-family] [data-service-process] ol > li:has(> .cab-family-step):not(:last-child)::after {
+  position: absolute;
+  inset: 25px 0 auto 100px;
+  display: block;
+  width: auto;
+  height: 0;
+  border-top: 1px dashed #98e3e894;
+  background: none;
+  content: "";
 }
 
-main[data-service-family] > [data-service-process].cro-method > ol > li::after {
-  content: none;
+main[data-service-family] [data-service-process] :is(.seo-step-card, li.is-current .seo-step-card) {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
-main[data-service-family] > [data-service-process].cro-method > ol > li > span {
+body.cabit-web-call-page main[data-service-family] [data-service-process] li > .cab-family-step {
   position: static;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  color: #90f3dc;
+  background: none;
+  font-size: 15px;
+  font-weight: 750;
 }
 
-main[data-service-family] [data-service-process] :is(.seo-step-card, .web-process li) :is(h3, strong),
-main[data-service-family] > [data-service-process].cro-method li h3 {
+main[data-service-family] [data-service-process] .cab-family-step > span {
+  color: inherit;
+}
+
+main[data-service-family] .cab-family-step .cab-family-icon {
+  box-sizing: content-box;
+  padding: 12px;
+  border: 1px solid #b0f6ec4a;
+  border-radius: 16px;
+  background: #cdf8ff0e;
+}
+
+main[data-service-family] [data-service-process] li.is-current .cab-family-step .cab-family-icon {
+  background: #cdf8ff25;
+}
+
+body.cabit-web-call-page main[data-service-family] [data-service-process] li :is(h3, strong) {
+  display: block;
+  margin: 16px 0 8px;
   color: #fff;
+  font-size: clamp(18px, 1.56vw, 23px);
+  font-weight: 750;
+  letter-spacing: -.03em;
+  line-height: 1.22;
 }
 
-main[data-service-family] [data-service-process] :is(.seo-step-card p, .web-process li > span),
-main[data-service-family] > [data-service-process].cro-method li p {
-  color: #d9eae9;
-}
-
-main[data-service-family] [data-service-process] .seo-step-node {
-  color: #06483d;
-  border-color: #a3eddb;
-  background: #c9faec;
-  box-shadow: 0 0 0 4px #aaf2e321;
-}
-
-main[data-service-family] [data-service-process] .seo-timeline::before {
-  background: #aaf2e34f;
+.cabit-web-call-page main[data-service-family] [data-service-process] li p,
+.cabit-web-call-page main[data-service-family] [data-service-process] .web-process li > span:not(.cab-family-step, .studio-tile) {
+  display: block;
+  margin: 0;
+  color: #d5e6f0;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .cabit-web-call-page main[data-service-family] > [data-service-faq] {
+  position: relative;
+  z-index: 1;
+  width: var(--family-shell);
+  margin: var(--family-space) auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq]:is(.seo-faq, .out-faq) {
+  display: block;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] :is(.seo-questions, .out-faq-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] .seo-faq-group {
+  padding: clamp(10px, 1.55vw, 22px);
   border: 1px solid var(--family-line);
-  border-radius: 26px;
-  background: linear-gradient(130deg, #f8fcfb, #eff9f7);
+  border-radius: 22px;
+  background: #edf6f5;
 }
 
-main[data-service-family] > .cro-wrap[data-service-faq] {
-  padding: clamp(20px, 3.4vw, 45px);
+.cabit-web-call-page main[data-service-family] [data-service-faq] .seo-faq-group > h3 {
+  margin: 0 0 14px;
+  color: var(--family-ink);
 }
 
-main[data-service-family] [data-service-faq] :is(.seo-faq-group, .out-faq-grid > div, .cabit-service-faq) {
-  border-color: var(--family-line);
-  border-radius: 17px;
+.cabit-web-call-page main[data-service-family] [data-service-faq] details {
+  min-width: 0;
+  margin: 0 0 10px;
+  border: 1px solid var(--family-line);
+  border-radius: 20px;
+  background: #fff;
 }
 
-main[data-service-family] [data-service-faq] summary {
+.cabit-web-call-page main[data-service-family] [data-service-faq] details:last-child,
+.cabit-web-call-page main[data-service-family] [data-service-faq] .out-faq-grid > details {
+  margin-bottom: 0;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] details[open] {
+  border-color: #9aced0;
+}
+
+body.cabit-web-call-page main[data-service-family] [data-service-faq] details summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px clamp(13px, 1.8vw, 24px);
+  border: 0;
+  color: var(--family-ink);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 720;
+  line-height: 1.35;
+  list-style: none;
+  scroll-margin-block: 84px;
+  text-wrap: pretty;
+}
+
+main[data-service-family] [data-service-faq] summary::-webkit-details-marker {
+  display: none;
+}
+
+body.cabit-web-call-page main[data-service-family] [data-service-faq] summary::after,
+main[data-service-family] [data-service-faq] .cab-family-question
+:is(.seo-icon, .out-icon, .cabit-faq-toggle, .cabit-faq-question-icon, svg[aria-hidden], span[aria-hidden="true"]:last-child) {
+  display: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] summary > .cab-family-question {
+  display: block;
+  width: auto;
+  height: auto;
+  color: inherit;
+  background: none;
+  font: inherit;
+  transform: none;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] summary > .cab-family-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #c4d9d6;
+  border-radius: 50%;
+  color: #075d55;
+  background: #e2eeec;
+  transform: none;
+}
+
+main[data-service-family] .cab-family-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform .24s;
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] details[open] .cab-family-toggle {
+  border-color: #007b70;
+  color: #fff;
+  background: #007b70;
+}
+
+main[data-service-family] details[open] .cab-family-toggle svg {
+  transform: rotate(45deg);
+}
+
+.cabit-web-call-page main[data-service-family] [data-service-faq] details > :is(p, .cabit-faq-answer) {
+  margin: 0;
+  padding: 2px clamp(13px, 1.8vw, 24px) 18px;
+  color: var(--family-copy);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Practical examples, calculators and guides use the website page's two-panel layout. */
+.cabit-web-call-page main[data-service-family] > :is(.cab-example, .cabit-decision[data-tool], nav.cabit-decision-guides) {
+  width: var(--family-shell);
+  max-width: none;
+  margin: var(--family-space) auto 0;
+}
+
+.cabit-web-call-page main[data-service-family] > :is(.cab-example, .cabit-decision[data-tool]) {
+  overflow: hidden;
+  border: 1px solid var(--family-line);
+  border-radius: 27px;
+  background: #fff;
+}
+
+main[data-service-family] > .cab-example {
+  gap: 0;
+  padding: 0;
+}
+
+main[data-service-family] > .cab-example > div {
+  padding: clamp(22px, 3vw, 42px);
+}
+
+main[data-service-family] > .cab-example > div:first-child {
+  background: linear-gradient(135deg, #effaf8, #fff);
+}
+
+main[data-service-family] :is(.cab-example, .cabit-decision[data-tool], .cabit-decision-guides) h2 {
+  color: var(--family-ink);
+  letter-spacing: -.045em;
+}
+
+main[data-service-family] :is(.cab-example .example-quote, .cabit-decision[data-tool] a[data-placement]) {
   min-height: 48px;
+  border-radius: 14px;
+}
+
+.cabit-web-call-page main[data-service-family] nav.cabit-decision-guides {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.cabit-web-call-page main[data-service-family] .cabit-decision-guides > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  gap: 12px;
+}
+
+.cabit-web-call-page main[data-service-family] .cabit-decision-guides a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 58px;
+  margin: 0;
+  padding: 10px 15px;
+  border: 1px solid var(--family-line);
+  border-radius: 17px;
+  color: var(--family-ink);
+  background: #fff;
+}
+
+.cabit-web-call-page main[data-service-family] .cabit-decision-guides a:hover {
+  border-color: #81c6b9;
+  background: #f0faf7;
+}
+
+main[data-service-family] :is(.studio-case, .local-case, .web-project > a, .directory-card) {
+  overflow: hidden;
+  border: 1px solid var(--family-line);
+  border-radius: 25px;
+  color: var(--family-ink);
+  background: #fff;
+  box-shadow: 0 9px 26px -21px #1a4c565c;
+}
+
+main[data-service-family] :is(.studio-case, .local-case, .web-project > a) :is(img, picture) {
+  width: 100%;
+}
+
+main[data-service-family] :is(.studio-case, .local-case, .web-project > a) :is(img, picture img) {
+  aspect-ratio: 800 / 384;
+  object-fit: cover;
+  object-position: center top;
+}
+
+main[data-service-family] :is(.studio-case, .local-case, .web-project) h3 {
+  color: var(--family-ink);
+  letter-spacing: -.038em;
+}
+
+main[data-service-family] :is(.studio-case, .local-case, .web-project > a) :is(strong, .web-project__tag) {
+  color: #005e55;
+}
+
+main[data-service-family] :is(.seo-proof, .out-related) {
+  border-color: var(--family-line);
+  border-radius: 25px;
+  background: linear-gradient(136deg, #fff, #eff9f7);
+}
+
+main[data-service-family] :is(.cab-service-nav, [data-service-hero], [data-service-panel], .cabit-decision-guides) :is(a, summary):focus-visible {
+  outline: 3px solid #007b70;
+  outline-offset: 3px;
 }
 
 .cabit-web-call-page main[data-service-family] > [data-service-final] {
@@ -461,7 +1020,7 @@ main[data-service-family] .cab-service-contact__audit {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   main[data-service-family] .cab-service-nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -472,6 +1031,17 @@ main[data-service-family] .cab-service-contact__audit {
     box-shadow: none;
   }
 
+  main[data-service-family] [data-service-process] :is(ol.seo-timeline, .seo-timeline > ol, ol.web-process),
+  main[data-service-family] .cro-method[data-service-process] > ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main[data-service-family] [data-service-process] ol > li:nth-child(even):has(> .cab-family-step)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
   .cabit-web-call-page main[data-service-family] > :is([data-service-process], [data-service-final]) {
     border-radius: 23px;
     padding-inline: clamp(15px, 4.8vw, 23px);
@@ -479,17 +1049,6 @@ main[data-service-family] .cab-service-contact__audit {
 
   main[data-service-family] > [data-service-final] :is(.studio-orb, .seo-final-orb) {
     opacity: .46;
-  }
-
-  main[data-service-family] > [data-service-process].cro-method > ol > li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 4px 12px;
-  }
-
-  main[data-service-family] > [data-service-process].cro-method > ol > li > span {
-    grid-row: span 2;
-    margin-bottom: 0;
   }
 
   main[data-service-family] .cab-service-contact {
@@ -517,6 +1076,77 @@ main[data-service-family] .cab-service-contact__audit {
   }
 }
 
+@media (max-width: 640px) {
+  main[data-service-family] .cab-service-nav {
+    width: calc(100% - 24px);
+    gap: 2px;
+    padding: 6px;
+  }
+
+  main[data-service-family] .cab-service-nav a {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 60px;
+    padding: 6px 2px;
+    font-size: clamp(12px, 3.24vw, 14px);
+  }
+
+  main[data-service-family] [data-service-process] :is(ol.seo-timeline, .seo-timeline > ol, ol.web-process),
+  main[data-service-family] .cro-method[data-service-process] > ol {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  main[data-service-family] #proces[data-service-process] ol > li:has(> .cab-family-step) {
+    padding-left: 56px;
+  }
+
+  body.cabit-web-call-page main[data-service-family] [data-service-process] li > .cab-family-step {
+    margin-bottom: 3px;
+  }
+
+  main[data-service-family] [data-service-process] .cab-family-step .cab-family-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 9px;
+    border-radius: 13px;
+  }
+
+  main[data-service-family] [data-service-process] ol > li:has(> .cab-family-step):not(:last-child)::after {
+    inset: 49px auto -15px 20px;
+    display: block;
+    height: auto;
+    border-left: 1px dashed #98e3e894;
+    border-top: 0;
+  }
+
+  body.cabit-web-call-page main[data-service-family] [data-service-process] li :is(h3, strong) {
+    margin: 0 0 7px;
+  }
+
+  body.cabit-web-call-page main[data-service-family] [data-service-faq] details summary {
+    gap: 9px;
+    min-height: 64px;
+    font-size: 15.5px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 353px) {
+  main[data-service-family] .cab-service-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main[data-service-family] .cab-service-nav a {
+    flex-direction: row;
+    min-height: 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  main[data-service-family] :is(.cab-service-nav, .cab-service-contact) a { transition: none }
+  main[data-service-family] :is(.cab-service-nav, .cab-service-contact) a,
+  main[data-service-family] .cab-family-toggle svg {
+    transition: none;
+  }
 }
