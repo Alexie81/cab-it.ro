@@ -925,7 +925,66 @@ body.cabit-web-call-page #proiecte .web-project__tag {
   .web-call-main .cabit-decision-guides a:hover span { transform:translateX(3px) }
 }
 .cabit-web-call-page .web-call-main .web-quote { display:inline-flex; padding:14px 24px; min-height:54px; align-items:center; gap:10px; background:#dbfaf2; color:#003e3a; border-radius:99px; font-size:16px; font-weight:750; text-decoration:none }
-.cabit-web-call-page .web-call-main .studio-contact-actions { flex-wrap:wrap }
+.studio-final .studio-mail-short { display:none }
+@media (max-width:760px) {
+  .studio-final .studio-contact-actions {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    align-items:stretch;
+  }
+  .cabit-web-call-page .web-call-main .studio-final .web-quote {
+    position:relative;
+    grid-column:1/-1;
+    justify-content:center;
+    min-height:52px;
+    padding:10px 49px;
+    border-radius:15px;
+    box-shadow:0 6px 16px #042c3638;
+    text-align:center;
+  }
+  .studio-final .web-quote > span {
+    position:absolute;
+    inset-inline-end:10px;
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:32px;
+    border-radius:9px;
+    color:#004c41;
+    background:#bdece1;
+    font-size:20px;
+    line-height:1;
+  }
+  body.cabit-web-call-page[data-service] .studio-final .studio-contact-actions :is(.web-primary-call,.studio-mail) {
+    width:100%;
+    min-width:0;
+    min-height:48px;
+    gap:7px;
+    padding:8px 7px;
+    border:1px solid #e4fff369;
+    border-radius:13px;
+    color:#f5fffd;
+    background:#ffffff12;
+    box-shadow:none;
+    font-size:clamp(12.5px,3.3vw,15px);
+    font-weight:700;
+    line-height:1.28;
+    text-decoration:none;
+  }
+  body.cabit-web-call-page[data-service] .studio-final .studio-contact-actions :is(.web-primary-call,.studio-mail):hover {
+    border-color:#c5f8ee;
+    background:#ffffff26;
+  }
+  .studio-final .studio-contact-actions :is(.web-primary-call,.studio-mail) > .studio-icon {
+    flex:none;
+    width:17px;
+    height:17px;
+    color:#b9f4e4;
+  }
+  .studio-final .studio-mail-full { display:none }
+  .studio-final .studio-mail-short { display:inline }
+}
 @media (max-width:980px) {
   .web-call-main .web-ads-note { grid-template-columns:72px 1fr; gap:10px 20px }
   .web-ads-note > a { grid-column:2 }
@@ -938,7 +997,6 @@ body.cabit-web-call-page #proiecte .web-project__tag {
   .web-call-main .web-ads-note p { font-size:14px }
 }
 @media (max-width:680px) {
-  .cabit-web-call-page .web-call-main .web-quote { justify-content:center; width:100% }
   .web-call-main #oferta .web-offer-card { padding:22px 18px }
   .web-call-main #oferta .web-offer-grid { grid-template-columns:minmax(0,1fr) }
   .web-call-main .web-ads-note { grid-template-columns:48px 1fr }
@@ -948,7 +1006,6 @@ body.cabit-web-call-page #proiecte .web-project__tag {
   .web-call-main #oferta .web-offer-note { text-align:left; text-wrap:pretty }
 }
 @media (max-width:375px) {
-  .cabit-web-call-page .web-call-main .studio-contact-actions a { width:100%; justify-content:center }
   .web-call-main #oferta .web-offer-card .studio-tile { width:38px; height:38px }
 }
 @media (min-width:1000px) {
