@@ -58,24 +58,36 @@ function cabit_discovery_project(array $post, string $field): array
 function cabit_discovery_services(array &$documents): void
 {
     require_once __DIR__.'/article-commercial.php';
+    require_once __DIR__.'/service-search.php';
     $offers = require __DIR__.'/article-offers.php';
     $services = cabit_service_evidence();
     $cases = cabit_case_observations();
     foreach ($documents as &$document) {
+        $url = $document['url'] ?? '';
+        $search = str_starts_with($url, 'https://cab-it.ro/servicii/')
+            ? cabit_service_search((string) parse_url($url, PHP_URL_PATH))
+            : null;
+        if ($search && ($document['type'] ?? '') !== 'offer') {
+            $document['title'] = preg_replace('~\s*\| CAB-IT(?: Expert)?$~', '', $search['title']);
+            $document['summary'] = $search['description'];
+            $document['service_answer'] = ['url'=>$url.'#pe-scurt','question'=>$search['question'],
+                'answer'=>$search['answer'],
+                'reference'=>(str_starts_with($search['proof'][0], '#') ? $url : 'https://cab-it.ro').$search['proof'][0]];
+        }
         if (preg_match('~^https://cab-it\.ro/(servicii|portofoliu)/([a-z0-9-]+)/$~D', $document['url'] ?? '', $route)) {
             $isService = $route[1] === 'servicii';
             $item = ($isService ? $services : $cases)[$route[2]] ?? null;
             if (!$item) continue;
             $document['updated'] = cabit_decision_revision((string) parse_url($document['url'], PHP_URL_PATH), (string) ($document['updated'] ?? ''));
-            if ($isService && isset($item['title'])) {
+            if ($isService && !$search && isset($item['title'])) {
                 $document['title'] = preg_replace('~\s*\| CAB-IT(?: Expert)?$~', '', $item['title']);
             }
-            if ($isService && $route[2] === 'integrari-digitale') {
+            if ($isService && !$search && $route[2] === 'integrari-digitale') {
                 $document['summary'] = 'Automatizăm rapoarte Excel, cereri de ofertă și comenzi. Vezi cum conectăm site-ul cu CRM sau ERP, testele de integrare și exemplul G-Shop App.';
             }
             // The static discovery export can predate the removal of the restaurant offer.
             if ($isService && $route[2] === 'creare-site-web') {
-                $document['summary'] = $item['summary'];
+                if (!$search) $document['summary'] = $item['summary'];
                 $text = (string)($document['content'] ?? '');
                 $document['content'] = preg_replace('~Un meniu pe care îl poți actualiza\..*?(?=Catalogul, coșul și checkout-ul)~su', '', $text) ?? $text;
             }

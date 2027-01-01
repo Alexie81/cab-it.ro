@@ -6,10 +6,10 @@ function cabit_decision_revision(string $path, string $previous): string
 {
     static $published = null;
     if ($published === null) {
-        $published = [];
-        foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2026-12-31';
+        $published = ['/servicii/' => '2027-01-01', '/sitemap-pages.xml' => '2027-01-01'];
+        foreach (array_keys(cabit_service_evidence()) as $slug) $published['/servicii/'.$slug.'/'] = '2027-01-01';
         foreach (array_keys(cabit_case_observations()) as $slug) $published['/portofoliu/'.$slug.'/'] = '2026-12-31';
-        foreach (['/sitemap-pages.xml','/sitemap-projects.xml','/sitemap-articles.xml','/contact/','/preturi/'] as $url) {
+        foreach (['/sitemap-projects.xml','/sitemap-articles.xml','/contact/','/preturi/'] as $url) {
             $published[$url] = '2026-12-31';
         }
     }

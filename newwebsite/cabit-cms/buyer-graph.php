@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/discovery-identity.php';
 require_once __DIR__.'/buyer-copy.php';
+require_once __DIR__.'/service-search.php';
 
 const CABIT_AGENCY = 'https://cab-it.ro/#organization';
 const CABIT_NETWORK = 'https://cab-it.ro/#website';
@@ -76,11 +77,13 @@ function cabit_entity_nodes(string $path, array $original): array
 function cabit_buyer_graph(string $html, string $path, string $title, string $description): string
 {
     $url = 'https://cab-it.ro'.$path;
+    $service = cabit_service_search($path);
+    $sourceUrl = $service ? (str_starts_with($service['proof'][0], '#') ? $url : 'https://cab-it.ro').$service['proof'][0] : '';
     $questions = cabit_visible_questions($html);
     $found = false;
     $hasCrumbs = (bool)preg_match('~"@type"\s*:\s*"BreadcrumbList"~',$html);
     $html = preg_replace_callback('~<script\b(?=[^>]*type="application/ld\+json")([^>]*)>(.*?)</script>~is',
-        static function($m) use ($url,$path,$title,$description,$questions,$hasCrumbs,&$found) {
+        static function($m) use ($url,$path,$title,$description,$service,$sourceUrl,$questions,$hasCrumbs,&$found) {
             if (str_contains($m[1], 'cabit-offers-schema')) return $m[0];
             $schema = json_decode($m[2],true);
             if (!is_array($schema)) return $m[0];
@@ -99,12 +102,28 @@ function cabit_buyer_graph(string $html, string $path, string $title, string $de
                     // Telephone belongs to the provider, not to the Service.
                     unset($node['telephone']);
                     $node['provider'] = ['@id'=>CABIT_AGENCY];
+                    if ($service && $id === $url.'#service') {
+                        $node['description'] = $service['answer'];
+                        $node['url'] = $url;
+                        $node['mainEntityOfPage'] = ['@id'=>$url.'#webpage'];
+                        if ($path === '/servicii/seo-local/') {
+                            $node['areaServed'] = [['@type'=>'City','name'=>'București'],['@type'=>'Country','name'=>'România']];
+                        }
+                    }
                 }
                 if (in_array($type,['WebPage','ContactPage','AboutPage','CollectionPage'], true)) {
                     $node['name'] = $title;
                     $node['description'] = $description;
                     $node['publisher'] = ['@id'=>CABIT_AGENCY];
                     $node['isPartOf'] = ['@id'=>CABIT_NETWORK];
+                    if ($service && $id === $url.'#webpage') {
+                        $parts = $node['hasPart'] ?? [];
+                        if (!array_is_list($parts)) $parts = [$parts];
+                        $parts[] = ['@id'=>$url.'#pe-scurt'];
+                        $node['hasPart'] = $parts;
+                        $node['relatedLink'] = $sourceUrl;
+                        $node['inLanguage'] = 'ro-RO';
+                    }
                 }
                 $out[] = $node;
             }
@@ -121,6 +140,11 @@ function cabit_buyer_graph(string $html, string $path, string $title, string $de
                 }
                 $out = array_merge($entities,$out);
                 if ($questions) $out[] = ['@type'=>'FAQPage','@id'=>$faqId,'mainEntity'=>$questions];
+                if ($service) {
+                    $out[] = ['@type'=>'WebPageElement','@id'=>$url.'#pe-scurt','url'=>$url.'#pe-scurt',
+                        'name'=>$service['question'],'description'=>$service['answer'],'inLanguage'=>'ro-RO',
+                        'isPartOf'=>['@id'=>$url.'#webpage']];
+                }
                 $found = true;
             }
             return $out ? '<script'.$m[1].'>'.json_encode(['@context'=>'https://schema.org','@graph'=>$out],

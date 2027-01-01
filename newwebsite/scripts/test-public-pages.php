@@ -55,6 +55,19 @@ foreach ($paths as $path) {
     check_public_page(isset($byId[CABIT_AGENCY], $byId[CABIT_PRODUCT]), $path.' organization and application');
     check_public_page($byId[CABIT_NETWORK]['hasPart'][0]['@id'] === CABIT_PRODUCT_SITE, $path.' publisher network');
     check_public_page($byId[CABIT_PRODUCT_SITE]['isPartOf']['@id'] === CABIT_NETWORK, $path.' inverse link');
+    if ($brief = cabit_service_search($path)) {
+        $url = 'https://cab-it.ro'.$path;
+        $answerId = $url.'#pe-scurt';
+        check_public_page(substr_count($html, 'id="pe-scurt"') === 1, $path.' visible brief');
+        check_public_page(str_contains($html, '<p>'.htmlspecialchars($brief['answer']).'</p>'), $path.' visible answer');
+        check_public_page($byId[$answerId]['description'] === $brief['answer'], $path.' structured answer');
+        check_public_page(in_array(['@id'=>$answerId], $byId[$url.'#webpage']['hasPart'], true), $path.' answer graph link');
+        check_public_page(substr_count($html, 'cab-resource-events.js?v=3') === 1, $path.' measurement script');
+        if ($brief['quote']) {
+            $href = cabit_quote_url($brief['quote']);
+            check_public_page(str_contains($html, 'class="cab-service-brief__quote" data-placement="mid-page" href="'.$href.'"'), $path.' preselected quote');
+        }
+    }
     check_public_page(count($faq) === 1 && count($faq[0]) > 0 && $faq[0] === cabit_visible_questions($html), $path.' FAQ mismatch');
     if (str_starts_with($path,'/servicii/') && str_contains($html,'class="seo-faq-group"')) {
         preg_match_all('~<div class="seo-faq-group">.*?</details>\s*</div>~is',$html,$groups);

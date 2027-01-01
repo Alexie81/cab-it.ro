@@ -5,6 +5,7 @@ require_once __DIR__.'/buyer-shell.php';
 require_once __DIR__.'/buyer-cases.php';
 require_once __DIR__.'/customer-proof.php';
 require_once __DIR__.'/service-family.php';
+require_once __DIR__.'/service-search.php';
 
 /** Change only page-level markup. Avoid interpreting snippets in a CMS article as metadata. */
 function cabit_buyer_metadata(string $html, string $path, bool $editorial, string &$title, string &$description): string
@@ -24,8 +25,9 @@ function cabit_buyer_metadata(string $html, string $path, bool $editorial, strin
     $title = $decode($match[1] ?? '');
     $description = $original['description'] ?? $original['og:description'] ?? '';
     if (!$editorial) {
-        $title = cabit_buyer_titles()[$path] ?? $title;
-        $description = cabit_buyer_descriptions()[$path] ?? $description;
+        $service = cabit_service_search($path);
+        $title = $service['title'] ?? cabit_buyer_titles()[$path] ?? $title;
+        $description = $service['description'] ?? cabit_buyer_descriptions()[$path] ?? $description;
     }
     if ($title === '' || $description === '') return $html;
     $image = $original['og:image'] ?? $original['twitter:image'] ?? '';
@@ -111,7 +113,9 @@ function cabit_render_search_page(string $html, string $path): string
             if (isset($state['prices'])) $html = cabit_buyer_answers($html,$path,$state['prices']);
             if ($title !== '') $html = cabit_buyer_graph($html,$path,$title,$description);
         }
-        return cabit_service_family(cabit_public_shell($html,$path,$state), $path);
+        $html = cabit_service_family(cabit_public_shell($html,$path,$state), $path);
+        $service = cabit_service_search($path);
+        return $service ? cabit_service_search_markup($html, $service) : $html;
     } catch (Throwable $e) {
         error_log('Public page fallback for '.$path.' ('.$e->getMessage().')');
         return $original;

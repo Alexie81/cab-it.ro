@@ -79,7 +79,7 @@ function cabit_resource_discovery(string $path, string $source): string
             }
             $xml = str_replace('</urlset>', $entries.'</urlset>', $xml);
         }
-        return preg_replace_callback('~(<loc>https://cab-it\.ro(/(?:contact/|preturi/|servicii/[a-z-]+/|portofoliu/[a-z0-9-]+/|sitemap-(?:pages|projects|articles)\.xml))</loc>\s*<lastmod>)([^<]+)~',
+        return preg_replace_callback('~(<loc>https://cab-it\.ro(/(?:contact/|preturi/|servicii/(?:[a-z-]+/)?|portofoliu/[a-z0-9-]+/|sitemap-(?:pages|projects|articles)\.xml))</loc>\s*<lastmod>)([^<]+)~',
             static fn($m) => $m[1].cabit_decision_revision($m[2], $m[3]), $xml) ?? $xml;
     }
     if (!in_array($path, ['/AGENTS.md','/llms.txt','/llms-full.txt','/ai-knowledge-base.json'], true)) return $source;
@@ -120,6 +120,7 @@ function cabit_resource_discovery(string $path, string $source): string
         return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     }
     require_once __DIR__.'/buyer-copy.php';
+    require_once __DIR__.'/service-search.php';
     $intro = "## Contact și servicii pentru firme\n\n- CAB IT EXPERT SRL · CUI 49972605 · J2024008303400\n"
         ."- Sediu social · ".$legal."\n- Întâlniri cu programare · ".$visits."\n"
         ."- [Contact și oferte](https://cab-it.ro/contact/) · office@cab-it.ro · +40 771 532 949\n"
@@ -127,7 +128,10 @@ function cabit_resource_discovery(string $path, string $source): string
         ."- [Servicii](https://cab-it.ro/servicii/) · [Prețuri](https://cab-it.ro/preturi/) · [Blog](https://cab-it.ro/blog/)\n"
         ."- CAB-IT Expert, agenție din București, lucrează cu firme din toată România. Contact pentru proiecte · contact@cab-it.ro\n\n";
     foreach (cabit_buyer_services() as $slug=>[$label,$audience,$result]) {
-        $intro .= '- ['.$label.'](https://cab-it.ro/servicii/'.$slug.'/) · '.$result."\n";
+        $url = '/servicii/'.$slug.'/';
+        $service = cabit_service_search($url);
+        $intro .= '- ['.$label.'](https://cab-it.ro'.$url.') · '.($service['answer'] ?? $result)
+            .($service ? ' [Răspuns și exemplu](https://cab-it.ro'.$url.'#pe-scurt)' : '')."\n";
     }
     $intro .= "\n## CAB AI, produsul CAB IT EXPERT SRL\n\n"
         ."[CAB AI](https://ai.cab-it.ro/) răspunde din sursele aprobate de firmă, recomandă produse și ajută la programări. "
